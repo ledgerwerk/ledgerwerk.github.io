@@ -5,8 +5,8 @@ permalink: /tools/documentledger/api/storage-and-scanning/
 nav_tool: documentledger
 docs_project: "documentledger"
 docs_variant: "release"
-docs_ref: "v0.2.2"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_ref: "v0.2.3"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -546,7 +546,74 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="modules">
 <h2>Modules</h2>
 <p>The storage API owns schema validation and atomic durable records. The scanner collects configured files, hashes them, and builds source-unit indexes.</p>
-</section>
+<dl class="py function" id="module-documentledger.storage">
+<dt class="sig sig-object py" id="documentledger.storage.workspace_root">
+<span class="sig-prename descclassname"><span class="pre">documentledger.storage.</span></span><span class="sig-name descname"><span class="pre">workspace_root</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">workspace</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/documentledger/storage/#workspace_root"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return the repository root for both legacy and canonical workspaces.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>workspace</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="../project-and-config/#documentledger.models.Workspace" title="documentledger.models.Workspace"><code class="xref py py-class docutils literal notranslate"><span class="pre">Workspace</span></code></a></span>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="documentledger.storage.workspace_data_dir">
+<span class="sig-prename descclassname"><span class="pre">documentledger.storage.</span></span><span class="sig-name descname"><span class="pre">workspace_data_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">workspace</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/documentledger/storage/#workspace_data_dir"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return durable data storage without reintroducing routing into config.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>workspace</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="../project-and-config/#documentledger.models.Workspace" title="documentledger.models.Workspace"><code class="xref py py-class docutils literal notranslate"><span class="pre">Workspace</span></code></a></span>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="documentledger.storage.CommandState">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">documentledger.storage.</span></span><span class="sig-name descname"><span class="pre">CommandState</span></span><a class="reference internal" href="../../_modules/documentledger/storage/#CommandState"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>CommandState(workspace: ‘Workspace’, scan_summary: ‘dict[str, Any] | None | object’ = &lt;object object at 0x7fa644852670&gt;, source_units: ‘dict[str, dict[str, Any]] | object’ = &lt;object object at 0x7fa644852670&gt;, doc_records: ‘dict[str, dict[str, Any]]’ = &lt;factory&gt;, doc_sections: ‘dict[str, dict[str, dict[str, Any]]]’ = &lt;factory&gt;, _doc_records_loaded: ‘bool’ = False)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>workspace</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="../project-and-config/#documentledger.models.Workspace" title="documentledger.models.Workspace"><code class="xref py py-class docutils literal notranslate"><span class="pre">Workspace</span></code></a></span>)</p></li>
+<li><p><strong>scan_summary</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>] | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span> | <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></span>)</p></li>
+<li><p><strong>source_units</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]] | <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></span>)</p></li>
+<li><p><strong>doc_records</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]]</span>)</p></li>
+<li><p><strong>doc_sections</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]]]</span>)</p></li>
+<li><p><strong>_doc_records_loaded</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="documentledger.storage.CommandState.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">workspace</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scan_summary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;object</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;object</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_records</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_sections</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_doc_records_loaded</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>workspace</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="../project-and-config/#documentledger.models.Workspace" title="documentledger.models.Workspace"><code class="xref py py-class docutils literal notranslate"><span class="pre">Workspace</span></code></a></span>)</p></li>
+<li><p><strong>scan_summary</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>] | <span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span> | <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></span>)</p></li>
+<li><p><strong>source_units</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]] | <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></span>)</p></li>
+<li><p><strong>doc_records</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]]</span>)</p></li>
+<li><p><strong>doc_sections</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]]]</span>)</p></li>
+<li><p><strong>_doc_records_loaded</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<span class="target" id="module-documentledger.scanner"></span></section>
 </section>
 </div>
 <script data-sphinxpress-script="search" defer>

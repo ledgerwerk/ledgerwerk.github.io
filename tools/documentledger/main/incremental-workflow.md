@@ -6,7 +6,7 @@ nav_tool: documentledger-main
 docs_project: "documentledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -547,20 +547,16 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="sequence">
 <h2>Sequence</h2>
 <ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">status</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">doctor</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">scan</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">document</span> <span class="pre">affected</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">document</span> <span class="pre">build-context</span> <span class="pre">--affected</span> <span class="pre">--out</span> <span class="pre">-</span></code></p></li>
-<li><p>Inspect source-unit evidence and section links.</p></li>
-<li><p>Edit affected sections unless consistency requires a broader update.</p></li>
-<li><p>Run configured validation commands.</p></li>
-<li><p>Mark updated sections fresh.</p></li>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">link</span> <span class="pre">audit</span></code>.</p></li>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">check</span></code>.</p></li>
-<li><p>Finish with <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">status</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">capabilities</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">doctor</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">review</span></code> to scan, summarize affected sections, and inspect relevant mapping candidates.</p></li>
+<li><p>Resolve ambiguous mappings and render bounded context with <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">document</span> <span class="pre">build-context</span> <span class="pre">--affected</span> <span class="pre">--out</span> <span class="pre">-</span></code> when needed.</p></li>
+<li><p>Edit affected sections and run configured validation commands.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">finish</span></code>, supplying <code class="docutils literal notranslate"><span class="pre">--reviewed-no-change</span></code> or <code class="docutils literal notranslate"><span class="pre">--generated-verified</span></code> decisions for unchanged affected sections.</p></li>
+<li><p>Inspect <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">link</span> <span class="pre">audit</span></code>, and <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">check</span></code>.</p></li>
 </ol>
-<p><code class="docutils literal notranslate"><span class="pre">scan</span></code> reconciles each existing durable document record with the current Markdown section
+<p>The capability contract is the source of truth for optional workflow commands. The lower-level <code class="docutils literal notranslate"><span class="pre">scan</span></code>, <code class="docutils literal notranslate"><span class="pre">document</span> <span class="pre">affected</span></code>, <code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">propose</span></code>/<code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">import-map</span></code>, and <code class="docutils literal notranslate"><span class="pre">document</span> <span class="pre">mark-fresh</span></code> commands remain available for bootstrap and manual control.
+<code class="docutils literal notranslate"><span class="pre">scan</span></code> reconciles each existing durable document record with the current Markdown section
 index before deciding that the scan is unchanged. It adds new headings, refreshes structural
 metadata for surviving sections, prunes removed sections with empty <code class="docutils literal notranslate"><span class="pre">links</span></code>, and retains
 removed linked sections as actionable orphans. The reconciliation counters are included in
@@ -569,7 +565,7 @@ the scan result. <code class="docutils literal notranslate"><span class="pre">do
 </section>
 <section id="live-freshness-projection">
 <h2>Live freshness projection</h2>
-<p>Section-level <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">document</span> <span class="pre">mark-fresh</span></code> updates affectedness from the current scan without another scan. It refreshes section hashes and the tracked source-unit hash set at the latest scan version. A reason is required so the state transition remains reviewable.</p>
+<p><code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">finish</span></code> is the normal freshness gate: it requires resolved mappings, a passing link audit, and successful configured validation before recording section dispositions. Changed sections are recorded as <code class="docutils literal notranslate"><span class="pre">updated</span></code>; unchanged affected sections need a <code class="docutils literal notranslate"><span class="pre">reviewed-no-change</span></code> or <code class="docutils literal notranslate"><span class="pre">generated-verified</span></code> decision. The lower-level section-specific <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">document</span> <span class="pre">mark-fresh</span></code> remains available for manual workflows and updates the live affected projection without another scan.</p>
 <!-- docledger-section: incremental-scope -->
 </section>
 <section id="scope-discipline">

@@ -5,8 +5,8 @@ permalink: /tools/releaseledger/changelog/
 nav_tool: releaseledger
 docs_project: "releaseledger"
 docs_variant: "release"
-docs_ref: "v0.4.12"
-docs_commit: "5fd1bec1eaa1656c08b928050649785a628e8eb8"
+docs_ref: "v0.5.0"
+docs_commit: "c8fc276c94a783ef8ae01e5b695153adb24a060e"
 search_enabled: true
 ---
 
@@ -547,8 +547,8 @@ html[data-theme="dark"] .sphinxpress-doc {
 </div></blockquote>
 <p>All notable changes to this project will be documented in this file.</p>
 <p>The format is based on <a class="reference external" href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project adheres to <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
-<section id="v0-4-12-unreleased">
-<h2>[v0.4.12] - Unreleased</h2>
+<section id="v0-5-0-unreleased">
+<h2>[v0.5.0] - Unreleased</h2>
 <section id="changed">
 <h3>Changed</h3>
 <ul class="simple">

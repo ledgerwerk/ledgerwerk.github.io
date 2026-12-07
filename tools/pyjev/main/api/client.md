@@ -6,7 +6,7 @@ nav_tool: pyjev-main
 docs_project: "pyjev"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "13619052ee14766fcfa2a83fdd0ed679e615e836"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -543,25 +543,15 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="client">
 <h1>Client</h1>
 <p>.. py:module:: pyjev.client</p>
-<p>Thin Python convenience API over TypeSafe’s official SDK.</p>
+<p>Thin Python convenience API over the provider-neutral decision engines.</p>
 <p>.. py:class:: Jev(*, api_key=None, model=None, timeout=None, images=False, client=None)
 :module: pyjev.client</p>
-<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Convenience client for common Jev decisions.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Jev</span></code> deliberately delegates transport, retries, validation, and API semantics to
-<code class="docutils literal notranslate"><span class="pre">typesafe-sdk</span></code>. It only adds ergonomic request construction and result wrappers.</p>
-<p>.. py:method:: Jev.<strong>init</strong>(*, api_key=None, model=None, timeout=None, images=False, client=None)
-:module: pyjev.client</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Create a client or wrap a caller-owned SDK client.
-
-  An injected client cannot be combined with `api_key`, `model`, or `timeout`,
-  and is never closed by :meth:`close`.
-</pre></div>
-</div>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~pyjev.engine.DecisionEngine</span></code></p>
+<p>Compatibility facade retaining the TypeSafe <code class="docutils literal notranslate"><span class="pre">Jev</span></code> interface.</p>
 <p>.. py:property:: Jev.client
 :module: pyjev.client
 :type: ~typesafe_sdk._core.client.sync.client.TypeSafeClient</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return the underlying SDK client.
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return the underlying TypeSafe SDK client.
 </pre></div>
 </div>
 <p>.. py:method:: Jev.ask(question, *, state, true=None, false=None, model=None, assets=None)
@@ -569,44 +559,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Alias for :meth:`noul`.
 </pre></div>
 </div>
-<p>.. py:method:: Jev.noul(question, *, state, true=None, false=None, model=None, assets=None)
-:module: pyjev.client</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate a yes/no question and preserve the probability of true.
-</pre></div>
-</div>
-<p>.. py:method:: Jev.choice(question, *, state, choices, model=None, assets=None)
-:module: pyjev.client</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate a closed-set Choice question.
-</pre></div>
-</div>
-<p>.. py:method:: Jev.score(question, *, state, levels, model=None, assets=None)
-:module: pyjev.client</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate state against an ordered Score rubric.
-</pre></div>
-</div>
-<p>.. py:method:: Jev.evaluate(decision, *, state, model=None, assets=None)
-:module: pyjev.client</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate a validated in-memory typed decision declaration.
-
-  An explicit ``model`` overrides the declaration&#39;s model. A bundle is sent
-  in one SDK request and each child is returned as its normal typed result.
-  Decision construction and this method&#39;s local validation do not resolve
-  credentials; only the call to the underlying SDK performs I/O.
-</pre></div>
-</div>
-<p>.. py:method:: Jev.decide(name, *, state, config=None, model=None, assets=None)
-:module: pyjev.client</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate a named primitive or bundle decision from TOML.
-</pre></div>
-</div>
 <p>.. py:method:: Jev.run(*, state, questions, model=None, assets=None)
 :module: pyjev.client</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate several independent SDK questions in one request.
-</pre></div>
-</div>
-<p>.. py:method:: Jev.models()
-:module: pyjev.client</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  List models using the underlying SDK client.
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate SDK questions while preserving the historical raw response.
 </pre></div>
 </div>
 <p>.. py:method:: Jev.auth_test()
@@ -616,18 +571,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 </div>
 <p>.. py:method:: Jev.close()
 :module: pyjev.client</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Close only a client created by this instance.
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Close only a TypeSafe client created by this instance.
 </pre></div>
 </div>
 <p>.. py:class:: AsyncJev(*, api_key=None, model=None, timeout=None, images=False, client=None)
 :module: pyjev.client</p>
-<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Native async counterpart to :class:<code class="docutils literal notranslate"><span class="pre">Jev</span></code> using the SDK async client.</p>
-<p>.. py:method:: AsyncJev.<strong>init</strong>(*, api_key=None, model=None, timeout=None, images=False, client=None)
-:module: pyjev.client</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Create an async client without simulating async over synchronous I/O.
-</pre></div>
-</div>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~pyjev.engine.AsyncDecisionEngine</span></code></p>
+<p>Native async compatibility facade retaining the <code class="docutils literal notranslate"><span class="pre">AsyncJev</span></code> interface.</p>
 <p>.. py:property:: AsyncJev.client
 :module: pyjev.client
 :type: ~typesafe_sdk._core.client.aio.client.AsyncTypeSafeClient</p>
@@ -640,55 +590,22 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Async alias for :meth:`noul`.
 </pre></div>
 </div>
-<p>.. py:method:: AsyncJev.noul(question, *, state, true=None, false=None, model=None, assets=None)
-:module: pyjev.client
-:async:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate Noul through the native async SDK client.
-</pre></div>
-</div>
-<p>.. py:method:: AsyncJev.choice(question, *, state, choices, model=None, assets=None)
-:module: pyjev.client
-:async:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate Choice through the native async SDK client.
-</pre></div>
-</div>
-<p>.. py:method:: AsyncJev.score(question, *, state, levels, model=None, assets=None)
-:module: pyjev.client
-:async:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate Score through the native async SDK client.
-</pre></div>
-</div>
-<p>.. py:method:: AsyncJev.evaluate(decision, *, state, model=None, assets=None)
-:module: pyjev.client
-:async:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate an in-memory decision using the native async SDK client.
-
-  An explicit ``model`` overrides the declaration&#39;s model. Independent bundle
-  questions share one SDK request and retain their primitive result types.
-</pre></div>
-</div>
-<p>.. py:method:: AsyncJev.decide(name, *, state, config=None, model=None, assets=None)
-:module: pyjev.client
-:async:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate a named primitive or bundle asynchronously.
-</pre></div>
-</div>
 <p>.. py:method:: AsyncJev.run(*, state, questions, model=None, assets=None)
 :module: pyjev.client
 :async:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate several SDK questions asynchronously in one request.
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Evaluate SDK questions asynchronously with the historical raw response.
 </pre></div>
 </div>
-<p>.. py:method:: AsyncJev.models()
+<p>.. py:method:: AsyncJev.auth_test()
 :module: pyjev.client
 :async:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  List models through the native async SDK client.
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Perform one minimal async SDK request to verify authentication.
 </pre></div>
 </div>
 <p>.. py:method:: AsyncJev.close()
 :module: pyjev.client
 :async:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Close only a client created by this instance.
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Close only an async TypeSafe client created by this instance.
 </pre></div>
 </div>
 </section>

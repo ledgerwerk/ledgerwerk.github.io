@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -542,56 +542,61 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="documentation-freshness">
 <h1>Documentation freshness</h1>
-<p>Taskledger uses Documentledger to connect sections under <code class="docutils literal notranslate"><span class="pre">docs/</span></code> to the Python source units they describe. The committed <code class="docutils literal notranslate"><span class="pre">.documentledger.toml</span></code> defines the scan roots and validation commands. The committed <code class="docutils literal notranslate"><span class="pre">.documentledger/</span></code> records hold the current scan baseline, section links, tracked source hashes, and freshness state.</p>
-<p>Do not edit <code class="docutils literal notranslate"><span class="pre">.documentledger/</span></code> records directly. Use the <code class="docutils literal notranslate"><span class="pre">docledger</span></code> commands below so record validation and versioning remain intact.</p>
-<section id="detect-documentation-affected-by-code-changes">
-<h2>Detect documentation affected by code changes</h2>
-<p>Run the freshness workflow from the repository root:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docledger<span class="w"> </span>--json<span class="w"> </span>status
-docledger<span class="w"> </span>--json<span class="w"> </span>scan
-docledger<span class="w"> </span>--json<span class="w"> </span>docs<span class="w"> </span>affected
-docledger<span class="w"> </span>docs<span class="w"> </span>build-context<span class="w"> </span>--affected<span class="w"> </span>--print
+<p>Taskledger uses Documentledger to connect sections under <code class="docutils literal notranslate"><span class="pre">docs/</span></code> to the Python source units they describe. Ledgercore owns project identity and mount resolution through <code class="docutils literal notranslate"><span class="pre">.ledger/ledger.toml</span></code>. Documentledger’s canonical configuration is <code class="docutils literal notranslate"><span class="pre">.ledger/documentledger/config.toml</span></code>; its authoritative records and scan state are stored under the Ledgercore-resolved Documentledger <code class="docutils literal notranslate"><span class="pre">data</span></code> mount, which is <code class="docutils literal notranslate"><span class="pre">.ledger/documentledger/data/</span></code> in this checkout. The config defines source roots, documentation roots, and validation commands.</p>
+<p>Root-level <code class="docutils literal notranslate"><span class="pre">.documentledger.toml</span></code> and <code class="docutils literal notranslate"><span class="pre">.documentledger/</span></code> are not the canonical configuration or state locations. Do not edit <code class="docutils literal notranslate"><span class="pre">.ledger/documentledger/data/</span></code> records directly. Use the <code class="docutils literal notranslate"><span class="pre">documentledger</span></code> CLI so validation and record versioning remain intact.</p>
+<section id="check-capabilities-and-ledger-health">
+<h2>Check capabilities and ledger health</h2>
+<p>Use the installed CLI capability handshake before relying on optional workflows. This repository requires <code class="docutils literal notranslate"><span class="pre">review.v1</span></code>, <code class="docutils literal notranslate"><span class="pre">finish.v1</span></code>, and <code class="docutils literal notranslate"><span class="pre">validation.v1</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>capabilities
+documentledger<span class="w"> </span>--json<span class="w"> </span>status
+documentledger<span class="w"> </span>--json<span class="w"> </span>doctor
 </pre></div>
 </div>
-<p>Inspect each affected section and its linked changed source units before editing. Update only the affected sections unless the changed contract requires a broader consistency correction. The generated context also reports changed source files that have no documentation links. Review those files explicitly instead of treating an empty affected-section list as proof that no documentation work is needed.</p>
+<p>Require <code class="docutils literal notranslate"><span class="pre">ok:</span> <span class="pre">true</span></code> in JSON results and inspect reported health, bindings, missing sections, and mapping state. Stop and resolve ledger corruption or broken section links before treating scan or freshness output as complete. Do not infer that a clean scan means documentation is complete.</p>
+</section>
+<section id="detect-documentation-affected-by-code-changes">
+<h2>Detect documentation affected by code changes</h2>
+<p>Run the workflow from the repository root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>scan
+documentledger<span class="w"> </span>--json<span class="w"> </span>document<span class="w"> </span>affected
+documentledger<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--affected<span class="w"> </span>--out<span class="w"> </span>-
+</pre></div>
+</div>
+<p>Inspect each affected section and its linked changed source units before editing. The context also reports changed source files that have no documentation links. Review those files explicitly rather than treating an empty affected-section list as proof that no documentation work is needed. Update only affected sections unless the changed contract requires a broader consistency correction.</p>
 </section>
 <section id="maintain-section-links">
 <h2>Maintain section links</h2>
-<p>Prefer links from one documentation section to the smallest source unit that owns the documented behavior. A CLI section should normally link to its command callback or owning CLI module. API reference sections should link to the corresponding public API module. Lifecycle and storage explanations may link to the owning service, policy, model, or storage module.</p>
-<p>For a single edge, use <code class="docutils literal notranslate"><span class="pre">links</span> <span class="pre">add-section</span></code> with a source unit returned by <code class="docutils literal notranslate"><span class="pre">docledger</span> <span class="pre">sources</span> <span class="pre">list</span></code> or <code class="docutils literal notranslate"><span class="pre">docledger</span> <span class="pre">sources</span> <span class="pre">show</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docledger<span class="w"> </span>links<span class="w"> </span>add-section<span class="w"> </span><span class="se">\</span>
+<p>Prefer links from a documentation section to the smallest source unit that owns the documented behavior. A CLI section should normally link to its command callback or owning CLI module. API reference sections should link to the corresponding public API module. Lifecycle and storage explanations may link to the owning service, policy, model, or storage module.</p>
+<p>For a single edge, use <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">link</span> <span class="pre">add-section</span></code> with a source unit returned by <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">source</span> <span class="pre">list</span></code> or <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">source</span> <span class="pre">show</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>add-section<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--doc<span class="w"> </span>docs/usage.md<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--section<span class="w"> </span>planning-guidance-profiles<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--source-unit<span class="w"> </span>py:module:taskledger/services/workflow_guidance.py<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--coverage<span class="w"> </span>workflow<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--impact<span class="w"> </span>behavior<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;Documents project planning guidance behavior.&quot;</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"Documents project planning guidance behavior."</span>
 </pre></div>
 </div>
-<p>For a reviewed set of links, write a <code class="docutils literal notranslate"><span class="pre">documentledger.mapping_proposal.v1</span></code> YAML file outside <code class="docutils literal notranslate"><span class="pre">.documentledger/</span></code>, validate it, and then apply it:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docledger<span class="w"> </span>links<span class="w"> </span>import-map<span class="w"> </span>--file<span class="w"> </span>/tmp/taskledger-doc-map.yaml<span class="w"> </span>--validate
-docledger<span class="w"> </span>links<span class="w"> </span>import-map<span class="w"> </span>--file<span class="w"> </span>/tmp/taskledger-doc-map.yaml<span class="w"> </span>--apply
-docledger<span class="w"> </span>--json<span class="w"> </span>links<span class="w"> </span>audit
+<p>For a reviewed set of links, write a <code class="docutils literal notranslate"><span class="pre">documentledger.mapping_proposal.v1</span></code> YAML file outside <code class="docutils literal notranslate"><span class="pre">.ledger/documentledger/</span></code>, validate it, and then apply it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--file<span class="w"> </span>/tmp/taskledger-doc-map.yaml<span class="w"> </span>--validate
+documentledger<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--file<span class="w"> </span>/tmp/taskledger-doc-map.yaml<span class="w"> </span>--apply
+documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>audit
 </pre></div>
 </div>
 <p>Use broad file fallback links only when a precise Python unit is not meaningful. Do not add speculative links merely to eliminate unlinked-source output.</p>
 </section>
-<section id="validate-and-mark-sections-fresh">
-<h2>Validate and mark sections fresh</h2>
-<p>The configured validation commands are authoritative for this documentation set. Run them after updating affected sections:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest<span class="w"> </span>tests/test_docs_and_skill.py<span class="w"> </span>tests/test_command_example_linter.py
+<section id="review-validate-and-finish">
+<h2>Review, validate, and finish</h2>
+<p>After updating documentation, review the changed source and affected sections. The configured validation commands are authoritative for this documentation set:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>review<span class="w"> </span>--doc<span class="w"> </span>docs/documentation_freshness.md
+pytest<span class="w"> </span>tests/test_docs_and_skill.py<span class="w"> </span>tests/test_command_example_linter.py
 sphinx-build<span class="w"> </span>-W<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
-docledger<span class="w"> </span>--json<span class="w"> </span>links<span class="w"> </span>audit
+documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>audit
+documentledger<span class="w"> </span>finish
 </pre></div>
 </div>
-<p>Mark a section fresh only after its content and links have been validated against the latest scan:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docledger<span class="w"> </span>mark-fresh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--doc<span class="w"> </span>docs/usage.md<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--section<span class="w"> </span>planning-guidance-profiles<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;Docs updated and validated after scan version 3.&quot;</span>
-</pre></div>
-</div>
-<p>Then run <code class="docutils literal notranslate"><span class="pre">docledger</span> <span class="pre">--json</span> <span class="pre">docs</span> <span class="pre">affected</span></code> again. A section-level mark updates its tracked source hashes immediately, so a follow-up scan is optional confirmation rather than a prerequisite for clearing affectedness.</p>
+<p><code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">finish</span></code> runs the configured validation and freshness gates, audits links, and records freshness dispositions only after the checks pass. Do not mark a section fresh manually when <code class="docutils literal notranslate"><span class="pre">finish.v1</span></code> is available. If review identifies an affected section that remains accurate, provide <code class="docutils literal notranslate"><span class="pre">--reviewed-no-change</span> <span class="pre">DOC#SECTION=REASON</span></code> to <code class="docutils literal notranslate"><span class="pre">finish</span></code> only after checking it. Use <code class="docutils literal notranslate"><span class="pre">--generated-verified</span> <span class="pre">DOC#SECTION=REASON</span></code> only after verifying the generated reference.</p>
+<p>Do not treat test-only changes as product documentation requirements by default. Explicit links to test sources remain meaningful for affectedness.</p>
 </section>
 <section id="review-boundaries">
 <h2>Review boundaries</h2>

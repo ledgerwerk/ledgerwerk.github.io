@@ -4,17 +4,17 @@ nav_key: pyjev
 variant: release
 variant_label: Latest release
 variant_kind: release
-source_ref: v0.1.3
-source_commit: a8e1bfd11178fd873a959ec38aab7acc994cd1c7
-source_url: https://github.com/ledgerwerk/pyjev/releases/tag/v0.1.3
+source_ref: v0.2.1
+source_commit: 905ba2cc8f370fc4b917fc258e84d770ce3826b1
+source_url: https://github.com/ledgerwerk/pyjev/releases/tag/v0.2.1
 is_default: true
 repo_url: https://github.com/ledgerwerk/pyjev
-release_tag: v0.1.3
-release_url: https://github.com/ledgerwerk/pyjev/releases/tag/v0.1.3
+release_tag: v0.2.1
+release_url: https://github.com/ledgerwerk/pyjev/releases/tag/v0.2.1
 versions:
 - name: release
   label: Latest release
-  ref: v0.1.3
+  ref: v0.2.1
   url: /tools/pyjev/
   current: true
 - name: main
@@ -62,6 +62,9 @@ entries:
 - slug: development
   title: pyjev Development
   url: /tools/pyjev/development/
+- slug: evaluation
+  title: pyjev Evaluation workflows
+  url: /tools/pyjev/evaluation/
 - slug: examples
   title: pyjev Examples
   url: /tools/pyjev/examples/
@@ -77,9 +80,21 @@ entries:
 - slug: patterns
   title: pyjev Decision patterns
   url: /tools/pyjev/patterns/
+- slug: providers
+  title: pyjev Providers and capability limits
+  url: /tools/pyjev/providers/
 - slug: python-api
   title: pyjev Python API
   url: /tools/pyjev/python-api/
 - slug: recipes
   title: pyjev Semantic recipes
   url: /tools/pyjev/recipes/
+- slug: recording
+  title: pyjev Decision records, replay, and re-evaluation
+  url: /tools/pyjev/recording/
+- slug: structured-content
+  title: pyjev Structured question content
+  url: /tools/pyjev/structured-content/
+- slug: why-pyjev
+  title: pyjev Why pyjev?
+  url: /tools/pyjev/why-pyjev/

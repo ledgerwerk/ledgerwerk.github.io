@@ -5,8 +5,8 @@ permalink: /tools/pyjev/patterns/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -560,25 +560,25 @@ handlers, side effects, and business policy.</p></li>
 <p>Use a <code class="docutils literal notranslate"><span class="pre">Choice</span></code> question for the intent and route from its selected value. Add
 <code class="docutils literal notranslate"><span class="pre">Score</span></code> or <code class="docutils literal notranslate"><span class="pre">Noul</span></code> questions when a branch needs extra signals.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[decision.ticket-router]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;bundle&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"bundle"</span>
 
 <span class="k">[decision.ticket-router.questions.intent]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;choice&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;What is the primary intent of this customer message?&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"choice"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"What is the primary intent of this customer message?"</span>
 
 <span class="k">[decision.ticket-router.questions.intent.options]</span>
-<span class="n">order_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Asking about an existing order&quot;</span>
-<span class="n">product_question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Asking about a product before buying&quot;</span>
-<span class="n">return_exchange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Wants to return or exchange something&quot;</span>
-<span class="n">complaint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Unhappy with the experience and wants resolution&quot;</span>
+<span class="n">order_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Asking about an existing order"</span>
+<span class="n">product_question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Asking about a product before buying"</span>
+<span class="n">return_exchange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Wants to return or exchange something"</span>
+<span class="n">complaint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Unhappy with the experience and wants resolution"</span>
 
 <span class="k">[decision.ticket-router.questions.complexity]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;score&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;How complex is this request to resolve?&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"score"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"How complex is this request to resolve?"</span>
 <span class="n">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
-<span class="w">  </span><span class="s2">&quot;Simple lookup or standard procedure&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="s2">&quot;Requires judgment or a multi-step process&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="s2">&quot;Unusual situation, edge case, or escalation needed&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"Simple lookup or standard procedure"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"Requires judgment or a multi-step process"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"Unusual situation, edge case, or escalation needed"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -586,19 +586,19 @@ handlers, side effects, and business policy.</p></li>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">BundleResult</span><span class="p">,</span> <span class="n">ChoiceResult</span><span class="p">,</span> <span class="n">Jev</span><span class="p">,</span> <span class="n">ScoreResult</span>
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">&quot;ticket-router&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="n">message</span><span class="p">})</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">"ticket-router"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="n">message</span><span class="p">})</span>
 
 <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">BundleResult</span><span class="p">)</span>
-<span class="n">intent</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">answers</span><span class="p">[</span><span class="s2">&quot;intent&quot;</span><span class="p">]</span>
-<span class="n">complexity</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">answers</span><span class="p">[</span><span class="s2">&quot;complexity&quot;</span><span class="p">]</span>
+<span class="n">intent</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">answers</span><span class="p">[</span><span class="s2">"intent"</span><span class="p">]</span>
+<span class="n">complexity</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">answers</span><span class="p">[</span><span class="s2">"complexity"</span><span class="p">]</span>
 <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="n">ChoiceResult</span><span class="p">)</span>
 <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">complexity</span><span class="p">,</span> <span class="n">ScoreResult</span><span class="p">)</span>
 
 <span class="k">if</span> <span class="n">intent</span><span class="o">.</span><span class="n">confidence</span> <span class="o">&lt;</span> <span class="mf">0.50</span><span class="p">:</span>
     <span class="n">route_to_human</span><span class="p">()</span>
-<span class="k">elif</span> <span class="n">intent</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="s2">&quot;order_status&quot;</span><span class="p">:</span>
+<span class="k">elif</span> <span class="n">intent</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="s2">"order_status"</span><span class="p">:</span>
     <span class="n">handle_order_status</span><span class="p">()</span>
-<span class="k">elif</span> <span class="n">intent</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="s2">&quot;complaint&quot;</span> <span class="ow">and</span> <span class="n">complexity</span><span class="o">.</span><span class="n">value</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<span class="k">elif</span> <span class="n">intent</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="s2">"complaint"</span> <span class="ow">and</span> <span class="n">complexity</span><span class="o">.</span><span class="n">value</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
     <span class="n">route_to_human</span><span class="p">()</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">handle_intent</span><span class="p">(</span><span class="n">intent</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
@@ -613,16 +613,13 @@ effects, retries, and idempotency.</p>
 <p>A bundle can ask for several independent <code class="docutils literal notranslate"><span class="pre">Score</span></code> dimensions in one request.
 Normalize and combine those dimensions in Python:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">weights</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;python_depth&quot;</span><span class="p">:</span> <span class="mf">0.40</span><span class="p">,</span>
-    <span class="s2">&quot;leadership&quot;</span><span class="p">:</span> <span class="mf">0.10</span><span class="p">,</span>
-    <span class="s2">&quot;system_design&quot;</span><span class="p">:</span> <span class="mf">0.40</span><span class="p">,</span>
-    <span class="s2">&quot;generalist&quot;</span><span class="p">:</span> <span class="mf">0.10</span><span class="p">,</span>
+    <span class="s2">"python_depth"</span><span class="p">:</span> <span class="mf">0.40</span><span class="p">,</span>
+    <span class="s2">"leadership"</span><span class="p">:</span> <span class="mf">0.10</span><span class="p">,</span>
+    <span class="s2">"system_design"</span><span class="p">:</span> <span class="mf">0.40</span><span class="p">,</span>
+    <span class="s2">"generalist"</span><span class="p">:</span> <span class="mf">0.10</span><span class="p">,</span>
 <span class="p">}</span>
 
-<span class="n">composite</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
-    <span class="n">weights</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">*</span> <span class="n">result</span><span class="o">.</span><span class="n">answers</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">/</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">answers</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">weights</span>
-<span class="p">)</span>
+<span class="n">composite</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">weights</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">*</span> <span class="n">result</span><span class="o">.</span><span class="n">answers</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">/</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">answers</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">weights</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">ScoreResult.value</span></code> is the probability-weighted position over the ordered
@@ -636,32 +633,26 @@ policies without changing the atomic Jev questions.</p>
 </section>
 <section id="confidence-gated-routing">
 <h2>Confidence-gated routing</h2>
-<p><code class="docutils literal notranslate"><span class="pre">ChoiceResult.confidence</span></code> and <code class="docutils literal notranslate"><span class="pre">ScoreResult.confidence</span></code> are preserved separately
-from the selected value and probability distribution. Use the signal for the
-specific action being considered, with thresholds appropriate to that action:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">&quot;banking-intent&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">command</span><span class="p">)</span>
+<p><code class="docutils literal notranslate"><span class="pre">ChoiceResult.confidence</span></code> and <code class="docutils literal notranslate"><span class="pre">ScoreResult.confidence</span></code> are preserved separately from the selected value and probability distribution. <code class="docutils literal notranslate"><span class="pre">BoxResult.confidence</span></code> is separate from its normalized coordinates and may be <code class="docutils literal notranslate"><span class="pre">None</span></code>; use a companion Noul when the policy needs a target-presence probability. Use confidence only for the specific action being considered, with thresholds appropriate to that action.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">"banking-intent"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">command</span><span class="p">)</span>
 
 <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">confidence</span> <span class="o">&lt;</span> <span class="mf">0.60</span><span class="p">:</span>
     <span class="n">route_to_support</span><span class="p">()</span>
-<span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="s2">&quot;check_balance&quot;</span><span class="p">:</span>
+<span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="s2">"check_balance"</span><span class="p">:</span>
     <span class="n">show_balance</span><span class="p">()</span>
-<span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="s2">&quot;approve_transfer&quot;</span> <span class="ow">and</span> <span class="n">result</span><span class="o">.</span><span class="n">confidence</span> <span class="o">&gt;</span> <span class="mf">0.85</span><span class="p">:</span>
+<span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="s2">"approve_transfer"</span> <span class="ow">and</span> <span class="n">result</span><span class="o">.</span><span class="n">confidence</span> <span class="o">&gt;</span> <span class="mf">0.85</span><span class="p">:</span>
     <span class="n">approve_transfer</span><span class="p">()</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">ask_user_to_confirm</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>Confidence is not a correctness probability. It is a model signal that the
-caller may use as part of an explicit policy. The CLI exposes
-<code class="docutils literal notranslate"><span class="pre">--min-confidence</span></code> for direct Choice and Score decisions and named primitive
-decisions. Python policy is the right place for different thresholds per
-consequence.</p>
+<p>Confidence is not a correctness probability. It is a model signal that the caller may use as part of an explicit policy. The CLI exposes <code class="docutils literal notranslate"><span class="pre">--min-confidence</span></code> for direct Choice and Score decisions and named primitive decisions. Python <code class="docutils literal notranslate"><span class="pre">require_confidence</span></code> also accepts Box results, but rejects missing Box confidence. Keep thresholds in application code and select them for the consequence.</p>
 <section id="result-pipeline-form">
 <h3>Result-pipeline form</h3>
 <p>The same child-specific gate can be expressed with the optional local pipeline API:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">answer</span><span class="p">,</span> <span class="n">require_confidence</span>
 
-<span class="n">route_policy</span> <span class="o">=</span> <span class="n">answer</span><span class="p">(</span><span class="s2">&quot;intent&quot;</span><span class="p">)</span> <span class="o">|</span> <span class="n">require_confidence</span><span class="p">(</span><span class="mf">0.60</span><span class="p">)</span>
+<span class="n">route_policy</span> <span class="o">=</span> <span class="n">answer</span><span class="p">(</span><span class="s2">"intent"</span><span class="p">)</span> <span class="o">|</span> <span class="n">require_confidence</span><span class="p">(</span><span class="mf">0.60</span><span class="p">)</span>
 <span class="n">outcome</span> <span class="o">=</span> <span class="n">result</span> <span class="o">|</span> <span class="n">route_policy</span>
 
 <span class="k">if</span> <span class="n">outcome</span><span class="o">.</span><span class="n">passed</span><span class="p">:</span>
@@ -674,7 +665,7 @@ consequence.</p>
 Bundles deliberately have no aggregate confidence. A bundle may contain a
 high-confidence intent, a low-confidence severity, and another signal with a
 different consequence. Gate the child result that controls the action instead
-of inventing one bundle threshold. A <code class="docutils literal notranslate"><span class="pre">NoulResult</span></code> also has no Choice or Score
+of inventing one bundle threshold. A <code class="docutils literal notranslate"><span class="pre">NoulResult</span></code> also has no Choice, Score, or Box
 confidence field; use its explicit probability value when that is the relevant
 policy signal.</p>
 </section>
@@ -685,25 +676,25 @@ policy signal.</p>
 potentially useful question in one bundle, send one request for the shared
 state, and consume only the answers relevant to the selected route.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[decision.ticket-triage]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;bundle&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"bundle"</span>
 
 <span class="k">[decision.ticket-triage.questions.category]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;choice&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;What is the category of this ticket?&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"choice"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"What is the category of this ticket?"</span>
 
 <span class="k">[decision.ticket-triage.questions.category.options]</span>
-<span class="n">bug</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Technical problem&quot;</span>
-<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Payment or refund problem&quot;</span>
-<span class="n">other</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Another support request&quot;</span>
+<span class="n">bug</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Technical problem"</span>
+<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Payment or refund problem"</span>
+<span class="n">other</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Another support request"</span>
 
 <span class="k">[decision.ticket-triage.questions.refund-requested]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;noul&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;The customer explicitly asks for a refund or credit.&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"noul"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"The customer explicitly asks for a refund or credit."</span>
 
 <span class="k">[decision.ticket-triage.questions.bug-severity]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;score&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;How severe is the technical issue?&quot;</span>
-<span class="n">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Minor&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Degraded&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Blocking&quot;</span><span class="p">]</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"score"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"How severe is the technical issue?"</span>
+<span class="n">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Minor"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Degraded"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Blocking"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>The application can inspect <code class="docutils literal notranslate"><span class="pre">category</span></code>, then use <code class="docutils literal notranslate"><span class="pre">bug-severity</span></code> only for a bug

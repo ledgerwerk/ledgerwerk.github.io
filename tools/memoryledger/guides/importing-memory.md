@@ -544,7 +544,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h1>Importing memory</h1>
 <p>Text, run HTML, and current-run import paths create candidates and preserve
 provenance:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>import<span class="w"> </span>text<span class="w"> </span>--stdin<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>import<span class="w"> </span>text<span class="w"> </span>--stdin<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">The focused test suite must pass before the full suite.</span>
 <span class="s">EOF</span>
 memoryledger<span class="w"> </span>import<span class="w"> </span>run-html<span class="w"> </span>--file<span class="w"> </span>run.html

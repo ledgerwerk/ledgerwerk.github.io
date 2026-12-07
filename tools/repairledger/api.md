@@ -543,14 +543,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="api-reference">
 <h1>API reference</h1>
 <section id="repairledger-errors">
-<h2>repairledger.errors</h2>
+<span id="repairledgererrors"></span><h2>repairledger.errors</h2>
 <section id="repairledgererror">
 <h3><code class="docutils literal notranslate"><span class="pre">RepairledgerError</span></code></h3>
 <p>Structured business error with code, message, remediation, and exit_code.</p>
 </section>
 </section>
 <section id="repairledger-models">
-<h2>repairledger.models</h2>
+<span id="repairledgermodels"></span><h2>repairledger.models</h2>
 <section id="appcontext">
 <h3><code class="docutils literal notranslate"><span class="pre">AppContext</span></code></h3>
 </section>
@@ -565,7 +565,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 </section>
 <section id="repairledger-identity">
-<h2>repairledger.identity</h2>
+<span id="repairledgeridentity"></span><h2>repairledger.identity</h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">format_repair_id(number:</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">str</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">parse_repair_number(repair_id:</span> <span class="pre">str)</span> <span class="pre">-&gt;</span> <span class="pre">int</span></code></p></li>
@@ -575,11 +575,11 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="repairledger-storage">
-<h2>repairledger.storage</h2>
+<span id="repairledgerstorage"></span><h2>repairledger.storage</h2>
 <p>Full CRUD operations, workspace discovery, version snapshots, component operations, status transitions, doctor, next-action.</p>
 </section>
 <section id="repairledger-guardrails">
-<h2>repairledger.guardrails</h2>
+<span id="repairledgerguardrails"></span><h2>repairledger.guardrails</h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">validate_observed_contents(contents,</span> <span class="pre">metadata)</span> <span class="pre">-&gt;</span> <span class="pre">list[str]</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">contains_placeholder_only(text)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code></p></li>
@@ -587,7 +587,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="repairledger-render">
-<h2>repairledger.render</h2>
+<span id="repairledgerrender"></span><h2>repairledger.render</h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">render_repair_markdown(repair,</span> <span class="pre">...)</span> <span class="pre">-&gt;</span> <span class="pre">str</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">build_repair(workspace,</span> <span class="pre">repair_id,</span> <span class="pre">...)</span> <span class="pre">-&gt;</span> <span class="pre">dict</span></code></p></li>
@@ -595,7 +595,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="repairledger-report">
-<h2>repairledger.report</h2>
+<span id="repairledgerreport"></span><h2>repairledger.report</h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">select_repairs(workspace,</span> <span class="pre">...)</span> <span class="pre">-&gt;</span> <span class="pre">list[Repair]</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">render_report_markdown(workspace,</span> <span class="pre">repairs,</span> <span class="pre">...)</span> <span class="pre">-&gt;</span> <span class="pre">str</span></code></p></li>
@@ -604,7 +604,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="repairledger-bundle">
-<h2>repairledger.bundle</h2>
+<span id="repairledgerbundle"></span><h2>repairledger.bundle</h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">load_bundle(path)</span> <span class="pre">-&gt;</span> <span class="pre">dict</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">validate_structured_repair_bundle(bundle)</span> <span class="pre">-&gt;</span> <span class="pre">list[str]</span></code></p></li>

@@ -5,8 +5,8 @@ permalink: /tools/documentledger/storage/
 nav_tool: documentledger
 docs_project: "documentledger"
 docs_variant: "release"
-docs_ref: "v0.2.2"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_ref: "v0.2.3"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -554,7 +554,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">storage.yaml</span></code> stores schema metadata, project UUID, state version, and compact scan counts.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">scan.yaml</span></code> stores the current <code class="docutils literal notranslate"><span class="pre">documentledger.scan.v5</span></code> baseline and deltas.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">source-index.json</span></code> stores the deterministic source-unit inventory.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">docs/*.yaml</span></code> stores <code class="docutils literal notranslate"><span class="pre">documentledger.doc_record.v4</span></code> records and section links.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/*.yaml</span></code> stores <code class="docutils literal notranslate"><span class="pre">documentledger.doc_record.v5</span></code> records and section links; v4 records remain readable and are normalized on write.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">artifacts</span></code> stores rendered context and link proposals as derived cache output.</p></li>
 </ul>
 <!-- docledger-section: storage-invariants -->

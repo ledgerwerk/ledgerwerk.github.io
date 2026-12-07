@@ -5,8 +5,8 @@ permalink: /tools/taskledger/command_contract/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.7.7"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_ref: "v0.8.6"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -561,19 +561,19 @@ html[data-theme="dark"] .sphinxpress-doc {
 <code class="docutils literal notranslate"><span class="pre">--task</span> <span class="pre">TASK_REF</span></code> when explicitly targeting another task.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>plan<span class="w"> </span>start
 taskledger<span class="w"> </span>plan<span class="w"> </span>start<span class="w"> </span>--task<span class="w"> </span>task-0001
-taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--task<span class="w"> </span>task-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Reacquire implementation lock.&quot;</span>
-taskledger<span class="w"> </span>implement<span class="w"> </span>restart<span class="w"> </span>--task<span class="w"> </span>task-0001<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Fix validation findings.&quot;</span>
-taskledger<span class="w"> </span>implement<span class="w"> </span>finish<span class="w"> </span>--task<span class="w"> </span>task-0001<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Implemented.&quot;</span>
-taskledger<span class="w"> </span>implement<span class="w"> </span>snapshot<span class="w"> </span>refresh<span class="w"> </span>--task<span class="w"> </span>task-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Accept current workspace as the implementation snapshot.&quot;</span>
-taskledger<span class="w"> </span>review<span class="w"> </span>record<span class="w"> </span>--task<span class="w"> </span>task-0001<span class="w"> </span>--result<span class="w"> </span>pass<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;No blocking issues.&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--task<span class="w"> </span>task-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Reacquire implementation lock."</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>restart<span class="w"> </span>--task<span class="w"> </span>task-0001<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Fix validation findings."</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>finish<span class="w"> </span>--task<span class="w"> </span>task-0001<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Implemented."</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>snapshot<span class="w"> </span>refresh<span class="w"> </span>--task<span class="w"> </span>task-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Accept current workspace as the implementation snapshot."</span>
+taskledger<span class="w"> </span>review<span class="w"> </span>record<span class="w"> </span>--task<span class="w"> </span>task-0001<span class="w"> </span>--result<span class="w"> </span>pass<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"No blocking issues."</span>
 taskledger<span class="w"> </span>validate<span class="w"> </span>status<span class="w"> </span>--task<span class="w"> </span>task-0001
 </pre></div>
 </div>
 <p>Task-resource commands accept the task as their direct positional resource:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>show<span class="w"> </span>task-0001
-taskledger<span class="w"> </span>task<span class="w"> </span>cancel<span class="w"> </span>task-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Duplicate&quot;</span>
-taskledger<span class="w"> </span>task<span class="w"> </span>archive<span class="w"> </span>task-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Hide historical task&quot;</span>
-taskledger<span class="w"> </span>task<span class="w"> </span>unarchive<span class="w"> </span>task-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Restore task&quot;</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>cancel<span class="w"> </span>task-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Duplicate"</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>archive<span class="w"> </span>task-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Hide historical task"</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>unarchive<span class="w"> </span>task-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Restore task"</span>
 taskledger<span class="w"> </span>task<span class="w"> </span>report<span class="w"> </span>task-0001
 taskledger<span class="w"> </span>task<span class="w"> </span>show<span class="w"> </span>tl:task-0001
 taskledger<span class="w"> </span>task<span class="w"> </span>show<span class="w"> </span>tl-task-0001
@@ -625,7 +625,7 @@ not whether any guidance is available. Built-in guidance is always returned.</p>
 <p><code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">plan</span> <span class="pre">export</span></code> renders an editable plan draft outside durable
 storage, and <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">plan</span> <span class="pre">amend</span></code> applies structured plan-review edits:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>plan<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="o">[</span>--task<span class="w"> </span>TASK_REF<span class="o">]</span><span class="w"> </span><span class="o">[</span>--version<span class="w"> </span>latest<span class="p">|</span>N<span class="o">]</span><span class="w"> </span><span class="o">[</span>--file<span class="w"> </span>PATH<span class="o">]</span><span class="w"> </span><span class="o">[</span>--overwrite<span class="o">]</span><span class="w"> </span><span class="o">[</span>--stdout<span class="o">]</span>
-taskledger<span class="w"> </span>plan<span class="w"> </span>amend<span class="w"> </span><span class="o">[</span>--task<span class="w"> </span>TASK_REF<span class="o">]</span><span class="w"> </span><span class="o">[</span>--drop-criterion<span class="w"> </span>CRITERION_ID<span class="w"> </span>...<span class="o">]</span><span class="w"> </span><span class="o">[</span>--drop-todo<span class="w"> </span>TODO_ID<span class="w"> </span>...<span class="o">]</span><span class="w"> </span><span class="o">[</span>--remove-file<span class="w"> </span>PATH<span class="w"> </span>...<span class="o">]</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;...&quot;</span>
+taskledger<span class="w"> </span>plan<span class="w"> </span>amend<span class="w"> </span><span class="o">[</span>--task<span class="w"> </span>TASK_REF<span class="o">]</span><span class="w"> </span><span class="o">[</span>--drop-criterion<span class="w"> </span>CRITERION_ID<span class="w"> </span>...<span class="o">]</span><span class="w"> </span><span class="o">[</span>--drop-todo<span class="w"> </span>TODO_ID<span class="w"> </span>...<span class="o">]</span><span class="w"> </span><span class="o">[</span>--remove-file<span class="w"> </span>PATH<span class="w"> </span>...<span class="o">]</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">"..."</span>
 taskledger<span class="w"> </span>plan<span class="w"> </span>upsert<span class="w"> </span><span class="o">[</span>--task<span class="w"> </span>TASK_REF<span class="o">]</span><span class="w"> </span><span class="o">[</span>--file<span class="w"> </span>PATH<span class="o">]</span><span class="w"> </span><span class="o">[</span>--auto-revise<span class="o">]</span>
 </pre></div>
 </div>
@@ -702,9 +702,9 @@ example:</p>
 <p>Taskledger stores task-local work state and opaque links. Cross-ledger
 semantics belong to an organizer such as ledgerdeck.</p>
 <p>Relevant commands for external artifact references:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>--url<span class="w"> </span>specs/behavior/features/checkout/payment.feature<span class="w"> </span>--label<span class="w"> </span><span class="s2">&quot;behavior spec&quot;</span>
-taskledger<span class="w"> </span>file<span class="w"> </span>link<span class="w"> </span>specs/behavior/features/checkout/payment.feature<span class="w"> </span>--kind<span class="w"> </span>doc<span class="w"> </span>--label<span class="w"> </span><span class="s2">&quot;behavior spec&quot;</span>
-taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0001<span class="w"> </span>--status<span class="w"> </span>pass<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">&quot;pytest tests/test_checkout_payment.py::test_payment_flow&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>--url<span class="w"> </span>specs/behavior/features/checkout/payment.feature<span class="w"> </span>--label<span class="w"> </span><span class="s2">"behavior spec"</span>
+taskledger<span class="w"> </span>file<span class="w"> </span>link<span class="w"> </span>specs/behavior/features/checkout/payment.feature<span class="w"> </span>--kind<span class="w"> </span>doc<span class="w"> </span>--label<span class="w"> </span><span class="s2">"behavior spec"</span>
+taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0001<span class="w"> </span>--status<span class="w"> </span>pass<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"pytest tests/test_checkout_payment.py::test_payment_flow"</span>
 </pre></div>
 </div>
 <p>Rules:</p>
@@ -735,11 +735,11 @@ for full-fidelity lock restoration.</p>
 <code class="docutils literal notranslate"><span class="pre">manifest.project.name</span></code> and <code class="docutils literal notranslate"><span class="pre">manifest.project.slug</span></code> are display metadata,
 while <code class="docutils literal notranslate"><span class="pre">manifest.project.uuid</span></code> remains the safety identity.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;project&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;uuid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;project_uuid&gt;&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;project_name&gt;&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;slug&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;project_slug&gt;&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;ledger_ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;ledger_ref&gt;&quot;</span>
+<span class="w">  </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"uuid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;project_uuid&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;project_name&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"slug"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;project_slug&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ledger_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;ledger_ref&gt;"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
@@ -768,8 +768,8 @@ taskledger<span class="w"> </span><span class="nb">export</span><span class="w">
 taskledger<span class="w"> </span>task<span class="w"> </span>record<span class="w"> </span>TITLE<span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
 taskledger<span class="w"> </span>task<span class="w"> </span>activate<span class="w"> </span>TASK_REF
 taskledger<span class="w"> </span>task<span class="w"> </span>follow-up<span class="w"> </span>PARENT_REF<span class="w"> </span>TITLE<span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
-taskledger<span class="w"> </span>todo<span class="w"> </span><span class="k">done</span><span class="w"> </span>TODO_ID<span class="w"> </span>--task<span class="w"> </span>TASK_REF<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">&quot;pytest -q&quot;</span>
-taskledger<span class="w"> </span>question<span class="w"> </span>answer<span class="w"> </span>QUESTION_ID<span class="w"> </span>--task<span class="w"> </span>TASK_REF<span class="w"> </span>--text<span class="w"> </span><span class="s2">&quot;Yes.&quot;</span>
+taskledger<span class="w"> </span>todo<span class="w"> </span><span class="k">done</span><span class="w"> </span>TODO_ID<span class="w"> </span>--task<span class="w"> </span>TASK_REF<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"pytest -q"</span>
+taskledger<span class="w"> </span>question<span class="w"> </span>answer<span class="w"> </span>QUESTION_ID<span class="w"> </span>--task<span class="w"> </span>TASK_REF<span class="w"> </span>--text<span class="w"> </span><span class="s2">"Yes."</span>
 taskledger<span class="w"> </span>handoff<span class="w"> </span>show<span class="w"> </span>HANDOFF_ID<span class="w"> </span>--task<span class="w"> </span>TASK_REF
 taskledger<span class="w"> </span>require<span class="w"> </span>add<span class="w"> </span>REQUIRED_TASK_REF<span class="w"> </span>--task<span class="w"> </span>TASK_REF
 taskledger<span class="w"> </span>release<span class="w"> </span>show<span class="w"> </span><span class="m">0</span>.4.1
@@ -779,7 +779,7 @@ taskledger<span class="w"> </span>release<span class="w"> </span>show<span class
 <section id="release-commands">
 <h2>Release commands</h2>
 <p>Release boundaries are durable project records, not task lifecycle states:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>release<span class="w"> </span>tag<span class="w"> </span><span class="m">0</span>.4.1<span class="w"> </span>--at-task<span class="w"> </span>task-0030<span class="w"> </span>--note<span class="w"> </span><span class="s2">&quot;0.4.1 released&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>release<span class="w"> </span>tag<span class="w"> </span><span class="m">0</span>.4.1<span class="w"> </span>--at-task<span class="w"> </span>task-0030<span class="w"> </span>--note<span class="w"> </span><span class="s2">"0.4.1 released"</span>
 taskledger<span class="w"> </span>release<span class="w"> </span>list
 taskledger<span class="w"> </span>release<span class="w"> </span>show<span class="w"> </span><span class="m">0</span>.4.1
 </pre></div>
@@ -790,11 +790,11 @@ Taskledger does not provide changelog entry, changelog context, or
 <a class="reference internal" href="../changelog/"><span class="std std-doc">docs/changelog.md</span></a> build commands; those belong to the separate <code class="docutils literal notranslate"><span class="pre">releaseledger</span></code>
 tool. Load both skills when cross-ledger release notes need task context.</p>
 </section>
-<section id="legacy-branch-scoped-ledger-commands-migration-only">
-<h2>Legacy branch-scoped ledger commands (migration only)</h2>
-<p>In legacy projects without a canonical manifest, branch-scoped ledgers isolate
-ignored local task state by the checked-in
-<code class="docutils literal notranslate"><span class="pre">ledger_ref</span></code> stored in <code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code>:</p>
+<section id="branch-scoped-ledger-commands">
+<h2>Branch-scoped ledger commands</h2>
+<p>Canonical projects may optionally isolate task history by ledger ref. The
+commands operate across Ledgercore-resolved mounts and update the active ref in
+<code class="docutils literal notranslate"><span class="pre">.ledger/taskledger/config.toml</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>ledger<span class="w"> </span>status
 taskledger<span class="w"> </span>ledger<span class="w"> </span>list
 taskledger<span class="w"> </span>ledger<span class="w"> </span>fork<span class="w"> </span>feature-a
@@ -803,26 +803,28 @@ taskledger<span class="w"> </span>ledger<span class="w"> </span>adopt<span class
 taskledger<span class="w"> </span>ledger<span class="w"> </span>doctor
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">ledger</span> <span class="pre">fork</span></code> creates a new local namespace under
-<code class="docutils literal notranslate"><span class="pre">.taskledger/ledgers/&lt;ref&gt;/</span></code> and updates only Taskledger-owned ledger keys in
-<code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code>. <code class="docutils literal notranslate"><span class="pre">ledger</span> <span class="pre">switch</span></code> changes the checked-in pointer to an
-existing local ledger. <code class="docutils literal notranslate"><span class="pre">ledger</span> <span class="pre">adopt</span></code> copies a task from another local ledger
-into the current ledger and renumbers on collision.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ledger</span> <span class="pre">fork</span></code> creates a namespace and selects it. <code class="docutils literal notranslate"><span class="pre">ledger</span> <span class="pre">switch</span></code> selects an
+existing namespace. <code class="docutils literal notranslate"><span class="pre">ledger</span> <span class="pre">adopt</span></code> copies a task from another namespace into the
+current ledger and renumbers on collision. These commands are optional and do
+not replace the normal task-first workflow. Legacy root <code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code>
+pointers and <code class="docutils literal notranslate"><span class="pre">.taskledger/</span></code> directories are migration inputs only.</p>
 </section>
 <section id="storage-and-sync-helper-commands">
 <h2>Storage and sync helper commands</h2>
 <p>Taskledger also exposes local storage discovery and sync helpers:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>storage<span class="w"> </span>where
-taskledger<span class="w"> </span>storage<span class="w"> </span>move<span class="w"> </span>--to<span class="w"> </span>../taskledger-state/project-a<span class="w"> </span>--mode<span class="w"> </span>copy<span class="p">|</span>move<span class="w"> </span><span class="o">[</span>--adopt-existing<span class="o">]</span><span class="w"> </span><span class="o">[</span>--force<span class="o">]</span>
+taskledger<span class="w"> </span>migrate<span class="w"> </span>journal<span class="w"> </span>status<span class="w"> </span>JOURNAL
+taskledger<span class="w"> </span>migrate<span class="w"> </span>journal<span class="w"> </span>recover<span class="w"> </span>JOURNAL
+taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main
 taskledger<span class="w"> </span>sync<span class="w"> </span>preflight
 taskledger<span class="w"> </span>sync<span class="w"> </span>status
-taskledger<span class="w"> </span>sync<span class="w"> </span>commit<span class="w"> </span>--message<span class="w"> </span><span class="s2">&quot;Sync project-a taskledger state&quot;</span>
+taskledger<span class="w"> </span>sync<span class="w"> </span>commit<span class="w"> </span>--message<span class="w"> </span><span class="s2">"Sync project-a taskledger state"</span>
 taskledger<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--output<span class="w"> </span>./taskledger-transfer.tar.gz
 taskledger<span class="w"> </span>import<span class="w"> </span>./taskledger-transfer.tar.gz<span class="w"> </span>--dry-run
 taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>status
 taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>init<span class="w"> </span>--repo<span class="w"> </span>../taskledger-state<span class="w"> </span>--project-path<span class="w"> </span>project-a
-taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>--message<span class="w"> </span><span class="s2">&quot;Sync project-a taskledger state&quot;</span>
-<span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span><span class="nb">cd</span><span class="k">)</span><span class="s2">&quot;</span>
+taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>--message<span class="w"> </span><span class="s2">"Sync project-a taskledger state"</span>
+<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span><span class="nb">cd</span><span class="k">)</span><span class="s2">"</span>
 git<span class="w"> </span>pull<span class="w"> </span>--ff-only
 git<span class="w"> </span>push
 taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>hooks<span class="w"> </span>install
@@ -835,8 +837,8 @@ taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"
 <li><p><code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">where</span></code> is read-only and reports the resolved workspace root,
 config path, <code class="docutils literal notranslate"><span class="pre">taskledger_dir</span></code>, project identity, ledger ref, Git detection,
 and active lock count.</p></li>
-<li><p>In legacy projects, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">move</span></code> updates <code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code> atomically after the target has
-been copied or explicitly adopted.</p></li>
+<li><p>Legacy storage transitions use <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">plan</span></code>, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">apply</span></code>, and <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">recover</span></code>.</p></li>
+<li><p>Migration-journal inspection and recovery use <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">journal</span> <span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">journal</span> <span class="pre">recover</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">preflight</span></code> performs only local checks. It must not perform network
 push/pull operations.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">commit</span></code> operate only on the Git repository that
@@ -882,8 +884,8 @@ Next todo: todo-0001 -- Update next-action JSON payload.
 Command: taskledger todo show todo-0001
 Worker step: tester
 Worker context: taskledger pipeline context tester
-Worker handoff: taskledger handoff create --worker tester --summary &quot;...&quot;
-Mark todo done after evidence exists: taskledger todo done todo-0001 --evidence &quot;...&quot;
+Worker handoff: taskledger handoff create --worker tester --summary "..."
+Mark todo done after evidence exists: taskledger todo done todo-0001 --evidence "..."
 Progress: 0/1 todos done
 </pre></div>
 </div>
@@ -929,7 +931,8 @@ For an approved task with a non-implementation run still marked running,
 <code class="docutils literal notranslate"><span class="pre">next-action</span></code> must not direct agents to <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">implement</span> <span class="pre">start</span></code>.
 It should report a repair-oriented action and point to <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">doctor</span></code>.
 Truly cancelled tasks recover through
-<code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">task</span> <span class="pre">uncancel</span> <span class="pre">--task</span> <span class="pre">TASK_REF</span> <span class="pre">--reason</span> <span class="pre">&quot;...&quot;</span></code></p>
+<code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">task</span> <span class="pre">uncancel</span> <span class="pre">--task</span> <span class="pre">TASK_REF</span> <span class="pre">--reason</span> <span class="pre">&quot;...&quot;</span></code>
+to a durable non-active stage rather than directly re-entering an active stage.</p>
 <section id="compact-mutation-output">
 <h3>Compact mutation output</h3>
 <p>Mutation commands emit compact acknowledgements instead of full task or run records.
@@ -957,23 +960,46 @@ finished implementation run-0001  task task-0001 -&gt; implemented
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">next-action</span></code> for the next concrete step.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">todo</span> <span class="pre">next</span></code> for the next open todo.</p></li>
 </ul>
-<p>to a durable non-active stage rather than directly re-entering an active stage.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">todo</span> <span class="pre">start</span> <span class="pre">TODO_ID</span></code> during implementation to establish a single durable
+focus. <code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">change</span> <span class="pre">--todo</span> <span class="pre">TODO_ID</span></code> and <code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">command</span> <span class="pre">--todo</span> <span class="pre">TODO_ID</span> <span class="pre">--</span> <span class="pre">...</span></code>
+accept an explicit focus; when omitted, they attach evidence to the active todo or
+the next open todo. A conflicting explicit todo is rejected. <code class="docutils literal notranslate"><span class="pre">todo</span> <span class="pre">show</span></code> reports
+owned evidence, and <code class="docutils literal notranslate"><span class="pre">todo</span> <span class="pre">done</span> <span class="pre">TODO_ID</span> <span class="pre">--from-check</span> <span class="pre">CHECK_ID</span></code> accepts a passing
+check as completion evidence. Completion remains explicit and never follows merely
+from a passing check.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">next-action</span></code> result includes an additive <code class="docutils literal notranslate"><span class="pre">execution</span></code> object with <code class="docutils literal notranslate"><span class="pre">terminal</span></code>,
+<code class="docutils literal notranslate"><span class="pre">continuation_required</span></code>, <code class="docutils literal notranslate"><span class="pre">requires_user_input</span></code>, <code class="docutils literal notranslate"><span class="pre">blocked_external</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">halt_reason</span></code>. These are advisory signals and do not replace lifecycle gates.</p>
+<p>For Pi launchers that can provide stable execution identity, export
+<code class="docutils literal notranslate"><span class="pre">TASKLEDGER_HARNESS=pi</span></code>, <code class="docutils literal notranslate"><span class="pre">TASKLEDGER_SESSION_ID</span></code> with the Pi session ID, and
+<code class="docutils literal notranslate"><span class="pre">TASKLEDGER_OWNER_PID</span></code> with the long-lived harness process PID. The owner PID
+must identify the harness, not a short-lived shell or Taskledger command. When
+that PID is unavailable, omit it; Taskledger must not infer ownership from a
+command PID or claim <code class="docutils literal notranslate"><span class="pre">active_current_execution</span></code> without proof. Identity inputs
+apply when acquiring a lock and cannot retroactively prove ownership of an older
+lock.</p>
 </section>
 </section>
 <section id="run-and-lock-repair">
 <h2>Run and lock repair</h2>
 <p>A missing canonical task record can leave the active-task pointer and runtime lock in place. Forced deactivation clears only the dangling pointer. It does not silently remove the lock:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>deactivate<span class="w"> </span>--force<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Clear dangling active task after record loss.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>deactivate<span class="w"> </span>--force<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Clear dangling active task after record loss."</span>
 taskledger<span class="w"> </span>repair<span class="w"> </span>locks
-taskledger<span class="w"> </span>repair<span class="w"> </span>locks<span class="w"> </span>--apply<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Preserve and remove the orphaned runtime lock.&quot;</span>
+taskledger<span class="w"> </span>repair<span class="w"> </span>locks<span class="w"> </span>--apply<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Preserve and remove the orphaned runtime lock."</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">repair</span> <span class="pre">locks</span></code> is dry-run by default. It reports orphan, expired, dead-process, malformed, and identity-unresolved findings separately. A readable expired lock with unresolved identity is not malformed or automatically repairable and remains a migration blocker. Inspect the dry-run before applying safe repairs; do not guess the lock owner.</p>
 <p><code class="docutils literal notranslate"><span class="pre">repair</span> <span class="pre">task-dirs</span></code> removes only empty slug directories backed by valid physical task records. It does not remove task-ID directories or incomplete allocations and does not require global identity uniqueness.</p>
+<p><code class="docutils literal notranslate"><span class="pre">repair</span> <span class="pre">change-runs</span></code> handles change records whose referenced run is missing or is not an implementation run. It is dry-run by default. Review the exact records and plan ID, then apply only that plan with a reason:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>repair<span class="w"> </span>change-runs<span class="w"> </span>--task<span class="w"> </span>TASK_REF
+taskledger<span class="w"> </span>repair<span class="w"> </span>change-runs<span class="w"> </span>--task<span class="w"> </span>TASK_REF<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Preserve changes with no verified implementation-run owner."</span>
+</pre></div>
+</div>
+<p>Apply requires no active lock or running run. It removes the misattributed records from the code-change collection without assigning them to another run. Before removal, it appends the complete record data and exact original Markdown bytes to a task audit event. Doctor can then distinguish unresolved historical records from active implementation changes without inventing provenance.</p>
 <p>Doctor also reports nonempty task allocation directories that lack <code class="docutils literal notranslate"><span class="pre">task.md</span></code>. If identity scans are skipped, Doctor still inspects runs and locks in known physical bundles. Allocation repair is dry-run by default; apply only with an explicit <code class="docutils literal notranslate"><span class="pre">--task-id</span></code> physical source or deliberate <code class="docutils literal notranslate"><span class="pre">--all</span></code> scope, the exact reviewed plan ID, and a reason. Review the physical source path separately from any display alias:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>repair<span class="w"> </span>allocations
 taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--task-id<span class="w"> </span>task-0019
-taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--task-id<span class="w"> </span>task-0019<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Quarantine the reviewed physical source.&quot;</span>
+taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--task-id<span class="w"> </span>task-0019<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Quarantine the reviewed physical source."</span>
 taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--audit
 </pre></div>
 </div>
@@ -992,13 +1018,13 @@ taskledger<span class="w"> </span>--json<span class="w"> </span>repair<span clas
 </pre></div>
 </div>
 <p>The plan classifies evidence-backed tombstone rehomes and shadowing-tombstone retirement. Retirement creates no replacement tombstone and does not invent a physical source ID. It preserves the original tombstone bytes under recovery storage, leaves the quarantine and live UUID owner unchanged, and records that the original source provenance remains unverifiable. It is applicable only when the plan is reviewed with <code class="docutils literal notranslate"><span class="pre">--allow-unverifiable</span></code> and applied with the exact <code class="docutils literal notranslate"><span class="pre">plan_id</span></code> and a non-empty reason. If using <code class="docutils literal notranslate"><span class="pre">--tombstone-id</span></code>, the same selection and override posture must be supplied again at apply:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--conflicts<span class="w"> </span>--allow-unverifiable<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Operator approved the reviewed identity-conflict recovery.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--conflicts<span class="w"> </span>--allow-unverifiable<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Operator approved the reviewed identity-conflict recovery."</span>
 </pre></div>
 </div>
 <p>The full conflict set is selected by default; <code class="docutils literal notranslate"><span class="pre">--tombstone-id</span> <span class="pre">TASK_ID</span></code> narrows it. A committed subset reports <code class="docutils literal notranslate"><span class="pre">status:</span> <span class="pre">applied</span></code>, <code class="docutils literal notranslate"><span class="pre">remaining_conflicts</span></code>, and <code class="docutils literal notranslate"><span class="pre">ledger_healthy:</span> <span class="pre">false</span></code> without rolling back the valid selected repair. A rollback failure or pending audit replay returns non-zero and includes transaction recovery guidance. <code class="docutils literal notranslate"><span class="pre">repair</span> <span class="pre">allocations</span> <span class="pre">--audit</span></code> reports <code class="docutils literal notranslate"><span class="pre">shadow_tombstone_retired</span></code> separately while keeping the historical physical source marked unverifiable. Doctor first recommends the dry-run and does not invent an apply command before a plan exists.</p>
 <p>Prior repairs with a misattributed tombstone can be reconciled only when event and quarantine provenance support the physical source. The dry-run is also the required review step:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--reconcile-source-id<span class="w"> </span>task-0019<span class="w"> </span>--tombstone-id<span class="w"> </span>task-0037
-taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--reconcile-source-id<span class="w"> </span>task-0019<span class="w"> </span>--tombstone-id<span class="w"> </span>task-0037<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Correct the tombstone to the physical source ID.&quot;</span>
+taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--reconcile-source-id<span class="w"> </span>task-0019<span class="w"> </span>--tombstone-id<span class="w"> </span>task-0037<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Correct the tombstone to the physical source ID."</span>
 </pre></div>
 </div>
 <p>Reconciliation preserves the old tombstone and quarantine payload and records an audit event. Do not delete either by hand. Use <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">repair</span> <span class="pre">allocations</span> <span class="pre">--audit</span></code> to inspect prior repair provenance.
@@ -1006,20 +1032,20 @@ Bulk allocation repair is all-or-nothing at the transaction level: every selecte
 <p>Interrupted transactions can be listed and reviewed without mutation. Recovery uses a fresh fingerprint over the journal and observed paths:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>--json<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--transactions
 taskledger<span class="w"> </span>--json<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--recover<span class="w"> </span>TRANSACTION_ID
-taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--recover<span class="w"> </span>TRANSACTION_ID<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Recover the reviewed transaction.&quot;</span>
+taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--recover<span class="w"> </span>TRANSACTION_ID<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Recover the reviewed transaction."</span>
 </pre></div>
 </div>
 <p>Incomplete staging proposes rollback; <code class="docutils literal notranslate"><span class="pre">audit_pending</span></code> proposes audit-event replay. Do not edit transaction journals directly.</p>
 <p><code class="docutils literal notranslate"><span class="pre">repair</span> <span class="pre">active-task</span></code> recovers a damaged active-task pointer with a reviewed plan:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>--json<span class="w"> </span>repair<span class="w"> </span>active-task<span class="w"> </span>--action<span class="w"> </span>clear
 taskledger<span class="w"> </span>--json<span class="w"> </span>repair<span class="w"> </span>active-task<span class="w"> </span>--action<span class="w"> </span>rebind<span class="w"> </span>--target-uuid<span class="w"> </span>TASK_UUID
-taskledger<span class="w"> </span>repair<span class="w"> </span>active-task<span class="w"> </span>--action<span class="w"> </span>clear<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Clear the proven missing reference.&quot;</span>
+taskledger<span class="w"> </span>repair<span class="w"> </span>active-task<span class="w"> </span>--action<span class="w"> </span>clear<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Clear the proven missing reference."</span>
 </pre></div>
 </div>
 <p>Clear is allowed only for a proven missing task reference. Rebind requires an explicit, uniquely verified UUIDv7 target; ambiguous, malformed, protected, and changed state remains blocked. Apply preserves an exact-byte backup, compares the reviewed bytes, journals the change, and emits an audit event. Run Doctor afterward.</p>
 <p><code class="docutils literal notranslate"><span class="pre">repair</span> <span class="pre">relation</span></code> backfills a known relationship UUID for one UUID task bundle or requirement sidecar. It is dry-run by default; apply only the exact reviewed plan:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>repair<span class="w"> </span>relation<span class="w"> </span>--task-uuid<span class="w"> </span>TASK_UUID<span class="w"> </span>--field<span class="w"> </span>parent_task_uuid
-taskledger<span class="w"> </span>repair<span class="w"> </span>relation<span class="w"> </span>--task-uuid<span class="w"> </span>TASK_UUID<span class="w"> </span>--field<span class="w"> </span>parent_task_uuid<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Backfill the reviewed parent UUID.&quot;</span>
+taskledger<span class="w"> </span>repair<span class="w"> </span>relation<span class="w"> </span>--task-uuid<span class="w"> </span>TASK_UUID<span class="w"> </span>--field<span class="w"> </span>parent_task_uuid<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Backfill the reviewed parent UUID."</span>
 </pre></div>
 </div>
 </section>
@@ -1028,7 +1054,7 @@ taskledger<span class="w"> </span>repair<span class="w"> </span>relation<span cl
 <p><code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">maintenance</span> <span class="pre">gc</span></code> is an explicit maintenance operation and is dry-run by default:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>maintenance<span class="w"> </span>gc
 taskledger<span class="w"> </span>maintenance<span class="w"> </span>gc<span class="w"> </span>--scope<span class="w"> </span>artifacts<span class="w"> </span>--task<span class="w"> </span>task-0042<span class="w"> </span>--older-than<span class="w"> </span>30d
-taskledger<span class="w"> </span>maintenance<span class="w"> </span>gc<span class="w"> </span>--apply<span class="w"> </span>--scope<span class="w"> </span>runtime<span class="w"> </span>--older-than<span class="w"> </span>14d<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Prune retained terminal snapshots.&quot;</span>
+taskledger<span class="w"> </span>maintenance<span class="w"> </span>gc<span class="w"> </span>--apply<span class="w"> </span>--scope<span class="w"> </span>runtime<span class="w"> </span>--older-than<span class="w"> </span>14d<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Prune retained terminal snapshots."</span>
 </pre></div>
 </div>
 <p>Scopes are <code class="docutils literal notranslate"><span class="pre">all</span></code>, <code class="docutils literal notranslate"><span class="pre">runtime</span></code>, <code class="docutils literal notranslate"><span class="pre">artifacts</span></code>, and <code class="docutils literal notranslate"><span class="pre">cache</span></code>. Default retention is 14 days for terminal workspace snapshots, 30 days for unreferenced artifacts, and 7 days for quarantined cache generations. <code class="docutils literal notranslate"><span class="pre">--older-than</span></code> overrides the selected scopes. <code class="docutils literal notranslate"><span class="pre">--task</span></code> limits runtime/artifact cleanup to one canonical task ID and cannot be used with cache cleanup.</p>
@@ -1064,9 +1090,9 @@ exit code while returning wrapper exit code <code class="docutils literal notran
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>plan<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-q
 taskledger<span class="w"> </span>plan<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--allow-failure<span class="w"> </span>--<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-q
 taskledger<span class="w"> </span>implement<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>--config<span class="o">=</span>.ruff.toml<span class="w"> </span>.
-taskledger<span class="w"> </span>implement<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--allow-failure<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;raise SystemExit(7)&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--allow-failure<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"raise SystemExit(7)"</span>
 taskledger<span class="w"> </span>validate<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-q
-taskledger<span class="w"> </span>validate<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--allow-failure<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;raise SystemExit(7)&quot;</span>
+taskledger<span class="w"> </span>validate<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--allow-failure<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"raise SystemExit(7)"</span>
 </pre></div>
 </div>
 </section>
@@ -1095,7 +1121,7 @@ taskledger<span class="w"> </span>--json<span class="w"> </span>task<span class=
 <p><code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">doctor</span></code> and <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">doctor</span> <span class="pre">locks</span></code> report running runs without
 matching active locks. Orphaned running planning runs can be finished only
 through an explicit repair command with a reason:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>repair<span class="w"> </span>run<span class="w"> </span>--task<span class="w"> </span>TASK_REF<span class="w"> </span>--run<span class="w"> </span>RUN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Planning was already completed.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>repair<span class="w"> </span>run<span class="w"> </span>--task<span class="w"> </span>TASK_REF<span class="w"> </span>--run<span class="w"> </span>RUN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Planning was already completed."</span>
 </pre></div>
 </div>
 <p>The repair command refuses to finish non-planning runs, non-running runs, or
@@ -1260,8 +1286,27 @@ and is recoverable. Read-only commands do not migrate.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>storage<span class="w"> </span>validate
 taskledger<span class="w"> </span>migrate<span class="w"> </span>plan
 taskledger<span class="w"> </span>migrate<span class="w"> </span>apply
+taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main
+taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main<span class="w"> </span>--action<span class="w"> </span>apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Reviewed task-directory recovery"</span>
 </pre></div>
 </div>
+<p>For validated schema-1 tombstone drift and proof-backed mixed numeric/UUID task
+layouts under layout 6, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">recover</span></code> without <code class="docutils literal notranslate"><span class="pre">--action</span></code> is read-only and prints
+the ledger plan. Unresolved event ownership remains blocked until reviewed with an
+event map. Generate a read-only template, complete the source-generation decisions,
+and use the same map for planning and apply:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main<span class="w"> </span>--write-event-map-template<span class="w"> </span>event-map.yaml
+taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main<span class="w"> </span>--event-map<span class="w"> </span>event-map.yaml<span class="w"> </span>--active-task<span class="w"> </span>clear
+taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main<span class="w"> </span>--event-map<span class="w"> </span>event-map.yaml<span class="w"> </span>--active-task<span class="w"> </span>clear<span class="w"> </span>--action<span class="w"> </span>apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Reviewed mixed-layout recovery"</span>
+</pre></div>
+</div>
+<p>An ambiguous active pointer requires either <code class="docutils literal notranslate"><span class="pre">--active-task</span> <span class="pre">clear</span></code> or
+<code class="docutils literal notranslate"><span class="pre">--active-task-rebind</span> <span class="pre">UUID</span></code>; Taskledger never infers its generation from the display
+ID. Apply recomputes the reviewed plan and creates and verifies a scoped tar backup
+before mutation. Historical event files remain byte-identical; reviewed attribution
+is recorded separately. If sources change after review, the plan is refused and must
+be regenerated. Active mixed-recovery journals expose explicit <code class="docutils literal notranslate"><span class="pre">resume</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rollback</span></code> actions. <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">apply</span></code> does not bypass this reviewed recovery flow.</p>
 <p>After migration to layout 6, verify health with:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>doctor
 taskledger<span class="w"> </span>ledger<span class="w"> </span>doctor
@@ -1316,8 +1361,8 @@ locks, follow the classification returned by <code class="docutils literal notra
 </ul>
 <p>For non-expired active locks classified as <code class="docutils literal notranslate"><span class="pre">active_dead_local_process</span></code>, the
 canonical recovery sequence is:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>repair<span class="w"> </span>lock<span class="w"> </span>--task<span class="w"> </span>TASK<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Holder PID ... is no longer running.&quot;</span>
-taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--task<span class="w"> </span>TASK<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Reacquire implementation lock after stale holder repair.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>repair<span class="w"> </span>lock<span class="w"> </span>--task<span class="w"> </span>TASK<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Holder PID ... is no longer running."</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--task<span class="w"> </span>TASK<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Reacquire implementation lock after stale holder repair."</span>
 </pre></div>
 </div>
 <p>For <code class="docutils literal notranslate"><span class="pre">active_live_local_process</span></code> or <code class="docutils literal notranslate"><span class="pre">active_other_actor</span></code>, do not repair;

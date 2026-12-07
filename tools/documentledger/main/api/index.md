@@ -6,7 +6,7 @@ nav_tool: documentledger-main
 docs_project: "documentledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -566,7 +566,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="cli-internals/">CLI internals</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="cli-internals/#command-and-launcher-modules">Command and launcher modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli-internals/#module-documentledger.cli">Command and launcher modules</a></li>
 </ul>
 </li>
 </ul>

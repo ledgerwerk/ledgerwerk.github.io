@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "e2ee78a1dd69faca9708fc220c8b028b5efe3824"
+docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
 search_enabled: true
 ---
 
@@ -549,7 +549,7 @@ kind, title, scope, render target, and either inline <code class="docutils liter
 memoryledger<span class="w"> </span>template<span class="w"> </span>show<span class="w"> </span>project-rule
 memoryledger<span class="w"> </span>template<span class="w"> </span>apply<span class="w"> </span>project-rule
 memoryledger<span class="w"> </span>template<span class="w"> </span>sync<span class="w"> </span>project-rule
-memoryledger<span class="w"> </span>template<span class="w"> </span>remove<span class="w"> </span>project-rule<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Retired template.&quot;</span>
+memoryledger<span class="w"> </span>template<span class="w"> </span>remove<span class="w"> </span>project-rule<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Retired template."</span>
 </pre></div>
 </div>
 <p>Template policy controls whether templates are enabled, which ids are allowed,

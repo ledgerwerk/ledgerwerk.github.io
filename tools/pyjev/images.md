@@ -5,8 +5,8 @@ permalink: /tools/pyjev/images/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -549,16 +549,16 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="installation-and-image-construction">
 <h2>Installation and image construction</h2>
-<p>Image support requires <code class="docutils literal notranslate"><span class="pre">typesafe-sdk&gt;=0.7.5</span></code>. Passing a path or bytes does not require an optional dependency:</p>
+<p>Image support requires <code class="docutils literal notranslate"><span class="pre">typesafe-sdk&gt;=0.7.6</span></code>. Passing a path or bytes does not require an optional dependency:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
 
-<span class="n">photo</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;photo.jpg&quot;</span><span class="p">))</span>
+<span class="n">photo</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"photo.jpg"</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>The SDK also provides <code class="docutils literal notranslate"><span class="pre">Image.from_base64(...)</span></code>. <code class="docutils literal notranslate"><span class="pre">Image.from_pil(...)</span></code> is available when Pillow is installed through the optional SDK extra:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;typesafe-sdk[pil]&gt;=0.7.5,&lt;1&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'typesafe-sdk[pil]&gt;=0.7.6,&lt;1'</span>
 </pre></div>
 </div>
 <p>Pillow is not a pyjev or base SDK dependency.</p>
@@ -571,11 +571,11 @@ html[data-theme="dark"] .sphinxpress-doc {
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">noul</span><span class="p">(</span>
-        <span class="s2">&quot;Is a person visible in `photo`?&quot;</span><span class="p">,</span>
-        <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;photo&quot;</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;door-camera.jpg&quot;</span><span class="p">))},</span>
+        <span class="s2">"Is a person visible in `photo`?"</span><span class="p">,</span>
+        <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">"photo"</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"door-camera.jpg"</span><span class="p">))},</span>
     <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;probability true:&quot;</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"probability true:"</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">NoulResult.value</span></code> is the model’s probability signal for true, not a correctness guarantee. Image requests send the explicit <code class="docutils literal notranslate"><span class="pre">TypeSafe-Danger-Zone-Images:</span> <span class="pre">true</span></code> opt-in header through the official SDK.</p>
@@ -587,18 +587,18 @@ html[data-theme="dark"] .sphinxpress-doc {
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">Jev</span>
 
-<span class="n">candidate</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;candidate.jpg&quot;</span><span class="p">))</span>
-<span class="n">red_reference</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;red.jpg&quot;</span><span class="p">))</span>
-<span class="n">blue_reference</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;blue.jpg&quot;</span><span class="p">))</span>
+<span class="n">candidate</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"candidate.jpg"</span><span class="p">))</span>
+<span class="n">red_reference</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"red.jpg"</span><span class="p">))</span>
+<span class="n">blue_reference</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"blue.jpg"</span><span class="p">))</span>
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span>
-        <span class="s2">&quot;Which reference example best matches `candidate`?&quot;</span><span class="p">,</span>
-        <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;candidate&quot;</span><span class="p">:</span> <span class="n">candidate</span><span class="p">},</span>
+        <span class="s2">"Which reference example best matches `candidate`?"</span><span class="p">,</span>
+        <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">"candidate"</span><span class="p">:</span> <span class="n">candidate</span><span class="p">},</span>
         <span class="n">choices</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;red&quot;</span><span class="p">:</span> <span class="n">red_reference</span><span class="p">,</span>
-            <span class="s2">&quot;blue&quot;</span><span class="p">:</span> <span class="n">blue_reference</span><span class="p">,</span>
-            <span class="s2">&quot;other&quot;</span><span class="p">:</span> <span class="s2">&quot;Neither reference&quot;</span><span class="p">,</span>
+            <span class="s2">"red"</span><span class="p">:</span> <span class="n">red_reference</span><span class="p">,</span>
+            <span class="s2">"blue"</span><span class="p">:</span> <span class="n">blue_reference</span><span class="p">,</span>
+            <span class="s2">"other"</span><span class="p">:</span> <span class="s2">"Neither reference"</span><span class="p">,</span>
         <span class="p">},</span>
     <span class="p">)</span>
 </pre></div>
@@ -614,34 +614,61 @@ html[data-theme="dark"] .sphinxpress-doc {
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span>
-        <span class="s2">&quot;returned-product&quot;</span><span class="p">,</span>
-        <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;returned&quot;</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;returned.jpg&quot;</span><span class="p">))},</span>
-        <span class="n">assets</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;&lt;catalog-photo&gt;&quot;</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;catalog.jpg&quot;</span><span class="p">))},</span>
+        <span class="s2">"returned-product"</span><span class="p">,</span>
+        <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">"returned"</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"returned.jpg"</span><span class="p">))},</span>
+        <span class="n">assets</span><span class="o">=</span><span class="p">{</span><span class="s2">"&lt;catalog-photo&gt;"</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"catalog.jpg"</span><span class="p">))},</span>
     <span class="p">)</span>
 </pre></div>
 </div>
 <p>The decision can remain portable text in <code class="docutils literal notranslate"><span class="pre">.pyjev.toml</span></code>:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[decision.returned-product]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;noul&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Does the product in `returned` match &lt;catalog-photo&gt;?&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"noul"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Does the product in `returned` match &lt;catalog-photo&gt;?"</span>
 </pre></div>
 </div>
 <p>Supply the actual SDK <code class="docutils literal notranslate"><span class="pre">Image</span></code> in <code class="docutils literal notranslate"><span class="pre">assets=</span></code> at execution time. Do not place binary data or base64 image blobs in decision TOML. <code class="docutils literal notranslate"><span class="pre">assets=</span></code> is available on the sync and native async decision methods; see <a class="reference internal" href="../python-api/"><span class="std std-doc">Python API</span></a>.</p>
 </section>
+<section id="box-localization">
+<h2>Box localization</h2>
+<p><code class="docutils literal notranslate"><span class="pre">Jev.box(...)</span></code> localizes one target in an image and returns a <code class="docutils literal notranslate"><span class="pre">BoxResult</span></code>. Its <code class="docutils literal notranslate"><span class="pre">box</span></code> and <code class="docutils literal notranslate"><span class="pre">value</span></code> mappings contain normalized <code class="docutils literal notranslate"><span class="pre">top</span></code>, <code class="docutils literal notranslate"><span class="pre">bottom</span></code>, <code class="docutils literal notranslate"><span class="pre">left</span></code>, and <code class="docutils literal notranslate"><span class="pre">right</span></code> edge fractions from 0 through 1 relative to the source image.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">Jev</span>
+
+<span class="k">with</span> <span class="n">Jev</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">box</span><span class="p">(</span>
+        <span class="p">{</span><span class="s2">"target"</span><span class="p">:</span> <span class="s2">"coffee mug"</span><span class="p">,</span> <span class="s2">"image"</span><span class="p">:</span> <span class="s2">"photo"</span><span class="p">},</span>
+        <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">"photo"</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"kitchen.jpg"</span><span class="p">))},</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>Multiply horizontal coordinates by the image width and vertical coordinates by its height when pixel edges are needed:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">box</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">box</span>
+<span class="n">pixels</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="nb">round</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="s2">"left"</span><span class="p">]</span> <span class="o">*</span> <span class="n">width</span><span class="p">),</span>
+    <span class="nb">round</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="s2">"top"</span><span class="p">]</span> <span class="o">*</span> <span class="n">height</span><span class="p">),</span>
+    <span class="nb">round</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="s2">"right"</span><span class="p">]</span> <span class="o">*</span> <span class="n">width</span><span class="p">),</span>
+    <span class="nb">round</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="s2">"bottom"</span><span class="p">]</span> <span class="o">*</span> <span class="n">height</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Box always returns one box for a target and does not return a separate not found result. For several known targets, use multiple Box questions in one bundle, with one target per question. If presence matters, add a companion Noul to the same <code class="docutils literal notranslate"><span class="pre">BundleDecision</span></code>, then interpret the Noul probability and Box coordinates separately in application policy. No universal presence or confidence threshold is provided. Box confidence is separate from coordinates and may be <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<p>Box instructions can be structured objects, for example <code class="docutils literal notranslate"><span class="pre">{&quot;target&quot;:</span> <span class="pre">&quot;mug&quot;,</span> <span class="pre">&quot;image&quot;:</span> <span class="pre">&quot;photo&quot;}</span></code>. Named Box decisions and offline compilation are supported; provide runtime images through <code class="docutils literal notranslate"><span class="pre">state</span></code> or <code class="docutils literal notranslate"><span class="pre">assets=</span></code> and call <code class="docutils literal notranslate"><span class="pre">Jev(images=True)</span></code> or <code class="docutils literal notranslate"><span class="pre">AsyncJev(images=True)</span></code> for live requests. The bundled <code class="docutils literal notranslate"><span class="pre">examples/image_localization.py</span></code> demonstrates a named Box/Noul decision and optional coordinate conversion. The CLI does not upload images or execute live Box requests.</p>
+<p>Box and image behavior are experimental upstream. TypeSafe’s official SDK continues to own question schemas, image assets, serialization, and transport. Do not implement image encoding or create output crops as part of a Box call.</p>
+</section>
 <section id="text-interpolation-with-attach-assets">
-<h2>Text interpolation with <code class="docutils literal notranslate"><span class="pre">attach_assets</span></code></h2>
+<span id="text-interpolation-with-attach_assets"></span><h2>Text interpolation with <code class="docutils literal notranslate"><span class="pre">attach_assets</span></code></h2>
 <p>For advanced string interpolation, use the SDK client’s <code class="docutils literal notranslate"><span class="pre">attach_assets</span></code> context manager. Direct structured placement is simpler and preferred:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">Jev</span>
 
-<span class="n">photo</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;photo.jpg&quot;</span><span class="p">))</span>
+<span class="n">photo</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"photo.jpg"</span><span class="p">))</span>
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">jev</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">attach_assets</span><span class="p">(</span><span class="n">photo</span><span class="p">):</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">noul</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Is the product shown here damaged: </span><span class="si">{</span><span class="n">photo</span><span class="si">}</span><span class="s2">?&quot;</span><span class="p">,</span>
-            <span class="n">state</span><span class="o">=</span><span class="s2">&quot;returned item&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"Is the product shown here damaged: </span><span class="si">{</span><span class="n">photo</span><span class="si">}</span><span class="s2">?"</span><span class="p">,</span>
+            <span class="n">state</span><span class="o">=</span><span class="s2">"returned item"</span><span class="p">,</span>
         <span class="p">)</span>
 </pre></div>
 </div>
@@ -650,13 +677,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncJev</span><span class="p">,</span> <span class="n">Image</span>
 
-<span class="n">photo</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;photo.jpg&quot;</span><span class="p">))</span>
+<span class="n">photo</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"photo.jpg"</span><span class="p">))</span>
 
 <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncJev</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">jev</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">attach_assets</span><span class="p">(</span><span class="n">photo</span><span class="p">):</span>
         <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">jev</span><span class="o">.</span><span class="n">noul</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Is the product shown here damaged: </span><span class="si">{</span><span class="n">photo</span><span class="si">}</span><span class="s2">?&quot;</span><span class="p">,</span>
-            <span class="n">state</span><span class="o">=</span><span class="s2">&quot;returned item&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"Is the product shown here damaged: </span><span class="si">{</span><span class="n">photo</span><span class="si">}</span><span class="s2">?"</span><span class="p">,</span>
+            <span class="n">state</span><span class="o">=</span><span class="s2">"returned item"</span><span class="p">,</span>
         <span class="p">)</span>
 </pre></div>
 </div>

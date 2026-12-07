@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "e2ee78a1dd69faca9708fc220c8b028b5efe3824"
+docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
 search_enabled: true
 ---
 
@@ -577,12 +577,12 @@ section. Unknown fields are rejected.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">config_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
 
 <span class="k">[ledger]</span>
-<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ml&quot;</span>
+<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ml"</span>
 <span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 
 <span class="k">[render]</span>
-<span class="n">root_agents_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AGENTS.md&quot;</span>
-<span class="n">linked_docs_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;agent_docs&quot;</span>
+<span class="n">root_agents_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AGENTS.md"</span>
+<span class="n">linked_docs_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"agent_docs"</span>
 <span class="n">nested_agents_enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">linked_docs_enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">max_root_agents_chars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12000</span>
@@ -590,13 +590,13 @@ section. Unknown fields are rejected.</p>
 <span class="n">include_local</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">include_rejected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">include_evidence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
-<span class="n">evidence_index_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
-<span class="n">sort_order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rule&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;procedure&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;semantic&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;learning&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;episode&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;document&quot;</span><span class="p">]</span>
+<span class="n">evidence_index_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span>
+<span class="n">sort_order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"rule"</span><span class="p">,</span><span class="w"> </span><span class="s2">"procedure"</span><span class="p">,</span><span class="w"> </span><span class="s2">"semantic"</span><span class="p">,</span><span class="w"> </span><span class="s2">"learning"</span><span class="p">,</span><span class="w"> </span><span class="s2">"episode"</span><span class="p">,</span><span class="w"> </span><span class="s2">"document"</span><span class="p">]</span>
 
 <span class="k">[intake]</span>
 <span class="n">allow_run_html</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">allow_current_run</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">default_review_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;candidate&quot;</span>
+<span class="n">default_review_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"candidate"</span>
 
 <span class="k">[template_policy]</span>
 <span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>

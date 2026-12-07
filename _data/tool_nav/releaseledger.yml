@@ -4,17 +4,17 @@ nav_key: releaseledger
 variant: release
 variant_label: Latest release
 variant_kind: release
-source_ref: v0.4.12
-source_commit: 5fd1bec1eaa1656c08b928050649785a628e8eb8
-source_url: https://github.com/ledgerwerk/releaseledger/releases/tag/v0.4.12
+source_ref: v0.5.0
+source_commit: c8fc276c94a783ef8ae01e5b695153adb24a060e
+source_url: https://github.com/ledgerwerk/releaseledger/releases/tag/v0.5.0
 is_default: true
 repo_url: https://github.com/ledgerwerk/releaseledger
-release_tag: v0.4.12
-release_url: https://github.com/ledgerwerk/releaseledger/releases/tag/v0.4.12
+release_tag: v0.5.0
+release_url: https://github.com/ledgerwerk/releaseledger/releases/tag/v0.5.0
 versions:
 - name: release
   label: Latest release
-  ref: v0.4.12
+  ref: v0.5.0
   url: /tools/releaseledger/
   current: true
 - name: main

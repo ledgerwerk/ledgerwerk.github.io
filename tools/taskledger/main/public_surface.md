@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -585,7 +585,7 @@ the normal planning/approval path for agents.</p>
 </ul>
 <p><strong>Human-oriented entries</strong> — interactive inspection and reporting:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">view</span></code>, <code class="docutils literal notranslate"><span class="pre">monitor</span></code>, <code class="docutils literal notranslate"><span class="pre">tree</span></code>, <code class="docutils literal notranslate"><span class="pre">search</span></code>, <code class="docutils literal notranslate"><span class="pre">grep</span></code>, <code class="docutils literal notranslate"><span class="pre">symbols</span></code>, <code class="docutils literal notranslate"><span class="pre">deps</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">view</span></code>, <code class="docutils literal notranslate"><span class="pre">monitor</span></code>, <code class="docutils literal notranslate"><span class="pre">tree</span></code></p></li>
 </ul>
 <p><strong>Repair and migration groups</strong> — exceptional recovery:</p>
 <ul class="simple">
@@ -604,10 +604,9 @@ new child task instead of reopening a <code class="docutils literal notranslate"
 <code class="docutils literal notranslate"><span class="pre">release</span> <span class="pre">tag</span></code>, <code class="docutils literal notranslate"><span class="pre">release</span> <span class="pre">list</span></code>, and <code class="docutils literal notranslate"><span class="pre">release</span> <span class="pre">show</span></code>. Taskledger does not
 manage changelog entries or <a class="reference internal" href="../changelog/"><span class="std std-doc">docs/changelog.md</span></a>; use the separate <code class="docutils literal notranslate"><span class="pre">releaseledger</span></code>
 tool for changelog entries, changelog context, and <a class="reference internal" href="../changelog/"><span class="std std-doc">docs/changelog.md</span></a> builds.</p>
-<p><code class="docutils literal notranslate"><span class="pre">release</span> <span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">move</span></code>, <code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">git</span> <span class="pre">pull/push/sync</span></code>, sync hooks,
-<code class="docutils literal notranslate"><span class="pre">ledger</span> <span class="pre">fork/switch/adopt</span></code>, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">repair</span> <span class="pre">*</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">search</span></code>/<code class="docutils literal notranslate"><span class="pre">grep</span></code>/<code class="docutils literal notranslate"><span class="pre">symbols</span></code>/<code class="docutils literal notranslate"><span class="pre">deps</span></code> are not normal task work. They are
-advanced, repair/migration, human-oriented, or beta support surfaces.</p>
+<p><code class="docutils literal notranslate"><span class="pre">release</span> <span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">git</span> <span class="pre">pull/push</span></code>, sync hooks,
+<code class="docutils literal notranslate"><span class="pre">ledger</span> <span class="pre">fork/switch/adopt</span></code>, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">*</span></code>, and <code class="docutils literal notranslate"><span class="pre">repair</span> <span class="pre">*</span></code> are not normal task work.
+They are advanced, repair/migration, or human-oriented support surfaces.</p>
 </section>
 </section>
 <section id="question-subcommands">
@@ -623,10 +622,9 @@ advanced, repair/migration, human-oriented, or beta support surfaces.</p>
 <ul class="simple">
 <li><p>Normal path: <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">start</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">guidance</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">template</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">check</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">upsert</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">lint</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">accept</span></code></p></li>
 <li><p>Support reads/records: <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">show</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">review</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">list</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">diff</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">export</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">command</span> <span class="pre">--</span> <span class="pre">...</span></code></p></li>
-<li><p>Advanced or compatibility paths: <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">approve</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">propose</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">draft</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">regenerate</span> <span class="pre">--from-answers</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">materialize-todos</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">revise</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">amend</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">reject</span></code></p></li>
+<li><p>Advanced planning paths: <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">propose</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">draft</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">regenerate</span> <span class="pre">--from-answers</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">materialize-todos</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">revise</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">amend</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">reject</span></code></p></li>
 </ul>
-<p>Prefer <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">accept</span></code> for explicit chat approval. <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">approve</span></code> remains for
-advanced metadata control and compatibility.</p>
+<p><code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">accept</span></code> is the single CLI command for recording explicit user approval.</p>
 </section>
 <section id="task-reporting-and-transcripts">
 <h2>task reporting and transcripts</h2>
@@ -659,7 +657,8 @@ advanced metadata control and compatibility.</p>
 <section id="storage-and-sync-subcommands">
 <h2>storage and sync subcommands</h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">where</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">move</span> <span class="pre">--to</span> <span class="pre">PATH</span> <span class="pre">--mode</span> <span class="pre">copy|move</span> <span class="pre">[--adopt-existing]</span> <span class="pre">[--force]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">where</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">validate</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">set</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">clear-override</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">journal</span> <span class="pre">status</span> <span class="pre">JOURNAL</span></code>, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">journal</span> <span class="pre">recover</span> <span class="pre">JOURNAL</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">preflight</span></code>, <code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">commit</span> <span class="pre">--message</span> <span class="pre">&quot;...&quot;</span></code></p></li>
 </ul>
 </section>
@@ -679,7 +678,6 @@ advanced metadata control and compatibility.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.repair</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.storage</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.sync</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.search</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.maintenance</span></code></p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">taskledger.api.task_runs</span></code> includes the public lifecycle helpers

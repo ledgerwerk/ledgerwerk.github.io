@@ -5,8 +5,8 @@ permalink: /tools/ledgercore/release/
 nav_tool: ledgercore
 docs_project: "ledgercore"
 docs_variant: "release"
-docs_ref: "v0.6.2"
-docs_commit: "555dfcd190d0865f9634d13dc35ebb0f28d135da"
+docs_ref: "v0.6.1"
+docs_commit: "16b2a3cc86b8b5b44e39bb1fd11ed524314c08d9"
 search_enabled: true
 ---
 
@@ -549,9 +549,9 @@ wheel installed in a fresh virtualenv.</p>
 <section id="prerequisites">
 <h2>Prerequisites</h2>
 <p>Install build and validation tools:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev,docs,release]&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,docs,release]"</span>
 <span class="c1"># or, equivalently:</span>
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>build<span class="w"> </span>twine
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>build<span class="w"> </span>twine
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">ledgercore</span></code> uses <code class="docutils literal notranslate"><span class="pre">hatch-vcs</span></code> for versioning. Installing or building the
@@ -590,11 +590,10 @@ python<span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> <
 </pre></div>
 </div>
 </li>
-<li><p>Ensure all four example scripts run from the source tree:</p>
+<li><p>Ensure the three example scripts run from the source tree:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python<span class="w"> </span>examples/frontmatter.py
 <span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python<span class="w"> </span>examples/refs.py
 <span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python<span class="w"> </span>examples/storage.py
-<span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python<span class="w"> </span>examples/uuid_ids.py
 </pre></div>
 </div>
 </li>
@@ -610,9 +609,8 @@ is provided explicitly. Use a placeholder for repeatable local runs:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SETUPTOOLS_SCM_PRETEND_VERSION</span><span class="o">=</span>X.Y.Z<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>build
 </pre></div>
 </div>
-<p>Builds from a non-git source archive are supported when the intended version
-is provided explicitly. Use a placeholder for repeatable local runs:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SETUPTOOLS_SCM_PRETEND_VERSION</span><span class="o">=</span>X.Y.Z<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>build
+<p>For the <code class="docutils literal notranslate"><span class="pre">0.6.0</span></code> release build, use <code class="docutils literal notranslate"><span class="pre">0.6.0</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SETUPTOOLS_SCM_PRETEND_VERSION</span><span class="o">=</span><span class="m">0</span>.6.0<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>build
 </pre></div>
 </div>
 <p>This produces <code class="docutils literal notranslate"><span class="pre">dist/ledgercore-&lt;version&gt;.tar.gz</span></code> and
@@ -632,14 +630,14 @@ packaging regressions (missing modules, lost data files, broken imports)
 surface before publishing. Use a writable location for the venv; on some
 platforms <code class="docutils literal notranslate"><span class="pre">/tmp</span></code> is not writable. Run the script from a working directory
 that does not shadow the installed package:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">smoke_dir</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/.smoke&quot;</span>
-rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$smoke_dir</span><span class="s2">&quot;</span>
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$smoke_dir</span><span class="s2">&quot;</span>
-<span class="s2">&quot;</span><span class="nv">$smoke_dir</span><span class="s2">/bin/python&quot;</span><span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span>dist/*.whl<span class="k">)</span><span class="s2">&quot;</span>
-<span class="s2">&quot;</span><span class="nv">$smoke_dir</span><span class="s2">/bin/python&quot;</span><span class="w"> </span>scripts/smoke_wheel.py
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">smoke_dir</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/.smoke"</span>
+rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$smoke_dir</span><span class="s2">"</span>
+python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span><span class="s2">"</span><span class="nv">$smoke_dir</span><span class="s2">"</span>
+<span class="s2">"</span><span class="nv">$smoke_dir</span><span class="s2">/bin/python"</span><span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span>dist/*.whl<span class="k">)</span><span class="s2">"</span>
+<span class="s2">"</span><span class="nv">$smoke_dir</span><span class="s2">/bin/python"</span><span class="w"> </span>scripts/smoke_wheel.py
 </pre></div>
 </div>
-<p>The script must print <code class="docutils literal notranslate"><span class="pre">ledgercore</span> <span class="pre">&lt;version&gt;</span> <span class="pre">smoke</span> <span class="pre">test</span> <span class="pre">passed</span></code> and exit 0. The
+<p>The script must print <code class="docutils literal notranslate"><span class="pre">ledgercore</span> <span class="pre">0.6.0</span> <span class="pre">smoke</span> <span class="pre">test</span> <span class="pre">passed</span></code> and exit 0. The
 source-tree smoke test (<code class="docutils literal notranslate"><span class="pre">tests/test_smoke_wheel_source.py</span></code>) covers the same
 <code class="docutils literal notranslate"><span class="pre">main()</span></code> function and must also pass in CI.</p>
 </section>
@@ -647,25 +645,25 @@ source-tree smoke test (<code class="docutils literal notranslate"><span class="
 <h2>Artifact content verification</h2>
 <p>Verify the wheel and sdist ship the <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code> file, the <code class="docutils literal notranslate"><span class="pre">py.typed</span></code> marker,
 and the generated <code class="docutils literal notranslate"><span class="pre">ledgercore/_version.py</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;&#39;PY&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
 <span class="s">import glob, tarfile, zipfile</span>
 
-<span class="s">wheel = glob.glob(&quot;dist/*.whl&quot;)[0]</span>
-<span class="s">sdist = glob.glob(&quot;dist/*.tar.gz&quot;)[0]</span>
+<span class="s">wheel = glob.glob("dist/*.whl")[0]</span>
+<span class="s">sdist = glob.glob("dist/*.tar.gz")[0]</span>
 
 <span class="s">with zipfile.ZipFile(wheel) as archive:</span>
 <span class="s">    names = archive.namelist()</span>
-<span class="s">    assert any(name.endswith(&quot;LICENSE&quot;) for name in names)</span>
-<span class="s">    assert &quot;ledgercore/_version.py&quot; in names</span>
-<span class="s">    assert &quot;ledgercore/py.typed&quot; in names</span>
+<span class="s">    assert any(name.endswith("LICENSE") for name in names)</span>
+<span class="s">    assert "ledgercore/_version.py" in names</span>
+<span class="s">    assert "ledgercore/py.typed" in names</span>
 
 <span class="s">with tarfile.open(sdist) as archive:</span>
 <span class="s">    names = archive.getnames()</span>
-<span class="s">    assert any(name.endswith(&quot;/LICENSE&quot;) for name in names)</span>
-<span class="s">    assert any(name.endswith(&quot;/ledgercore/_version.py&quot;) for name in names)</span>
-<span class="s">    assert any(name.endswith(&quot;/ledgercore/py.typed&quot;) for name in names)</span>
+<span class="s">    assert any(name.endswith("/LICENSE") for name in names)</span>
+<span class="s">    assert any(name.endswith("/ledgercore/_version.py") for name in names)</span>
+<span class="s">    assert any(name.endswith("/ledgercore/py.typed") for name in names)</span>
 
-<span class="s">print(&quot;artifact check passed&quot;)</span>
+<span class="s">print("artifact check passed")</span>
 <span class="s">PY</span>
 </pre></div>
 </div>
@@ -678,11 +676,11 @@ and the generated <code class="docutils literal notranslate"><span class="pre">l
 </section>
 <section id="version-policy">
 <h2>Version policy</h2>
-<p><code class="docutils literal notranslate"><span class="pre">ledgercore</span></code> is pre-1.0. Patch releases preserve the current minor API and may
-add backward-compatible APIs and fixes. Minor releases may intentionally evolve
-existing public APIs before 1.0; such changes require changelog and migration
-guidance. The 0.6.0 release adds the schema-3 storage migration safeguards and
-validation improvements documented in the changelog.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ledgercore</span></code> is pre-1.0. Patch releases preserve the current minor API where
+practical. Minor releases may intentionally evolve public APIs before 1.0,
+with changelog and migration guidance. The 0.6.0 release adds the schema-3
+storage migration safeguards and validation improvements documented in the
+changelog.</p>
 </section>
 </section>
 </div>

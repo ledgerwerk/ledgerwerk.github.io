@@ -6,7 +6,7 @@ nav_tool: releaseledger-main
 docs_project: "releaseledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "5fd1bec1eaa1656c08b928050649785a628e8eb8"
+docs_commit: "c8fc276c94a783ef8ae01e5b695153adb24a060e"
 search_enabled: true
 ---
 
@@ -548,7 +548,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </pre></div>
 </div>
 <p>For development:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
 </pre></div>
 </div>
 </section>
@@ -601,6 +601,10 @@ created by new projects:</p>
 <p>Run <code class="docutils literal notranslate"><span class="pre">releaseledger</span> <span class="pre">doctor</span> <span class="pre">--check</span></code> after installing or updating a skill. Diagnostics inspect every known local copy and report malformed, stale, or conflicting metadata conservatively. This order is a deterministic Releaseledger display order, not a claim about which copy every host activates.</p>
 <p>Releaseledger is git-first. The recommended workflow uses git commit ranges
 as the canonical evidence of shipped changes.</p>
+<p>The workflow supports SHA-1 and SHA-256 repositories. For a first release, set
+<code class="docutils literal notranslate"><span class="pre">--git-base</span> <span class="pre">:root</span></code>. Git-derived evidence uses full object IDs, and JSON output
+includes <code class="docutils literal notranslate"><span class="pre">git_object_format</span></code> so consumers can distinguish 40-hex SHA-1 IDs
+from 64-hex SHA-256 IDs.</p>
 </section>
 <section id="prepare-a-release-and-pin-the-git-snapshot">
 <h2>Prepare a release and pin the git snapshot</h2>
@@ -619,18 +623,18 @@ refresh the stored snapshot to a newer commit.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># release prepare already emitted evidence/, audit.yaml, audit-decisions.yaml, and entries.yaml.</span>
 <span class="c1"># `release prepare` returns structured `next_actions` in JSON and renders the same ordered guidance in human output.</span>
 <span class="c1"># Sequence: inspect audit, dry-run/apply audit, validate evidence, edit behavior-based entries, dry-run/apply entries with subject guards, validate complete audit, then run the lifecycle check.</span>
-ls<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$work</span><span class="s2">&quot;</span>
+ls<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">"</span>
 <span class="c1"># For a planned release without a date, use `--unreleased` on direct strict changelog builds. Do not treat preparation as publication.</span>
-ls<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$work</span><span class="s2">/evidence&quot;</span>
+ls<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/evidence"</span>
 
 Curate<span class="w"> </span>the<span class="w"> </span>audit<span class="w"> </span>annotations,<span class="w"> </span><span class="k">then</span><span class="w"> </span>validate<span class="w"> </span>the<span class="w"> </span>evidence<span class="w"> </span>phase:
 
 <span class="sb">```</span>bash
 releaseledger<span class="w"> </span>audit<span class="w"> </span>apply<span class="w"> </span><span class="m">1</span>.2.0<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$work</span><span class="s2">/audit-decisions.yaml&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--file<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/audit-decisions.yaml"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--dry-run
 releaseledger<span class="w"> </span>audit<span class="w"> </span>apply<span class="w"> </span><span class="m">1</span>.2.0<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$work</span><span class="s2">/audit-decisions.yaml&quot;</span>
+<span class="w">  </span>--file<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/audit-decisions.yaml"</span>
 releaseledger<span class="w"> </span>audit<span class="w"> </span>validate<span class="w"> </span><span class="m">1</span>.2.0<span class="w"> </span>--phase<span class="w"> </span>evidence<span class="w"> </span>--strict
 </pre></div>
 </div>
@@ -638,12 +642,12 @@ releaseledger<span class="w"> </span>audit<span class="w"> </span>validate<span 
 then validate and write entries atomically:
 One commit may map to zero, one, or multiple entries. Keep one <code class="docutils literal notranslate"><span class="pre">source_refs</span></code> coverage owner for each commit and use supporting <code class="docutils literal notranslate"><span class="pre">sources</span></code> on additional behavior-specific entries; write every summary from the reviewed diff, not the commit subject.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>releaseledger<span class="w"> </span>entry<span class="w"> </span>apply<span class="w"> </span><span class="m">1</span>.2.0<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$work</span><span class="s2">/entries.yaml&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--file<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/entries.yaml"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--dry-run<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--strict<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--guard-commit-subjects
 releaseledger<span class="w"> </span>entry<span class="w"> </span>apply<span class="w"> </span><span class="m">1</span>.2.0<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$work</span><span class="s2">/entries.yaml&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--file<span class="w"> </span><span class="s2">"</span><span class="nv">$work</span><span class="s2">/entries.yaml"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--strict<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--guard-commit-subjects<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--sync-audit
@@ -665,7 +669,7 @@ releaseledger<span class="w"> </span>changelog<span class="w"> </span>build<span
 <h2>Local and external tag workflows</h2>
 <p>The default local policy keeps the existing explicit local release workflow. For a project where GitHub creates the tag, configure the policy before preparation:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[git]</span>
-<span class="n">tag_creation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;external&quot;</span>
+<span class="n">tag_creation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"external"</span>
 </pre></div>
 </div>
 <p>An undated preparation remains planned and unreleased. A dated preparation reports the external publication handoff before the published check. The agent must not run tag creation or release publication commands. The human publishes the release externally, then the agent may fetch the tag and resume reconciliation and <code class="docutils literal notranslate"><span class="pre">release</span> <span class="pre">check</span> <span class="pre">--phase</span> <span class="pre">published</span> <span class="pre">--strict</span></code>.</p>
@@ -713,7 +717,7 @@ provenance. Add them to entries to enrich coverage, but git commits are the
 primary source of truth:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>releaseledger<span class="w"> </span>entry<span class="w"> </span>add<span class="w"> </span><span class="m">1</span>.2.0<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--kind<span class="w"> </span>added<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--summary<span class="w"> </span><span class="s2">&quot;Added release bundle storage&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--summary<span class="w"> </span><span class="s2">"Added release bundle storage"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--status<span class="w"> </span>accepted<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--source-ref<span class="w"> </span>git:abcdef0123456789abcdef0123456789abcdef01<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--source-ref<span class="w"> </span>tl:task-0103
@@ -723,7 +727,7 @@ primary source of truth:</p>
 <section id="create-a-release">
 <h2>Create a release</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>releaseledger<span class="w"> </span>release<span class="w"> </span>create<span class="w"> </span><span class="m">1</span>.2.0<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--title<span class="w"> </span><span class="s2">&quot;Release 1.2.0&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--title<span class="w"> </span><span class="s2">"Release 1.2.0"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--boundary-ref<span class="w"> </span>tl:task-0105<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--source-ref<span class="w"> </span>tl:task-0103
 </pre></div>
@@ -733,7 +737,7 @@ primary source of truth:</p>
 <h2>Add entries</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>releaseledger<span class="w"> </span>entry<span class="w"> </span>add<span class="w"> </span><span class="m">1</span>.2.0<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--kind<span class="w"> </span>added<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--summary<span class="w"> </span><span class="s2">&quot;Added release bundle storage&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--summary<span class="w"> </span><span class="s2">"Added release bundle storage"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--status<span class="w"> </span>accepted<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--source-ref<span class="w"> </span>tl:task-0103
 </pre></div>
@@ -771,15 +775,15 @@ releaseledger<span class="w"> </span>changelog<span class="w"> </span>build<span
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>releaseledger<span class="w"> </span>release<span class="w"> </span>reconcile<span class="w"> </span>--strict
 releaseledger<span class="w"> </span>release<span class="w"> </span>rename<span class="w"> </span>v0.1.0<span class="w"> </span><span class="m">0</span>.1.0<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--replace-canceled-target<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;Consolidate duplicate canceled bundles.&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"Consolidate duplicate canceled bundles."</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--dry-run
 releaseledger<span class="w"> </span>release<span class="w"> </span>rename<span class="w"> </span>v0.1.0<span class="w"> </span><span class="m">0</span>.1.0<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--replace-canceled-target<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;Consolidate duplicate canceled bundles.&quot;</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"Consolidate duplicate canceled bundles."</span>
 releaseledger<span class="w"> </span>release<span class="w"> </span>restore<span class="w"> </span><span class="m">0</span>.1.0<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--from-tag<span class="w"> </span>v0.1.0<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--git-base<span class="w"> </span>:root<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;The tagged release was actually shipped.&quot;</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"The tagged release was actually shipped."</span>
 releaseledger<span class="w"> </span>release<span class="w"> </span>chain<span class="w"> </span>repair<span class="w"> </span>--apply
 releaseledger<span class="w"> </span>changelog<span class="w"> </span>build<span class="w"> </span>--all<span class="w"> </span>--strict<span class="w"> </span>--no-preserve-unreleased<span class="w"> </span>--output<span class="w"> </span>CHANGELOG.md
 releaseledger<span class="w"> </span>release<span class="w"> </span>reconcile<span class="w"> </span>--strict

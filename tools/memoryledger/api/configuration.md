@@ -568,7 +568,7 @@ for the TOML contract.</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param global_defaults<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~memoryledger.models.ToolConfig``</p>
@@ -599,7 +599,7 @@ for the TOML contract.</p>
 </dd>
 <dt class="field-even">param data<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~memoryledger.models.ToolConfig``</p>

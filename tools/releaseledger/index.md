@@ -5,8 +5,8 @@ permalink: /tools/releaseledger/
 nav_tool: releaseledger
 docs_project: "releaseledger"
 docs_variant: "release"
-docs_ref: "v0.4.12"
-docs_commit: "5fd1bec1eaa1656c08b928050649785a628e8eb8"
+docs_ref: "v0.5.0"
+docs_commit: "c8fc276c94a783ef8ae01e5b695153adb24a060e"
 search_enabled: true
 ---
 
@@ -598,7 +598,7 @@ state directory. It also renders reviewable changelog context and final
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="changelog/">Changelog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-4-12-unreleased">[v0.4.12] - Unreleased</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-5-0-unreleased">[v0.5.0] - Unreleased</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-4-11-2026-09-24">[v0.4.11] - 2026-09-24</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-4-10-2026-09-22">[v0.4.10] - 2026-09-22</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-4-9-2026-09-19">[v0.4.9] - 2026-09-19</a></li>

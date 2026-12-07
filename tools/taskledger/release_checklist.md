@@ -5,8 +5,8 @@ permalink: /tools/taskledger/release_checklist/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.7.7"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_ref: "v0.8.6"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -542,23 +542,25 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="release-checklist">
 <h1>Release checklist</h1>
-<p>Build Taskledger from the intended release tag or commit in a clean
-environment. The artifact version must agree across package metadata, the
-imported module, and the CLI before publishing.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">VERSION</span><span class="o">=</span><span class="m">0</span>.7.0
+<p>Build Taskledger from the intended release tag or commit in a clean environment.
+Set <code class="docutils literal notranslate"><span class="pre">VERSION</span></code> to the package version without the Git tag prefix. Before publishing,
+verify that the artifact version agrees across package metadata, the imported
+module, and CLI output.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>:<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">VERSION</span><span class="p">:?Set VERSION to the intended package version</span><span class="si">}</span><span class="s2">"</span>
 python<span class="w"> </span>-m<span class="w"> </span>build
 python<span class="w"> </span>-m<span class="w"> </span>twine<span class="w"> </span>check<span class="w"> </span>dist/*
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--force-reinstall<span class="w"> </span><span class="s2">&quot;dist/taskledger-</span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">-&quot;</span>*.whl
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--force-reinstall<span class="w"> </span><span class="s2">"dist/taskledger-</span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">-"</span>*.whl
 
-<span class="nb">test</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>taskledger<span class="w"> </span>--version<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;taskledger </span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="nb">test</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;import taskledger; print(taskledger.__version__)&#39;</span><span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="nb">test</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;from importlib.metadata import version; print(version(&quot;taskledger&quot;))&#39;</span><span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="nb">test</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>taskledger<span class="w"> </span>--version<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"taskledger </span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">"</span>
+<span class="nb">test</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import taskledger; print(taskledger.__version__)'</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">"</span>
+<span class="nb">test</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from importlib.metadata import version; print(version("taskledger"))'</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">"</span>
 </pre></div>
 </div>
-<p>Use a Ledgercore version satisfying the declared dependency range (<code class="docutils literal notranslate"><span class="pre">&gt;=0.6.1,&lt;0.7.0</span></code>). Confirm that the wheel contains <code class="docutils literal notranslate"><span class="pre">taskledger/py.typed</span></code>
-and required runtime package files. Run the full test, lint, type, Sphinx,
-Documentledger, and SpecMason gates before changing release metadata or
-publishing artifacts.</p>
+<p>Use a Ledgercore version satisfying the declared dependency range (<code class="docutils literal notranslate"><span class="pre">&gt;=0.6.1,&lt;0.7.0</span></code>).
+Confirm that the wheel contains <code class="docutils literal notranslate"><span class="pre">taskledger/py.typed</span></code> and required runtime package
+files. Run the full test, lint, type, Sphinx, Documentledger, and SpecMason gates
+before finalizing the release or publishing artifacts. Keep planned releases undated;
+set a release date only when finalizing an authorized release.</p>
 </section>
 </div>
 <script data-sphinxpress-script="search" defer>

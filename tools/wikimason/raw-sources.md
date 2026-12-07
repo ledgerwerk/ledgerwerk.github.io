@@ -564,11 +564,11 @@ in wiki page citations.</p>
 frontmatter:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
 <span class="nt">wm_source_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">src_20260529_8f3a1f1b</span>
-<span class="nt">wm_original_filename</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;meeting-notes.md&quot;</span>
-<span class="nt">wm_current_filename</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;meeting-notes.md&quot;</span>
+<span class="nt">wm_original_filename</span><span class="p">:</span><span class="w"> </span><span class="s">"meeting-notes.md"</span>
+<span class="nt">wm_current_filename</span><span class="p">:</span><span class="w"> </span><span class="s">"meeting-notes.md"</span>
 <span class="nt">wm_source_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text</span>
-<span class="nt">wm_content_sha256</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;...&quot;</span>
-<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;My</span><span class="nv"> </span><span class="s">Source&quot;</span>
+<span class="nt">wm_content_sha256</span><span class="p">:</span><span class="w"> </span><span class="s">"..."</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"My</span><span class="nv"> </span><span class="s">Source"</span>
 <span class="nn">---</span>
 </pre></div>
 </div>
@@ -596,7 +596,7 @@ metadata-only edits to not trigger content-change detection.</p>
 <h2>Manifest</h2>
 <p>The source manifest is stored at <code class="docutils literal notranslate"><span class="pre">Schema/source-manifest.jsonl</span></code>. It is keyed
 by <code class="docutils literal notranslate"><span class="pre">source_id</span></code> (not path). One JSON line per source:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;source_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;src_20260529_8f3a1f1b&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Raw/Sources/meeting-notes.md&quot;</span><span class="p">}</span>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src_20260529_8f3a1f1b"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Raw/Sources/meeting-notes.md"</span><span class="p">}</span>
 </pre></div>
 </div>
 </section>

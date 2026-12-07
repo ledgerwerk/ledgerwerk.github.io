@@ -552,7 +552,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">check</span></code></p></li>
 </ol>
 <p>For machine extraction from either success or failure payloads:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>check<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">&#39;(.result // .error.details) | {errors, warnings}&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>check<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'(.result // .error.details) | {errors, warnings}'</span>
 </pre></div>
 </div>
 </section>
@@ -601,7 +601,7 @@ archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span cla
 <section id="record-creation">
 <h2>Record creation</h2>
 <p>IDs use one ledger-wide numeric sequence. Do not predict the next ID. Capture the returned <code class="docutils literal notranslate"><span class="pre">result.id</span></code> from:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>KIND<span class="w"> </span><span class="s2">&quot;Title&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>KIND<span class="w"> </span><span class="s2">"Title"</span>
 </pre></div>
 </div>
 </section>

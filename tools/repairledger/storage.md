@@ -547,14 +547,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h2>Configuration</h2>
 <p>The workspace is identified by a <code class="docutils literal notranslate"><span class="pre">repairledger.toml</span></code> or <code class="docutils literal notranslate"><span class="pre">.repairledger.toml</span></code> file:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[ledger]</span>
-<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;rl&quot;</span>
-<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;repairledger&quot;</span>
+<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rl"</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"repairledger"</span>
 
 <span class="k">[project]</span>
-<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;my-project&quot;</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my-project"</span>
 
 <span class="k">[storage]</span>
-<span class="n">repairledger_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;.repairledger&quot;</span>
+<span class="n">repairledger_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".repairledger"</span>
 </pre></div>
 </div>
 </section>

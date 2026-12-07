@@ -5,8 +5,8 @@ permalink: /tools/pyjev/debugging/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -553,7 +553,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p>Use named-decision inspection without an API call:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyjev<span class="w"> </span>decision<span class="w"> </span>show<span class="w"> </span>ticket-route<span class="w"> </span>--json
 pyjev<span class="w"> </span>decision<span class="w"> </span>validate
-pyjev<span class="w"> </span>decision<span class="w"> </span>compile<span class="w"> </span>ticket-route<span class="w"> </span>--state<span class="w"> </span><span class="s2">&quot;Stripe checkout fails&quot;</span>
+pyjev<span class="w"> </span>decision<span class="w"> </span>compile<span class="w"> </span>ticket-route<span class="w"> </span>--state<span class="w"> </span><span class="s2">"Stripe checkout fails"</span>
 </pre></div>
 </div>
 <p>Compilation is the primary request-debugging tool because it shows normalized state,

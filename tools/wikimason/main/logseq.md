@@ -546,8 +546,8 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="path-mapping">
 <h2>Path mapping</h2>
 <p>Logseq stores pages flat in <code class="docutils literal notranslate"><span class="pre">pages/</span></code>. Namespaces are encoded into filenames:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PageRef(&quot;Wiki/Tech/Strapi&quot;)  -&gt;  pages/Wiki___Tech___Strapi.md
-pages/Wiki___Tech___Strapi.md  -&gt;  PageRef(&quot;Wiki/Tech/Strapi&quot;)
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PageRef("Wiki/Tech/Strapi")  -&gt;  pages/Wiki___Tech___Strapi.md
+pages/Wiki___Tech___Strapi.md  -&gt;  PageRef("Wiki/Tech/Strapi")
 </pre></div>
 </div>
 <p>The namespace separator defaults to <code class="docutils literal notranslate"><span class="pre">___</span></code> (triple underscore) and can be

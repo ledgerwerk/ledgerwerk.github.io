@@ -5,8 +5,8 @@ permalink: /tools/releaseledger/concepts/
 nav_tool: releaseledger
 docs_project: "releaseledger"
 docs_variant: "release"
-docs_ref: "v0.4.12"
-docs_commit: "5fd1bec1eaa1656c08b928050649785a628e8eb8"
+docs_ref: "v0.5.0"
+docs_commit: "c8fc276c94a783ef8ae01e5b695153adb24a060e"
 search_enabled: true
 ---
 
@@ -545,8 +545,11 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="git-first">
 <h2>Git-first</h2>
 <p>Releaseledger is git-first. Git tags and commit ranges define the shipped change
-set. The canonical evidence of what shipped is <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-list</span> <span class="pre">--reverse</span> <span class="pre">--topo-order</span> <span class="pre">&lt;base&gt;..&lt;head&gt;</span></code>
-— every commit reachable from the release target and absent from the previous release.</p>
+set. The canonical evidence of what shipped is <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-list</span> <span class="pre">--reverse</span> <span class="pre">--topo-order</span> <span class="pre">&lt;base&gt;..&lt;head&gt;</span></code>.
+It includes every commit reachable from the release target and absent from the previous release.</p>
+<p>Git-backed workflows support SHA-1 and SHA-256 repositories. Full object IDs contain
+40 hexadecimal characters for SHA-1 and 64 for SHA-256. Use <code class="docutils literal notranslate"><span class="pre">:root</span></code> as the canonical
+base for a first release. Git machine output reports <code class="docutils literal notranslate"><span class="pre">git_object_format</span></code>.</p>
 </section>
 <section id="agent-skill-source-and-discovery">
 <h2>Agent Skill source and discovery</h2>
@@ -566,19 +569,21 @@ curated entries, but releaseledger works correctly with only git.</p>
 <ul class="simple">
 <li><p><strong>Global refs</strong> (taskledger, GitHub, etc.): <code class="docutils literal notranslate"><span class="pre">tl:task-0006</span></code>, <code class="docutils literal notranslate"><span class="pre">github:pr-42</span></code>.
 Canonicalized by ledgercore.</p></li>
-<li><p><strong>Git commit refs</strong>: <code class="docutils literal notranslate"><span class="pre">git:&lt;7-to-40</span> <span class="pre">hex</span> <span class="pre">sha&gt;</span></code>. The primary evidence type for
-git-first workflows.</p></li>
+<li><p><strong>Git commit refs</strong>: <code class="docutils literal notranslate"><span class="pre">git:&lt;hex-object-id&gt;</span></code>. Full IDs contain 40 hexadecimal characters
+for SHA-1 repositories or 64 for SHA-256 repositories. Abbreviated hexadecimal refs
+remain accepted for legacy and interoperability input, while Git-derived canonical
+refs use the full ID.</p></li>
 </ul>
-<p>A <code class="docutils literal notranslate"><span class="pre">git-range:*</span></code>, <code class="docutils literal notranslate"><span class="pre">git-tag:*</span></code>, or <code class="docutils literal notranslate"><span class="pre">git-branch:*</span></code> ref is a non-coverable
-range marker — useful as release metadata but never creating a missing-coverage row.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">git-range:*</span></code>, <code class="docutils literal notranslate"><span class="pre">git-tag:*</span></code>, or <code class="docutils literal notranslate"><span class="pre">git-branch:*</span></code> ref is a non-coverable range marker.
+It is useful as release metadata but never creates a missing-coverage row.</p>
 </section>
 <section id="pinned-release-snapshot">
 <h2>Pinned release snapshot</h2>
-<p>Git-backed releases store both symbolic refs and the resolved commit SHAs. The
-resolved SHAs are the immutable snapshot used by default for later git-backed
-commands (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">range</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">scaffold</span></code>, <code class="docutils literal notranslate"><span class="pre">audit</span> <span class="pre">init</span></code>, <code class="docutils literal notranslate"><span class="pre">review</span></code>, <code class="docutils literal notranslate"><span class="pre">release</span> <span class="pre">check</span></code>,
-strict build coverage). This prevents a moving branch head from silently adding
-new commits to an in-progress release.</p>
+<p>Git-backed releases store both symbolic refs and resolved full Git object IDs. The
+resolved IDs are the immutable snapshot used by default for later Git-backed commands
+(<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">range</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">scaffold</span></code>, <code class="docutils literal notranslate"><span class="pre">audit</span> <span class="pre">init</span></code>, <code class="docutils literal notranslate"><span class="pre">review</span></code>, <code class="docutils literal notranslate"><span class="pre">release</span> <span class="pre">check</span></code>, and strict build
+coverage). This prevents a moving branch head from silently adding new commits to an
+in-progress release.</p>
 <p>Resolve <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> once when attaching the range. A new commit belongs to the
 release only after an explicit refresh.</p>
 </section>

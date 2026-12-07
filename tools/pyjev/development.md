@@ -5,8 +5,8 @@ permalink: /tools/pyjev/development/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -543,7 +543,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="development">
 <h1>Development</h1>
 <p>Install contributor dependencies:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;.[dev,docs]&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[dev,docs]'</span>
 </pre></div>
 </div>
 <p>Run the offline quality checks:</p>

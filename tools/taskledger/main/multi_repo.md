@@ -1,12 +1,12 @@
 ---
 layout: tool-doc
-title: "taskledger Multi-repo context"
+title: "taskledger Multi-repository task context"
 permalink: /tools/taskledger/main/multi_repo/
 nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -540,29 +540,23 @@ html[data-theme="dark"] .sphinxpress-doc {
 </style>
 
 <div class="sphinxpress-doc">
-<section id="multi-repo-context">
-<h1>Multi-repo context</h1>
-<p><code class="docutils literal notranslate"><span class="pre">taskledger</span></code> does not own repository checkout orchestration. It records the
-task, links the files and external resources that matter, and renders handoff
-context that another harness can use.</p>
+<section id="multi-repository-task-context">
+<h1>Multi-repository task context</h1>
+<p>Taskledger does not orchestrate repository checkouts or provide workspace-wide source
+search, symbol indexing, or dependency inspection. Use a code-intelligence tool for
+those operations. Taskledger records task-specific file and external-resource links
+and renders continuation context across the stages of a coding task.</p>
 <section id="common-workflow">
 <h2>Common workflow</h2>
 <p>Create or activate the task first:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>init
-taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;Fix sale customization&quot;</span><span class="w"> </span>--description<span class="w"> </span><span class="s2">&quot;Repair sale order behavior.&quot;</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span><span class="s2">"Fix sale customization"</span><span class="w"> </span>--description<span class="w"> </span><span class="s2">"Repair sale order behavior."</span>
 </pre></div>
 </div>
-<p>Attach files from the current workspace or from neighboring checkouts:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>file<span class="w"> </span>add<span class="w"> </span>--path<span class="w"> </span>../odoo/addons/sale/models/sale_order.py<span class="w"> </span>--kind<span class="w"> </span>code<span class="w"> </span>--label<span class="w"> </span><span class="s2">&quot;Upstream sale order reference&quot;</span>
-taskledger<span class="w"> </span>file<span class="w"> </span>add<span class="w"> </span>--path<span class="w"> </span>custom_sale/models/sale_order.py<span class="w"> </span>--kind<span class="w"> </span>code<span class="w"> </span>--label<span class="w"> </span><span class="s2">&quot;Custom sale implementation&quot;</span><span class="w"> </span>--required-for-validation
-taskledger<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>--url<span class="w"> </span>https://example.invalid/ticket/123<span class="w"> </span>--label<span class="w"> </span><span class="s2">&quot;Support ticket&quot;</span>
-</pre></div>
-</div>
-<p>Use search helpers to inspect the workspace:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>search<span class="w"> </span>sale_order
-taskledger<span class="w"> </span>grep<span class="w"> </span><span class="s2">&quot;action_confirm&quot;</span>
-taskledger<span class="w"> </span>symbols<span class="w"> </span>sale_order.py
-taskledger<span class="w"> </span>deps<span class="w"> </span>custom_sale.models.sale_order
+<p>Attach relevant files from the current workspace or neighboring checkouts:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>file<span class="w"> </span>add<span class="w"> </span>--path<span class="w"> </span>../odoo/addons/sale/models/sale_order.py<span class="w"> </span>--kind<span class="w"> </span>code<span class="w"> </span>--label<span class="w"> </span><span class="s2">"Upstream sale order reference"</span>
+taskledger<span class="w"> </span>file<span class="w"> </span>add<span class="w"> </span>--path<span class="w"> </span>custom_sale/models/sale_order.py<span class="w"> </span>--kind<span class="w"> </span>code<span class="w"> </span>--label<span class="w"> </span><span class="s2">"Custom sale implementation"</span><span class="w"> </span>--required-for-validation
+taskledger<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>--url<span class="w"> </span>https://example.invalid/ticket/123<span class="w"> </span>--label<span class="w"> </span><span class="s2">"Support ticket"</span>
 </pre></div>
 </div>
 <p>Then render fresh context for the next stage:</p>
@@ -575,11 +569,9 @@ taskledger<span class="w"> </span>handoff<span class="w"> </span>create<span cla
 <h2>Mental model</h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">file</span> <span class="pre">add</span></code> records task-specific source and implementation files.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">add</span></code> records issue trackers, design notes, pull requests, or other
-external references.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">search</span></code>, <code class="docutils literal notranslate"><span class="pre">grep</span></code>, <code class="docutils literal notranslate"><span class="pre">symbols</span></code>, and <code class="docutils literal notranslate"><span class="pre">deps</span></code> are read-only helpers.</p></li>
-<li><p>The active task remains explicit. Without an active task, task-scoped commands
-require <code class="docutils literal notranslate"><span class="pre">--task</span></code> or a positional task reference.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">add</span></code> records issue trackers, design notes, pull requests, and other external references.</p></li>
+<li><p>The active task remains explicit. Without an active task, task-scoped commands require <code class="docutils literal notranslate"><span class="pre">--task</span></code> or a positional task reference where supported.</p></li>
+<li><p>Taskledger stores references and task state, not repository checkout or source-index semantics.</p></li>
 </ul>
 </section>
 </section>

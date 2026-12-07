@@ -6,7 +6,7 @@ nav_tool: documentledger-main
 docs_project: "documentledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -546,6 +546,23 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="modules">
 <h2>Modules</h2>
 <p><code class="docutils literal notranslate"><span class="pre">documentledger.identity</span></code> normalizes repository-relative identities. <code class="docutils literal notranslate"><span class="pre">documentledger.impact</span></code> resolves changed units to affected sections. <code class="docutils literal notranslate"><span class="pre">documentledger.render</span></code> builds bounded context output.</p>
+<dl class="py function" id="module-documentledger.render">
+<span id="module-documentledger.impact"></span><span id="module-documentledger.identity"></span><dt class="sig sig-object py" id="documentledger.render.enrich_linked_source_units">
+<span class="sig-prename descclassname"><span class="pre">documentledger.render.</span></span><span class="sig-name descname"><span class="pre">enrich_linked_source_units</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">workspace</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sections</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/documentledger/render/#enrich_linked_source_units"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Resolve every rendered link against the current source inventory.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>workspace</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="../project-and-config/#documentledger.models.Workspace" title="documentledger.models.Workspace"><code class="xref py py-class docutils literal notranslate"><span class="pre">Workspace</span></code></a></span>)</p></li>
+<li><p><strong>sections</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]]</span>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><span class="highlight sphinx_autodoc_typehints-value"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 </section>
 </div>

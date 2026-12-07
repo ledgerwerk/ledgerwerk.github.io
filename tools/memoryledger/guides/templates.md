@@ -549,7 +549,7 @@ kind, title, scope, render target, and either inline <code class="docutils liter
 memoryledger<span class="w"> </span>template<span class="w"> </span>show<span class="w"> </span>project-rule
 memoryledger<span class="w"> </span>template<span class="w"> </span>apply<span class="w"> </span>project-rule
 memoryledger<span class="w"> </span>template<span class="w"> </span>sync<span class="w"> </span>project-rule
-memoryledger<span class="w"> </span>template<span class="w"> </span>remove<span class="w"> </span>project-rule<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Retired template.&quot;</span>
+memoryledger<span class="w"> </span>template<span class="w"> </span>remove<span class="w"> </span>project-rule<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Retired template."</span>
 </pre></div>
 </div>
 <p>Template policy controls whether templates are enabled, which ids are allowed,

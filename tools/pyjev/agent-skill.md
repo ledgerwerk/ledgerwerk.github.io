@@ -5,8 +5,8 @@ permalink: /tools/pyjev/agent-skill/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -542,9 +542,11 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="agent-skill">
 <h1>Agent skill</h1>
-<p>The bundled pyjev skill at <code class="docutils literal notranslate"><span class="pre">skills/pyjev/SKILL.md</span></code> teaches an agent to use
+<p>Use <code class="docutils literal notranslate"><span class="pre">typesafe-sdk</span></code> directly for isolated or low-level System One requests that do not need pyjev’s contract, recipe, policy, or automation layers. Prefer pyjev when a judgment has a stable project-level name, must be inspected or validated without execution, should be shared across Python and shell/CI, a recipe encodes the desired semantics, or explicit local review policy matters. pyjev does not replace SDK transport features.
+The bundled pyjev skill at <code class="docutils literal notranslate"><span class="pre">skills/pyjev/SKILL.md</span></code> teaches an agent to use
 named decision contracts without reading pyjev source or adding an MCP
 integration.</p>
+<p>See <a class="reference internal" href="../why-pyjev/"><span class="std std-doc">Why pyjev?</span></a> for the product boundary and when direct SDK use is simpler.</p>
 <p>Its workflow is deliberately inspect-first:</p>
 <ol class="arabic simple">
 <li><p>list and show named decisions;</p></li>
@@ -555,10 +557,19 @@ integration.</p>
 <li><p>preserve uncertainty and metadata unless a scalar is explicitly safe;</p></li>
 <li><p>apply confidence thresholds as caller policy;</p></li>
 <li><p>keep deterministic constraints in normal application code.</p></li>
+<li><p>test labeled behavior and create or check reviewed baselines;</p></li>
+<li><p>append decision records with state and raw payload omitted by default;</p></li>
+<li><p>replay typed results under a named policy without credentials or provider calls;</p></li>
+<li><p>re-evaluate only records with explicitly included state, and write results to a separate append-only output log.</p></li>
 </ol>
 <p>The skill also documents credential-safe setup, <code class="docutils literal notranslate"><span class="pre">auth</span> <span class="pre">test</span></code>, and pyjev’s
 project-specific exit codes. It does not expose a generic primitive MCP server;
 a future agent adapter should expose named-decision and offline tooling instead.</p>
+<section id="structured-content-and-box">
+<h2>Structured content and Box</h2>
+<p>Prefer object or array question content when named fields, relationships, or an existing taxonomy become clearer. Keep it structured through direct calls, named schema-1 contracts, inspection, and compilation. Do not serialize objects into prompt strings. Use the official SDK content aliases and let <code class="docutils literal notranslate"><span class="pre">typesafe-sdk</span></code> validate schemas and own serialization and transport.</p>
+<p>Box and image requests are experimental upstream. Live Box execution requires <code class="docutils literal notranslate"><span class="pre">Jev(images=True)</span></code> or <code class="docutils literal notranslate"><span class="pre">AsyncJev(images=True)</span></code> with SDK image content. A Box result is one set of coordinates, not a not-found outcome. Add a companion Noul in the same bundle when presence matters; choose thresholds in application policy. Use <code class="docutils literal notranslate"><span class="pre">typesafe-sdk</span></code> directly for lower-level controls not exposed by pyjev. The pyjev CLI supports offline Box inspection and compilation, but not image upload or live Box execution.</p>
+</section>
 <section id="choosing-a-pattern">
 <h2>Choosing a pattern</h2>
 <ul class="simple">

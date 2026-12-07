@@ -5,8 +5,8 @@ permalink: /tools/pyjev/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -542,12 +542,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="pyjev">
 <h1>pyjev</h1>
-<p><strong>Reusable, inspectable Jev decision contracts for Python applications and automation.</strong></p>
-<p><code class="docutils literal notranslate"><span class="pre">pyjev</span></code> is the Python application layer above TypeSafe’s official
-<code class="docutils literal notranslate"><span class="pre">typesafe-sdk</span></code>. It adds typed synchronous and native asynchronous clients,
-version-controlled <code class="docutils literal notranslate"><span class="pre">.pyjev.toml</span></code> decision contracts, offline validation and
-compilation, uncertainty-preserving results, credential ergonomics, and
-confidence-aware application policy.</p>
+<p><strong>Decisions as Code for Python applications, shell, and CI.</strong></p>
+<p>PyJev lets a team declare, inspect, test, and execute reusable decision contracts independently of a particular provider. <code class="docutils literal notranslate"><span class="pre">Jev</span></code> and <code class="docutils literal notranslate"><span class="pre">AsyncJev</span></code> keep their TypeSafe defaults; schema 1 remains compatible. Provider-neutral engines and verified TypeSafe and Liquid profiles provide explicit portability without automatic fallback.</p>
+<p>Use the official TypeSafe SDK directly for isolated calls or low-level TypeSafe transport controls. Use PyJev when the decision itself needs a stable contract, offline inspection, reusable interpretation, or caller-owned policy.</p>
 <section id="why-pyjev">
 <h2>Why pyjev?</h2>
 <ul class="simple">
@@ -558,36 +555,36 @@ shell, CI, or an agent workflow.</p></li>
 network access.</p></li>
 <li><p>Preserve probabilities, confidence, usage, request IDs, and raw metadata.</p></li>
 <li><p>Gate automation explicitly without consuming a low-confidence value by mistake.</p></li>
-<li><p>Let the official SDK own transport, retries, API models, authentication, and
-API error semantics.</p></li>
+<li><p>Expose provider-specific capability sets and let the official TypeSafe SDK own
+its transport, retries, authentication, and API error semantics.</p></li>
 </ul>
 </section>
 <section id="second-workflow">
-<h2>60-second workflow</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>.pyjev.toml<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+<span id="60-second-workflow"></span><h2>60-second workflow</h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>.pyjev.toml<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">[pyjev]</span>
 <span class="s">schema = 1</span>
 
 <span class="s">[decision.ticket-route]</span>
-<span class="s">type = &quot;choice&quot;</span>
-<span class="s">question = &quot;Which team should handle this support request?&quot;</span>
+<span class="s">type = "choice"</span>
+<span class="s">question = "Which team should handle this support request?"</span>
 
 <span class="s">[decision.ticket-route.options]</span>
-<span class="s">billing = &quot;Billing or refunds&quot;</span>
-<span class="s">engineering = &quot;Technical problem or product bug&quot;</span>
-<span class="s">sales = &quot;Purchasing or procurement&quot;</span>
+<span class="s">billing = "Billing or refunds"</span>
+<span class="s">engineering = "Technical problem or product bug"</span>
+<span class="s">sales = "Purchasing or procurement"</span>
 <span class="s">EOF</span>
 
 pyjev<span class="w"> </span>decision<span class="w"> </span>validate
-pyjev<span class="w"> </span>decision<span class="w"> </span>compile<span class="w"> </span>ticket-route<span class="w"> </span>--state<span class="w"> </span><span class="s2">&quot;Stripe checkout fails&quot;</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Stripe checkout fails&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>pyjev<span class="w"> </span>decide<span class="w"> </span>ticket-route<span class="w"> </span>--json
+pyjev<span class="w"> </span>decision<span class="w"> </span>compile<span class="w"> </span>ticket-route<span class="w"> </span>--state<span class="w"> </span><span class="s2">"Stripe checkout fails"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Stripe checkout fails"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>pyjev<span class="w"> </span>decide<span class="w"> </span>ticket-route<span class="w"> </span>--json
 </pre></div>
 </div>
 <p>The same contract is available to Python callers:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">Jev</span>
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">&quot;ticket-route&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">&quot;Stripe checkout fails&quot;</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">"ticket-route"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"Stripe checkout fails"</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">confidence</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">probabilities</span><span class="p">)</span>
 </pre></div>
@@ -606,12 +603,17 @@ abstraction.</p>
 </div>
 <ul class="simple">
 <li><p><a class="reference internal" href="getting-started/"><span class="std std-doc">Getting started</span></a></p></li>
+<li><p><a class="reference internal" href="why-pyjev/"><span class="std std-doc">Why pyjev?</span></a></p></li>
 <li><p><a class="reference internal" href="named-decisions/"><span class="std std-doc">Named decisions</span></a></p></li>
 <li><p><a class="reference internal" href="patterns/"><span class="std std-doc">Decision patterns</span></a></p></li>
 <li><p><a class="reference internal" href="python-api/"><span class="std std-doc">Python API</span></a></p></li>
 <li><p><a class="reference internal" href="images/"><span class="std std-doc">Image inputs</span></a></p></li>
+<li><p><a class="reference internal" href="structured-content/"><span class="std std-doc">Structured question content</span></a></p></li>
 <li><p><a class="reference internal" href="recipes/"><span class="std std-doc">Semantic recipes</span></a></p></li>
 <li><p><a class="reference internal" href="cli/"><span class="std std-doc">CLI and exit codes</span></a></p></li>
+<li><p><a class="reference internal" href="evaluation/"><span class="std std-doc">Evaluation workflows</span></a></p></li>
+<li><p><a class="reference internal" href="recording/"><span class="std std-doc">Decision records, replay, and re-evaluation</span></a></p></li>
+<li><p><a class="reference internal" href="providers/"><span class="std std-doc">Provider profiles and capabilities</span></a></p></li>
 <li><p><a class="reference internal" href="confidence/"><span class="std std-doc">Confidence policy</span></a></p></li>
 <li><p><a class="reference internal" href="authentication/"><span class="std std-doc">Authentication</span></a></p></li>
 <li><p><a class="reference internal" href="agent-skill/"><span class="std std-doc">Agent skill</span></a></p></li>

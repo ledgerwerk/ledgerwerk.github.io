@@ -559,32 +559,32 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">config_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span>
 
 <span class="k">[ledger]</span>
-<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;al&quot;</span>
-<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;archledger&quot;</span>
+<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"al"</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"archledger"</span>
 
 <span class="k">[ids]</span>
 <span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
 
 <span class="k">[ids.kind_map]</span>
-<span class="n">requirement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;content&quot;</span>
-<span class="n">risk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;risk&quot;</span>
+<span class="n">requirement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"content"</span>
+<span class="n">risk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"risk"</span>
 
 <span class="k">[source]</span>
-<span class="n">format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;markdown&quot;</span>
-<span class="n">section_extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;.md&quot;</span>
-<span class="n">record_extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;.md&quot;</span>
+<span class="n">format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"markdown"</span>
+<span class="n">section_extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".md"</span>
+<span class="n">record_extension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".md"</span>
 <span class="n">schema_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
 
 <span class="k">[build]</span>
-<span class="n">default_output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;architecture.md&quot;</span>
-<span class="n">default_format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;markdown&quot;</span>
-<span class="n">default_output_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;build&quot;</span>
-<span class="n">converter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;auto&quot;</span>
+<span class="n">default_output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"architecture.md"</span>
+<span class="n">default_format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"markdown"</span>
+<span class="n">default_output_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"build"</span>
+<span class="n">converter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"auto"</span>
 
 <span class="k">[tracking]</span>
 <span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">state_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;source-state.json&quot;</span>
-<span class="n">scanner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;auto&quot;</span>
+<span class="n">state_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"source-state.json"</span>
+<span class="n">scanner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"auto"</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">[build].default_output_dir</span></code> is relative to the project root. Profile sections and tracking state are relative to the Archledger data root.</p>

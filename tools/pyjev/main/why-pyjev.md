@@ -6,7 +6,7 @@ nav_tool: pyjev-main
 docs_project: "pyjev"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "13619052ee14766fcfa2a83fdd0ed679e615e836"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -595,22 +595,22 @@ interpret     typed result | local pipeline | CLI output/gate
 <p>For example, a <code class="docutils literal notranslate"><span class="pre">ticket-route</span></code> decision can be used from application code and
 shell/CI without duplicating its Choice criteria:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[decision.ticket-route]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;choice&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Which team should handle this support request?&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"choice"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Which team should handle this support request?"</span>
 
 <span class="k">[decision.ticket-route.options]</span>
-<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Billing or refunds&quot;</span>
-<span class="n">engineering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Technical problem or product bug&quot;</span>
-<span class="n">sales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Purchasing or procurement&quot;</span>
+<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Billing or refunds"</span>
+<span class="n">engineering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Technical problem or product bug"</span>
+<span class="n">sales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Purchasing or procurement"</span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">Jev</span>
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">&quot;ticket-route&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">"ticket-route"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;%s&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ticket</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>pyjev<span class="w"> </span>decide<span class="w"> </span>ticket-route<span class="w"> </span>--json
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ticket</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>pyjev<span class="w"> </span>decide<span class="w"> </span>ticket-route<span class="w"> </span>--json
 </pre></div>
 </div>
 <p>The value is not shorter syntax for an SDK request. The judgment now has a
@@ -620,7 +620,7 @@ version-controlled project identity that can be inspected and reused.</p>
 <h2>What changes when a judgment becomes application infrastructure</h2>
 <section id="give-it-a-stable-identity">
 <h3>Give it a stable identity</h3>
-<p>Named Noul, Choice, Score, and bundle decisions live in <code class="docutils literal notranslate"><span class="pre">.pyjev.toml</span></code>. A stable
+<p>Named Noul, Choice, Score, Box, and bundle decisions live in <code class="docutils literal notranslate"><span class="pre">.pyjev.toml</span></code>. A stable
 name makes the declaration reusable and reviewable instead of repeating its
 criteria in each call site.</p>
 </section>
@@ -680,41 +680,41 @@ network call. See <a class="reference internal" href="../recipes/"><span class="
     <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">system_one</span><span class="p">(</span>
         <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="p">,</span>
         <span class="n">questions</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;route&quot;</span><span class="p">:</span> <span class="n">Choice</span><span class="p">(</span>
-                <span class="n">instructions</span><span class="o">=</span><span class="s2">&quot;Which team should handle this support request?&quot;</span><span class="p">,</span>
+            <span class="s2">"route"</span><span class="p">:</span> <span class="n">Choice</span><span class="p">(</span>
+                <span class="n">instructions</span><span class="o">=</span><span class="s2">"Which team should handle this support request?"</span><span class="p">,</span>
                 <span class="n">criteria</span><span class="o">=</span><span class="p">{</span>
-                    <span class="s2">&quot;billing&quot;</span><span class="p">:</span> <span class="s2">&quot;Billing or refunds&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;engineering&quot;</span><span class="p">:</span> <span class="s2">&quot;Technical problem or product bug&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;sales&quot;</span><span class="p">:</span> <span class="s2">&quot;Purchasing or procurement&quot;</span><span class="p">,</span>
+                    <span class="s2">"billing"</span><span class="p">:</span> <span class="s2">"Billing or refunds"</span><span class="p">,</span>
+                    <span class="s2">"engineering"</span><span class="p">:</span> <span class="s2">"Technical problem or product bug"</span><span class="p">,</span>
+                    <span class="s2">"sales"</span><span class="p">:</span> <span class="s2">"Purchasing or procurement"</span><span class="p">,</span>
                 <span class="p">},</span>
             <span class="p">)</span>
         <span class="p">},</span>
     <span class="p">)</span>
 
-<span class="n">route</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="s2">&quot;route&quot;</span><span class="p">]</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="s2">"route"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>With pyjev, the recurring judgment can instead be declared once, inspected
 without credentials, fingerprinted, and shared with CLI automation:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[decision.ticket-route]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;choice&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Which team should handle this support request?&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"choice"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Which team should handle this support request?"</span>
 
 <span class="k">[decision.ticket-route.options]</span>
-<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Billing or refunds&quot;</span>
-<span class="n">engineering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Technical problem or product bug&quot;</span>
-<span class="n">sales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Purchasing or procurement&quot;</span>
+<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Billing or refunds"</span>
+<span class="n">engineering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Technical problem or product bug"</span>
+<span class="n">sales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Purchasing or procurement"</span>
 </pre></div>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyjev<span class="w"> </span>decision<span class="w"> </span>validate
-pyjev<span class="w"> </span>decision<span class="w"> </span>compile<span class="w"> </span>ticket-route<span class="w"> </span>--state<span class="w"> </span><span class="s2">&quot;example ticket&quot;</span>
+pyjev<span class="w"> </span>decision<span class="w"> </span>compile<span class="w"> </span>ticket-route<span class="w"> </span>--state<span class="w"> </span><span class="s2">"example ticket"</span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">Jev</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">require_confidence</span>
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
-    <span class="n">route</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">&quot;ticket-route&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="p">)</span>
+    <span class="n">route</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">"ticket-route"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="p">)</span>
 
 <span class="n">outcome</span> <span class="o">=</span> <span class="n">route</span> <span class="o">|</span> <span class="n">require_confidence</span><span class="p">(</span><span class="mf">0.85</span><span class="p">)</span>
 </pre></div>
@@ -737,9 +737,8 @@ SDK call is simpler.</p>
 <li><p>low-level SDK request controls are needed; or</p></li>
 <li><p>a TypeSafe primitive is not exposed by pyjev.</p></li>
 </ul>
-<p>For example, the current pyjev decision model covers Noul, Choice, Score, and
-bundles of those primitives, not TypeSafe’s <code class="docutils literal notranslate"><span class="pre">Box</span></code> primitive. Direct SDK use is an
-expected escape hatch, not a missing promise of SDK parity.</p>
+<p>pyjev supports Noul, Choice, Score, and Box in its Python decision and result model, and preserves structured content in direct calls and named contracts. Structured named decisions add source-control identity, offline validation, deterministic fingerprints, and the ability to reuse the same object structure from Python and shell without ad-hoc JSON-string prompt formatting.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">typesafe-sdk</span></code> directly for custom transport or retry controls, custom response models, or a lower-level feature not represented by pyjev. pyjev does not promise immediate parity with every future SDK feature. The official client remains available through <code class="docutils literal notranslate"><span class="pre">jev.client</span></code>, and callers can inject their own SDK client.</p>
 </section>
 <section id="what-pyjev-deliberately-does-not-own">
 <h2>What pyjev deliberately does not own</h2>

@@ -5,8 +5,8 @@ permalink: /tools/pyjev/recipes/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -544,6 +544,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h1>Semantic recipes</h1>
 <p>Semantic recipes package typed pyjev decisions with deterministic input preparation and result interpretation. They are ordinary Python APIs, not a second transport client. Recipe plans can be inspected without credentials or network access; execution uses the caller’s existing <code class="docutils literal notranslate"><span class="pre">Jev</span></code> or <code class="docutils literal notranslate"><span class="pre">AsyncJev</span></code> instance. Recipes preserve their underlying typed results so callers can inspect probability distributions, confidence, usage, model, request ID, and raw response data.</p>
 <p>Thresholds and actions are caller policy. The examples below use illustrative defaults, not universal correctness thresholds. Calibrate against representative local data and account for the consequences of each action.</p>
+<p>The SDK supplies the primitives used by these recipes. pyjev’s contribution is the reusable application pattern around them: deterministic planning, explicit abstention/review semantics, bounded call shapes, typed evidence retention, and deterministic interpretation that can be tested separately from the network call.</p>
 <section id="find-rank-and-independently-test-applicability">
 <h2>Find: rank and independently test applicability</h2>
 <p>Use <code class="docutils literal notranslate"><span class="pre">find</span></code> to rank candidate documents or records while separately asking whether any candidate actually answers the query. The Choice ranking alone always has a winner, so it must not be treated as proof that a match exists.</p>
@@ -551,13 +552,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev.recipes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Candidate</span><span class="p">,</span> <span class="n">build_find</span><span class="p">,</span> <span class="n">execute_find</span>
 
 <span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="n">Candidate</span><span class="p">(</span><span class="s2">&quot;auth&quot;</span><span class="p">,</span> <span class="s2">&quot;API-key resolution and credential precedence.&quot;</span><span class="p">),</span>
-    <span class="n">Candidate</span><span class="p">(</span><span class="s2">&quot;client&quot;</span><span class="p">,</span> <span class="s2">&quot;Retry behavior in the TypeSafe client.&quot;</span><span class="p">),</span>
-    <span class="n">Candidate</span><span class="p">(</span><span class="s2">&quot;release&quot;</span><span class="p">,</span> <span class="s2">&quot;Release process and version tagging.&quot;</span><span class="p">),</span>
+    <span class="n">Candidate</span><span class="p">(</span><span class="s2">"auth"</span><span class="p">,</span> <span class="s2">"API-key resolution and credential precedence."</span><span class="p">),</span>
+    <span class="n">Candidate</span><span class="p">(</span><span class="s2">"client"</span><span class="p">,</span> <span class="s2">"Retry behavior in the TypeSafe client."</span><span class="p">),</span>
+    <span class="n">Candidate</span><span class="p">(</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"Release process and version tagging."</span><span class="p">),</span>
 <span class="p">]</span>
 
 <span class="n">plan</span> <span class="o">=</span> <span class="n">build_find</span><span class="p">(</span>
-    <span class="s2">&quot;Where is retry behavior configured?&quot;</span><span class="p">,</span>
+    <span class="s2">"Where is retry behavior configured?"</span><span class="p">,</span>
     <span class="n">candidates</span><span class="p">,</span>
     <span class="n">top_k</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
     <span class="n">found_at</span><span class="o">=</span><span class="mf">0.70</span><span class="p">,</span>
@@ -568,9 +569,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 <span class="k">with</span> <span class="n">Jev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">execute_find</span><span class="p">(</span><span class="n">jev</span><span class="p">,</span> <span class="n">plan</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">exists_verdict</span> <span class="o">==</span> <span class="s2">&quot;answered&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">exists_verdict</span> <span class="o">==</span> <span class="s2">"answered"</span><span class="p">:</span>
     <span class="n">use</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">hits</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-<span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">exists_verdict</span> <span class="o">==</span> <span class="s2">&quot;partial&quot;</span><span class="p">:</span>
+<span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">exists_verdict</span> <span class="o">==</span> <span class="s2">"partial"</span><span class="p">:</span>
     <span class="n">inspect_more</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">search_elsewhere</span><span class="p">()</span>
@@ -600,10 +601,10 @@ html[data-theme="dark"] .sphinxpress-doc {
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev.recipes</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract</span><span class="p">,</span> <span class="n">regex_field</span>
 
 <span class="n">field</span> <span class="o">=</span> <span class="n">regex_field</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;invoice&quot;</span><span class="p">,</span>
-    <span class="n">pattern</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;INV-\d+&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;the invoice number&quot;</span><span class="p">,</span>
-    <span class="n">normalizer</span><span class="o">=</span><span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">&quot;INV-&quot;</span><span class="p">)),</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"invoice"</span><span class="p">,</span>
+    <span class="n">pattern</span><span class="o">=</span><span class="sa">r</span><span class="s2">"INV-\d+"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"the invoice number"</span><span class="p">,</span>
+    <span class="n">normalizer</span><span class="o">=</span><span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"INV-"</span><span class="p">)),</span>
     <span class="n">max_candidates</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span>
 <span class="p">)</span>
 
@@ -615,10 +616,10 @@ html[data-theme="dark"] .sphinxpress-doc {
         <span class="n">min_confidence</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span>  <span class="c1"># caller policy; calibrate for your use case</span>
     <span class="p">)</span>
 
-<span class="n">invoice</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s2">&quot;invoice&quot;</span><span class="p">]</span>
-<span class="k">if</span> <span class="n">invoice</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;auto&quot;</span><span class="p">:</span>
+<span class="n">invoice</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s2">"invoice"</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">invoice</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
     <span class="n">persist</span><span class="p">(</span><span class="n">invoice</span><span class="o">.</span><span class="n">normalized_value</span><span class="p">)</span>
-<span class="k">elif</span> <span class="n">invoice</span><span class="o">.</span><span class="n">action</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">,</span> <span class="s2">&quot;none&quot;</span><span class="p">}:</span>
+<span class="k">elif</span> <span class="n">invoice</span><span class="o">.</span><span class="n">action</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"review"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">}:</span>
     <span class="n">human_review</span><span class="p">(</span><span class="n">invoice</span><span class="o">.</span><span class="n">source_value</span><span class="p">,</span> <span class="n">invoice</span><span class="o">.</span><span class="n">decision</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -636,12 +637,12 @@ html[data-theme="dark"] .sphinxpress-doc {
     <span class="n">report</span> <span class="o">=</span> <span class="n">verify</span><span class="p">(</span>
         <span class="n">jev</span><span class="p">,</span>
         <span class="n">claims</span><span class="o">=</span><span class="p">[</span>
-            <span class="p">(</span><span class="s2">&quot;compat&quot;</span><span class="p">,</span> <span class="s2">&quot;The public API remains backwards compatible.&quot;</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">&quot;transport&quot;</span><span class="p">,</span> <span class="s2">&quot;The change adds a second provider.&quot;</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"compat"</span><span class="p">,</span> <span class="s2">"The public API remains backwards compatible."</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"transport"</span><span class="p">,</span> <span class="s2">"The change adds a second provider."</span><span class="p">),</span>
         <span class="p">],</span>
         <span class="n">evidence</span><span class="o">=</span><span class="p">[</span>
-            <span class="p">(</span><span class="s2">&quot;diff&quot;</span><span class="p">,</span> <span class="n">diff_text</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">&quot;api-docs&quot;</span><span class="p">,</span> <span class="n">api_docs</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"diff"</span><span class="p">,</span> <span class="n">diff_text</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"api-docs"</span><span class="p">,</span> <span class="n">api_docs</span><span class="p">),</span>
         <span class="p">],</span>
         <span class="n">auto_accept</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span>  <span class="c1"># optional, caller-owned policy</span>
     <span class="p">)</span>
@@ -661,18 +662,18 @@ html[data-theme="dark"] .sphinxpress-doc {
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev.recipes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Label</span><span class="p">,</span> <span class="n">build_classify</span><span class="p">,</span> <span class="n">execute_classify</span>
 
 <span class="n">plan</span> <span class="o">=</span> <span class="n">build_classify</span><span class="p">(</span>
-    <span class="s2">&quot;classify this support ticket&quot;</span><span class="p">,</span>
-    <span class="p">[</span><span class="n">Label</span><span class="p">(</span><span class="s2">&quot;billing&quot;</span><span class="p">,</span> <span class="s2">&quot;Payment and invoice issues&quot;</span><span class="p">),</span> <span class="n">Label</span><span class="p">(</span><span class="s2">&quot;technical&quot;</span><span class="p">,</span> <span class="s2">&quot;Product failures&quot;</span><span class="p">)],</span>
+    <span class="s2">"classify this support ticket"</span><span class="p">,</span>
+    <span class="p">[</span><span class="n">Label</span><span class="p">(</span><span class="s2">"billing"</span><span class="p">,</span> <span class="s2">"Payment and invoice issues"</span><span class="p">),</span> <span class="n">Label</span><span class="p">(</span><span class="s2">"technical"</span><span class="p">,</span> <span class="s2">"Product failures"</span><span class="p">)],</span>
     <span class="n">include_other</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">min_confidence</span><span class="o">=</span><span class="mf">0.90</span><span class="p">,</span>  <span class="c1"># local policy, calibrated for this workflow</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;typesafe-model-version&quot;</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"typesafe-model-version"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">plan</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>  <span class="c1"># inspect labels, state, questions, and thresholds</span>
 <span class="k">with</span> <span class="n">Jev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">execute_classify</span><span class="p">(</span><span class="n">jev</span><span class="p">,</span> <span class="n">plan</span><span class="p">)</span>
-<span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;review&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s2">"review"</span><span class="p">:</span>
     <span class="n">send_to_human</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
-<span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;other&quot;</span><span class="p">:</span>
+<span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s2">"other"</span><span class="p">:</span>
     <span class="n">use_other_queue</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">decision</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">use_label</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">selected_id</span><span class="p">)</span>
@@ -687,15 +688,15 @@ html[data-theme="dark"] .sphinxpress-doc {
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev.recipes</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_match</span><span class="p">,</span> <span class="n">execute_match</span>
 
 <span class="n">plan</span> <span class="o">=</span> <span class="n">build_match</span><span class="p">(</span>
-    <span class="s2">&quot;Alice Smith, 1 Main St&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;A. Smith, 1 Main Street&quot;</span><span class="p">,</span>
+    <span class="s2">"Alice Smith, 1 Main St"</span><span class="p">,</span>
+    <span class="s2">"A. Smith, 1 Main Street"</span><span class="p">,</span>
     <span class="n">min_confidence</span><span class="o">=</span><span class="mf">0.92</span><span class="p">,</span>  <span class="c1"># caller-owned</span>
 <span class="p">)</span>
 <span class="k">with</span> <span class="n">Jev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">execute_match</span><span class="p">(</span><span class="n">jev</span><span class="p">,</span> <span class="n">plan</span><span class="p">)</span>
-<span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;auto_match&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s2">"auto_match"</span><span class="p">:</span>
     <span class="n">link_records</span><span class="p">()</span>
-<span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;review&quot;</span><span class="p">:</span>
+<span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s2">"review"</span><span class="p">:</span>
     <span class="n">inspect</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">decision</span><span class="o">.</span><span class="n">probabilities</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -708,17 +709,17 @@ html[data-theme="dark"] .sphinxpress-doc {
 
 <span class="n">handlers</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">RouteHandler</span><span class="p">(</span>
-        <span class="s2">&quot;refund&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Start a refund request&quot;</span><span class="p">,</span>
-        <span class="p">(</span><span class="n">RouteArgument</span><span class="p">(</span><span class="s2">&quot;reason&quot;</span><span class="p">,</span> <span class="s2">&quot;Refund reason&quot;</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;duplicate&quot;</span><span class="p">,</span> <span class="s2">&quot;not_received&quot;</span><span class="p">,</span> <span class="s2">&quot;other&quot;</span><span class="p">)),),</span>
+        <span class="s2">"refund"</span><span class="p">,</span>
+        <span class="s2">"Start a refund request"</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">RouteArgument</span><span class="p">(</span><span class="s2">"reason"</span><span class="p">,</span> <span class="s2">"Refund reason"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"duplicate"</span><span class="p">,</span> <span class="s2">"not_received"</span><span class="p">,</span> <span class="s2">"other"</span><span class="p">)),),</span>
     <span class="p">),</span>
-    <span class="n">RouteHandler</span><span class="p">(</span><span class="s2">&quot;tracking&quot;</span><span class="p">,</span> <span class="s2">&quot;Look up shipment status&quot;</span><span class="p">),</span>
+    <span class="n">RouteHandler</span><span class="p">(</span><span class="s2">"tracking"</span><span class="p">,</span> <span class="s2">"Look up shipment status"</span><span class="p">),</span>
 <span class="p">]</span>
 <span class="n">plan</span> <span class="o">=</span> <span class="n">build_route</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">handlers</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">plan</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>  <span class="c1"># includes request text and every allowed argument value</span>
 <span class="k">with</span> <span class="n">Jev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="n">proposal</span> <span class="o">=</span> <span class="n">execute_route</span><span class="p">(</span><span class="n">jev</span><span class="p">,</span> <span class="n">plan</span><span class="p">)</span>
-<span class="k">if</span> <span class="n">proposal</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">&quot;proposed&quot;</span> <span class="ow">and</span> <span class="n">proposal</span><span class="o">.</span><span class="n">arguments_complete</span><span class="p">:</span>
+<span class="k">if</span> <span class="n">proposal</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"proposed"</span> <span class="ow">and</span> <span class="n">proposal</span><span class="o">.</span><span class="n">arguments_complete</span><span class="p">:</span>
     <span class="n">application_dispatch</span><span class="p">(</span><span class="n">proposal</span><span class="o">.</span><span class="n">handler_id</span><span class="p">,</span> <span class="n">proposal</span><span class="o">.</span><span class="n">arguments</span><span class="p">)</span>  <span class="c1"># caller-owned effect</span>
 </pre></div>
 </div>
@@ -731,8 +732,8 @@ html[data-theme="dark"] .sphinxpress-doc {
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev.recipes</span><span class="w"> </span><span class="kn">import</span> <span class="n">RerankCandidate</span><span class="p">,</span> <span class="n">build_rerank</span><span class="p">,</span> <span class="n">execute_rerank</span>
 
 <span class="n">plan</span> <span class="o">=</span> <span class="n">build_rerank</span><span class="p">(</span>
-    <span class="s2">&quot;Which pages explain retry behavior?&quot;</span><span class="p">,</span>
-    <span class="p">[</span><span class="n">RerankCandidate</span><span class="p">(</span><span class="s2">&quot;client&quot;</span><span class="p">,</span> <span class="n">client_doc</span><span class="p">),</span> <span class="n">RerankCandidate</span><span class="p">(</span><span class="s2">&quot;guide&quot;</span><span class="p">,</span> <span class="n">guide_doc</span><span class="p">)],</span>
+    <span class="s2">"Which pages explain retry behavior?"</span><span class="p">,</span>
+    <span class="p">[</span><span class="n">RerankCandidate</span><span class="p">(</span><span class="s2">"client"</span><span class="p">,</span> <span class="n">client_doc</span><span class="p">),</span> <span class="n">RerankCandidate</span><span class="p">(</span><span class="s2">"guide"</span><span class="p">,</span> <span class="n">guide_doc</span><span class="p">)],</span>
     <span class="n">chunk_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
     <span class="n">min_relevance</span><span class="o">=</span><span class="mf">0.72</span><span class="p">,</span>  <span class="c1"># optional caller policy</span>
 <span class="p">)</span>
@@ -756,11 +757,11 @@ html[data-theme="dark"] .sphinxpress-doc {
     <span class="n">relevance_skip_below</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>
     <span class="n">relevance_pass_at</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">plan</span> <span class="o">=</span> <span class="n">build_screen</span><span class="p">(</span><span class="n">untrusted_text</span><span class="p">,</span> <span class="s2">&quot;summarize a release note&quot;</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">)</span>
+<span class="n">plan</span> <span class="o">=</span> <span class="n">build_screen</span><span class="p">(</span><span class="n">untrusted_text</span><span class="p">,</span> <span class="s2">"summarize a release note"</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">plan</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>  <span class="c1"># inspect sensitive state and caller policy</span>
 <span class="k">with</span> <span class="n">Jev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="n">advisory</span> <span class="o">=</span> <span class="n">execute_screen</span><span class="p">(</span><span class="n">jev</span><span class="p">,</span> <span class="n">plan</span><span class="p">)</span>
-<span class="k">if</span> <span class="n">advisory</span><span class="o">.</span><span class="n">outcome</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;block&quot;</span><span class="p">,</span> <span class="s2">&quot;review&quot;</span><span class="p">}:</span>
+<span class="k">if</span> <span class="n">advisory</span><span class="o">.</span><span class="n">outcome</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"block"</span><span class="p">,</span> <span class="s2">"review"</span><span class="p">}:</span>
     <span class="n">apply_application_review_policy</span><span class="p">(</span><span class="n">advisory</span><span class="p">)</span>
 </pre></div>
 </div>

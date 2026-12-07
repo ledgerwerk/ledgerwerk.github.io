@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -545,7 +545,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="installation">
 <h2>Installation</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
 </pre></div>
 </div>
 </section>
@@ -601,30 +601,33 @@ registrations and the legacy source remain in place by default. Metadata-only ta
 are backed up and replaced atomically; authoritative split-brain targets are blocked.
 Do not create bindings or copy task directories manually.</p>
 </section>
-<section id="legacy-branch-local-task-work-migration-only">
-<h2>Legacy branch-local task work (migration only)</h2>
-<p>When creating a long-lived Git branch, fork the Taskledger ledger pointer so
-active task state, plans, todos, events, indexes, and releases stay isolated
-from the parent branch:</p>
+<section id="branch-scoped-ledger-work">
+<h2>Branch-scoped ledger work</h2>
+<p>Canonical projects may optionally isolate task history by ledger ref. These
+commands create and select namespaces across Ledgercore-resolved mounts; they
+are not required for the normal task workflow:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature-a
 taskledger<span class="w"> </span>ledger<span class="w"> </span>fork<span class="w"> </span>feature-a
-git<span class="w"> </span>add<span class="w"> </span>taskledger.toml
+git<span class="w"> </span>add<span class="w"> </span>.ledger/taskledger/config.toml
 </pre></div>
 </div>
-<p>When Git later restores the parent branch’s <code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code>, default
-commands read the parent ledger again. Duplicate logical IDs such as
-<code class="docutils literal notranslate"><span class="pre">task-0030</span></code> in two ledgers are expected. Use <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">ledger</span> <span class="pre">adopt</span> <span class="pre">--from</span> <span class="pre">feature-a</span> <span class="pre">task-0030</span></code> to copy branch-local task history into the current ledger.
-Task-first workflow
+<p>When Git restores the parent branch’s <code class="docutils literal notranslate"><span class="pre">.ledger/taskledger/config.toml</span></code>, commands
+use the parent ledger again. Duplicate logical task IDs across ledgers are
+expected. Use <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">ledger</span> <span class="pre">switch</span> <span class="pre">REF</span></code> to select an existing namespace or
+<code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">ledger</span> <span class="pre">adopt</span> <span class="pre">--from</span> <span class="pre">REF</span> <span class="pre">TASK_REF</span></code> to copy a task into the current
+ledger. Legacy root <code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code> pointers and <code class="docutils literal notranslate"><span class="pre">.taskledger/</span></code> directories are
+migration inputs only.</p>
+<p>Task-first workflow
 ——————-</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span>rewrite-v2<span class="w"> </span>--description<span class="w"> </span><span class="s2">&quot;Migrate to the task-first design.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span>rewrite-v2<span class="w"> </span>--description<span class="w"> </span><span class="s2">"Migrate to the task-first design."</span>
 taskledger<span class="w"> </span>task<span class="w"> </span>activate<span class="w"> </span>rewrite-v2
 taskledger<span class="w"> </span>plan<span class="w"> </span>start
-taskledger<span class="w"> </span>question<span class="w"> </span>add<span class="w"> </span>--text<span class="w"> </span><span class="s2">&quot;Should exports include v2?&quot;</span>
-taskledger<span class="w"> </span>question<span class="w"> </span>answer-many<span class="w"> </span>--text<span class="w"> </span><span class="s2">&quot;q-0001: Yes.&quot;</span>
-taskledger<span class="w"> </span>plan<span class="w"> </span>upsert<span class="w"> </span>--from-answers<span class="w"> </span>--criterion<span class="w"> </span><span class="s2">&quot;Accepted workflow is implemented.&quot;</span><span class="w"> </span>--file<span class="w"> </span>./plan.md
+taskledger<span class="w"> </span>question<span class="w"> </span>add<span class="w"> </span>--text<span class="w"> </span><span class="s2">"Should exports include v2?"</span>
+taskledger<span class="w"> </span>question<span class="w"> </span>answer-many<span class="w"> </span>--text<span class="w"> </span><span class="s2">"q-0001: Yes."</span>
+taskledger<span class="w"> </span>plan<span class="w"> </span>upsert<span class="w"> </span>--from-answers<span class="w"> </span>--criterion<span class="w"> </span><span class="s2">"Accepted workflow is implemented."</span><span class="w"> </span>--file<span class="w"> </span>./plan.md
 taskledger<span class="w"> </span>plan<span class="w"> </span>review<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>
 taskledger<span class="w"> </span>plan<span class="w"> </span>lint<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>
-taskledger<span class="w"> </span>plan<span class="w"> </span>accept<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span><span class="w"> </span>--note<span class="w"> </span><span class="s2">&quot;Ready.&quot;</span>
+taskledger<span class="w"> </span>plan<span class="w"> </span>accept<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span><span class="w"> </span>--note<span class="w"> </span><span class="s2">"Ready."</span>
 </pre></div>
 </div>
 </section>
@@ -638,9 +641,9 @@ Taskledger treats those references as opaque and does not interpret them.</p>
 <code class="docutils literal notranslate"><span class="pre">&lt;ledger.code&gt;:&lt;local_id&gt;</span></code>. Canonical output is lowercase colon refs
 (<code class="docutils literal notranslate"><span class="pre">tl:task-0001</span></code>); uppercase and file-safe forms are accepted aliases.
 Task records must not store <code class="docutils literal notranslate"><span class="pre">global_id</span></code>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>--url<span class="w"> </span>specs/behavior/features/checkout/payment.feature<span class="w"> </span>--label<span class="w"> </span><span class="s2">&quot;behavior spec&quot;</span>
-taskledger<span class="w"> </span>file<span class="w"> </span>link<span class="w"> </span>specs/behavior/features/checkout/payment.feature<span class="w"> </span>--kind<span class="w"> </span>doc<span class="w"> </span>--label<span class="w"> </span><span class="s2">&quot;behavior spec&quot;</span>
-taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0001<span class="w"> </span>--status<span class="w"> </span>pass<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">&quot;pytest tests/test_checkout_payment.py::test_payment_flow&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>--url<span class="w"> </span>specs/behavior/features/checkout/payment.feature<span class="w"> </span>--label<span class="w"> </span><span class="s2">"behavior spec"</span>
+taskledger<span class="w"> </span>file<span class="w"> </span>link<span class="w"> </span>specs/behavior/features/checkout/payment.feature<span class="w"> </span>--kind<span class="w"> </span>doc<span class="w"> </span>--label<span class="w"> </span><span class="s2">"behavior spec"</span>
+taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0001<span class="w"> </span>--status<span class="w"> </span>pass<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"pytest tests/test_checkout_payment.py::test_payment_flow"</span>
 </pre></div>
 </div>
 </section>
@@ -653,18 +656,18 @@ it in <code class="docutils literal notranslate"><span class="pre">.ledger/taskl
 explicit migration.</p>
 <p>Configure <code class="docutils literal notranslate"><span class="pre">[prompt_profiles.planning]</span></code> in that active config:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[prompt_profiles.planning]</span>
-<span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;strict&quot;</span>
-<span class="n">question_policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;always_before_plan&quot;</span>
+<span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"strict"</span>
+<span class="n">question_policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"always_before_plan"</span>
 <span class="n">max_required_questions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
 <span class="n">min_acceptance_criteria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
-<span class="n">todo_granularity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;atomic&quot;</span>
+<span class="n">todo_granularity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"atomic"</span>
 <span class="n">require_files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">require_test_commands</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">require_expected_outputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">require_validation_hints</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">plan_body_detail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;detailed&quot;</span>
-<span class="n">required_question_topics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;scope&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;compatibility&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;test strategy&quot;</span><span class="p">]</span>
-<span class="n">extra_guidance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Every plan must mention docs, tests, and rollback or repair behavior.&quot;</span>
+<span class="n">plan_body_detail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"detailed"</span>
+<span class="n">required_question_topics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"scope"</span><span class="p">,</span><span class="w"> </span><span class="s2">"compatibility"</span><span class="p">,</span><span class="w"> </span><span class="s2">"test strategy"</span><span class="p">]</span>
+<span class="n">extra_guidance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Every plan must mention docs, tests, and rollback or repair behavior."</span>
 </pre></div>
 </div>
 <p>Accepted values:</p>
@@ -713,7 +716,7 @@ taskledger<span class="w"> </span>plan<span class="w"> </span>upsert<span class=
 </div>
 <p>Auto-revision only proposes a new version; it does not approve it. Implementation still requires explicit user approval.</p>
 <p>For structured scope trims, use:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>plan<span class="w"> </span>amend<span class="w"> </span>--drop-criterion<span class="w"> </span>ac-0007<span class="w"> </span>--drop-todo<span class="w"> </span>plan-todo-0010<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;User reduced scope.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>plan<span class="w"> </span>amend<span class="w"> </span>--drop-criterion<span class="w"> </span>ac-0007<span class="w"> </span>--drop-todo<span class="w"> </span>plan-todo-0010<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"User reduced scope."</span>
 </pre></div>
 </div>
 <p>Guidance output is deterministic and read-only. It is advisory only and does not
@@ -733,43 +736,43 @@ behavior is unchanged.</p>
 <p>Example configuration:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[worker_pipeline]</span>
 <span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;api-contract-first&quot;</span>
-<span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;guided&quot;</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"api-contract-first"</span>
+<span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"guided"</span>
 
 <span class="k">[[worker_pipeline.steps]]</span>
-<span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;planner&quot;</span>
-<span class="n">lifecycle_stage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;planning&quot;</span>
-<span class="n">base_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;planner&quot;</span>
+<span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"planner"</span>
+<span class="n">lifecycle_stage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"planning"</span>
+<span class="n">base_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"planner"</span>
 
 <span class="k">[[worker_pipeline.steps]]</span>
-<span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;tester&quot;</span>
-<span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Test Writer&quot;</span>
-<span class="n">lifecycle_stage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;implementation&quot;</span>
-<span class="n">base_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;implementer&quot;</span>
-<span class="n">actor_role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;implementer&quot;</span>
-<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;check&quot;</span>
-<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Add or update failing tests before code changes.&quot;</span>
-<span class="n">required_output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;New or updated failing tests with a short summary.&quot;</span><span class="p">]</span>
-<span class="n">must_not</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Do not change production code in this step.&quot;</span><span class="p">]</span>
-<span class="n">todo_tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;tests&quot;</span>
-<span class="n">test_command_policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;may_fail&quot;</span>
+<span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tester"</span>
+<span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Test Writer"</span>
+<span class="n">lifecycle_stage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"implementation"</span>
+<span class="n">base_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"implementer"</span>
+<span class="n">actor_role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"implementer"</span>
+<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"check"</span>
+<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Add or update failing tests before code changes."</span>
+<span class="n">required_output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"New or updated failing tests with a short summary."</span><span class="p">]</span>
+<span class="n">must_not</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Do not change production code in this step."</span><span class="p">]</span>
+<span class="n">todo_tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tests"</span>
+<span class="n">test_command_policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"may_fail"</span>
 
 <span class="k">[[worker_pipeline.steps]]</span>
-<span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;coder&quot;</span>
-<span class="n">lifecycle_stage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;implementation&quot;</span>
-<span class="n">base_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;implementer&quot;</span>
-<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;todo&quot;</span>
-<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Implement the approved change and make the tests pass.&quot;</span>
-<span class="n">required_output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Code changes plus passing targeted checks.&quot;</span><span class="p">]</span>
-<span class="n">must_not</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Do not skip required validation evidence.&quot;</span><span class="p">]</span>
-<span class="n">todo_tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;implementation&quot;</span>
-<span class="n">test_command_policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;must_pass&quot;</span>
+<span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"coder"</span>
+<span class="n">lifecycle_stage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"implementation"</span>
+<span class="n">base_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"implementer"</span>
+<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"todo"</span>
+<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Implement the approved change and make the tests pass."</span>
+<span class="n">required_output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Code changes plus passing targeted checks."</span><span class="p">]</span>
+<span class="n">must_not</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Do not skip required validation evidence."</span><span class="p">]</span>
+<span class="n">todo_tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"implementation"</span>
+<span class="n">test_command_policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"must_pass"</span>
 
 <span class="k">[[worker_pipeline.steps]]</span>
-<span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;domain-reviewer&quot;</span>
-<span class="n">lifecycle_stage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;review&quot;</span>
-<span class="n">base_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;spec-reviewer&quot;</span>
-<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;review&quot;</span>
+<span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"domain-reviewer"</span>
+<span class="n">lifecycle_stage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"review"</span>
+<span class="n">base_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"spec-reviewer"</span>
+<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"review"</span>
 </pre></div>
 </div>
 <p>Supported top-level keys are <code class="docutils literal notranslate"><span class="pre">enabled</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">mode</span></code>, and <code class="docutils literal notranslate"><span class="pre">steps</span></code>.
@@ -787,8 +790,8 @@ taskledger<span class="w"> </span>pipeline<span class="w"> </span>next
 taskledger<span class="w"> </span>next-action
 taskledger<span class="w"> </span>pipeline<span class="w"> </span>context<span class="w"> </span>tester
 taskledger<span class="w"> </span>context<span class="w"> </span>--worker<span class="w"> </span>tester
-taskledger<span class="w"> </span>handoff<span class="w"> </span>create<span class="w"> </span>--worker<span class="w"> </span>tester<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Add failing tests only.&quot;</span>
-taskledger<span class="w"> </span>handoff<span class="w"> </span>create<span class="w"> </span>--worker<span class="w"> </span>domain-reviewer<span class="w"> </span>--scope<span class="w"> </span>task<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Review the implementation.&quot;</span>
+taskledger<span class="w"> </span>handoff<span class="w"> </span>create<span class="w"> </span>--worker<span class="w"> </span>tester<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Add failing tests only."</span>
+taskledger<span class="w"> </span>handoff<span class="w"> </span>create<span class="w"> </span>--worker<span class="w"> </span>domain-reviewer<span class="w"> </span>--scope<span class="w"> </span>task<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Review the implementation."</span>
 </pre></div>
 </div>
 <p>To include worker-step todo hints in a plan template, enable a worker pipeline
@@ -800,9 +803,9 @@ with <code class="docutils literal notranslate"><span class="pre">mode</span> <s
 pipeline:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">todos</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">plan-todo-0001</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Add</span><span class="nv"> </span><span class="s">failing</span><span class="nv"> </span><span class="s">regression</span><span class="nv"> </span><span class="s">tests.&quot;</span>
-<span class="w">    </span><span class="nt">worker_step</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;tester&quot;</span>
-<span class="w">    </span><span class="nt">validation_hint</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;pytest</span><span class="nv"> </span><span class="s">-q</span><span class="nv"> </span><span class="s">tests/test_parser.py&quot;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">"Add</span><span class="nv"> </span><span class="s">failing</span><span class="nv"> </span><span class="s">regression</span><span class="nv"> </span><span class="s">tests."</span>
+<span class="w">    </span><span class="nt">worker_step</span><span class="p">:</span><span class="w"> </span><span class="s">"tester"</span>
+<span class="w">    </span><span class="nt">validation_hint</span><span class="p">:</span><span class="w"> </span><span class="s">"pytest</span><span class="nv"> </span><span class="s">-q</span><span class="nv"> </span><span class="s">tests/test_parser.py"</span>
 </pre></div>
 </div>
 </section>
@@ -811,7 +814,7 @@ pipeline:</p>
 <p>Use taskledger only to record the task boundary for a release. Taskledger does not
 manage changelog entries or edit <a class="reference internal" href="../changelog/"><span class="std std-doc">docs/changelog.md</span></a>; that belongs to the separate
 <code class="docutils literal notranslate"><span class="pre">releaseledger</span></code> tool.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>release<span class="w"> </span>tag<span class="w"> </span><span class="m">0</span>.4.1<span class="w"> </span>--at-task<span class="w"> </span>task-0030<span class="w"> </span>--note<span class="w"> </span><span class="s2">&quot;0.4.1 released&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>release<span class="w"> </span>tag<span class="w"> </span><span class="m">0</span>.4.1<span class="w"> </span>--at-task<span class="w"> </span>task-0030<span class="w"> </span>--note<span class="w"> </span><span class="s2">"0.4.1 released"</span>
 taskledger<span class="w"> </span>release<span class="w"> </span>show<span class="w"> </span><span class="m">0</span>.4.1
 taskledger<span class="w"> </span>release<span class="w"> </span>list
 </pre></div>
@@ -826,8 +829,8 @@ skills when cross-ledger release notes need task context.</p>
 exploratory work, or manual testing), use <code class="docutils literal notranslate"><span class="pre">task</span> <span class="pre">record</span></code> to create a done
 task directly without acquiring locks or lifecycle gates. <strong>Never use</strong>
 <code class="docutils literal notranslate"><span class="pre">task</span> <span class="pre">record</span></code> as a shortcut for active task management.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>record<span class="w"> </span><span class="s2">&quot;Deploy v0.4.1&quot;</span><span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Deployed to production&quot;</span><span class="w"> </span>--change<span class="w"> </span><span class="s2">&quot;deploy.sh:run:Updated config&quot;</span><span class="w"> </span>--evidence<span class="w"> </span><span class="s2">&quot;Monitoring shows no errors&quot;</span>
-taskledger<span class="w"> </span>task<span class="w"> </span>record<span class="w"> </span><span class="s2">&quot;Manual testing&quot;</span><span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Tested new API endpoints&quot;</span><span class="w"> </span>--allow-empty-record<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Exploratory testing&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>record<span class="w"> </span><span class="s2">"Deploy v0.4.1"</span><span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Deployed to production"</span><span class="w"> </span>--change<span class="w"> </span><span class="s2">"deploy.sh:run:Updated config"</span><span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"Monitoring shows no errors"</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>record<span class="w"> </span><span class="s2">"Manual testing"</span><span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Tested new API endpoints"</span><span class="w"> </span>--allow-empty-record<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Exploratory testing"</span>
 </pre></div>
 </div>
 </section>
@@ -835,9 +838,9 @@ taskledger<span class="w"> </span>task<span class="w"> </span>record<span class=
 <h2>Archiving tasks</h2>
 <p>Archiving hides tasks from default list/tree/dashboard views without deleting
 history. It is a visibility operation, not an export archive operation.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>archive<span class="w"> </span>task-0030<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Hide historical task&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>archive<span class="w"> </span>task-0030<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Hide historical task"</span>
 taskledger<span class="w"> </span>task<span class="w"> </span>list<span class="w"> </span>--archived
-taskledger<span class="w"> </span>task<span class="w"> </span>unarchive<span class="w"> </span>task-0030<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Reopen historical task&quot;</span><span class="w"> </span>--slug<span class="w"> </span>task-0030-reopened
+taskledger<span class="w"> </span>task<span class="w"> </span>unarchive<span class="w"> </span>task-0030<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Reopen historical task"</span><span class="w"> </span>--slug<span class="w"> </span>task-0030-reopened
 taskledger<span class="w"> </span>tree<span class="w"> </span>--include-archived
 </pre></div>
 </div>
@@ -847,11 +850,11 @@ taskledger<span class="w"> </span>tree<span class="w"> </span>--include-archived
 <p>When a task is already <code class="docutils literal notranslate"><span class="pre">done</span></code> and the user requests a small later change, do
 not reopen the completed task. Create a follow-up task linked to the completed
 parent and run the normal lifecycle on that child:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>follow-up<span class="w"> </span>rewrite-v2<span class="w"> </span><span class="s2">&quot;Rename submit label&quot;</span><span class="w"> </span>--description<span class="w"> </span><span class="s2">&quot;Small post-completion delta.&quot;</span><span class="w"> </span>--activate
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>follow-up<span class="w"> </span>rewrite-v2<span class="w"> </span><span class="s2">"Rename submit label"</span><span class="w"> </span>--description<span class="w"> </span><span class="s2">"Small post-completion delta."</span><span class="w"> </span>--activate
 taskledger<span class="w"> </span>plan<span class="w"> </span>start
 taskledger<span class="w"> </span>plan<span class="w"> </span>upsert<span class="w"> </span>--file<span class="w"> </span>./plan.md
 taskledger<span class="w"> </span>plan<span class="w"> </span>review<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>
-taskledger<span class="w"> </span>plan<span class="w"> </span>accept<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span><span class="w"> </span>--note<span class="w"> </span><span class="s2">&quot;Ready.&quot;</span>
+taskledger<span class="w"> </span>plan<span class="w"> </span>accept<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span><span class="w"> </span>--note<span class="w"> </span><span class="s2">"Ready."</span>
 taskledger<span class="w"> </span>implement<span class="w"> </span>start
 taskledger<span class="w"> </span>validate<span class="w"> </span>start
 </pre></div>
@@ -924,7 +927,7 @@ taskledger<span class="w"> </span>--json<span class="w"> </span>todo<span class=
 taskledger<span class="w"> </span>todo<span class="w"> </span>show<span class="w"> </span>todo-0003
 <span class="c1"># implement only that todo</span>
 pytest<span class="w"> </span>tests/...
-taskledger<span class="w"> </span>todo<span class="w"> </span><span class="k">done</span><span class="w"> </span>todo-0003<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">&quot;pytest tests/... passed&quot;</span>
+taskledger<span class="w"> </span>todo<span class="w"> </span><span class="k">done</span><span class="w"> </span>todo-0003<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"pytest tests/... passed"</span>
 taskledger<span class="w"> </span>--json<span class="w"> </span>next-action
 </pre></div>
 </div>
@@ -971,7 +974,7 @@ stack. Agents should continue to use <code class="docutils literal notranslate">
 <p>Linked files can now capture a baseline snapshot and later report drift:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>file<span class="w"> </span>link<span class="w"> </span>task-0040<span class="w"> </span>src/foo.py<span class="w"> </span>--kind<span class="w"> </span>code<span class="w"> </span>--snapshot
 taskledger<span class="w"> </span>file<span class="w"> </span>status<span class="w"> </span>task-0040
-taskledger<span class="w"> </span>file<span class="w"> </span>refresh<span class="w"> </span>task-0040<span class="w"> </span>src/foo.py<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Rebaseline after accepted implementation&quot;</span>
+taskledger<span class="w"> </span>file<span class="w"> </span>refresh<span class="w"> </span>task-0040<span class="w"> </span>src/foo.py<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Rebaseline after accepted implementation"</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">file</span> <span class="pre">status</span></code> reports <code class="docutils literal notranslate"><span class="pre">new</span></code>, <code class="docutils literal notranslate"><span class="pre">modified</span></code>, <code class="docutils literal notranslate"><span class="pre">deleted</span></code>, <code class="docutils literal notranslate"><span class="pre">unchanged</span></code>, and
@@ -1021,58 +1024,56 @@ taskledger<span class="w"> </span>--json<span class="w"> </span>task<span class=
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>todo-work: Implementation is in progress; 1 todos remain.
 Next todo: todo-0001 -- Update next-action JSON payload.
 Command: taskledger todo show todo-0001
-Mark todo done after evidence exists: taskledger todo done todo-0001 --evidence &quot;...&quot;
+Mark todo done after evidence exists: taskledger todo done todo-0001 --evidence "..."
 Progress: 0/1 todos done
 </pre></div>
 </div>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;task_next_action&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;todo-work&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;next_command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;taskledger todo show todo-0001&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;next_item&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;todo&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;todo-0001&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Update next-action JSON payload.&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;validation_hint&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Run: pytest tests/test_todo_implementation_gate.py -q; Expected: pass&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;done_command_hint&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;taskledger todo done todo-0001 --evidence \&quot;...\&quot;&quot;</span>
+<span class="w">  </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"task_next_action"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"todo-work"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"next_command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"taskledger todo show todo-0001"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"next_item"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"todo"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"todo-0001"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Update next-action JSON payload."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"validation_hint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run: pytest tests/test_todo_implementation_gate.py -q; Expected: pass"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"done_command_hint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"taskledger todo done todo-0001 --evidence \"...\""</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;commands&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"commands"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;inspect&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Show next todo&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;taskledger todo show todo-0001&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;primary&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">      </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inspect"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Show next todo"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"taskledger todo show todo-0001"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"primary"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;complete&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Mark todo done after evidence exists&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;taskledger todo done todo-0001 --evidence \&quot;...\&quot;&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;primary&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">      </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"complete"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Mark todo done after evidence exists"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"taskledger todo done todo-0001 --evidence \"...\""</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"primary"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">&quot;progress&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;todos&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;total&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;done&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;open&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;open_ids&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;todo-0001&quot;</span><span class="p">]</span>
+<span class="w">  </span><span class="nt">"progress"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"todos"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"done"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"open"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"open_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"todo-0001"</span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;blocking&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="nt">"blocking"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>All approval escape hatches require <code class="docutils literal notranslate"><span class="pre">--reason</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>plan<span class="w"> </span>approve<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span><span class="w"> </span>--actor<span class="w"> </span>user<span class="w"> </span>--approval-source<span class="w"> </span>explicit_chat<span class="w"> </span>--note<span class="w"> </span><span class="s2">&quot;Ready.&quot;</span><span class="w"> </span>--no-materialize-todos<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;trivial task&quot;</span>
-taskledger<span class="w"> </span>plan<span class="w"> </span>approve<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span><span class="w"> </span>--actor<span class="w"> </span>user<span class="w"> </span>--approval-source<span class="w"> </span>explicit_chat<span class="w"> </span>--note<span class="w"> </span><span class="s2">&quot;Ready.&quot;</span><span class="w"> </span>--allow-empty-criteria<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;no criteria needed&quot;</span>
-taskledger<span class="w"> </span>plan<span class="w"> </span>approve<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span><span class="w"> </span>--actor<span class="w"> </span>user<span class="w"> </span>--approval-source<span class="w"> </span>explicit_chat<span class="w"> </span>--note<span class="w"> </span><span class="s2">&quot;Ready.&quot;</span><span class="w"> </span>--allow-lint-errors<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;user accepted rough plan&quot;</span>
+<p>Record user approval only after explicit intent, using <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">accept</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>plan<span class="w"> </span>accept<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span><span class="w"> </span>--note<span class="w"> </span><span class="s2">"User approved in harness: Ready."</span>
 </pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">command</span></code> to record diagnostic commands during planning:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>plan<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-q
 taskledger<span class="w"> </span>plan<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--allow-failure<span class="w"> </span>--<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-q
 taskledger<span class="w"> </span>implement<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>--config<span class="o">=</span>.ruff.toml<span class="w"> </span>.
-taskledger<span class="w"> </span>implement<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--allow-failure<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;raise SystemExit(7)&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--allow-failure<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"raise SystemExit(7)"</span>
 </pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">validate</span> <span class="pre">command</span> <span class="pre">--</span> <span class="pre">...</span></code> for durable validation execution evidence. A non-zero command is not automatically a failed acceptance criterion. Classify whether the target behavior was evaluated before recording <code class="docutils literal notranslate"><span class="pre">fail</span></code>; repair malformed cwd, import, fixture, quoting, or path-normalization probes and rerun them first.</p>
@@ -1115,18 +1116,18 @@ chat-only review is not durable task evidence. Post-completion review
 records are append-only and do not reopen the task.</p>
 <p>If validation finds an implementation bug and the accepted plan is still
 correct, restart implementation instead of replanning:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>validate<span class="w"> </span>finish<span class="w"> </span>--result<span class="w"> </span>failed<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Parser edge case still fails.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>validate<span class="w"> </span>finish<span class="w"> </span>--result<span class="w"> </span>failed<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Parser edge case still fails."</span>
 taskledger<span class="w"> </span>next-action
 taskledger<span class="w"> </span>context<span class="w"> </span>--for<span class="w"> </span>implementer<span class="w"> </span>--format<span class="w"> </span>markdown
-taskledger<span class="w"> </span>implement<span class="w"> </span>restart<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Fix failed validation findings.&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>restart<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Fix failed validation findings."</span>
 </pre></div>
 </div>
 <p>If validation finds an implementation bug and the accepted plan is still
 correct, restart implementation instead of replanning:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>validate<span class="w"> </span>finish<span class="w"> </span>--result<span class="w"> </span>failed<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Parser edge case still fails.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>validate<span class="w"> </span>finish<span class="w"> </span>--result<span class="w"> </span>failed<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Parser edge case still fails."</span>
 taskledger<span class="w"> </span>next-action
 taskledger<span class="w"> </span>context<span class="w"> </span>--for<span class="w"> </span>implementer<span class="w"> </span>--format<span class="w"> </span>markdown
-taskledger<span class="w"> </span>implement<span class="w"> </span>restart<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Fix failed validation findings.&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>restart<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Fix failed validation findings."</span>
 </pre></div>
 </div>
 </section>
@@ -1142,27 +1143,27 @@ taskledger<span class="w"> </span>--json<span class="w"> </span>review<span clas
 </pre></div>
 </div>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;ok&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;status&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;result&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;taskledger_info&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;workspace_root&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/workspace&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;config_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/workspace/.ledger/taskledger/config.toml&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;taskledger_dir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/workspace/.ledger/taskledger&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;project_dir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/workspace/.ledger/taskledger&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;counts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;tasks&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;introductions&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;plans&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;questions&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;runs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;changes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;locks&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">  </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"status"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"taskledger_info"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"workspace_root"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/workspace"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"config_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/workspace/.ledger/taskledger/config.toml"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"taskledger_dir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/workspace/.ledger/taskledger"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"project_dir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/workspace/.ledger/taskledger"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"counts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"tasks"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"introductions"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"plans"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"questions"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"runs"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"changes"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"locks"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;active_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;healthy&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="nt">"active_task"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"healthy"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;events&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="nt">"events"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -1185,18 +1186,18 @@ taskledger<span class="w"> </span>storage<span class="w"> </span><span class="nb
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>doctor
 taskledger<span class="w"> </span>doctor<span class="w"> </span>locks
 taskledger<span class="w"> </span>lock<span class="w"> </span>show
-taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Reacquire implementation lock for existing running run.&quot;</span>
-taskledger<span class="w"> </span>task<span class="w"> </span>uncancel<span class="w"> </span>--task<span class="w"> </span>TASK_REF<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Restore the task to a safe durable stage.&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Reacquire implementation lock for existing running run."</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>uncancel<span class="w"> </span>--task<span class="w"> </span>TASK_REF<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Restore the task to a safe durable stage."</span>
 taskledger<span class="w"> </span>next-action
 taskledger<span class="w"> </span>repair<span class="w"> </span>index
-taskledger<span class="w"> </span>task<span class="w"> </span>deactivate<span class="w"> </span>--force<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Clear dangling active task after record loss.&quot;</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>deactivate<span class="w"> </span>--force<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Clear dangling active task after record loss."</span>
 taskledger<span class="w"> </span>repair<span class="w"> </span>locks
-taskledger<span class="w"> </span>repair<span class="w"> </span>locks<span class="w"> </span>--apply<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Preserve and remove the diagnosed orphaned runtime lock.&quot;</span>
+taskledger<span class="w"> </span>repair<span class="w"> </span>locks<span class="w"> </span>--apply<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Preserve and remove the diagnosed orphaned runtime lock."</span>
 taskledger<span class="w"> </span>repair<span class="w"> </span>allocations
 taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--task-id<span class="w"> </span>task-0019
-taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--task-id<span class="w"> </span>task-0019<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Quarantine the reviewed physical source.&quot;</span>
+taskledger<span class="w"> </span>repair<span class="w"> </span>allocations<span class="w"> </span>--task-id<span class="w"> </span>task-0019<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Quarantine the reviewed physical source."</span>
 taskledger<span class="w"> </span>repair<span class="w"> </span>active-task<span class="w"> </span>--action<span class="w"> </span>rebind<span class="w"> </span>--target-uuid<span class="w"> </span>TARGET_UUID
-taskledger<span class="w"> </span>repair<span class="w"> </span>active-task<span class="w"> </span>--action<span class="w"> </span>rebind<span class="w"> </span>--target-uuid<span class="w"> </span>TARGET_UUID<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Rebind to the verified UUID owner.&quot;</span>
+taskledger<span class="w"> </span>repair<span class="w"> </span>active-task<span class="w"> </span>--action<span class="w"> </span>rebind<span class="w"> </span>--target-uuid<span class="w"> </span>TARGET_UUID<span class="w"> </span>--apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Rebind to the verified UUID owner."</span>
 taskledger<span class="w"> </span>repair<span class="w"> </span>task-dirs
 taskledger<span class="w"> </span>maintenance<span class="w"> </span>gc<span class="w"> </span>--scope<span class="w"> </span>artifacts
 </pre></div>
@@ -1208,7 +1209,7 @@ taskledger<span class="w"> </span>maintenance<span class="w"> </span>gc<span cla
 </section>
 <section id="export-and-snapshots">
 <h2>Export and snapshots</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>init<span class="w"> </span>--project-name<span class="w"> </span><span class="s2">&quot;Taskledger&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>init<span class="w"> </span>--project-name<span class="w"> </span><span class="s2">"Taskledger"</span>
 taskledger<span class="w"> </span><span class="nb">export</span>
 taskledger<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--task<span class="w"> </span>task-0040
 taskledger<span class="w"> </span><span class="nb">export</span><span class="w"> </span>task-0040
@@ -1225,7 +1226,7 @@ taskledger<span class="w"> </span>import<span class="w"> </span>./taskledger-tra
 taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>status
 taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>pull
 taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>push
-taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>--message<span class="w"> </span><span class="s2">&quot;Sync project-a taskledger state&quot;</span>
+taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>--message<span class="w"> </span><span class="s2">"Sync project-a taskledger state"</span>
 taskledger<span class="w"> </span>snapshot<span class="w"> </span>./artifacts
 </pre></div>
 </div>
@@ -1250,7 +1251,7 @@ UUID safety checks still use <code class="docutils literal notranslate"><span cl
 Cross-machine imports preserve durable task/run records but quarantine imported
 runtime locks by default. For an imported in-progress implementation, run:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>next-action
-taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Continue imported implementation.&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Continue imported implementation."</span>
 </pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">--lock-policy</span> <span class="pre">keep</span></code> only when you explicitly want diagnostic lock
@@ -1260,7 +1261,7 @@ restoration behavior.</p>
 <h2>Single-task transfer from a config-only checkout</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># fresh checkout on another PC</span>
 taskledger<span class="w"> </span>init
-taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;Fix import edge case&quot;</span><span class="w"> </span>--slug<span class="w"> </span>fix-import-edge-case<span class="w"> </span>--description<span class="w"> </span><span class="s2">&quot;...&quot;</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span><span class="s2">"Fix import edge case"</span><span class="w"> </span>--slug<span class="w"> </span>fix-import-edge-case<span class="w"> </span>--description<span class="w"> </span><span class="s2">"..."</span>
 <span class="c1"># ... normal plan / implementation / validation lifecycle ...</span>
 taskledger<span class="w"> </span><span class="nb">export</span><span class="w"> </span>task-0040
 

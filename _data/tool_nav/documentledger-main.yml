@@ -5,16 +5,16 @@ variant: main
 variant_label: Current main
 variant_kind: git_ref
 source_ref: main
-source_commit: cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6
+source_commit: 86289a05c97975fa7c4e189a948fb02aaadc1475
 source_url: https://github.com/ledgerwerk/documentledger/tree/main
 is_default: false
 repo_url: https://github.com/ledgerwerk/documentledger
-release_tag: v0.2.2
-release_url: https://github.com/ledgerwerk/documentledger/releases/tag/v0.2.2
+release_tag: v0.2.3
+release_url: https://github.com/ledgerwerk/documentledger/releases/tag/v0.2.3
 versions:
 - name: release
   label: Latest release
-  ref: v0.2.2
+  ref: v0.2.3
   url: /tools/documentledger/
   current: false
 - name: main

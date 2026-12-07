@@ -555,11 +555,11 @@ archledger<span class="w"> </span>--json<span class="w"> </span>storage<span cla
 authoritative data. A topology change that needs data movement must be planned
 and applied through the canonical migration handler:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>storage<span class="w"> </span><span class="nb">set</span><span class="w"> </span>data<span class="w"> </span>--storage<span class="w"> </span>external<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--storage-root<span class="w"> </span>../archledger-data<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;use shared data volume&quot;</span>
+<span class="w">  </span>--storage-root<span class="w"> </span>../archledger-data<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"use shared data volume"</span>
 archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>plan<span class="w"> </span>storage-layout<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--storage<span class="w"> </span>external<span class="w"> </span>--external-root<span class="w"> </span>../archledger-data
 archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>apply<span class="w"> </span>storage-layout<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;activate reviewed storage plan&quot;</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"activate reviewed storage plan"</span>
 </pre></div>
 </div>
 <p>Plans are strict, hashed, tied to the project root and source fingerprint, and

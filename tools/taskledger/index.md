@@ -5,8 +5,8 @@ permalink: /tools/taskledger/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.7.7"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_ref: "v0.8.6"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -553,7 +553,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l2"><a class="reference internal" href="usage/#shell-completion">Shell completion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#initialize-state">Initialize state</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#storage-migration-recovery">Storage migration recovery</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/#legacy-branch-local-task-work-migration-only">Legacy branch-local task work (migration only)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage/#branch-scoped-ledger-work">Branch-scoped ledger work</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#opaque-links-and-external-artifacts">Opaque links and external artifacts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#planning-guidance-profiles">Planning guidance profiles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#optional-worker-pipelines">Optional worker pipelines</a></li>
@@ -639,7 +639,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l2"><a class="reference internal" href="architecture/#branch-scoped-ledger-selection-and-fork">Branch-scoped ledger selection and fork</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#implementation-workspace-snapshot-lifecycle">Implementation workspace snapshot lifecycle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#git-sync-workflow-for-shared-state">Git sync workflow for shared state</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#migration-index-repair-and-doctor-interaction">Migration, index repair, and doctor interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#migration-reindex-and-doctor-interaction">Migration, reindex, and doctor interaction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#worker-pipeline-guided-handoff">Worker pipeline guided handoff</a></li>
 </ul>
 </li>
@@ -705,27 +705,23 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l1"><a class="reference internal" href="architecture_taskledger_split/">Taskledger architecture</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="architecture_taskledger_split/#owning-layers">Owning layers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture_taskledger_split/#storage-model">Storage model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture_taskledger_split/#deferred-imports-and-scc-policy">Deferred imports and SCC policy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture_taskledger_split/#lifecycle-flow">Lifecycle flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture_taskledger_split/#command-surface">Command surface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture_taskledger_split/#architecture-records">Architecture records</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="multi_repo/">Multi-repo context</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="multi_repo/">Multi-repository task context</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="multi_repo/#common-workflow">Common workflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi_repo/#mental-model">Mental model</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="api/">API reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/#supported-modules">Supported modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/">taskledger API contract</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/#import-boundary">Import boundary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#project-api">Project API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#task-api">Task API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#plan-api">Plan API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#question-api">Question API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#run-api">Run API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#review-api">Review API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#other-apis">Other APIs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#canonical-layout-apis">Canonical layout APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#global-rule">Global rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#canonical-errors">Canonical errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#public-modules">Public modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#cli-reference">CLI reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="public_surface/">Public surface</a><ul>
@@ -753,7 +749,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#export-task-selection">Export task selection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#positional-resource-refs">Positional Resource Refs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#release-commands">Release commands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="command_contract/#legacy-branch-scoped-ledger-commands-migration-only">Legacy branch-scoped ledger commands (migration only)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command_contract/#branch-scoped-ledger-commands">Branch-scoped ledger commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#storage-and-sync-helper-commands">Storage and sync helper commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#config-commands">Config commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#next-action-result-contract"><code class="docutils literal notranslate"><span class="pre">next-action</span></code> result contract</a></li>
@@ -811,22 +807,40 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="service_boundary_whitelist/">Service boundary whitelist</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="service_boundary_whitelist/#module-line-budget-whitelist-2000-lines">Module line budget whitelist (&gt;2000 lines)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="service_boundary_whitelist/#current-split-status">Current split status</a></li>
-<li class="toctree-l2"><a class="reference internal" href="service_boundary_whitelist/#function-line-budget-whitelist-250-lines">Function line budget whitelist (&gt;250 lines)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="service_boundary_whitelist/#function-line-budget-250-lines">Function line budget (&gt;250 lines)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="service_boundary_whitelist/#module-line-budget-1200-lines">Module line budget (&gt;1200 lines)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="service_boundary_whitelist/#cliservices-import-whitelist">CLI→services import whitelist</a></li>
 <li class="toctree-l2"><a class="reference internal" href="service_boundary_whitelist/#catch-all-exception-whitelist-except-exception">Catch-all exception whitelist (<code class="docutils literal notranslate"><span class="pre">except</span> <span class="pre">Exception</span></code>)</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="documentation_freshness/">Documentation freshness</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="documentation_freshness/#check-capabilities-and-ledger-health">Check capabilities and ledger health</a></li>
 <li class="toctree-l2"><a class="reference internal" href="documentation_freshness/#detect-documentation-affected-by-code-changes">Detect documentation affected by code changes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="documentation_freshness/#maintain-section-links">Maintain section links</a></li>
-<li class="toctree-l2"><a class="reference internal" href="documentation_freshness/#validate-and-mark-sections-fresh">Validate and mark sections fresh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation_freshness/#review-validate-and-finish">Review, validate, and finish</a></li>
 <li class="toctree-l2"><a class="reference internal" href="documentation_freshness/#review-boundaries">Review boundaries</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="release_checklist/">Release checklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v0.8-compatibility/">v0.8 Compatibility and Removal Matrix</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="v0.8-compatibility/#baseline-snapshot">Baseline snapshot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v0.8-compatibility/#preserve">PRESERVE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v0.8-compatibility/#break-in-0-8">BREAK IN 0.8</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v0.8-compatibility/#migrate-once">MIGRATE ONCE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v0.8-compatibility/#baseline-command-and-api-freeze">Baseline command and API freeze</a></li>
+<li class="toctree-l2"><a class="reference internal" href="v0.8-compatibility/#v0-8-command-dispositions">v0.8 command dispositions</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="changelog/">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-8-6-unreleased">[v0.8.6] - Unreleased</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-8-5-2026-12-02">[v0.8.5] - 2026-12-02</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-8-4-2026-12-02">[v0.8.4] - 2026-12-02</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-8-3-2026-12-01">[v0.8.3] - 2026-12-01</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-8-2-2026-11-30">[v0.8.2] - 2026-11-30</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-8-1-2026-11-30">[v0.8.1] - 2026-11-30</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-8-0-2026-11-29">[v0.8.0] - 2026-11-29</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-7-8-2026-11-27">[v0.7.8] - 2026-11-27</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-7-7-2026-11-13">[v0.7.7] - 2026-11-13</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-7-6-2026-11-03">[v0.7.6] - 2026-11-03</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-7-5-2026-10-16">[v0.7.5] - 2026-10-16</a></li>

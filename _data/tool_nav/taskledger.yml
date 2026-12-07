@@ -4,17 +4,17 @@ nav_key: taskledger
 variant: release
 variant_label: Latest release
 variant_kind: release
-source_ref: v0.7.7
-source_commit: 48df72665f5dcf1e9d1d9e190954a6514cdf108c
-source_url: https://github.com/ledgerwerk/taskledger/releases/tag/v0.7.7
+source_ref: v0.8.6
+source_commit: 46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd
+source_url: https://github.com/ledgerwerk/taskledger/releases/tag/v0.8.6
 is_default: true
 repo_url: https://github.com/ledgerwerk/taskledger
-release_tag: v0.7.7
-release_url: https://github.com/ledgerwerk/taskledger/releases/tag/v0.7.7
+release_tag: v0.8.6
+release_url: https://github.com/ledgerwerk/taskledger/releases/tag/v0.8.6
 versions:
 - name: release
   label: Latest release
-  ref: v0.7.7
+  ref: v0.8.6
   url: /tools/taskledger/
   current: true
 - name: main
@@ -39,10 +39,10 @@ entries:
   title: Taskledger architecture
   url: /tools/taskledger/architecture_taskledger_split/
 - slug: multi_repo
-  title: taskledger Multi-repo context
+  title: taskledger Multi-repository task context
   url: /tools/taskledger/multi_repo/
 - slug: api
-  title: taskledger API reference
+  title: taskledger API contract
   url: /tools/taskledger/api/
 - slug: public_surface
   title: taskledger Public surface
@@ -68,6 +68,9 @@ entries:
 - slug: release_checklist
   title: taskledger Release checklist
   url: /tools/taskledger/release_checklist/
+- slug: v0.8-compatibility
+  title: taskledger v0.8 Compatibility and Removal Matrix
+  url: /tools/taskledger/v0.8-compatibility/
 - slug: changelog
   title: taskledger Changelog
   url: /tools/taskledger/changelog/

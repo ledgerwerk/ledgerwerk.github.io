@@ -548,7 +548,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="cli/">CLI guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="cli/#ledger-boundary">Ledger boundary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/#init-initialize-a-workspace"><code class="docutils literal notranslate"><span class="pre">init</span></code> — Initialize a workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/#init"><code class="docutils literal notranslate"><span class="pre">init</span></code> — Initialize a workspace</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli/#other-commands">Other commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli/#project-storage-migration">Project storage migration</a></li>
 </ul>

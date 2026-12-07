@@ -6,7 +6,7 @@ nav_tool: documentledger-main
 docs_project: "documentledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -575,7 +575,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="check-reports-stale-sections">
 <h2>Check reports stale sections</h2>
-<p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">document</span> <span class="pre">affected</span></code>, inspect bounded context, update the affected sections, run validation, and use section-level <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">document</span> <span class="pre">mark-fresh</span></code>. <code class="docutils literal notranslate"><span class="pre">--all</span></code> means all configured documents; use <code class="docutils literal notranslate"><span class="pre">--affected</span></code> for only affected documents. Do not mark fresh before validation or weaken validation settings merely to pass.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">review</span></code>, inspect bounded context, resolve ambiguous mappings, update affected sections, and run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">finish</span></code>. Finish audits links and runs configured validation before recording freshness. For bootstrap or manual control, use <code class="docutils literal notranslate"><span class="pre">document</span> <span class="pre">affected</span></code>, <code class="docutils literal notranslate"><span class="pre">document</span> <span class="pre">build-context</span></code>, and section-level <code class="docutils literal notranslate"><span class="pre">document</span> <span class="pre">mark-fresh</span></code>; <code class="docutils literal notranslate"><span class="pre">--all</span></code> means all configured docs and <code class="docutils literal notranslate"><span class="pre">--affected</span></code> selects affected docs. Do not record freshness before validation or weaken validation settings merely to pass.</p>
 </section>
 <section id="audit-reports-a-missing-section">
 <h2>Audit reports a missing section</h2>

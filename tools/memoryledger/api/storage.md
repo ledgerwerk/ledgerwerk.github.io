@@ -565,7 +565,7 @@ evidence metadata. It writes only inside resolved workspace data paths.</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param memoryledger_dir<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
@@ -590,16 +590,16 @@ evidence metadata. It writes only inside resolved workspace data paths.</p>
 <dt class="field-odd">type start<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :py:obj:`None``</p>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :sphinx_autodoc_typehints_constant:`None``</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">param start<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :py:obj:`None``</p>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :sphinx_autodoc_typehints_constant:`None``</p>
 </dd>
 </dl>
 </dd>
@@ -627,7 +627,7 @@ evidence metadata. It writes only inside resolved workspace data paths.</p>
 :module: memoryledger.storage</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Create legacy durable state explicitly before a mutation.
 
-:rtype: :sphinx_autodoc_typehints_type:`\:py\:obj\:\`None\``
+:sphinx_autodoc_typehints_rtype: :sphinx_autodoc_typehints_type:`\:sphinx\_autodoc\_typehints\_constant\:\`None\``
 </pre></div>
 </div>
 </dd>

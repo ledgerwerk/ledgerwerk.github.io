@@ -615,8 +615,8 @@ wikimason<span class="w"> </span><span class="nb">source</span><span class="w"> 
 </pre></div>
 </div>
 <p>Create compiled pages:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wikimason<span class="w"> </span>note<span class="w"> </span>new<span class="w"> </span>--kind<span class="w"> </span>topic<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;Compiled Knowledge&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--source<span class="w"> </span><span class="s2">&quot;Raw/Sources/report.md&quot;</span><span class="w"> </span>--allow-incomplete<span class="w"> </span>--format<span class="w"> </span>json
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wikimason<span class="w"> </span>note<span class="w"> </span>new<span class="w"> </span>--kind<span class="w"> </span>topic<span class="w"> </span>--title<span class="w"> </span><span class="s2">"Compiled Knowledge"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source<span class="w"> </span><span class="s2">"Raw/Sources/report.md"</span><span class="w"> </span>--allow-incomplete<span class="w"> </span>--format<span class="w"> </span>json
 wikimason<span class="w"> </span>page<span class="w"> </span>update<span class="w"> </span>Wiki/Concepts/retrieval-pipeline.md<span class="w"> </span>--body-file<span class="w"> </span>/tmp/body.md<span class="w"> </span>--format<span class="w"> </span>json
 </pre></div>
 </div>
@@ -632,9 +632,9 @@ wikimason<span class="w"> </span>log<span class="w"> </span>check<span class="w"
 </pre></div>
 </div>
 <p>Context export for LLM chat:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wikimason<span class="w"> </span>context<span class="w"> </span>plan<span class="w"> </span><span class="s2">&quot;retrieval pipeline&quot;</span><span class="w"> </span>--format<span class="w"> </span>json
-wikimason<span class="w"> </span>context<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="s2">&quot;retrieval pipeline&quot;</span><span class="w"> </span>--print<span class="w"> </span>--source-closure
-wikimason<span class="w"> </span>context<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="s2">&quot;retrieval pipeline&quot;</span><span class="w"> </span>-o<span class="w"> </span>context.md<span class="w"> </span>--purpose<span class="w"> </span>chat
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wikimason<span class="w"> </span>context<span class="w"> </span>plan<span class="w"> </span><span class="s2">"retrieval pipeline"</span><span class="w"> </span>--format<span class="w"> </span>json
+wikimason<span class="w"> </span>context<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="s2">"retrieval pipeline"</span><span class="w"> </span>--print<span class="w"> </span>--source-closure
+wikimason<span class="w"> </span>context<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="s2">"retrieval pipeline"</span><span class="w"> </span>-o<span class="w"> </span>context.md<span class="w"> </span>--purpose<span class="w"> </span>chat
 </pre></div>
 </div>
 <p>For the full command reference with every flag and usage string, see

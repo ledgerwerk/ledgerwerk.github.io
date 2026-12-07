@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "e2ee78a1dd69faca9708fc220c8b028b5efe3824"
+docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
 search_enabled: true
 ---
 
@@ -548,7 +548,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p>All notable changes to this project will be documented in this file.</p>
 <p>The format is based on <a class="reference external" href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project adheres to <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <section id="v0-2-1-2026-08-15">
-<h2>[v0.2.1] - 2026-08-15</h2>
+<span id="v021---2026-08-15"></span><h2>[v0.2.1] - 2026-08-15</h2>
 <section id="changed">
 <h3>Changed</h3>
 <ul class="simple">
@@ -568,7 +568,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 </section>
 <section id="v0-2-0-2026-07-28">
-<h2>[v0.2.0] - 2026-07-28</h2>
+<span id="v020---2026-07-28"></span><h2>[v0.2.0] - 2026-07-28</h2>
 <section id="added">
 <h3>Added</h3>
 <ul class="simple">
@@ -580,7 +580,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="id1">
-<h3>Changed</h3>
+<span id="changed-1"></span><h3>Changed</h3>
 <ul class="simple">
 <li><p>Migrated to ledgercore 0.6.0 with unified CLI command surface and modular architecture</p></li>
 <li><p>Added tests for ledgercore schema, storage v2, config discovery, and migration workflows</p></li>

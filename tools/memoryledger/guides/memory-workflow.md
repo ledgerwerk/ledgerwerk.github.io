@@ -544,22 +544,22 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h1>Memory workflow</h1>
 <p>Use the record lifecycle as the unit of work:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create multiline content safely.</span>
-memoryledger<span class="w"> </span>memory<span class="w"> </span>create<span class="w"> </span>--kind<span class="w"> </span>procedure<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;Run tests&quot;</span><span class="w"> </span>--stdin<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+memoryledger<span class="w"> </span>memory<span class="w"> </span>create<span class="w"> </span>--kind<span class="w"> </span>procedure<span class="w"> </span>--title<span class="w"> </span><span class="s2">"Run tests"</span><span class="w"> </span>--stdin<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">Run the focused tests before the full suite.</span>
 <span class="s">EOF</span>
 
 memoryledger<span class="w"> </span>memory<span class="w"> </span>list
 memoryledger<span class="w"> </span>memory<span class="w"> </span>show<span class="w"> </span>memory-0001<span class="w"> </span>--content
-memoryledger<span class="w"> </span>memory<span class="w"> </span>update<span class="w"> </span>memory-0001<span class="w"> </span>--stdin<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Clarified the procedure.&quot;</span><span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+memoryledger<span class="w"> </span>memory<span class="w"> </span>update<span class="w"> </span>memory-0001<span class="w"> </span>--stdin<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Clarified the procedure."</span><span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">Run focused tests, then run the full suite.</span>
 <span class="s">EOF</span>
-memoryledger<span class="w"> </span>memory<span class="w"> </span>append<span class="w"> </span>memory-0001<span class="w"> </span>--stdin<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Added a note.&quot;</span><span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+memoryledger<span class="w"> </span>memory<span class="w"> </span>append<span class="w"> </span>memory-0001<span class="w"> </span>--stdin<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Added a note."</span><span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">Record failures as evidence.</span>
 <span class="s">EOF</span>
 memoryledger<span class="w"> </span>memory<span class="w"> </span>validate<span class="w"> </span>memory-0001
-memoryledger<span class="w"> </span>memory<span class="w"> </span>evidence<span class="w"> </span>add<span class="w"> </span>memory-0001<span class="w"> </span>--kind<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;Test run&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--uri<span class="w"> </span><span class="s2">&quot;command:pytest&quot;</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;The command verifies the procedure.&quot;</span>
-memoryledger<span class="w"> </span>review<span class="w"> </span>accept<span class="w"> </span>memory-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;User approved this procedure.&quot;</span>
+memoryledger<span class="w"> </span>memory<span class="w"> </span>evidence<span class="w"> </span>add<span class="w"> </span>memory-0001<span class="w"> </span>--kind<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--title<span class="w"> </span><span class="s2">"Test run"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--uri<span class="w"> </span><span class="s2">"command:pytest"</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">"The command verifies the procedure."</span>
+memoryledger<span class="w"> </span>review<span class="w"> </span>accept<span class="w"> </span>memory-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"User approved this procedure."</span>
 memoryledger<span class="w"> </span>preview
 memoryledger<span class="w"> </span>build
 memoryledger<span class="w"> </span><span class="nb">export</span>

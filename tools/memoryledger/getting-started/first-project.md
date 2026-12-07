@@ -558,10 +558,10 @@ registers Memoryledger. The relevant project-local files are:</p>
 </div>
 <p>The generated registration uses project data and cache artifacts:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[ledgers.memoryledger.mounts.data]</span>
-<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;project&quot;</span>
+<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"project"</span>
 
 <span class="k">[ledgers.memoryledger.mounts.artifacts]</span>
-<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;cache&quot;</span>
+<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cache"</span>
 </pre></div>
 </div>
 <p>The project manifest carries the project UUID. Rendered artifacts are placed in

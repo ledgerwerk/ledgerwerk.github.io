@@ -5,7 +5,7 @@
     {
       "url": "/tools/documentledger/api/cli-internals/",
       "title": "documentledger CLI internals",
-      "snippet": "These modules are implementation reference, not a promise that every callback or helper is a stable Python integration surface.\nThe document …",
+      "snippet": "These modules are implementation reference, not a promise that every callback or helper is a stable Python integration surface.\nUnified Docu …",
       "sections": [
         {
           "anchor": "",
@@ -16,8 +16,8 @@
         {
           "anchor": "",
           "heading": "Command and launcher modules",
-          "text": "The documentledger.commands.* modules contain registration callbacks and compatibility routing. The generated CLI reference is authoritative for command behavior.",
-          "lower": "the documentledger.commands.* modules contain registration callbacks and compatibility routing. the generated cli reference is authoritative for command behavior."
+          "text": "Unified Documentledger CLI.\n\nThis module creates the Typer applications, registers command groups,\nand defines the root callback with global options.\n\n\n\ndocumentledger.cli.register_commands()[source]\nRegister all command modules.\n\n\nReturn type:\nNone\n\n\n\n\n\n\n\ndocumentledger.cli.run()[source]\nCLI entry point.\n\n\nReturn type:\nNone\n\n\n\n\n\nShared CLI boundary for Documentledger.\n\nThis module provides the unified Ledgerwerk CLI contract:\n- CommonCLIState for immutable root/json/warning state\n- Success and error envelope emitters\n- Warning collection\n- Exit code translation\n- Command path normalization\n\n\n\nclass documentledger.cli_support.CLIWarning[source]\nBases: object\n\nCollected, not printed immediately.\n\nThe final emitter decides whether they appear on stderr or in the\nJSON envelope.\n\n\nParamete…",
+          "lower": "unified documentledger cli.\n\nthis module creates the typer applications, registers command groups,\nand defines the root callback with global options.\n\n\n\ndocumentledger.cli.register_commands()[source]\nregister all command modules.\n\n\nreturn type:\nnone\n\n\n\n\n\n\n\ndocumentledger.cli.run()[source]\ncli entry point.\n\n\nreturn type:\nnone\n\n\n\n\n\nshared cli boundary for documentledger.\n\nthis module provides the unified ledgerwerk cli contract:\n- commonclistate for immutable root/json/warning state\n- success and error envelope emitters\n- warning collection\n- exit code translation\n- command path normalization\n\n\n\nclass documentledger.cli_support.cliwarning[source]\nbases: object\n\ncollected, not printed immediately.\n\nthe final emitter decides whether they appear on stderr or in the\njson envelope.\n\n\nparamete…"
         }
       ]
     },
@@ -48,8 +48,8 @@
         {
           "anchor": "",
           "heading": "Modules",
-          "text": "The document index parses stable Markdown sections. The source index provides source-unit records. Link operations validate broad and section-level graph edges.",
-          "lower": "the document index parses stable markdown sections. the source index provides source-unit records. link operations validate broad and section-level graph edges."
+          "text": "The document index parses stable Markdown sections. The source index provides source-unit records. Link operations validate broad and section-level graph edges.\n\n\n\nclass documentledger.doc_index.HeadingRecord[source]\nBases: TypedDict\n\n\n\n\n\nclass documentledger.links.PreparedSection[source]\nBases: object\n\nPreparedSection(section_meta: ‘dict[str, Any]’, edges: ‘list[dict[str, Any]]’ = <factory>, edge_keys: ‘set[tuple[str, str, str]]’ = <factory>)\n\n\nParameters:\n\nsection_meta (dict[str, Any])\n\n\nedges (list[dict[str, Any]])\n\n\nedge_keys (set[tuple[str, str, str]])\n\n\n\n\n\n\n\n__init__(section_meta, edges=<factory>, edge_keys=<factory>)\n\nParameters:\n\nsection_meta (dict[str, Any])\n\n\nedges (list[dict[str, Any]])\n\n\nedge_keys (set[tuple[str, str, str]])\n\n\n\n\nReturn type:\nNone\n\n\n\n\n\n\n\n\n\nclass documentledg…",
+          "lower": "the document index parses stable markdown sections. the source index provides source-unit records. link operations validate broad and section-level graph edges.\n\n\n\nclass documentledger.doc_index.headingrecord[source]\nbases: typeddict\n\n\n\n\n\nclass documentledger.links.preparedsection[source]\nbases: object\n\npreparedsection(section_meta: ‘dict[str, any]’, edges: ‘list[dict[str, any]]’ = <factory>, edge_keys: ‘set[tuple[str, str, str]]’ = <factory>)\n\n\nparameters:\n\nsection_meta (dict[str, any])\n\n\nedges (list[dict[str, any]])\n\n\nedge_keys (set[tuple[str, str, str]])\n\n\n\n\n\n\n\n__init__(section_meta, edges=<factory>, edge_keys=<factory>)\n\nparameters:\n\nsection_meta (dict[str, any])\n\n\nedges (list[dict[str, any]])\n\n\nedge_keys (set[tuple[str, str, str]])\n\n\n\n\nreturn type:\nnone\n\n\n\n\n\n\n\n\n\nclass documentledg…"
         }
       ]
     },
@@ -61,8 +61,8 @@
         {
           "anchor": "",
           "heading": "Modules",
-          "text": "Migration plans, journals, recovery, and cleanup are explicit operations. Error types and exit categories provide stable remediation information.",
-          "lower": "migration plans, journals, recovery, and cleanup are explicit operations. error types and exit categories provide stable remediation information."
+          "text": "Migration plans, journals, recovery, and cleanup are explicit operations. Error types and exit categories provide stable remediation information.\n\nExplicit legacy-to-schema-3 migration planning, apply, verify, and cleanup.\n\n\n\nclass documentledger.migration.MigrationPlan[source]\nBases: object\n\nMigrationPlan(migration_id: ‘str’, project_root: ‘Path’, legacy: ‘LegacyProject’, inventory: ‘LegacyInventory’, state: ‘dict[str, Any]’, manifest: ‘LedgerProjectManifest’, legacy_uuid: ‘str’, canonical_uuid: ‘str’, requires_adoption: ‘bool’, target_config: ‘ToolConfig’, manifest_before_sha256: ‘str’, plan_sha256: ‘str’)\n\n\nParameters:\n\nmigration_id (str)\n\n\nproject_root (Path)\n\n\nlegacy (LegacyProject)\n\n\ninventory (LegacyInventory)\n\n\nstate (dict[str, Any])\n\n\nmanifest (LedgerProjectManifest)\n\n\nlegacy_uu…",
+          "lower": "migration plans, journals, recovery, and cleanup are explicit operations. error types and exit categories provide stable remediation information.\n\nexplicit legacy-to-schema-3 migration planning, apply, verify, and cleanup.\n\n\n\nclass documentledger.migration.migrationplan[source]\nbases: object\n\nmigrationplan(migration_id: ‘str’, project_root: ‘path’, legacy: ‘legacyproject’, inventory: ‘legacyinventory’, state: ‘dict[str, any]’, manifest: ‘ledgerprojectmanifest’, legacy_uuid: ‘str’, canonical_uuid: ‘str’, requires_adoption: ‘bool’, target_config: ‘toolconfig’, manifest_before_sha256: ‘str’, plan_sha256: ‘str’)\n\n\nparameters:\n\nmigration_id (str)\n\n\nproject_root (path)\n\n\nlegacy (legacyproject)\n\n\ninventory (legacyinventory)\n\n\nstate (dict[str, any])\n\n\nmanifest (ledgerprojectmanifest)\n\n\nlegacy_uu…"
         }
       ]
     },
@@ -74,8 +74,8 @@
         {
           "anchor": "",
           "heading": "Modules",
-          "text": "documentledger.project resolves canonical ledgercore projects. documentledger.config parses version-2 tool configuration. documentledger.models defines the typed records exchanged by these layers.\n\n\n\nclass documentledger.models.Config[source]\nBases: object\n\nConfig(root: ‘Path’, path: ‘Path’, project_name: ‘str’, project_uuid: ‘str’, storage_dir: ‘Path’, source_roots: ‘list[str]’, doc_roots: ‘list[str]’, source_extensions: ‘list[str]’, doc_extensions: ‘list[str]’, validation_commands: ‘list[str]’, require_doc_frontmatter: ‘bool’ = False)\n\n\nParameters:\n\nroot (Path)\n\n\npath (Path)\n\n\nproject_name (str)\n\n\nproject_uuid (str)\n\n\nstorage_dir (Path)\n\n\nsource_roots (list[str])\n\n\ndoc_roots (list[str])\n\n\nsource_extensions (list[str])\n\n\ndoc_extensions (list[str])\n\n\nvalidation_commands (list[str])\n\n\nreq…",
-          "lower": "documentledger.project resolves canonical ledgercore projects. documentledger.config parses version-2 tool configuration. documentledger.models defines the typed records exchanged by these layers.\n\n\n\nclass documentledger.models.config[source]\nbases: object\n\nconfig(root: ‘path’, path: ‘path’, project_name: ‘str’, project_uuid: ‘str’, storage_dir: ‘path’, source_roots: ‘list[str]’, doc_roots: ‘list[str]’, source_extensions: ‘list[str]’, doc_extensions: ‘list[str]’, validation_commands: ‘list[str]’, require_doc_frontmatter: ‘bool’ = false)\n\n\nparameters:\n\nroot (path)\n\n\npath (path)\n\n\nproject_name (str)\n\n\nproject_uuid (str)\n\n\nstorage_dir (path)\n\n\nsource_roots (list[str])\n\n\ndoc_roots (list[str])\n\n\nsource_extensions (list[str])\n\n\ndoc_extensions (list[str])\n\n\nvalidation_commands (list[str])\n\n\nreq…"
+          "text": "documentledger.project resolves canonical ledgercore projects. documentledger.config parses version-2 tool configuration. documentledger.models defines the typed records exchanged by these layers.\n\nCanonical ledgercore 0.5 project discovery and layout resolution.\n\n\n\nclass documentledger.project.SourceRootDiscovery[source]\nBases: object\n\nSourceRootDiscovery(roots: ‘tuple[str, …]’, production_roots: ‘tuple[str, …]’, test_roots: ‘tuple[str, …]’, source_file_counts: ‘dict[str, int]’, confidence: ‘str’, reason: ‘str’, project_package: ‘str | None’)\n\n\nParameters:\n\nroots (tuple[str, ...])\n\n\nproduction_roots (tuple[str, ...])\n\n\ntest_roots (tuple[str, ...])\n\n\nsource_file_counts (dict[str, int])\n\n\nconfidence (str)\n\n\nreason (str)\n\n\nproject_package (str | None)\n\n\n\n\n\n\n\n__init__(roots, production_root…",
+          "lower": "documentledger.project resolves canonical ledgercore projects. documentledger.config parses version-2 tool configuration. documentledger.models defines the typed records exchanged by these layers.\n\ncanonical ledgercore 0.5 project discovery and layout resolution.\n\n\n\nclass documentledger.project.sourcerootdiscovery[source]\nbases: object\n\nsourcerootdiscovery(roots: ‘tuple[str, …]’, production_roots: ‘tuple[str, …]’, test_roots: ‘tuple[str, …]’, source_file_counts: ‘dict[str, int]’, confidence: ‘str’, reason: ‘str’, project_package: ‘str | none’)\n\n\nparameters:\n\nroots (tuple[str, ...])\n\n\nproduction_roots (tuple[str, ...])\n\n\ntest_roots (tuple[str, ...])\n\n\nsource_file_counts (dict[str, int])\n\n\nconfidence (str)\n\n\nreason (str)\n\n\nproject_package (str | none)\n\n\n\n\n\n\n\n__init__(roots, production_root…"
         }
       ]
     },
@@ -87,8 +87,8 @@
         {
           "anchor": "",
           "heading": "Modules",
-          "text": "documentledger.identity normalizes repository-relative identities. documentledger.impact resolves changed units to affected sections. documentledger.render builds bounded context output.",
-          "lower": "documentledger.identity normalizes repository-relative identities. documentledger.impact resolves changed units to affected sections. documentledger.render builds bounded context output."
+          "text": "documentledger.identity normalizes repository-relative identities. documentledger.impact resolves changed units to affected sections. documentledger.render builds bounded context output.\n\n\n\ndocumentledger.render.enrich_linked_source_units(workspace, sections)[source]\nResolve every rendered link against the current source inventory.\n\n\nParameters:\n\nworkspace (Workspace)\n\n\nsections (list[dict[str, Any]])\n\n\n\n\nReturn type:\nNone",
+          "lower": "documentledger.identity normalizes repository-relative identities. documentledger.impact resolves changed units to affected sections. documentledger.render builds bounded context output.\n\n\n\ndocumentledger.render.enrich_linked_source_units(workspace, sections)[source]\nresolve every rendered link against the current source inventory.\n\n\nparameters:\n\nworkspace (workspace)\n\n\nsections (list[dict[str, any]])\n\n\n\n\nreturn type:\nnone"
         }
       ]
     },
@@ -100,8 +100,8 @@
         {
           "anchor": "",
           "heading": "Modules",
-          "text": "The storage API owns schema validation and atomic durable records. The scanner collects configured files, hashes them, and builds source-unit indexes.",
-          "lower": "the storage api owns schema validation and atomic durable records. the scanner collects configured files, hashes them, and builds source-unit indexes."
+          "text": "The storage API owns schema validation and atomic durable records. The scanner collects configured files, hashes them, and builds source-unit indexes.\n\n\n\ndocumentledger.storage.workspace_root(workspace)[source]\nReturn the repository root for both legacy and canonical workspaces.\n\n\nParameters:\nworkspace (Workspace)\n\n\nReturn type:\nPath\n\n\n\n\n\n\n\ndocumentledger.storage.workspace_data_dir(workspace)[source]\nReturn durable data storage without reintroducing routing into config.\n\n\nParameters:\nworkspace (Workspace)\n\n\nReturn type:\nPath\n\n\n\n\n\n\n\nclass documentledger.storage.CommandState[source]\nBases: object\n\nCommandState(workspace: ‘Workspace’, scan_summary: ‘dict[str, Any] | None | object’ = <object object at 0x7fa644852670>, source_units: ‘dict[str, dict[str, Any]] | object’ = <object object at 0…",
+          "lower": "the storage api owns schema validation and atomic durable records. the scanner collects configured files, hashes them, and builds source-unit indexes.\n\n\n\ndocumentledger.storage.workspace_root(workspace)[source]\nreturn the repository root for both legacy and canonical workspaces.\n\n\nparameters:\nworkspace (workspace)\n\n\nreturn type:\npath\n\n\n\n\n\n\n\ndocumentledger.storage.workspace_data_dir(workspace)[source]\nreturn durable data storage without reintroducing routing into config.\n\n\nparameters:\nworkspace (workspace)\n\n\nreturn type:\npath\n\n\n\n\n\n\n\nclass documentledger.storage.commandstate[source]\nbases: object\n\ncommandstate(workspace: ‘workspace’, scan_summary: ‘dict[str, any] | none | object’ = <object object at 0x7fa644852670>, source_units: ‘dict[str, dict[str, any]] | object’ = <object object at 0…"
         }
       ]
     },
@@ -204,26 +204,26 @@
         {
           "anchor": "",
           "heading": "First scan baseline",
-          "text": "documentledger init --project-name example\ndocumentledger --json scan\n\n\n\n\nThe first scan hashes configured sources and docs but has no prior version for comparison. It therefore reports no deltas. Later scans can report affected sections and unlinked changed sources.",
-          "lower": "documentledger init --project-name example\ndocumentledger --json scan\n\n\n\n\nthe first scan hashes configured sources and docs but has no prior version for comparison. it therefore reports no deltas. later scans can report affected sections and unlinked changed sources."
+          "text": "documentledger --json capabilities\ndocumentledger init --project-name example\ndocumentledger --json scan\n\n\n\n\nThe first scan hashes configured sources and docs but has no prior version for comparison. It therefore reports no deltas. Later scans can report affected sections and unlinked changed sources.",
+          "lower": "documentledger --json capabilities\ndocumentledger init --project-name example\ndocumentledger --json scan\n\n\n\n\nthe first scan hashes configured sources and docs but has no prior version for comparison. it therefore reports no deltas. later scans can report affected sections and unlinked changed sources."
         },
         {
           "anchor": "",
           "heading": "Build bootstrap context",
-          "text": "documentledger document build-context --bootstrap --out /tmp/documentledger-bootstrap.md\n\n\n\n\nThe output contains the current inventory and unlinked source evidence. Use it to decide what documentation should exist before adding links.",
-          "lower": "documentledger document build-context --bootstrap --out /tmp/documentledger-bootstrap.md\n\n\n\n\nthe output contains the current inventory and unlinked source evidence. use it to decide what documentation should exist before adding links."
+          "text": "documentledger document build-context --bootstrap --out -\n\n\n\n\nThe output contains the current inventory and unlinked source evidence. Use it to decide what documentation should exist before adding links.\n\nWhen context_pagination.v1 is advertised, follow each next_cursor until truncated is false:\n\n\ndocumentledger --json document build-context --bootstrap --page-size 40 --out -\ndocumentledger --json document build-context --bootstrap --cursor NEXT_CURSOR --page-size 40 --out -\n\n\n\n\nWithout pagination support, narrow the requested scope and stop if relevant evidence remains omitted.",
+          "lower": "documentledger document build-context --bootstrap --out -\n\n\n\n\nthe output contains the current inventory and unlinked source evidence. use it to decide what documentation should exist before adding links.\n\nwhen context_pagination.v1 is advertised, follow each next_cursor until truncated is false:\n\n\ndocumentledger --json document build-context --bootstrap --page-size 40 --out -\ndocumentledger --json document build-context --bootstrap --cursor next_cursor --page-size 40 --out -\n\n\n\n\nwithout pagination support, narrow the requested scope and stop if relevant evidence remains omitted."
         },
         {
           "anchor": "",
           "heading": "Review deterministic proposals",
-          "text": "documentledger link propose --all-docs --out-dir /tmp/documentledger-maps\ndocumentledger --json link import-map --directory /tmp/documentledger-maps --validate\ndocumentledger --json link import-map --directory /tmp/documentledger-maps --check-and-apply\n\n\n\n\n--validate checks the complete batch without writing. Review and correct proposal files, then use --check-and-apply for an atomic application.\n\nAn empty top-level sections: [] file is a valid reviewed no-op for a document. Empty links: [] inside a named section remains invalid unless an explicit clearing operation is requested.",
-          "lower": "documentledger link propose --all-docs --out-dir /tmp/documentledger-maps\ndocumentledger --json link import-map --directory /tmp/documentledger-maps --validate\ndocumentledger --json link import-map --directory /tmp/documentledger-maps --check-and-apply\n\n\n\n\n--validate checks the complete batch without writing. review and correct proposal files, then use --check-and-apply for an atomic application.\n\nan empty top-level sections: [] file is a valid reviewed no-op for a document. empty links: [] inside a named section remains invalid unless an explicit clearing operation is requested."
+          "text": "documentledger --json link propose --all-docs --out-dir ./documentledger-maps\n\n\n\n\nInspect generated proposal files. When proposal_manifest.v1 is advertised, also inspect the scan-bound manifest. Use manifest-owned imports only when both proposal capabilities are advertised.\n\n\ndocumentledger --json link import-map --directory ./documentledger-maps --review\ndocumentledger --json link import-map --directory ./documentledger-maps --check-and-apply\n\n\n\n\nIf either capability is absent, do not use directory imports. Inspect the installed command help and use only supported file-based validation and apply options. Never bypass proposal review.\n\nAn empty top-level sections: [] file is a valid reviewed no-op for a document. Empty links: [] inside a named section remains invalid unless an explicit cl…",
+          "lower": "documentledger --json link propose --all-docs --out-dir ./documentledger-maps\n\n\n\n\ninspect generated proposal files. when proposal_manifest.v1 is advertised, also inspect the scan-bound manifest. use manifest-owned imports only when both proposal capabilities are advertised.\n\n\ndocumentledger --json link import-map --directory ./documentledger-maps --review\ndocumentledger --json link import-map --directory ./documentledger-maps --check-and-apply\n\n\n\n\nif either capability is absent, do not use directory imports. inspect the installed command help and use only supported file-based validation and apply options. never bypass proposal review.\n\nan empty top-level sections: [] file is a valid reviewed no-op for a document. empty links: [] inside a named section remains invalid unless an explicit cl…"
         },
         {
           "anchor": "",
           "heading": "Coverage and final gates",
-          "text": "documentledger --json link audit\ndocumentledger --json coverage\n\n\n\n\nReview coverage before freshness marking: every configured document must be linked or explicitly accepted as intentionally unlinked, while internal and test source units may remain intentionally omitted. Run configured tests and documentation validation before freshness marking. For a reviewed bootstrap batch, finish with:\n\ndocumentledger document mark-fresh --all --allow-unlinked \\\n  --reason \"Bootstrap documentation completed after scan version VERSION.\"\n\n\n\n\nDo not weaken lint, Sphinx, type-check, or documentation validation settings solely to make this gate pass.\n\nThen run:\n\ndocumentledger --json doctor\ndocumentledger --json check\ndocumentledger --json status\n\n\n\n\nMark fresh only after validation and only for intentiona…",
-          "lower": "documentledger --json link audit\ndocumentledger --json coverage\n\n\n\n\nreview coverage before freshness marking: every configured document must be linked or explicitly accepted as intentionally unlinked, while internal and test source units may remain intentionally omitted. run configured tests and documentation validation before freshness marking. for a reviewed bootstrap batch, finish with:\n\ndocumentledger document mark-fresh --all --allow-unlinked \\\n  --reason \"bootstrap documentation completed after scan version version.\"\n\n\n\n\ndo not weaken lint, sphinx, type-check, or documentation validation settings solely to make this gate pass.\n\nthen run:\n\ndocumentledger --json doctor\ndocumentledger --json check\ndocumentledger --json status\n\n\n\n\nmark fresh only after validation and only for intentiona…"
+          "text": "documentledger --json link audit\ndocumentledger --json coverage\n\n\n\n\nReview coverage before freshness marking: every configured document must be linked or explicitly accepted as intentionally unlinked, while internal and test source units may remain intentionally omitted. Run configured tests, documentation validation, and the link audit. For a regular affected-document update, use documentledger finish after resolving mappings and recording any required no-change decisions. For this broad bootstrap-only transition, the explicit low-level mark-fresh --all --allow-unlinked command remains available:\n\ndocumentledger document mark-fresh --all --allow-unlinked \\\n  --reason \"Bootstrap documentation completed after scan version VERSION.\"\n\n\n\n\nDo not weaken lint, Sphinx, type-check, or documentati…",
+          "lower": "documentledger --json link audit\ndocumentledger --json coverage\n\n\n\n\nreview coverage before freshness marking: every configured document must be linked or explicitly accepted as intentionally unlinked, while internal and test source units may remain intentionally omitted. run configured tests, documentation validation, and the link audit. for a regular affected-document update, use documentledger finish after resolving mappings and recording any required no-change decisions. for this broad bootstrap-only transition, the explicit low-level mark-fresh --all --allow-unlinked command remains available:\n\ndocumentledger document mark-fresh --all --allow-unlinked \\\n  --reason \"bootstrap documentation completed after scan version version.\"\n\n\n\n\ndo not weaken lint, sphinx, type-check, or documentati…"
         }
       ]
     },
@@ -237,6 +237,18 @@
           "heading": "Changelog",
           "text": "Generated by releaseledger. Manual edits may be overwritten. Update releaseledger entries and rebuild this file instead.\n\n\n\nAll notable changes to this project will be documented in this file.\n\nThe format is based on Keep a Changelog, and this project adheres to Semantic Versioning.",
           "lower": "generated by releaseledger. manual edits may be overwritten. update releaseledger entries and rebuild this file instead.\n\n\n\nall notable changes to this project will be documented in this file.\n\nthe format is based on keep a changelog, and this project adheres to semantic versioning."
+        },
+        {
+          "anchor": "",
+          "heading": "Added",
+          "text": "Added capability discovery and review/finish workflows with mapping, link, and validation gates",
+          "lower": "added capability discovery and review/finish workflows with mapping, link, and validation gates"
+        },
+        {
+          "anchor": "",
+          "heading": "Changed",
+          "text": "Changed completion checks to surface coverage gaps and require role-aware mappings and current validation",
+          "lower": "changed completion checks to surface coverage gaps and require role-aware mappings and current validation"
         },
         {
           "anchor": "",
@@ -333,8 +345,8 @@
         {
           "anchor": "",
           "heading": "init",
-          "text": "Initialize Documentledger storage for a project.\n\n\nEffect: workspace-write\n\n\nAudience: agent\n\n\nWorkspace required: no\n\n\nTargeting: none\n\n\nCompatibility aliases: None",
-          "lower": "initialize documentledger storage for a project.\n\n\neffect: workspace-write\n\n\naudience: agent\n\n\nworkspace required: no\n\n\ntargeting: none\n\n\ncompatibility aliases: none"
+          "text": "Initialize Documentledger storage for a project.\n\nInitialization discovers source roots once and records them in configuration. Use repeatable --source-root options when detection is ambiguous or a different explicit set is required.\n\n\nEffect: workspace-write\n\n\nAudience: agent\n\n\nWorkspace required: no\n\n\nTargeting: none\n\n\nCompatibility aliases: None",
+          "lower": "initialize documentledger storage for a project.\n\ninitialization discovers source roots once and records them in configuration. use repeatable --source-root options when detection is ambiguous or a different explicit set is required.\n\n\neffect: workspace-write\n\n\naudience: agent\n\n\nworkspace required: no\n\n\ntargeting: none\n\n\ncompatibility aliases: none"
         },
         {
           "anchor": "",
@@ -345,8 +357,8 @@
         {
           "anchor": "",
           "heading": "Arguments and options",
-          "text": "Parameter\n\nRequired\n\nDefault\n\nType\n\n\n\n\n\n--project-name\n\nno\n\n``\n\nstr\n\n\n\n--source-root\n\nno\n\n``\n\nstr\n\n\n\n--documentledger-dir\n\nno\n\n'.ledger'\n\nstr\n\n\n\n--hidden-config\n\nno\n\n``\n\nboolean",
-          "lower": "parameter\n\nrequired\n\ndefault\n\ntype\n\n\n\n\n\n--project-name\n\nno\n\n``\n\nstr\n\n\n\n--source-root\n\nno\n\n``\n\nstr\n\n\n\n--documentledger-dir\n\nno\n\n'.ledger'\n\nstr\n\n\n\n--hidden-config\n\nno\n\n``\n\nboolean"
+          "text": "Parameter\n\nRequired\n\nDefault\n\nType\n\n\n\n\n\n--project-name\n\nno\n\n``\n\nstr\n\n\n\n--source-root\n\nno\n\n``\n\nlist[str]\n\n\n\n--documentledger-dir\n\nno\n\n'.ledger'\n\nstr\n\n\n\n--hidden-config\n\nno\n\n``\n\nboolean",
+          "lower": "parameter\n\nrequired\n\ndefault\n\ntype\n\n\n\n\n\n--project-name\n\nno\n\n``\n\nstr\n\n\n\n--source-root\n\nno\n\n``\n\nlist[str]\n\n\n\n--documentledger-dir\n\nno\n\n'.ledger'\n\nstr\n\n\n\n--hidden-config\n\nno\n\n``\n\nboolean"
         },
         {
           "anchor": "",
@@ -356,9 +368,9 @@
         },
         {
           "anchor": "",
-          "heading": "Example",
-          "text": "documentledger init",
-          "lower": "documentledger init"
+          "heading": "Examples",
+          "text": "documentledger init --project-name example\n\n\n\n\ndocumentledger init --source-root src/example --source-root tests",
+          "lower": "documentledger init --project-name example\n\n\n\n\ndocumentledger init --source-root src/example --source-root tests"
         },
         {
           "anchor": "",
@@ -386,7 +398,7 @@
         },
         {
           "anchor": "",
-          "heading": "Example",
+          "heading": "Examples",
           "text": "documentledger status",
           "lower": "documentledger status"
         },
@@ -416,7 +428,7 @@
         },
         {
           "anchor": "",
-          "heading": "Example",
+          "heading": "Examples",
           "text": "documentledger info",
           "lower": "documentledger info"
         },
@@ -446,15 +458,15 @@
         },
         {
           "anchor": "",
-          "heading": "Example",
+          "heading": "Examples",
           "text": "documentledger doctor",
           "lower": "documentledger doctor"
         },
         {
           "anchor": "",
           "heading": "check",
-          "text": "Run deterministic CI validation gate.\n\n\nEffect: read\n\n\nAudience: agent\n\n\nWorkspace required: yes\n\n\nTargeting: none\n\n\nCompatibility aliases: None",
-          "lower": "run deterministic ci validation gate.\n\n\neffect: read\n\n\naudience: agent\n\n\nworkspace required: yes\n\n\ntargeting: none\n\n\ncompatibility aliases: none"
+          "text": "Run deterministic CI validation gate.\n\nUse --complete for the strict completion gate. It checks global role-aware mapping coverage, documentation navigation, freshness, link integrity, and current validation attestations.\n\n\nEffect: read\n\n\nAudience: agent\n\n\nWorkspace required: yes\n\n\nTargeting: none\n\n\nCompatibility aliases: None",
+          "lower": "run deterministic ci validation gate.\n\nuse --complete for the strict completion gate. it checks global role-aware mapping coverage, documentation navigation, freshness, link integrity, and current validation attestations.\n\n\neffect: read\n\n\naudience: agent\n\n\nworkspace required: yes\n\n\ntargeting: none\n\n\ncompatibility aliases: none"
         },
         {
           "anchor": "",
@@ -465,8 +477,8 @@
         {
           "anchor": "",
           "heading": "Arguments and options",
-          "text": "Parameter\n\nRequired\n\nDefault\n\nType\n\n\n\n\n\n--complete\n\nno\n\n``\n\nboolean\n\n\n\n--required-page\n\nno\n\n``\n\nstr\n\n\n\n--navigation-target\n\nno\n\n``\n\nstr",
-          "lower": "parameter\n\nrequired\n\ndefault\n\ntype\n\n\n\n\n\n--complete\n\nno\n\n``\n\nboolean\n\n\n\n--required-page\n\nno\n\n``\n\nstr\n\n\n\n--navigation-target\n\nno\n\n``\n\nstr"
+          "text": "Parameter\n\nRequired\n\nDefault\n\nType\n\n\n\n\n\n--complete\n\nno\n\n``\n\nboolean\n\n\n\n--required-page\n\nno\n\n``\n\nlist[str]\n\n\n\n--navigation-target\n\nno\n\n``\n\nlist[str]",
+          "lower": "parameter\n\nrequired\n\ndefault\n\ntype\n\n\n\n\n\n--complete\n\nno\n\n``\n\nboolean\n\n\n\n--required-page\n\nno\n\n``\n\nlist[str]\n\n\n\n--navigation-target\n\nno\n\n``\n\nlist[str]"
         },
         {
           "anchor": "",
@@ -476,9 +488,9 @@
         },
         {
           "anchor": "",
-          "heading": "Example",
-          "text": "documentledger check",
-          "lower": "documentledger check"
+          "heading": "Examples",
+          "text": "documentledger check --complete",
+          "lower": "documentledger check --complete"
         },
         {
           "anchor": "",
@@ -506,7 +518,7 @@
         },
         {
           "anchor": "",
-          "heading": "Example",
+          "heading": "Examples",
           "text": "documentledger next-action",
           "lower": "documentledger next-action"
         },
@@ -536,81 +548,81 @@
         },
         {
           "anchor": "",
-          "heading": "Example",
+          "heading": "Examples",
           "text": "documentledger scan",
           "lower": "documentledger scan"
         },
         {
           "anchor": "",
+          "heading": "review",
+          "text": "Review changed source, affected documentation, and safe exact mappings.\n\nRuns or reuses an incremental scan, proposes only exact policy-approved mappings, and reports affected sections and unresolved coverage gaps. Review does not mark sections fresh.\n\n\nEffect: workspace-write\n\n\nAudience: agent\n\n\nWorkspace required: yes\n\n\nTargeting: none\n\n\nCompatibility aliases: None",
+          "lower": "review changed source, affected documentation, and safe exact mappings.\n\nruns or reuses an incremental scan, proposes only exact policy-approved mappings, and reports affected sections and unresolved coverage gaps. review does not mark sections fresh.\n\n\neffect: workspace-write\n\n\naudience: agent\n\n\nworkspace required: yes\n\n\ntargeting: none\n\n\ncompatibility aliases: none"
+        },
+        {
+          "anchor": "",
+          "heading": "Syntax",
+          "text": "documentledger review",
+          "lower": "documentledger review"
+        },
+        {
+          "anchor": "",
+          "heading": "Arguments and options",
+          "text": "Parameter\n\nRequired\n\nDefault\n\nType\n\n\n\n\n\n--doc\n\nno\n\n``\n\nstr\n\n\n\n--details\n\nno\n\n``\n\nboolean",
+          "lower": "parameter\n\nrequired\n\ndefault\n\ntype\n\n\n\n\n\n--doc\n\nno\n\n``\n\nstr\n\n\n\n--details\n\nno\n\n``\n\nboolean"
+        },
+        {
+          "anchor": "",
+          "heading": "JSON result and errors",
+          "text": "With --json, returns documentledger.review.v1 with affected sections, relevant unmapped changes, mapping candidates, ignored changes, and a next action. Output arrays are bounded by default; --details removes the limits.",
+          "lower": "with --json, returns documentledger.review.v1 with affected sections, relevant unmapped changes, mapping candidates, ignored changes, and a next action. output arrays are bounded by default; --details removes the limits."
+        },
+        {
+          "anchor": "",
+          "heading": "Examples",
+          "text": "documentledger review\n\n\n\n\ndocumentledger review --doc docs/api.md --details",
+          "lower": "documentledger review\n\n\n\n\ndocumentledger review --doc docs/api.md --details"
+        },
+        {
+          "anchor": "",
+          "heading": "finish",
+          "text": "Audit links, run configured validation, and record section freshness dispositions.\n\nAudits links, runs configured validation through the canonical verification pipeline, and records freshness only after all checks pass. Unchanged affected sections require an explicit review decision.\n\n\nEffect: workspace-write\n\n\nAudience: agent\n\n\nWorkspace required: yes\n\n\nTargeting: none\n\n\nCompatibility aliases: None",
+          "lower": "audit links, run configured validation, and record section freshness dispositions.\n\naudits links, runs configured validation through the canonical verification pipeline, and records freshness only after all checks pass. unchanged affected sections require an explicit review decision.\n\n\neffect: workspace-write\n\n\naudience: agent\n\n\nworkspace required: yes\n\n\ntargeting: none\n\n\ncompatibility aliases: none"
+        },
+        {
+          "anchor": "",
+          "heading": "Syntax",
+          "text": "documentledger finish",
+          "lower": "documentledger finish"
+        },
+        {
+          "anchor": "",
+          "heading": "Arguments and options",
+          "text": "Parameter\n\nRequired\n\nDefault\n\nType\n\n\n\n\n\n--reviewed-no-change\n\nno\n\n``\n\nlist[str]\n\n\n\n--generated-verified\n\nno\n\n``\n\nlist[str]",
+          "lower": "parameter\n\nrequired\n\ndefault\n\ntype\n\n\n\n\n\n--reviewed-no-change\n\nno\n\n``\n\nlist[str]\n\n\n\n--generated-verified\n\nno\n\n``\n\nlist[str]"
+        },
+        {
+          "anchor": "",
+          "heading": "JSON result and errors",
+          "text": "With --json, returns documentledger.finish.v1 with freshness dispositions, link-audit state, and validation results. Validation failure or content mutation leaves freshness unchanged.",
+          "lower": "with --json, returns documentledger.finish.v1 with freshness dispositions, link-audit state, and validation results. validation failure or content mutation leaves freshness unchanged."
+        },
+        {
+          "anchor": "",
+          "heading": "Examples",
+          "text": "documentledger finish\n\n\n\n\ndocumentledger finish --reviewed-no-change \"docs/api.md#api=The claim remains accurate.\"\n\n\n\n\ndocumentledger finish --generated-verified \"docs/api.md#reference=Generated output verified.\"",
+          "lower": "documentledger finish\n\n\n\n\ndocumentledger finish --reviewed-no-change \"docs/api.md#api=the claim remains accurate.\"\n\n\n\n\ndocumentledger finish --generated-verified \"docs/api.md#reference=generated output verified.\""
+        },
+        {
+          "anchor": "",
           "heading": "coverage",
-          "text": "Compute documentation coverage metrics.\n\n\nEffect: read\n\n\nAudience: both\n\n\nWorkspace required: yes\n\n\nTargeting: none\n\n\nCompatibility aliases: None",
-          "lower": "compute documentation coverage metrics.\n\n\neffect: read\n\n\naudience: both\n\n\nworkspace required: yes\n\n\ntargeting: none\n\n\ncompatibility aliases: none"
+          "text": "Compute documentation coverage metrics.\n\nReports global documentation and source coverage. Source units are grouped by role; only configured mapping-review roles block completion by remaining unlinked.\n\n\nEffect: read\n\n\nAudience: both\n\n\nWorkspace required: yes\n\n\nTargeting: none\n\n\nCompatibility aliases: None",
+          "lower": "compute documentation coverage metrics.\n\nreports global documentation and source coverage. source units are grouped by role; only configured mapping-review roles block completion by remaining unlinked.\n\n\neffect: read\n\n\naudience: both\n\n\nworkspace required: yes\n\n\ntargeting: none\n\n\ncompatibility aliases: none"
         },
         {
           "anchor": "",
           "heading": "Syntax",
           "text": "documentledger coverage",
           "lower": "documentledger coverage"
-        },
-        {
-          "anchor": "",
-          "heading": "Arguments and options",
-          "text": "None.",
-          "lower": "none."
-        },
-        {
-          "anchor": "",
-          "heading": "JSON result and errors",
-          "text": "With --json, the command returns ok, command, a command-specific result, and events. Failures return the normalized error object with code, message, remediation, and details.domain_code. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.",
-          "lower": "with --json, the command returns ok, command, a command-specific result, and events. failures return the normalized error object with code, message, remediation, and details.domain_code. invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable."
-        },
-        {
-          "anchor": "",
-          "heading": "Example",
-          "text": "documentledger coverage",
-          "lower": "documentledger coverage"
-        },
-        {
-          "anchor": "",
-          "heading": "commands",
-          "text": "List all registered commands.\n\n\nEffect: read\n\n\nAudience: both\n\n\nWorkspace required: no\n\n\nTargeting: none\n\n\nCompatibility aliases: None",
-          "lower": "list all registered commands.\n\n\neffect: read\n\n\naudience: both\n\n\nworkspace required: no\n\n\ntargeting: none\n\n\ncompatibility aliases: none"
-        },
-        {
-          "anchor": "",
-          "heading": "Syntax",
-          "text": "documentledger commands",
-          "lower": "documentledger commands"
-        },
-        {
-          "anchor": "",
-          "heading": "Arguments and options",
-          "text": "None.",
-          "lower": "none."
-        },
-        {
-          "anchor": "",
-          "heading": "JSON result and errors",
-          "text": "With --json, the command returns ok, command, a command-specific result, and events. Failures return the normalized error object with code, message, remediation, and details.domain_code. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.",
-          "lower": "with --json, the command returns ok, command, a command-specific result, and events. failures return the normalized error object with code, message, remediation, and details.domain_code. invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable."
-        },
-        {
-          "anchor": "",
-          "heading": "Example",
-          "text": "documentledger commands",
-          "lower": "documentledger commands"
-        },
-        {
-          "anchor": "",
-          "heading": "help",
-          "text": "Show help for a command path.\n\n\nEffect: read\n\n\nAudience: both\n\n\nWorkspace required: no\n\n\nTargeting: command-path\n\n\nCompatibility aliases: None",
-          "lower": "show help for a command path.\n\n\neffect: read\n\n\naudience: both\n\n\nworkspace required: no\n\n\ntargeting: command-path\n\n\ncompatibility aliases: none"
-        },
-        {
-          "anchor": "",
-          "heading": "Syntax",
-          "text": "documentledger help",
-          "lower": "documentledger help"
         }
       ]
     },
@@ -671,14 +683,20 @@
         {
           "anchor": "",
           "heading": "Example",
-          "text": "config_version = 2\n\n[ledger]\ncode = \"dl\"\n\n[scan]\nsource_roots = [\"documentledger\", \"tests\"]\ndoc_roots = [\"docs\", \"README.md\"]\nsource_extensions = [\".py\"]\ndoc_extensions = [\".md\"]\n\n[validation]\ncommands = [\n  \"python -m pytest -q\",\n  \"python -m compileall -q documentledger tests\",\n  \"bash docs/build.sh\",\n]\n\n[policy]\nrequire_doc_frontmatter = false",
-          "lower": "config_version = 2\n\n[ledger]\ncode = \"dl\"\n\n[scan]\nsource_roots = [\"documentledger\", \"tests\"]\ndoc_roots = [\"docs\", \"readme.md\"]\nsource_extensions = [\".py\"]\ndoc_extensions = [\".md\"]\n\n[validation]\ncommands = [\n  \"python -m pytest -q\",\n  \"python -m compileall -q documentledger tests\",\n  \"bash docs/build.sh\",\n]\n\n[policy]\nrequire_doc_frontmatter = false"
+          "text": "config_version = 2\n\n[ledger]\ncode = \"dl\"\n\n[scan]\nsource_roots = [\"documentledger\", \"tests\"]\ndoc_roots = [\"docs\", \"README.md\"]\nsource_extensions = [\".py\"]\ndoc_extensions = [\".md\"]\n\n[validation]\ncommands = [\n  \"python -m pytest -q\",\n  \"python -m compileall -q documentledger tests\",\n  \"bash docs/build.sh\",\n]\n\n[policy]\nrequire_doc_frontmatter = false\nmapping_review_roles = [\"production\"]",
+          "lower": "config_version = 2\n\n[ledger]\ncode = \"dl\"\n\n[scan]\nsource_roots = [\"documentledger\", \"tests\"]\ndoc_roots = [\"docs\", \"readme.md\"]\nsource_extensions = [\".py\"]\ndoc_extensions = [\".md\"]\n\n[validation]\ncommands = [\n  \"python -m pytest -q\",\n  \"python -m compileall -q documentledger tests\",\n  \"bash docs/build.sh\",\n]\n\n[policy]\nrequire_doc_frontmatter = false\nmapping_review_roles = [\"production\"]"
         },
         {
           "anchor": "",
           "heading": "Fields",
-          "text": "Field\n\nType and default\n\nNormalization and validation\n\nEffect\n\n\n\n\n\nconfig_version\n\ninteger, required, 2\n\nMust be exactly 2; unknown versions fail\n\nSelects the tool schema.\n\n\n\nledger.code\n\nnon-empty string, default dl\n\nMust be a string\n\nPrefix used by project-local ledger conventions.\n\n\n\nscan.source_roots\n\narray of strings, default empty\n\nPaths are interpreted relative to project root\n\nFiles collected for source indexing.\n\n\n\nscan.doc_roots\n\narray of strings, default empty\n\nPaths are interpreted relative to project root\n\nFiles collected and parsed as documentation.\n\n\n\nscan.source_extensions\n\narray of strings, default empty\n\nExtension filters are explicit\n\nLimits source collection.\n\n\n\nscan.doc_extensions\n\narray of strings, default empty\n\nExtension filters are explicit\n\nLimits documentation c…",
-          "lower": "field\n\ntype and default\n\nnormalization and validation\n\neffect\n\n\n\n\n\nconfig_version\n\ninteger, required, 2\n\nmust be exactly 2; unknown versions fail\n\nselects the tool schema.\n\n\n\nledger.code\n\nnon-empty string, default dl\n\nmust be a string\n\nprefix used by project-local ledger conventions.\n\n\n\nscan.source_roots\n\narray of strings, default empty\n\npaths are interpreted relative to project root\n\nfiles collected for source indexing.\n\n\n\nscan.doc_roots\n\narray of strings, default empty\n\npaths are interpreted relative to project root\n\nfiles collected and parsed as documentation.\n\n\n\nscan.source_extensions\n\narray of strings, default empty\n\nextension filters are explicit\n\nlimits source collection.\n\n\n\nscan.doc_extensions\n\narray of strings, default empty\n\nextension filters are explicit\n\nlimits documentation c…"
+          "text": "Field\n\nType and default\n\nNormalization and validation\n\nEffect\n\n\n\n\n\nconfig_version\n\ninteger, required, 2\n\nMust be exactly 2; unknown versions fail\n\nSelects the tool schema.\n\n\n\nledger.code\n\nnon-empty string, default dl\n\nMust be a string\n\nPrefix used by project-local ledger conventions.\n\n\n\nscan.source_roots\n\narray of strings, default empty\n\nPaths are interpreted relative to project root\n\nConfigured at init; later roots are not added automatically.\n\n\n\nscan.doc_roots\n\narray of strings, default empty\n\nPaths are interpreted relative to project root\n\nFiles collected and parsed as documentation.\n\n\n\nscan.source_extensions\n\narray of strings, default empty\n\nExtension filters are explicit\n\nLimits source collection.\n\n\n\nscan.doc_extensions\n\narray of strings, default empty\n\nExtension filters are explicit…",
+          "lower": "field\n\ntype and default\n\nnormalization and validation\n\neffect\n\n\n\n\n\nconfig_version\n\ninteger, required, 2\n\nmust be exactly 2; unknown versions fail\n\nselects the tool schema.\n\n\n\nledger.code\n\nnon-empty string, default dl\n\nmust be a string\n\nprefix used by project-local ledger conventions.\n\n\n\nscan.source_roots\n\narray of strings, default empty\n\npaths are interpreted relative to project root\n\nconfigured at init; later roots are not added automatically.\n\n\n\nscan.doc_roots\n\narray of strings, default empty\n\npaths are interpreted relative to project root\n\nfiles collected and parsed as documentation.\n\n\n\nscan.source_extensions\n\narray of strings, default empty\n\nextension filters are explicit\n\nlimits source collection.\n\n\n\nscan.doc_extensions\n\narray of strings, default empty\n\nextension filters are explicit…"
+        },
+        {
+          "anchor": "",
+          "heading": "Source-root discovery",
+          "text": "documentledger init discovers production roots from project metadata, then falls back to a single conventional package or top-level module when metadata does not identify one. Ambiguous package roots require an explicit repeatable --source-root PATH selection. The tests root is appended only when it already contains Python files at initialization.\n\nDiscovery is a one-time initialization decision. The selected roots are written to scan.source_roots; later package or test directories do not change the configuration. When --source-root is supplied, the explicit list is stored without adding other discovered roots. Edit scan.source_roots deliberately to change the indexed roots.\n\nUnknown tables and fields fail with unsupported_tool_config_field; wrong types fail with invalid_tool_config; unsu…",
+          "lower": "documentledger init discovers production roots from project metadata, then falls back to a single conventional package or top-level module when metadata does not identify one. ambiguous package roots require an explicit repeatable --source-root path selection. the tests root is appended only when it already contains python files at initialization.\n\ndiscovery is a one-time initialization decision. the selected roots are written to scan.source_roots; later package or test directories do not change the configuration. when --source-root is supplied, the explicit list is stored without adding other discovered roots. edit scan.source_roots deliberately to change the indexed roots.\n\nunknown tables and fields fail with unsupported_tool_config_field; wrong types fail with invalid_tool_config; unsu…"
         },
         {
           "anchor": "",
@@ -720,8 +738,8 @@
         {
           "anchor": "",
           "heading": "Releases and self-maintenance",
-          "text": "The changelog is generated by Releaseledger. Update release records rather than editing docs/changelog.md manually. After source/docs changes, run the scan, affected-context, proposal review, link audit, coverage, strict build, and final documentledger --json check workflow before marking documentation fresh.",
-          "lower": "the changelog is generated by releaseledger. update release records rather than editing docs/changelog.md manually. after source/docs changes, run the scan, affected-context, proposal review, link audit, coverage, strict build, and final documentledger --json check workflow before marking documentation fresh."
+          "text": "The changelog is generated by Releaseledger. Update release records rather than editing docs/changelog.md manually. After source/docs changes, use documentledger review, resolve mappings, update docs, run configured validation and the strict Sphinx build, then complete documentledger finish and documentledger --json check. Use lower-level scan and mapping commands for bootstrap or manual workflows.",
+          "lower": "the changelog is generated by releaseledger. update release records rather than editing docs/changelog.md manually. after source/docs changes, use documentledger review, resolve mappings, update docs, run configured validation and the strict sphinx build, then complete documentledger finish and documentledger --json check. use lower-level scan and mapping commands for bootstrap or manual workflows."
         }
       ]
     },
@@ -759,7 +777,7 @@
     {
       "url": "/tools/documentledger/incremental-workflow/",
       "title": "documentledger Incremental workflow",
-      "snippet": "This is the normal agent operation after bootstrap.\ndocumentledger --json status\n\n\ndocumentledger --json doctor\n\n\ndocumentledger --json scan …",
+      "snippet": "This is the normal agent operation after bootstrap.\ndocumentledger --json capabilities\n\n\ndocumentledger --json status and documentledger --j …",
       "sections": [
         {
           "anchor": "",
@@ -770,14 +788,14 @@
         {
           "anchor": "",
           "heading": "Sequence",
-          "text": "documentledger --json status\n\n\ndocumentledger --json doctor\n\n\ndocumentledger --json scan\n\n\ndocumentledger --json document affected\n\n\ndocumentledger document build-context --affected --out -\n\n\nInspect source-unit evidence and section links.\n\n\nEdit affected sections unless consistency requires a broader update.\n\n\nRun configured validation commands.\n\n\nMark updated sections fresh.\n\n\nRun documentledger --json link audit.\n\n\nRun documentledger --json check.\n\n\nFinish with documentledger --json status.\n\n\n\nscan reconciles each existing durable document record with the current Markdown section\nindex before deciding that the scan is unchanged. It adds new headings, refreshes structural\nmetadata for surviving sections, prunes removed sections with empty links, and retains\nremoved linked sections as ac…",
-          "lower": "documentledger --json status\n\n\ndocumentledger --json doctor\n\n\ndocumentledger --json scan\n\n\ndocumentledger --json document affected\n\n\ndocumentledger document build-context --affected --out -\n\n\ninspect source-unit evidence and section links.\n\n\nedit affected sections unless consistency requires a broader update.\n\n\nrun configured validation commands.\n\n\nmark updated sections fresh.\n\n\nrun documentledger --json link audit.\n\n\nrun documentledger --json check.\n\n\nfinish with documentledger --json status.\n\n\n\nscan reconciles each existing durable document record with the current markdown section\nindex before deciding that the scan is unchanged. it adds new headings, refreshes structural\nmetadata for surviving sections, prunes removed sections with empty links, and retains\nremoved linked sections as ac…"
+          "text": "documentledger --json capabilities\n\n\ndocumentledger --json status and documentledger --json doctor\n\n\ndocumentledger review to scan, summarize affected sections, and inspect relevant mapping candidates.\n\n\nResolve ambiguous mappings and render bounded context with documentledger document build-context --affected --out - when needed.\n\n\nEdit affected sections and run configured validation commands.\n\n\nRun documentledger finish, supplying --reviewed-no-change or --generated-verified decisions for unchanged affected sections.\n\n\nInspect documentledger --json status, documentledger --json link audit, and documentledger --json check.\n\n\n\nThe capability contract is the source of truth for optional workflow commands. The lower-level scan, document affected, link propose/link import-map, and document m…",
+          "lower": "documentledger --json capabilities\n\n\ndocumentledger --json status and documentledger --json doctor\n\n\ndocumentledger review to scan, summarize affected sections, and inspect relevant mapping candidates.\n\n\nresolve ambiguous mappings and render bounded context with documentledger document build-context --affected --out - when needed.\n\n\nedit affected sections and run configured validation commands.\n\n\nrun documentledger finish, supplying --reviewed-no-change or --generated-verified decisions for unchanged affected sections.\n\n\ninspect documentledger --json status, documentledger --json link audit, and documentledger --json check.\n\n\n\nthe capability contract is the source of truth for optional workflow commands. the lower-level scan, document affected, link propose/link import-map, and document m…"
         },
         {
           "anchor": "",
           "heading": "Live freshness projection",
-          "text": "Section-level documentledger document mark-fresh updates affectedness from the current scan without another scan. It refreshes section hashes and the tracked source-unit hash set at the latest scan version. A reason is required so the state transition remains reviewable.",
-          "lower": "section-level documentledger document mark-fresh updates affectedness from the current scan without another scan. it refreshes section hashes and the tracked source-unit hash set at the latest scan version. a reason is required so the state transition remains reviewable."
+          "text": "documentledger finish is the normal freshness gate: it requires resolved mappings, a passing link audit, and successful configured validation before recording section dispositions. Changed sections are recorded as updated; unchanged affected sections need a reviewed-no-change or generated-verified decision. The lower-level section-specific documentledger document mark-fresh remains available for manual workflows and updates the live affected projection without another scan.",
+          "lower": "documentledger finish is the normal freshness gate: it requires resolved mappings, a passing link audit, and successful configured validation before recording section dispositions. changed sections are recorded as updated; unchanged affected sections need a reviewed-no-change or generated-verified decision. the lower-level section-specific documentledger document mark-fresh remains available for manual workflows and updates the live affected projection without another scan."
         },
         {
           "anchor": "",
@@ -801,8 +819,8 @@
         {
           "anchor": "",
           "heading": "Documentation freshness workflow",
-          "text": "The supported workflow is:\n\n\nRun documentledger --json status to inspect the canonical workspace.\n\n\nRun documentledger --json scan to compare current source and documentation hashes with the latest baseline.\n\n\nRun documentledger --json document affected to find sections affected by linked source-unit changes.\n\n\nRun documentledger document build-context --affected --out /tmp/documentledger-context.md to render bounded update context.\n\n\nInspect the affected sections and linked source evidence before editing.\n\n\nUpdate the affected sections, run configured validation commands, then mark them fresh with documentledger document mark-fresh --doc DOC --section SECTION --reason \"Docs updated after scan version VERSION.\".\n\n\n\nDocumentledger stores durable state in the resolved data mount under .ledg…",
-          "lower": "the supported workflow is:\n\n\nrun documentledger --json status to inspect the canonical workspace.\n\n\nrun documentledger --json scan to compare current source and documentation hashes with the latest baseline.\n\n\nrun documentledger --json document affected to find sections affected by linked source-unit changes.\n\n\nrun documentledger document build-context --affected --out /tmp/documentledger-context.md to render bounded update context.\n\n\ninspect the affected sections and linked source evidence before editing.\n\n\nupdate the affected sections, run configured validation commands, then mark them fresh with documentledger document mark-fresh --doc doc --section section --reason \"docs updated after scan version version.\".\n\n\n\ndocumentledger stores durable state in the resolved data mount under .ledg…"
+          "text": "Use the capability-aware workflow:\n\n\nRun documentledger --json capabilities to discover advertised commands and features.\n\n\nRun documentledger --json status to inspect workspace state and the recommended action.\n\n\nRun documentledger review to scan current files and inspect affected documentation and relevant mapping candidates.\n\n\nResolve ambiguous mappings and edit the affected sections with the bounded context you need.\n\n\nRun configured validation, then documentledger finish. Supply an explicit --reviewed-no-change or --generated-verified decision for affected sections whose text did not change.\n\n\nCheck documentledger --json status and documentledger --json check before committing.\n\n\n\nfinish audits links and runs configured validation before writing freshness. If capabilities do not adve…",
+          "lower": "use the capability-aware workflow:\n\n\nrun documentledger --json capabilities to discover advertised commands and features.\n\n\nrun documentledger --json status to inspect workspace state and the recommended action.\n\n\nrun documentledger review to scan current files and inspect affected documentation and relevant mapping candidates.\n\n\nresolve ambiguous mappings and edit the affected sections with the bounded context you need.\n\n\nrun configured validation, then documentledger finish. supply an explicit --reviewed-no-change or --generated-verified decision for affected sections whose text did not change.\n\n\ncheck documentledger --json status and documentledger --json check before committing.\n\n\n\nfinish audits links and runs configured validation before writing freshness. if capabilities do not adve…"
         }
       ]
     },
@@ -877,19 +895,19 @@
     {
       "url": "/tools/documentledger/quickstart/",
       "title": "documentledger Quickstart",
-      "snippet": "documentledger init --project-name example\ndocumentledger --json status\ndocumentledger --json scan\ndocumentledger document build-context --b …",
+      "snippet": "Check the installed command contract before using optional workflow features. Initialize a repository, establish a baseline, and inspect boo …",
       "sections": [
         {
           "anchor": "",
           "heading": "Canonical path",
-          "text": "documentledger init --project-name example\ndocumentledger --json status\ndocumentledger --json scan\ndocumentledger document build-context --bootstrap --out /tmp/documentledger-bootstrap.md\ndocumentledger link propose --all-docs --out-dir /tmp/documentledger-maps\ndocumentledger --json link import-map --directory /tmp/documentledger-maps --check-and-apply\ndocumentledger --json link audit\ndocumentledger --json coverage\n\n\n\n\nReview generated proposals before applying them. The first scan creates a baseline and therefore reports no deltas.",
-          "lower": "documentledger init --project-name example\ndocumentledger --json status\ndocumentledger --json scan\ndocumentledger document build-context --bootstrap --out /tmp/documentledger-bootstrap.md\ndocumentledger link propose --all-docs --out-dir /tmp/documentledger-maps\ndocumentledger --json link import-map --directory /tmp/documentledger-maps --check-and-apply\ndocumentledger --json link audit\ndocumentledger --json coverage\n\n\n\n\nreview generated proposals before applying them. the first scan creates a baseline and therefore reports no deltas."
+          "text": "Check the installed command contract before using optional workflow features. Initialize a repository, establish a baseline, and inspect bootstrap context before adding mappings.\n\ndocumentledger --json capabilities\ndocumentledger init --project-name example\ndocumentledger --json status\ndocumentledger --json scan\ndocumentledger document build-context --bootstrap --out -\n\n\n\n\nIf the context is truncated and context_pagination.v1 is advertised, follow each next_cursor with another page request until truncated is false. If pagination is unavailable, narrow the requested documents or sections and stop if relevant evidence remains omitted.\n\n\ndocumentledger --json document build-context --bootstrap --page-size 40 --out -\ndocumentledger --json document build-context --bootstrap --cursor NEXT_CURSO…",
+          "lower": "check the installed command contract before using optional workflow features. initialize a repository, establish a baseline, and inspect bootstrap context before adding mappings.\n\ndocumentledger --json capabilities\ndocumentledger init --project-name example\ndocumentledger --json status\ndocumentledger --json scan\ndocumentledger document build-context --bootstrap --out -\n\n\n\n\nif the context is truncated and context_pagination.v1 is advertised, follow each next_cursor with another page request until truncated is false. if pagination is unavailable, narrow the requested documents or sections and stop if relevant evidence remains omitted.\n\n\ndocumentledger --json document build-context --bootstrap --page-size 40 --out -\ndocumentledger --json document build-context --bootstrap --cursor next_curso…"
         },
         {
           "anchor": "",
           "heading": "Incremental path",
-          "text": "documentledger --json scan\ndocumentledger --json document affected\ndocumentledger document build-context --affected --out /tmp/documentledger-context.md\n# edit and validate documentation\ndocumentledger document mark-fresh \\\n  --doc docs/usage.md \\\n  --section usage-scan \\\n  --reason \"Updated after scan version VERSION.\"\ndocumentledger --json check\n\n\n\n\nThe section-level freshness operation updates the live affected projection and records the current tracked hashes.",
-          "lower": "documentledger --json scan\ndocumentledger --json document affected\ndocumentledger document build-context --affected --out /tmp/documentledger-context.md\n# edit and validate documentation\ndocumentledger document mark-fresh \\\n  --doc docs/usage.md \\\n  --section usage-scan \\\n  --reason \"updated after scan version version.\"\ndocumentledger --json check\n\n\n\n\nthe section-level freshness operation updates the live affected projection and records the current tracked hashes."
+          "text": "For normal source changes, review the affected documentation, update it from source evidence, and finish only through advertised capabilities.\n\ndocumentledger --json capabilities\ndocumentledger --json status\n\n\n\n\n\ndocumentledger review\n\n\n\n\nUpdate affected documentation and run configured validation. When finish.v1 is advertised, finish audits links and runs validation before recording freshness. Use --reviewed-no-change DOC#SECTION=REASON only when the claim remains accurate, and use --generated-verified DOC#SECTION=REASON only after checking a generated reference.\n\n\ndocumentledger finish\ndocumentledger --json status\ndocumentledger --json check --complete\n\n\n\n\nIf finish is unavailable, require validation.v1 before using manual freshness controls. Run validation and link audit, record only t…",
+          "lower": "for normal source changes, review the affected documentation, update it from source evidence, and finish only through advertised capabilities.\n\ndocumentledger --json capabilities\ndocumentledger --json status\n\n\n\n\n\ndocumentledger review\n\n\n\n\nupdate affected documentation and run configured validation. when finish.v1 is advertised, finish audits links and runs validation before recording freshness. use --reviewed-no-change doc#section=reason only when the claim remains accurate, and use --generated-verified doc#section=reason only after checking a generated reference.\n\n\ndocumentledger finish\ndocumentledger --json status\ndocumentledger --json check --complete\n\n\n\n\nif finish is unavailable, require validation.v1 before using manual freshness controls. run validation and link audit, record only t…"
         }
       ]
     },
@@ -919,8 +937,8 @@
         {
           "anchor": "",
           "heading": "Document records and section links",
-          "text": "Document records use documentledger.doc_record.v4. A record contains doc_path, section records, section hashes, linked_sources, last_fresh_scan_version, last_fresh_hash, notes, and integer version. Section links identify a source unit and carry coverage, impact, reason, and tracked hash dimensions. Missing sections or source units fail link audits.",
-          "lower": "document records use documentledger.doc_record.v4. a record contains doc_path, section records, section hashes, linked_sources, last_fresh_scan_version, last_fresh_hash, notes, and integer version. section links identify a source unit and carry coverage, impact, reason, and tracked hash dimensions. missing sections or source units fail link audits."
+          "text": "Document records use documentledger.doc_record.v5; v4 records remain readable and are normalized on write. A record contains doc_path, section records, section hashes, linked_sources, last_fresh_scan_version, last_fresh_hash, notes, and integer version. Section records include heading-independent body_hash and body_length for conservative rename reconciliation, plus optional freshness dispositions (updated, reviewed-no-change, or generated-verified) and a pending section hash used to preserve failed finish retries. Section links identify a source unit and carry coverage, impact, reason, and tracked hash dimensions. Missing sections or source units fail link audits.",
+          "lower": "document records use documentledger.doc_record.v5; v4 records remain readable and are normalized on write. a record contains doc_path, section records, section hashes, linked_sources, last_fresh_scan_version, last_fresh_hash, notes, and integer version. section records include heading-independent body_hash and body_length for conservative rename reconciliation, plus optional freshness dispositions (updated, reviewed-no-change, or generated-verified) and a pending section hash used to preserve failed finish retries. section links identify a source unit and carry coverage, impact, reason, and tracked hash dimensions. missing sections or source units fail link audits."
         },
         {
           "anchor": "",
@@ -950,8 +968,8 @@
         {
           "anchor": "",
           "heading": "Durable and derived files",
-          "text": "storage.yaml stores schema metadata, project UUID, state version, and compact scan counts.\n\n\nscan.yaml stores the current documentledger.scan.v5 baseline and deltas.\n\n\nsource-index.json stores the deterministic source-unit inventory.\n\n\ndocs/*.yaml stores documentledger.doc_record.v4 records and section links.\n\n\nartifacts stores rendered context and link proposals as derived cache output.",
-          "lower": "storage.yaml stores schema metadata, project uuid, state version, and compact scan counts.\n\n\nscan.yaml stores the current documentledger.scan.v5 baseline and deltas.\n\n\nsource-index.json stores the deterministic source-unit inventory.\n\n\ndocs/*.yaml stores documentledger.doc_record.v4 records and section links.\n\n\nartifacts stores rendered context and link proposals as derived cache output."
+          "text": "storage.yaml stores schema metadata, project UUID, state version, and compact scan counts.\n\n\nscan.yaml stores the current documentledger.scan.v5 baseline and deltas.\n\n\nsource-index.json stores the deterministic source-unit inventory.\n\n\ndocs/*.yaml stores documentledger.doc_record.v5 records and section links; v4 records remain readable and are normalized on write.\n\n\nartifacts stores rendered context and link proposals as derived cache output.",
+          "lower": "storage.yaml stores schema metadata, project uuid, state version, and compact scan counts.\n\n\nscan.yaml stores the current documentledger.scan.v5 baseline and deltas.\n\n\nsource-index.json stores the deterministic source-unit inventory.\n\n\ndocs/*.yaml stores documentledger.doc_record.v5 records and section links; v4 records remain readable and are normalized on write.\n\n\nartifacts stores rendered context and link proposals as derived cache output."
         },
         {
           "anchor": "",
@@ -1017,8 +1035,8 @@
         {
           "anchor": "",
           "heading": "Check reports stale sections",
-          "text": "Run documentledger document affected, inspect bounded context, update the affected sections, run validation, and use section-level documentledger document mark-fresh. --all means all configured documents; use --affected for only affected documents. Do not mark fresh before validation or weaken validation settings merely to pass.",
-          "lower": "run documentledger document affected, inspect bounded context, update the affected sections, run validation, and use section-level documentledger document mark-fresh. --all means all configured documents; use --affected for only affected documents. do not mark fresh before validation or weaken validation settings merely to pass."
+          "text": "Run documentledger review, inspect bounded context, resolve ambiguous mappings, update affected sections, and run documentledger finish. Finish audits links and runs configured validation before recording freshness. For bootstrap or manual control, use document affected, document build-context, and section-level document mark-fresh; --all means all configured docs and --affected selects affected docs. Do not record freshness before validation or weaken validation settings merely to pass.",
+          "lower": "run documentledger review, inspect bounded context, resolve ambiguous mappings, update affected sections, and run documentledger finish. finish audits links and runs configured validation before recording freshness. for bootstrap or manual control, use document affected, document build-context, and section-level document mark-fresh; --all means all configured docs and --affected selects affected docs. do not record freshness before validation or weaken validation settings merely to pass."
         },
         {
           "anchor": "",
@@ -1126,8 +1144,8 @@
         {
           "anchor": "",
           "heading": "Inspect status and next action",
-          "text": "documentledger --json status\ndocumentledger --json doctor\ndocumentledger --json next-action\n\n\n\n\nuninitialized means no resolvable canonical project or its required metadata, not simply that a legacy root TOML file is absent. Diagnostics distinguish missing bindings, missing data, invalid configuration, and link/index problems.",
-          "lower": "documentledger --json status\ndocumentledger --json doctor\ndocumentledger --json next-action\n\n\n\n\nuninitialized means no resolvable canonical project or its required metadata, not simply that a legacy root toml file is absent. diagnostics distinguish missing bindings, missing data, invalid configuration, and link/index problems."
+          "text": "documentledger --json capabilities\ndocumentledger --json status\ndocumentledger --json doctor\ndocumentledger --json next-action\n\n\n\n\nProbe capabilities before relying on optional workflow commands. Status distinguishes an uninitialized workspace from a ready workspace and includes a recommended next action. Its state is bootstrap_required when no baseline or links exist, incremental_affected when linked sections need updating, mapping_incomplete when relevant changed units have no mappings, and incremental_clean otherwise. The separate freshness_state and mapping_state fields describe those dimensions directly. Production changes trigger mapping review by default; test, private, and generated roles are ignored unless mapping_review_roles opts them in.",
+          "lower": "documentledger --json capabilities\ndocumentledger --json status\ndocumentledger --json doctor\ndocumentledger --json next-action\n\n\n\n\nprobe capabilities before relying on optional workflow commands. status distinguishes an uninitialized workspace from a ready workspace and includes a recommended next action. its state is bootstrap_required when no baseline or links exist, incremental_affected when linked sections need updating, mapping_incomplete when relevant changed units have no mappings, and incremental_clean otherwise. the separate freshness_state and mapping_state fields describe those dimensions directly. production changes trigger mapping review by default; test, private, and generated roles are ignored unless mapping_review_roles opts them in."
         },
         {
           "anchor": "",
@@ -1155,15 +1173,21 @@
         },
         {
           "anchor": "",
+          "heading": "Review current changes",
+          "text": "Use the capability-aware review command for the normal incremental path:\n\ndocumentledger review\ndocumentledger review --doc docs/usage.md\ndocumentledger review --details\n\n\n\n\nReview scans current files and returns a bounded summary of affected sections, relevant unmapped changes, mapping candidates, and the next action. Safe exact mappings may be applied automatically; ambiguous candidates remain review items. Resolve mappings deliberately with link add-section or reviewed link import-map. Use --details when full evidence arrays are needed. The lower-level scan, document affected, and link propose commands remain available for bootstrap and manual workflows.",
+          "lower": "use the capability-aware review command for the normal incremental path:\n\ndocumentledger review\ndocumentledger review --doc docs/usage.md\ndocumentledger review --details\n\n\n\n\nreview scans current files and returns a bounded summary of affected sections, relevant unmapped changes, mapping candidates, and the next action. safe exact mappings may be applied automatically; ambiguous candidates remain review items. resolve mappings deliberately with link add-section or reviewed link import-map. use --details when full evidence arrays are needed. the lower-level scan, document affected, and link propose commands remain available for bootstrap and manual workflows."
+        },
+        {
+          "anchor": "",
           "heading": "Build context, update, and validate",
           "text": "documentledger document affected\ndocumentledger document build-context --affected --out -\n\n\n\n\n--out - streams raw Markdown directly to stdout without creating the default artifact or a file named -. Use --out PATH for an atomically written file. Do not combine raw streaming or --print with --json, because JSON mode emits exactly one machine-readable envelope.\n\nEdit affected sections, run configured validation commands, and inspect the resulting links and errors. Context is bounded by source lines, section lines, and total bytes and includes a truncation manifest when limits apply.",
           "lower": "documentledger document affected\ndocumentledger document build-context --affected --out -\n\n\n\n\n--out - streams raw markdown directly to stdout without creating the default artifact or a file named -. use --out path for an atomically written file. do not combine raw streaming or --print with --json, because json mode emits exactly one machine-readable envelope.\n\nedit affected sections, run configured validation commands, and inspect the resulting links and errors. context is bounded by source lines, section lines, and total bytes and includes a truncation manifest when limits apply."
         },
         {
           "anchor": "",
-          "heading": "Mark fresh",
-          "text": "documentledger document mark-fresh \\\n  --doc docs/usage.md \\\n  --section usage-scan \\\n  --reason \"Updated after scan version VERSION.\"\n\n\n\n\nMark fresh only after validation. Section-level marking updates the live affected projection without requiring another scan. Unlinked documents are rejected unless --allow-unlinked is explicitly appropriate.\n\n--all selects all configured documents; --affected selects only currently affected documents. For bootstrap, use --all --allow-unlinked only after reviewing coverage and explicitly accepting any remaining unlinked documents.",
-          "lower": "documentledger document mark-fresh \\\n  --doc docs/usage.md \\\n  --section usage-scan \\\n  --reason \"updated after scan version version.\"\n\n\n\n\nmark fresh only after validation. section-level marking updates the live affected projection without requiring another scan. unlinked documents are rejected unless --allow-unlinked is explicitly appropriate.\n\n--all selects all configured documents; --affected selects only currently affected documents. for bootstrap, use --all --allow-unlinked only after reviewing coverage and explicitly accepting any remaining unlinked documents."
+          "heading": "Finish freshness",
+          "text": "After editing, run documentledger finish. It checks mappings, audits links, runs configured validation commands, and writes section-level freshness dispositions only after every gate passes:\n\ndocumentledger finish\ndocumentledger finish --reviewed-no-change \"docs/usage.md#usage-scan=The instructions remain accurate.\"\ndocumentledger finish --generated-verified \"docs/api.md#api-client=Generated reference verified.\"\n\n\n\n\nChanged sections are recorded as updated. An unchanged affected section requires an explicit reviewed-no-change reason or generated-verified decision. If mapping review, link audit, or configured validation fails, freshness is not written. Review the returned results and finish with documentledger --json status.\n\nFor bootstrap and manual workflows, the lower-level freshness co…",
+          "lower": "after editing, run documentledger finish. it checks mappings, audits links, runs configured validation commands, and writes section-level freshness dispositions only after every gate passes:\n\ndocumentledger finish\ndocumentledger finish --reviewed-no-change \"docs/usage.md#usage-scan=the instructions remain accurate.\"\ndocumentledger finish --generated-verified \"docs/api.md#api-client=generated reference verified.\"\n\n\n\n\nchanged sections are recorded as updated. an unchanged affected section requires an explicit reviewed-no-change reason or generated-verified decision. if mapping review, link audit, or configured validation fails, freshness is not written. review the returned results and finish with documentledger --json status.\n\nfor bootstrap and manual workflows, the lower-level freshness co…"
         },
         {
           "anchor": "",
@@ -1186,8 +1210,8 @@
         {
           "anchor": "",
           "heading": "Validate ledger state",
-          "text": "Run documentledger --json doctor, documentledger --json link audit, and documentledger --json check before committing documentation updates.\n\ndoctor and link audit are read-only. If audit reports a linked missing section, move its links to a current section or remove them with documentledger link remove-section --doc DOC --section SECTION_ID --source-unit SOURCE_ID; after the final obsolete link is removed, the orphan record is pruned. Unlinked structural churn is repaired by the next scan.",
-          "lower": "run documentledger --json doctor, documentledger --json link audit, and documentledger --json check before committing documentation updates.\n\ndoctor and link audit are read-only. if audit reports a linked missing section, move its links to a current section or remove them with documentledger link remove-section --doc doc --section section_id --source-unit source_id; after the final obsolete link is removed, the orphan record is pruned. unlinked structural churn is repaired by the next scan."
+          "text": "Run documentledger finish as the normal documentation gate, then inspect documentledger --json doctor, documentledger --json status, and documentledger --json check before committing. finish includes the link audit and configured validation when its advertised capability is available.\n\ndoctor and link audit are read-only. If audit reports a linked missing section, move its links to a current section or remove them with documentledger link remove-section --doc DOC --section SECTION_ID --source-unit SOURCE_ID; after the final obsolete link is removed, the orphan record is pruned. Unlinked structural churn is repaired by the next scan.",
+          "lower": "run documentledger finish as the normal documentation gate, then inspect documentledger --json doctor, documentledger --json status, and documentledger --json check before committing. finish includes the link audit and configured validation when its advertised capability is available.\n\ndoctor and link audit are read-only. if audit reports a linked missing section, move its links to a current section or remove them with documentledger link remove-section --doc doc --section section_id --source-unit source_id; after the final obsolete link is removed, the orphan record is pruned. unlinked structural churn is repaired by the next scan."
         },
         {
           "anchor": "",

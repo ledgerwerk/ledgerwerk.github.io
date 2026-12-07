@@ -547,6 +547,39 @@ are documented for maintainers and debugging, not promised as stable public
 imports. Prefer the CLI and the supported pages above.</p>
 <p>.. py:module:: memoryledger.legacy</p>
 <p>Legacy Memoryledger discovery isolated from canonical project resolution.</p>
+<p>.. py:module:: memoryledger.launcher</p>
+<p>.. py:function:: main()</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.launcher</p>
+<p>Canonical memoryledger entry point.</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:sphinx\_autodoc\_typehints\_constant\:\</span></code>None``</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>.. py:function:: deprecated_memledger_main()</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.launcher</p>
+<p>Deprecated memledger entry point with warning.</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:sphinx\_autodoc\_typehints\_constant\:\</span></code>None``</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
 <p><code class="docutils literal notranslate"><span class="pre">memoryledger.cli</span></code> is deliberately not autodocumented here: its Typer surface
 is represented by the generated <a class="reference internal" href="../../reference/cli/"><span class="doc std std-doc">CLI reference</span></a>.</p>
 </section>

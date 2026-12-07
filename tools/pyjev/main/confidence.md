@@ -6,7 +6,7 @@ nav_tool: pyjev-main
 docs_project: "pyjev"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "13619052ee14766fcfa2a83fdd0ed679e615e836"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -542,7 +542,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="confidence-and-policy">
 <h1>Confidence and policy</h1>
-<p>Choice and Score expose several distinct signals:</p>
+<p>Choice, Score, and Box expose several distinct signals:</p>
 <ul class="simple">
 <li><p>the selected option or score value;</p></li>
 <li><p>the selected option’s probability or score distribution;</p></li>
@@ -555,9 +555,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p><code class="docutils literal notranslate"><span class="pre">ChoiceResult.confidence</span></code> is a separate signal from the selected option’s probability.
 Do not describe it as the probability that the answer is correct.</p>
 </div>
+<section id="box-confidence">
+<h2>Box confidence</h2>
+<p><code class="docutils literal notranslate"><span class="pre">BoxResult.confidence</span></code> is separate from the normalized coordinates in <code class="docutils literal notranslate"><span class="pre">BoxResult.box</span></code>. It can be <code class="docutils literal notranslate"><span class="pre">None</span></code> when the SDK response has no confidence value. pyjev preserves <code class="docutils literal notranslate"><span class="pre">None</span></code>; <code class="docutils literal notranslate"><span class="pre">require_confidence(minimum)</span></code> rejects that result when a minimum is required. Missing confidence is not a not-found signal, and Box confidence is not a presence probability. Use a companion Noul when target presence matters, and tune image thresholds on representative examples rather than assuming a universal cutoff.</p>
+</section>
 <section id="gates">
 <h2>Gates</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyjev<span class="w"> </span>choice<span class="w"> </span><span class="s2">&quot;Route this ticket&quot;</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyjev<span class="w"> </span>choice<span class="w"> </span><span class="s2">"Route this ticket"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--option<span class="w"> </span>billing<span class="w"> </span>--option<span class="w"> </span>engineering<span class="w"> </span>--option<span class="w"> </span>sales<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--min-confidence<span class="w"> </span><span class="m">0</span>.85<span class="w"> </span>--value
 </pre></div>
@@ -577,12 +581,12 @@ accidentally consumed by a pipeline. Use the exit code to route to human review.
     <span class="n">human_review</span><span class="p">(</span><span class="n">outcome</span><span class="o">.</span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Both gates consume the same Choice/Score <code class="docutils literal notranslate"><span class="pre">confidence</span></code> signal. Neither treats that signal as a correctness probability, and a rejected Python outcome still preserves the complete result for review. <code class="docutils literal notranslate"><span class="pre">require_probability()</span></code> is a separate policy for a Noul probability of true.</p>
+<p>Choice, Score, and Box confidence are Jev-supplied signals, not probabilities that an answer is correct. Box gates reject missing confidence. <code class="docutils literal notranslate"><span class="pre">require_probability()</span></code> is separate and applies to a Noul probability of true.</p>
 <p>A threshold is invocation policy, not a universal Jev recommendation. Different actions
 have different consequences. Keep thresholds at the call site until a deliberate policy
 and outcome abstraction exists. pyjev does not add <code class="docutils literal notranslate"><span class="pre">min_confidence</span></code> to <code class="docutils literal notranslate"><span class="pre">.pyjev.toml</span></code> in
 this pass, and it does not invent a default threshold.</p>
-<p>Noul returns a probability of true and does not expose the Choice/Score confidence gate.
+<p>Noul returns a probability of true and does not expose the Choice/Score/Box confidence gate.
 Choose and document an application policy explicitly when using Noul.</p>
 <p>The numeric exit codes are part of pyjev’s CLI contract, not a Jev or cross-tool
 standard. Do not assume they match <code class="docutils literal notranslate"><span class="pre">jev-cli</span></code>; a pyjev exit <code class="docutils literal notranslate"><span class="pre">3</span></code> specifically means

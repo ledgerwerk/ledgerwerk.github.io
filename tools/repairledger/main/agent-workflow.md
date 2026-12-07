@@ -560,32 +560,32 @@ repairledger<span class="w"> </span>--json<span class="w"> </span>status
 repairledger<span class="w"> </span>init
 
 <span class="c1"># Create via structured bundle</span>
-cat<span class="w"> </span><span class="s">&lt;&lt;&#39;JSON&#39; | repairledger repair apply --file - --dry-run</span>
+cat<span class="w"> </span><span class="s">&lt;&lt;'JSON' | repairledger repair apply --file - --dry-run</span>
 <span class="s">{</span>
-<span class="s">  &quot;schema&quot;: &quot;repairledger.structured_repair.v1&quot;,</span>
-<span class="s">  &quot;operation&quot;: &quot;create&quot;,</span>
-<span class="s">  &quot;repair&quot;: {</span>
-<span class="s">    &quot;title&quot;: &quot;Example tool failure&quot;,</span>
-<span class="s">    &quot;target_tool&quot;: &quot;example&quot;,</span>
-<span class="s">    &quot;kind&quot;: &quot;tool_failure&quot;,</span>
-<span class="s">    &quot;severity&quot;: &quot;medium&quot;,</span>
-<span class="s">    &quot;status&quot;: &quot;observed&quot;,</span>
-<span class="s">    &quot;components&quot;: {</span>
-<span class="s">      &quot;summary&quot;: &quot;Summary here.&quot;,</span>
-<span class="s">      &quot;context&quot;: &quot;Context here.&quot;,</span>
-<span class="s">      &quot;tool_call&quot;: &quot;example command&quot;,</span>
-<span class="s">      &quot;expected_behavior&quot;: &quot;Expected behavior.&quot;,</span>
-<span class="s">      &quot;actual_behavior&quot;: &quot;Actual behavior.&quot;,</span>
-<span class="s">      &quot;reproduction&quot;: &quot;1. Step one.\n2. Step two.&quot;,</span>
-<span class="s">      &quot;impact&quot;: &quot;This matters because...&quot;,</span>
-<span class="s">      &quot;suggested_fix&quot;: &quot;Add validation.&quot;</span>
+<span class="s">  "schema": "repairledger.structured_repair.v1",</span>
+<span class="s">  "operation": "create",</span>
+<span class="s">  "repair": {</span>
+<span class="s">    "title": "Example tool failure",</span>
+<span class="s">    "target_tool": "example",</span>
+<span class="s">    "kind": "tool_failure",</span>
+<span class="s">    "severity": "medium",</span>
+<span class="s">    "status": "observed",</span>
+<span class="s">    "components": {</span>
+<span class="s">      "summary": "Summary here.",</span>
+<span class="s">      "context": "Context here.",</span>
+<span class="s">      "tool_call": "example command",</span>
+<span class="s">      "expected_behavior": "Expected behavior.",</span>
+<span class="s">      "actual_behavior": "Actual behavior.",</span>
+<span class="s">      "reproduction": "1. Step one.\n2. Step two.",</span>
+<span class="s">      "impact": "This matters because...",</span>
+<span class="s">      "suggested_fix": "Add validation."</span>
 <span class="s">    }</span>
 <span class="s">  }</span>
 <span class="s">}</span>
 <span class="s">JSON</span>
 
 <span class="c1"># Create for real</span>
-cat<span class="w"> </span><span class="s">&lt;&lt;&#39;JSON&#39; | repairledger repair apply --file -</span>
+cat<span class="w"> </span><span class="s">&lt;&lt;'JSON' | repairledger repair apply --file -</span>
 <span class="s">{ ... same JSON</span><span class="w"> </span>...<span class="w"> </span><span class="o">}</span>
 JSON
 
@@ -603,18 +603,18 @@ repairledger<span class="w"> </span>report<span class="w"> </span><span class="n
 <section id="convenience-log-path">
 <h2>Convenience log path</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>repairledger<span class="w"> </span>log<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--title<span class="w"> </span><span class="s2">&quot;Tool rejects valid input&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--title<span class="w"> </span><span class="s2">"Tool rejects valid input"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--target-tool<span class="w"> </span>mytool<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--kind<span class="w"> </span>validation_false_positive<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--severity<span class="w"> </span>high<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--summary<span class="w"> </span><span class="s2">&quot;Tool rejected valid config.&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--context<span class="w"> </span><span class="s2">&quot;Agent was configuring tool.&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--tool-call<span class="w"> </span><span class="s2">&quot;mytool validate&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--expected<span class="w"> </span><span class="s2">&quot;Should pass.&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--actual<span class="w"> </span><span class="s2">&quot;Was rejected.&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reproduction<span class="w"> </span><span class="s2">&quot;1. Run validate. 2. Observe.&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--impact<span class="w"> </span><span class="s2">&quot;Blocks workflow.&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--suggested-fix<span class="w"> </span><span class="s2">&quot;Make field-aware.&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--summary<span class="w"> </span><span class="s2">"Tool rejected valid config."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--context<span class="w"> </span><span class="s2">"Agent was configuring tool."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tool-call<span class="w"> </span><span class="s2">"mytool validate"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--expected<span class="w"> </span><span class="s2">"Should pass."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--actual<span class="w"> </span><span class="s2">"Was rejected."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--reproduction<span class="w"> </span><span class="s2">"1. Run validate. 2. Observe."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--impact<span class="w"> </span><span class="s2">"Blocks workflow."</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--suggested-fix<span class="w"> </span><span class="s2">"Make field-aware."</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--status<span class="w"> </span>observed
 </pre></div>
 </div>

@@ -5,8 +5,8 @@ permalink: /tools/pyjev/getting-started/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -551,7 +551,7 @@ uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </
 </pre></div>
 </div>
 <p>For a checkout, install contributor and documentation dependencies separately:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;.[dev,docs]&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[dev,docs]'</span>
 </pre></div>
 </div>
 </section>
@@ -562,29 +562,31 @@ uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </
 <span class="n">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
 
 <span class="k">[decision.ticket-route]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;choice&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Which team should handle this support request?&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"choice"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Which team should handle this support request?"</span>
 
 <span class="k">[decision.ticket-route.options]</span>
-<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Billing, invoice, payment, or refund issue&quot;</span>
-<span class="n">engineering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Technical problem or product bug&quot;</span>
-<span class="n">sales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Purchasing, pricing, or procurement question&quot;</span>
+<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Billing, invoice, payment, or refund issue"</span>
+<span class="n">engineering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Technical problem or product bug"</span>
+<span class="n">sales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Purchasing, pricing, or procurement question"</span>
 </pre></div>
 </div>
 <p>This is a version-controlled specification. It is not a secret store and must
 not contain API keys.</p>
+<p>The SDK can express this Choice directly in Python. The reason to declare it here is not syntax: <code class="docutils literal notranslate"><span class="pre">ticket-route</span></code> now has project-level identity. pyjev can validate and fingerprint it without credentials, then execute the same declaration from Python or shell automation. See <a class="reference internal" href="../why-pyjev/"><span class="std std-doc">Why pyjev?</span></a> for when this contract layer is useful and when a direct SDK call is simpler.</p>
 </section>
 <section id="inspect-before-execution">
 <h2>Inspect before execution</h2>
 <p>Validation and compilation are local operations:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyjev<span class="w"> </span>decision<span class="w"> </span>validate
 pyjev<span class="w"> </span>decision<span class="w"> </span>show<span class="w"> </span>ticket-route
-pyjev<span class="w"> </span>decision<span class="w"> </span>compile<span class="w"> </span>ticket-route<span class="w"> </span>--state<span class="w"> </span><span class="s2">&quot;Stripe webhooks fail&quot;</span>
+pyjev<span class="w"> </span>decision<span class="w"> </span>compile<span class="w"> </span>ticket-route<span class="w"> </span>--state<span class="w"> </span><span class="s2">"Stripe webhooks fail"</span>
 </pre></div>
 </div>
 <p>They do not read credentials, construct a client, or contact the Jev API. The
 compiled output is a normalized request preview with a stable schema marker and
 non-secret decision fingerprint.</p>
+<p>The fingerprint is useful for review, snapshots, distinguishing specification changes from runtime state, and automation evidence. It is not tamper-proofing or a persisted audit log.</p>
 </section>
 <section id="authenticate">
 <h2>Authenticate</h2>
@@ -595,7 +597,7 @@ pyjev<span class="w"> </span>auth<span class="w"> </span><span class="nb">test</
 </pre></div>
 </div>
 <p>For CI, prefer the environment:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TYPESAFE_API_KEY</span><span class="o">=</span><span class="s1">&#39;...&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TYPESAFE_API_KEY</span><span class="o">=</span><span class="s1">'...'</span>
 pyjev<span class="w"> </span>auth<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--json
 </pre></div>
 </div>
@@ -612,7 +614,7 @@ not encrypt the credential.</p>
 </section>
 <section id="execute-from-shell">
 <h2>Execute from shell</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Stripe webhooks fail&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>pyjev<span class="w"> </span>decide<span class="w"> </span>ticket-route<span class="w"> </span>--json
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Stripe webhooks fail"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>pyjev<span class="w"> </span>decide<span class="w"> </span>ticket-route<span class="w"> </span>--json
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">--json</span></code> preserves result metadata. Use <code class="docutils literal notranslate"><span class="pre">--value</span></code> only when a scalar is safe to
@@ -624,7 +626,7 @@ policy.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">Jev</span>
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">&quot;ticket-route&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">&quot;Stripe webhooks fail&quot;</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">"ticket-route"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"Stripe webhooks fail"</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">confidence</span><span class="p">)</span>
@@ -635,7 +637,7 @@ policy.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncJev</span>
 
 <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncJev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">&quot;ticket-route&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">&quot;Stripe webhooks fail&quot;</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">"ticket-route"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"Stripe webhooks fail"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -648,12 +650,12 @@ policy.</p>
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">noul</span><span class="p">(</span>
-        <span class="s2">&quot;Is a person visible in `photo`?&quot;</span><span class="p">,</span>
-        <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;photo&quot;</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;photo.jpg&quot;</span><span class="p">))},</span>
+        <span class="s2">"Is a person visible in `photo`?"</span><span class="p">,</span>
+        <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">"photo"</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"photo.jpg"</span><span class="p">))},</span>
     <span class="p">)</span>
 </pre></div>
 </div>
-<p>Image requests require <code class="docutils literal notranslate"><span class="pre">typesafe-sdk&gt;=0.7.5</span></code> and send the image to the configured API. See <a class="reference internal" href="../images/"><span class="std std-doc">Image inputs</span></a> for named assets, current upstream limits, and data-handling guidance.</p>
+<p>Image requests require <code class="docutils literal notranslate"><span class="pre">typesafe-sdk&gt;=0.7.6</span></code> and send the image to the configured API. See <a class="reference internal" href="../images/"><span class="std std-doc">Image inputs</span></a> for named assets, current upstream limits, and data-handling guidance.</p>
 </section>
 <section id="when-to-use-a-direct-primitive">
 <h2>When to use a direct primitive</h2>
@@ -661,7 +663,7 @@ policy.</p>
 computed dynamically from deterministic application state. Keep deterministic
 constraints in normal Python; use a named decision when the judgment contract
 is stable and worth reviewing in source control.</p>
-<p>Continue with <a class="reference internal" href="../named-decisions/"><span class="std std-doc">Named decisions</span></a>, <a class="reference internal" href="../confidence/"><span class="std std-doc">Confidence</span></a>,
+<p>For the product boundary and direct-SDK guidance, see <a class="reference internal" href="../why-pyjev/"><span class="std std-doc">Why pyjev</span></a>. Continue with <a class="reference internal" href="../named-decisions/"><span class="std std-doc">Named decisions</span></a>, <a class="reference internal" href="../confidence/"><span class="std std-doc">Confidence</span></a>,
 <a class="reference internal" href="../authentication/"><span class="std std-doc">Authentication</span></a>, and <a class="reference internal" href="../python-api/"><span class="std std-doc">Python API</span></a>.</p>
 </section>
 </section>

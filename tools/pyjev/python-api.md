@@ -5,8 +5,8 @@ permalink: /tools/pyjev/python-api/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -546,12 +546,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h2>Creating a client</h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">Jev</span>
 
-<span class="k">with</span> <span class="n">Jev</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;jev-latest&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="s2">&quot;Route this ticket&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">choices</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">Jev</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"jev-latest"</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="s2">"Route this ticket"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">choices</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">Jev</span></code> delegates transport, retries, API semantics, and models to <code class="docutils literal notranslate"><span class="pre">typesafe-sdk</span></code>.
 The context manager closes clients created by <code class="docutils literal notranslate"><span class="pre">Jev</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Jev</span></code> is not intended to hide <code class="docutils literal notranslate"><span class="pre">typesafe-sdk</span></code>. For a one-off low-level request, the SDK may be the simpler API. <code class="docutils literal notranslate"><span class="pre">Jev</span></code> becomes useful when you want named decisions, stable result wrappers, recipes, policy stages, or cross-surface conventions. The underlying SDK client remains available as <code class="docutils literal notranslate"><span class="pre">jev.client</span></code>. See <a class="reference internal" href="../why-pyjev/"><span class="std std-doc">Why pyjev?</span></a>.</p>
 </section>
 <section id="primitive-operations">
 <h2>Primitive operations</h2>
@@ -559,9 +560,14 @@ The context manager closes clients created by <code class="docutils literal notr
 <li><p><code class="docutils literal notranslate"><span class="pre">jev.noul(...)</span></code> and its <code class="docutils literal notranslate"><span class="pre">jev.ask(...)</span></code> alias return <code class="docutils literal notranslate"><span class="pre">NoulResult</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">jev.choice(...)</span></code> accepts a mapping of labels to criteria or a sequence of labels.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">jev.score(...)</span></code> accepts 2–10 ordered levels.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Jev.box(...)</span></code> and native <code class="docutils literal notranslate"><span class="pre">AsyncJev.box(...)</span></code> return <code class="docutils literal notranslate"><span class="pre">BoxResult</span></code> with normalized coordinates and nullable confidence. Box requests require explicit image opt-in.</p></li>
 </ul>
 <p>All validation happens before the SDK call. Results preserve uncertainty instead of
 collapsing to a scalar convenience value.</p>
+</section>
+<section id="content-types">
+<h2>Content types</h2>
+<p>Public annotations reuse the official SDK aliases. <code class="docutils literal notranslate"><span class="pre">Content</span></code> represents text, JSON-like objects and arrays, and SDK assets such as <code class="docutils literal notranslate"><span class="pre">Image</span></code>; <code class="docutils literal notranslate"><span class="pre">JSONContent</span></code> is the corresponding asset-free JSON form. <code class="docutils literal notranslate"><span class="pre">ContentValue</span></code> and <code class="docutils literal notranslate"><span class="pre">JSONValue</span></code> describe nested values. pyjev re-exports these aliases instead of defining a competing recursive type. See <a class="reference internal" href="../structured-content/"><span class="std std-doc">Structured question content</span></a> for supported fields and named TOML examples.</p>
 </section>
 <section id="in-memory-decisions">
 <h2>In-memory decisions</h2>
@@ -569,40 +575,43 @@ collapsing to a scalar convenience value.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">BundleDecision</span><span class="p">,</span> <span class="n">ChoiceDecision</span><span class="p">,</span> <span class="n">Jev</span><span class="p">,</span> <span class="n">NoulDecision</span>
 
 <span class="n">decision</span> <span class="o">=</span> <span class="n">BundleDecision</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;ticket-triage&quot;</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"ticket-triage"</span><span class="p">,</span>
     <span class="n">questions</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;route&quot;</span><span class="p">:</span> <span class="n">ChoiceDecision</span><span class="p">(</span><span class="s2">&quot;route&quot;</span><span class="p">,</span> <span class="s2">&quot;Which team?&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;billing&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;engineering&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">}),</span>
-        <span class="s2">&quot;refund&quot;</span><span class="p">:</span> <span class="n">NoulDecision</span><span class="p">(</span><span class="s2">&quot;refund&quot;</span><span class="p">,</span> <span class="s2">&quot;Is a refund requested?&quot;</span><span class="p">),</span>
+        <span class="s2">"route"</span><span class="p">:</span> <span class="n">ChoiceDecision</span><span class="p">(</span><span class="s2">"route"</span><span class="p">,</span> <span class="s2">"Which team?"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"billing"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"engineering"</span><span class="p">:</span> <span class="kc">None</span><span class="p">}),</span>
+        <span class="s2">"refund"</span><span class="p">:</span> <span class="n">NoulDecision</span><span class="p">(</span><span class="s2">"refund"</span><span class="p">,</span> <span class="s2">"Is a refund requested?"</span><span class="p">),</span>
     <span class="p">},</span>
 <span class="p">)</span>
 
-<span class="k">with</span> <span class="n">Jev</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;jev-latest&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">decision</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;Checkout failed; please refund me.&quot;</span><span class="p">})</span>
+<span class="k">with</span> <span class="n">Jev</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"jev-latest"</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">decision</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="s2">"Checkout failed; please refund me."</span><span class="p">})</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">Jev.evaluate()</span></code> and <code class="docutils literal notranslate"><span class="pre">AsyncJev.evaluate()</span></code> accept <code class="docutils literal notranslate"><span class="pre">NoulDecision</span></code>, <code class="docutils literal notranslate"><span class="pre">ChoiceDecision</span></code>, <code class="docutils literal notranslate"><span class="pre">ScoreDecision</span></code>, and <code class="docutils literal notranslate"><span class="pre">BundleDecision</span></code>. Explicit <code class="docutils literal notranslate"><span class="pre">model=</span></code> overrides the declaration’s model; otherwise the declaration model is used. A bundle shares one request and returns the usual typed child results in a <code class="docutils literal notranslate"><span class="pre">BundleResult</span></code>. Child model overrides are not allowed, matching named bundle rules. Constructing and locally validating decisions does not resolve credentials or make a request. <code class="docutils literal notranslate"><span class="pre">decide()</span></code> remains the convenient interface for declarations stored in <code class="docutils literal notranslate"><span class="pre">.pyjev.toml</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Jev.evaluate()</span></code> and <code class="docutils literal notranslate"><span class="pre">AsyncJev.evaluate()</span></code> accept <code class="docutils literal notranslate"><span class="pre">NoulDecision</span></code>, <code class="docutils literal notranslate"><span class="pre">ChoiceDecision</span></code>, <code class="docutils literal notranslate"><span class="pre">ScoreDecision</span></code>, <code class="docutils literal notranslate"><span class="pre">BoxDecision</span></code>, and <code class="docutils literal notranslate"><span class="pre">BundleDecision</span></code>. Explicit <code class="docutils literal notranslate"><span class="pre">model=</span></code> overrides the declaration’s model; otherwise the declaration model is used. A bundle shares one request and returns the usual typed child results in a <code class="docutils literal notranslate"><span class="pre">BundleResult</span></code>. Child model overrides are not allowed, matching named bundle rules. Constructing and locally validating decisions does not resolve credentials or make a request. <code class="docutils literal notranslate"><span class="pre">decide()</span></code> remains the convenient interface for declarations stored in <code class="docutils literal notranslate"><span class="pre">.pyjev.toml</span></code>.</p>
 </section>
 <section id="named-decisions">
 <h2>Named decisions</h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">&quot;ticket-route&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="s2">&quot;ops/.pyjev.toml&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">"ticket-route"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="s2">"ops/.pyjev.toml"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Explicit call model overrides the decision model. Configuration discovery and schema
-rules are described in <a class="reference internal" href="../named-decisions/"><span class="std std-doc">Named decisions</span></a>.</p>
+<p>Provider and model resolution are shared across the named-decision API. An explicit call provider overrides the engine provider, which overrides the decision binding and schema-2 configured default; schema 1 and <code class="docutils literal notranslate"><span class="pre">Jev</span></code> keep the TypeSafe default. For models, call override wins over engine override, decision binding, declaration, then provider default. PyJev never switches providers after an error. Configuration discovery and schema rules are described in <a class="reference internal" href="../named-decisions/"><span class="std std-doc">Named decisions</span></a>.</p>
+</section>
+<section id="decision-records">
+<h2>Decision records</h2>
+<p><code class="docutils literal notranslate"><span class="pre">DecisionRecord.from_result()</span></code> captures typed results and identities. Use <code class="docutils literal notranslate"><span class="pre">write_records()</span></code> for an atomic replacement or <code class="docutils literal notranslate"><span class="pre">append_record()</span></code> / <code class="docutils literal notranslate"><span class="pre">JSONLRecorder</span></code> for append-only JSONL history. <code class="docutils literal notranslate"><span class="pre">replay_record()</span></code> and <code class="docutils literal notranslate"><span class="pre">replay_records()</span></code> apply a local policy without provider calls; <code class="docutils literal notranslate"><span class="pre">reevaluate_record()</span></code> explicitly performs a new provider request and requires recorded state. Default serialization omits state and raw provider data. See <a class="reference internal" href="../recording/"><span class="std std-doc">Decision records, replay, and re-evaluation</span></a> for privacy options and CLI workflows.</p>
 </section>
 <section id="image-inputs-experimental">
 <h2>Image inputs (experimental)</h2>
-<p>pyjev re-exports the official SDK <code class="docutils literal notranslate"><span class="pre">Image</span></code> class. Image support requires <code class="docutils literal notranslate"><span class="pre">typesafe-sdk&gt;=0.7.5</span></code> and explicit <code class="docutils literal notranslate"><span class="pre">images=True</span></code>; TypeSafe currently describes it as dreamer-ready and experimental. When enabled, pyjev sends the required image opt-in header on every System One request. Inline <code class="docutils literal notranslate"><span class="pre">Image</span></code> objects in state, instructions, and criteria are passed to the SDK unchanged.</p>
+<p>pyjev re-exports the official SDK <code class="docutils literal notranslate"><span class="pre">Image</span></code> class. Image support requires <code class="docutils literal notranslate"><span class="pre">typesafe-sdk&gt;=0.7.6</span></code> and explicit <code class="docutils literal notranslate"><span class="pre">images=True</span></code>; TypeSafe currently describes it as dreamer-ready and experimental. When enabled, pyjev sends the required image opt-in header on every System One request. Inline <code class="docutils literal notranslate"><span class="pre">Image</span></code> objects in state, instructions, and criteria are passed to the SDK unchanged.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">Jev</span>
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span>
-        <span class="s2">&quot;Which product matches &lt;reference&gt;?&quot;</span><span class="p">,</span>
-        <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;candidate&quot;</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;candidate.jpg&quot;</span><span class="p">))},</span>
-        <span class="n">choices</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;same&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;different&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
-        <span class="n">assets</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;&lt;reference&gt;&quot;</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;reference.jpg&quot;</span><span class="p">))},</span>
+        <span class="s2">"Which product matches &lt;reference&gt;?"</span><span class="p">,</span>
+        <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">"candidate"</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"candidate.jpg"</span><span class="p">))},</span>
+        <span class="n">choices</span><span class="o">=</span><span class="p">{</span><span class="s2">"same"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"different"</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
+        <span class="n">assets</span><span class="o">=</span><span class="p">{</span><span class="s2">"&lt;reference&gt;"</span><span class="p">:</span> <span class="n">Image</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"reference.jpg"</span><span class="p">))},</span>
     <span class="p">)</span>
 </pre></div>
 </div>
@@ -618,7 +627,7 @@ Named bundles provide the same pattern from <code class="docutils literal notran
 <h2>Compiling offline</h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">compile_decision</span>
 
-<span class="n">compiled</span> <span class="o">=</span> <span class="n">compile_decision</span><span class="p">(</span><span class="s2">&quot;ticket-route&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">&quot;Stripe checkout fails&quot;</span><span class="p">)</span>
+<span class="n">compiled</span> <span class="o">=</span> <span class="n">compile_decision</span><span class="p">(</span><span class="s2">"ticket-route"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"Stripe checkout fails"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">compiled</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -627,8 +636,7 @@ credentials. It is useful for review, debugging, and agent tooling.</p>
 <p><code class="docutils literal notranslate"><span class="pre">CompiledDecision.fingerprint</span></code> is a deterministic SHA-256 identifier for the
 validated declaration. It excludes the runtime state passed to
 <code class="docutils literal notranslate"><span class="pre">compile_decision()</span></code> and does not include credentials or absolute config paths.
-The serialized preview includes <code class="docutils literal notranslate"><span class="pre">schema</span> <span class="pre">=</span> <span class="pre">1</span></code>, a reproducible config identifier,
-the fingerprint, and the normalized official SDK request shape.</p>
+The serialized preview includes the configured schema marker (1 or 2), a reproducible config identifier, the contract and binding hashes, the fingerprint, and the normalized official SDK request shape.</p>
 </section>
 <section id="injected-clients">
 <h2>Injected clients</h2>
@@ -644,11 +652,13 @@ the fingerprint, and the normalized official SDK request shape.</p>
 <p>An injected client is caller-owned. Constructor options such as <code class="docutils literal notranslate"><span class="pre">api_key</span></code>, <code class="docutils literal notranslate"><span class="pre">model</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">timeout</span></code> cannot be combined with it.</p>
 </section>
+<section id="dropping-down-to-the-sdk">
+<h2>Dropping down to the SDK</h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">jev.client</span></code> for SDK operations outside pyjev’s higher-level surface, or inject your own SDK client when you need to control its construction and lifecycle. This preserves the SDK as the low-level request and transport boundary; pyjev does not mirror every SDK option. See <a class="reference internal" href="../comparisons/#pyjev-and-typesafe-sdk"><span class="std std-ref">TypeSafe SDK comparisons</span></a>.</p>
+</section>
 <section id="result-objects">
 <h2>Result objects</h2>
-<p>Use <code class="docutils literal notranslate"><span class="pre">.value</span></code>, <code class="docutils literal notranslate"><span class="pre">.confidence</span></code>, <code class="docutils literal notranslate"><span class="pre">.probabilities</span></code>, and <code class="docutils literal notranslate"><span class="pre">.legend</span></code> as applicable. Every result
-also preserves model, usage, raw answer data, and request ID. <code class="docutils literal notranslate"><span class="pre">NoulResult.value</span></code> remains
-the raw probability of true.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">.value</span></code>, <code class="docutils literal notranslate"><span class="pre">.confidence</span></code>, <code class="docutils literal notranslate"><span class="pre">.probabilities</span></code>, and <code class="docutils literal notranslate"><span class="pre">.legend</span></code> as applicable. Results preserve the returned model, requested model, provider, usage, raw answer data, and request ID. The legacy <code class="docutils literal notranslate"><span class="pre">to_dict()</span></code> output remains compatible; <code class="docutils literal notranslate"><span class="pre">to_canonical_dict()</span></code> emits PyJev-owned typed result data without the raw provider payload. <code class="docutils literal notranslate"><span class="pre">NoulResult.value</span></code> remains the raw probability of true. <code class="docutils literal notranslate"><span class="pre">BoxResult.value</span></code> and <code class="docutils literal notranslate"><span class="pre">.box</span></code> expose normalized edge coordinates; its confidence may be <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 </section>
 <section id="result-pipelines">
 <h2>Result pipelines</h2>
@@ -656,10 +666,10 @@ the raw probability of true.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">Jev</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyjev.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">answer</span><span class="p">,</span> <span class="n">require_confidence</span>
 
-<span class="n">policy</span> <span class="o">=</span> <span class="n">answer</span><span class="p">(</span><span class="s2">&quot;intent&quot;</span><span class="p">)</span> <span class="o">|</span> <span class="n">require_confidence</span><span class="p">(</span><span class="mf">0.70</span><span class="p">)</span>
+<span class="n">policy</span> <span class="o">=</span> <span class="n">answer</span><span class="p">(</span><span class="s2">"intent"</span><span class="p">)</span> <span class="o">|</span> <span class="n">require_confidence</span><span class="p">(</span><span class="mf">0.70</span><span class="p">)</span>
 
 <span class="k">with</span> <span class="n">Jev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">&quot;support-triage&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="n">message</span><span class="p">})</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">"support-triage"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="n">message</span><span class="p">})</span>
 
 <span class="n">outcome</span> <span class="o">=</span> <span class="n">result</span> <span class="o">|</span> <span class="n">policy</span>
 <span class="k">if</span> <span class="n">outcome</span><span class="o">.</span><span class="n">passed</span><span class="p">:</span>
@@ -668,14 +678,14 @@ the raw probability of true.</p>
     <span class="n">human_review</span><span class="p">(</span><span class="n">outcome</span><span class="o">.</span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">answer(name)</span></code> selects the exact typed child from a <code class="docutils literal notranslate"><span class="pre">BundleResult</span></code>. Confidence gates accept only <code class="docutils literal notranslate"><span class="pre">ChoiceResult</span></code> and <code class="docutils literal notranslate"><span class="pre">ScoreResult</span></code>, and preserve the complete result in either an <code class="docutils literal notranslate"><span class="pre">Accepted</span></code> or <code class="docutils literal notranslate"><span class="pre">Rejected</span></code> outcome. A rejected outcome has no <code class="docutils literal notranslate"><span class="pre">.value</span></code> attribute, so a below-threshold result cannot be mistaken for permission to act.</p>
+<p><code class="docutils literal notranslate"><span class="pre">answer(name)</span></code> selects the exact typed child from a <code class="docutils literal notranslate"><span class="pre">BundleResult</span></code>. Confidence gates accept <code class="docutils literal notranslate"><span class="pre">ChoiceResult</span></code>, <code class="docutils literal notranslate"><span class="pre">ScoreResult</span></code>, and <code class="docutils literal notranslate"><span class="pre">BoxResult</span></code>, and preserve the complete result in either an <code class="docutils literal notranslate"><span class="pre">Accepted</span></code> or <code class="docutils literal notranslate"><span class="pre">Rejected</span></code> outcome. A rejected outcome has no <code class="docutils literal notranslate"><span class="pre">.value</span></code> attribute, so a below-threshold result cannot be mistaken for permission to act.</p>
 <p>For <code class="docutils literal notranslate"><span class="pre">NoulResult</span></code>, use the separate probability policy:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">require_probability</span>
 
 <span class="n">outcome</span> <span class="o">=</span> <span class="n">result</span> <span class="o">|</span> <span class="n">require_probability</span><span class="p">(</span><span class="n">at_least</span><span class="o">=</span><span class="mf">0.80</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Thresholds are inclusive and must be finite values from 0 through 1. Choice and Score confidence is a Jev-supplied signal, not the probability that an answer is correct. The same local pipeline works after either synchronous or asynchronous evaluation.</p>
+<p>Thresholds are inclusive and must be finite values from 0 through 1. Choice, Score, and Box confidence is a Jev-supplied signal, not the probability that an answer is correct. Box confidence is distinct from its coordinates and may be <code class="docutils literal notranslate"><span class="pre">None</span></code>; a minimum-confidence gate rejects a missing value. The same local pipeline works after either synchronous or asynchronous evaluation.</p>
 </section>
 <section id="async-api">
 <h2>Async API</h2>
@@ -684,7 +694,7 @@ same primitive, named-decision, bundle, validation, model-precedence, and result
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyjev</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncJev</span>
 
 <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncJev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">jev</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="s2">&quot;Route this ticket&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">choices</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">jev</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="s2">"Route this ticket"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">choices</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>It uses <code class="docutils literal notranslate"><span class="pre">AsyncTypeSafeClient</span></code> directly and does not hide synchronous work in a thread pool.</p>
@@ -697,7 +707,7 @@ same primitive, named-decision, bundle, validation, model-precedence, and result
 <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncJev</span><span class="p">()</span> <span class="k">as</span> <span class="n">jev</span><span class="p">:</span>
     <span class="n">batch</span> <span class="o">=</span> <span class="k">await</span> <span class="n">amap</span><span class="p">(</span>
         <span class="n">tickets</span><span class="p">,</span>
-        <span class="k">lambda</span> <span class="n">ticket</span><span class="p">:</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">&quot;ticket-triage&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="o">.</span><span class="n">state</span><span class="p">),</span>
+        <span class="k">lambda</span> <span class="n">ticket</span><span class="p">:</span> <span class="n">jev</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="s2">"ticket-triage"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">ticket</span><span class="o">.</span><span class="n">state</span><span class="p">),</span>
         <span class="n">concurrency</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
         <span class="n">ids</span><span class="o">=</span><span class="p">[</span><span class="n">ticket</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">ticket</span> <span class="ow">in</span> <span class="n">tickets</span><span class="p">],</span>
     <span class="p">)</span>

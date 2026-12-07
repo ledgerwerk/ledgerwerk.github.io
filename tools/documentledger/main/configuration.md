@@ -6,7 +6,7 @@ nav_tool: documentledger-main
 docs_project: "documentledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -549,23 +549,24 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">config_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
 
 <span class="k">[ledger]</span>
-<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;dl&quot;</span>
+<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"dl"</span>
 
 <span class="k">[scan]</span>
-<span class="n">source_roots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;documentledger&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;tests&quot;</span><span class="p">]</span>
-<span class="n">doc_roots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;docs&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;README.md&quot;</span><span class="p">]</span>
-<span class="n">source_extensions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;.py&quot;</span><span class="p">]</span>
-<span class="n">doc_extensions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;.md&quot;</span><span class="p">]</span>
+<span class="n">source_roots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"documentledger"</span><span class="p">,</span><span class="w"> </span><span class="s2">"tests"</span><span class="p">]</span>
+<span class="n">doc_roots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"docs"</span><span class="p">,</span><span class="w"> </span><span class="s2">"README.md"</span><span class="p">]</span>
+<span class="n">source_extensions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">".py"</span><span class="p">]</span>
+<span class="n">doc_extensions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">".md"</span><span class="p">]</span>
 
 <span class="k">[validation]</span>
 <span class="n">commands</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
-<span class="w">  </span><span class="s2">&quot;python -m pytest -q&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="s2">&quot;python -m compileall -q documentledger tests&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="s2">&quot;bash docs/build.sh&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"python -m pytest -q"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"python -m compileall -q documentledger tests"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"bash docs/build.sh"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="k">[policy]</span>
 <span class="n">require_doc_frontmatter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="n">mapping_review_roles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"production"</span><span class="p">]</span>
 </pre></div>
 </div>
 <!-- docledger-section: configuration-fields -->
@@ -594,7 +595,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scan.source_roots</span></code></p></td>
 <td><p>array of strings, default empty</p></td>
 <td><p>Paths are interpreted relative to project root</p></td>
-<td><p>Files collected for source indexing.</p></td>
+<td><p>Configured at init; later roots are not added automatically.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scan.doc_roots</span></code></p></td>
 <td><p>array of strings, default empty</p></td>
@@ -621,9 +622,20 @@ html[data-theme="dark"] .sphinxpress-doc {
 <td><p>Non-boolean values fail</p></td>
 <td><p>Requires front matter during validation.</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">policy.mapping_review_roles</span></code></p></td>
+<td><p>string array, default [“production”]</p></td>
+<td><p>Supported role names only</p></td>
+<td><p>Unmapped changes in selected roles require mapping review.</p></td>
+</tr>
 </tbody>
 </table>
+</section>
+<section id="source-root-discovery">
+<h2>Source-root discovery</h2>
+<p><code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">init</span></code> discovers production roots from project metadata, then falls back to a single conventional package or top-level module when metadata does not identify one. Ambiguous package roots require an explicit repeatable <code class="docutils literal notranslate"><span class="pre">--source-root</span> <span class="pre">PATH</span></code> selection. The <code class="docutils literal notranslate"><span class="pre">tests</span></code> root is appended only when it already contains Python files at initialization.</p>
+<p>Discovery is a one-time initialization decision. The selected roots are written to <code class="docutils literal notranslate"><span class="pre">scan.source_roots</span></code>; later package or test directories do not change the configuration. When <code class="docutils literal notranslate"><span class="pre">--source-root</span></code> is supplied, the explicit list is stored without adding other discovered roots. Edit <code class="docutils literal notranslate"><span class="pre">scan.source_roots</span></code> deliberately to change the indexed roots.</p>
 <p>Unknown tables and fields fail with <code class="docutils literal notranslate"><span class="pre">unsupported_tool_config_field</span></code>; wrong types fail with <code class="docutils literal notranslate"><span class="pre">invalid_tool_config</span></code>; unsupported versions fail with <code class="docutils literal notranslate"><span class="pre">unsupported_tool_config_version</span></code>.</p>
+<p>The supported source roles are <code class="docutils literal notranslate"><span class="pre">production</span></code>, <code class="docutils literal notranslate"><span class="pre">test</span></code>, <code class="docutils literal notranslate"><span class="pre">private</span></code>, <code class="docutils literal notranslate"><span class="pre">generated</span></code>, <code class="docutils literal notranslate"><span class="pre">documentation-support</span></code>, and <code class="docutils literal notranslate"><span class="pre">unknown</span></code>. The default selects only <code class="docutils literal notranslate"><span class="pre">production</span></code>; opt additional roles in when their changes should require documentation mappings.</p>
 <!-- docledger-section: configuration-commands -->
 </section>
 <section id="inspect-and-validate">

@@ -548,7 +548,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p>All notable changes to this project will be documented in this file.</p>
 <p>The format is based on <a class="reference external" href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project adheres to <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <section id="id1">
-<h2>[0.5.1] - 2026-07-27</h2>
+<span id="051---2026-07-27"></span><h2>[0.5.1] - 2026-07-27</h2>
 <section id="changed">
 <h3>Changed</h3>
 <ul class="simple">
@@ -575,7 +575,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 </section>
 <section id="id2">
-<h2>[0.5.0] - 2026-07-17</h2>
+<span id="050---2026-07-17"></span><h2>[0.5.0] - 2026-07-17</h2>
 <section id="added">
 <h3>Added</h3>
 <ul class="simple">
@@ -583,7 +583,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="id3">
-<h3>Changed</h3>
+<span id="changed-1"></span><h3>Changed</h3>
 <ul class="simple">
 <li><p>Documented per-ledger sibling storage paths and shared project UUID under one root</p></li>
 </ul>
@@ -591,15 +591,15 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 </section>
 <section id="id4">
-<h2>[0.2.1] - 2026-06-17</h2>
+<span id="021---2026-06-17"></span><h2>[0.2.1] - 2026-06-17</h2>
 <section id="id5">
-<h3>Added</h3>
+<span id="added-1"></span><h3>Added</h3>
 <ul class="simple">
 <li><p>Added shared ledger configuration helpers for locating ledger.toml files and selecting project or tool tables</p></li>
 </ul>
 </section>
 <section id="id6">
-<h3>Changed</h3>
+<span id="changed-2"></span><h3>Changed</h3>
 <ul class="simple">
 <li><p>Changed core storage and validation behavior for atomic writes, front matter, IDs, and source-tree versions</p></li>
 <li><p>Documented Sphinx builds with MyST Markdown and myst-parser dependencies</p></li>
@@ -608,9 +608,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 </section>
 <section id="id7">
-<h2>[0.2.0] - 2026-06-13</h2>
+<span id="020---2026-06-13"></span><h2>[0.2.0] - 2026-06-13</h2>
 <section id="id8">
-<h3>Added</h3>
+<span id="added-2"></span><h3>Added</h3>
 <ul class="simple">
 <li><p>JSON Lines object storage with deterministic writing, comment support, and recoverable line-level error handling</p></li>
 <li><p>SHA-256 content fingerprinting with front matter decomposition for document and metadata hashing</p></li>
@@ -619,7 +619,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="id9">
-<h3>Changed</h3>
+<span id="changed-3"></span><h3>Changed</h3>
 <ul class="simple">
 <li><p>arc42 architecture documentation covering system context, building blocks, runtime, deployment, and quality requirements</p></li>
 <li><p>Version sourcing switched to hatch-vcs for automatic version derivation from git tags</p></li>
@@ -628,7 +628,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="id10">
-<h3>Fixed</h3>
+<span id="fixed-1"></span><h3>Fixed</h3>
 <ul class="simple">
 <li><p>write_text uses write_bytes on Windows to avoid encoding issues with special characters</p></li>
 </ul>
@@ -636,9 +636,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 </section>
 <section id="id11">
-<h2>[0.1.0] - 2026-06-12</h2>
+<span id="010---2026-06-12"></span><h2>[0.1.0] - 2026-06-12</h2>
 <section id="id12">
-<h3>Added</h3>
+<span id="added-3"></span><h3>Added</h3>
 <ul class="simple">
 <li><p>Atomic text write and create primitives with fsync guarantees and temp-file safety</p></li>
 <li><p>YAML front matter reader/writer with body mode control and source file iteration</p></li>
@@ -652,7 +652,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="id13">
-<h3>Changed</h3>
+<span id="changed-4"></span><h3>Changed</h3>
 <ul class="simple">
 <li><p>atomic_create_text uses O_CREAT|O_EXCL for race-safe file creation instead of check-then-create</p></li>
 <li><p>API reference documentation for all public modules</p></li>
@@ -664,15 +664,15 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 </section>
 <section id="unreleased">
-<h2>[0.6.2] - Unreleased</h2>
+<span id="062---unreleased"></span><h2>[0.6.2] - Unreleased</h2>
 <section id="id14">
-<h3>Added</h3>
+<span id="added-4"></span><h3>Added</h3>
 <ul class="simple">
 <li><p>Added RFC 9562 UUIDv7 generation, prefixed IDs, and cross-ledger resource references for independently allocated records</p></li>
 </ul>
 </section>
 <section id="id15">
-<h3>Fixed</h3>
+<span id="fixed-2"></span><h3>Fixed</h3>
 <ul class="simple">
 <li><p>Fixed MigrationLock runtime permissions and failed-acquisition descriptor cleanup</p></li>
 </ul>
@@ -680,9 +680,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 </section>
 <section id="id16">
-<h2>[0.6.1] - 2026-07-28</h2>
+<span id="061---2026-07-28"></span><h2>[0.6.1] - 2026-07-28</h2>
 <section id="id17">
-<h3>Added</h3>
+<span id="added-5"></span><h3>Added</h3>
 <ul class="simple">
 <li><p>Added recovery assessment and migration inspection CLI commands</p></li>
 <li><p>Added MigrationCommandResponse dataclass for framework-neutral CLI output</p></li>
@@ -692,7 +692,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="id18">
-<h3>Changed</h3>
+<span id="changed-5"></span><h3>Changed</h3>
 <ul class="simple">
 <li><p>Improved migration phase transitions to allow recovery from failed state</p></li>
 <li><p>Improved item state transitions for direct pending-to-complete and stage-verified-to-activation paths</p></li>
@@ -700,7 +700,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="id19">
-<h3>Fixed</h3>
+<span id="fixed-3"></span><h3>Fixed</h3>
 <ul class="simple">
 <li><p>Fixed pytest failures in migration module</p></li>
 <li><p>Fixed Windows test failures in migration CLI tests</p></li>
@@ -709,9 +709,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 </section>
 <section id="id20">
-<h2>[0.6.0] - 2026-07-27</h2>
+<span id="060---2026-07-27"></span><h2>[0.6.0] - 2026-07-27</h2>
 <section id="id21">
-<h3>Added</h3>
+<span id="added-6"></span><h3>Added</h3>
 <ul class="simple">
 <li><p>Added DestinationPrecondition dataclass for typed before-state fingerprints</p></li>
 <li><p>Added MigrationPhase and MigrationItemState enums for schema-3 state machine</p></li>
@@ -728,7 +728,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="id22">
-<h3>Changed</h3>
+<span id="changed-6"></span><h3>Changed</h3>
 <ul class="simple">
 <li><p>Changed file fingerprints (sha256-file-v1) to be path-independent (content hash only, no filename)</p></li>
 <li><p>Changed fingerprint failures to fail closed: state=’invalid’ instead of ‘owned’ with missing fingerprint</p></li>
@@ -739,7 +739,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </section>
 <section id="id23">
-<h3>Fixed</h3>
+<span id="fixed-4"></span><h3>Fixed</h3>
 <ul class="simple">
 <li><p>Fixed fail-open validation where fingerprint errors allowed owned+replaceable state</p></li>
 <li><p>Fixed missing config file bypassing foreign parent detection</p></li>

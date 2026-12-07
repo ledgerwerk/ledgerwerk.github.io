@@ -541,7 +541,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 
 <div class="sphinxpress-doc">
 <section id="managing-agents-md">
-<h1>Managing <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></h1>
+<span id="managing-agentsmd"></span><h1>Managing <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></h1>
 <p>The non-negotiable workflow is:</p>
 <ol class="arabic simple">
 <li><p>Update Memoryledger records.</p></li>

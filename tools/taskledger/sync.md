@@ -5,8 +5,8 @@ permalink: /tools/taskledger/sync/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.7.7"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_ref: "v0.8.6"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -609,7 +609,7 @@ taskledger<span class="w"> </span>task<span class="w"> </span>list
 taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>status
 taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>pull
 taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>push
-taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>--message<span class="w"> </span><span class="s2">&quot;Sync project-a taskledger state&quot;</span>
+taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>--message<span class="w"> </span><span class="s2">"Sync project-a taskledger state"</span>
 </pre></div>
 </div>
 <p>In a shared <code class="docutils literal notranslate"><span class="pre">taskledger-state</span></code> repository, Taskledger can safely inspect and
@@ -621,7 +621,7 @@ repository-wide changes by design to match the standard Git workflow. Use
 <h2>Artifact preflight</h2>
 <p><code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">sync</span> <span class="pre">git</span> <span class="pre">push</span></code> checks Taskledger-owned artifact files before staging or committing. It refuses any existing file over the configured <code class="docutils literal notranslate"><span class="pre">artifact_max_bytes</span></code> limit and reports the paths, sizes, limit, and <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">doctor</span></code> remediation. Plain <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code> remains outside Taskledger’s control, and Taskledger does not rewrite history or use Git LFS.</p>
 <p>For manual conflict resolution or debugging:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span><span class="nb">cd</span><span class="k">)</span><span class="s2">&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"> </span><span class="nb">cd</span><span class="k">)</span><span class="s2">"</span>
 git<span class="w"> </span>status<span class="w"> </span>--short
 </pre></div>
 </div>
@@ -655,7 +655,7 @@ switch machines only when:</p>
 or semantic conflicts across canonical task records.</p>
 </section>
 <section id="when-to-use-export-import-instead">
-<h2>When to use export/import instead</h2>
+<span id="when-to-use-exportimport-instead"></span><h2>When to use export/import instead</h2>
 <p>Archive commands are the root-level transfer primitives:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span><span class="nb">export</span><span class="w"> </span>task-0040
 taskledger<span class="w"> </span>import<span class="w"> </span>./taskledger-task-project-a-main-task-0040-...tar.gz
@@ -669,14 +669,14 @@ syncing the full live state directory:</p>
 <span class="c1"># copy archive to the other PC</span>
 taskledger<span class="w"> </span>import<span class="w"> </span>./taskledger-task-project-a-main-task-0040-...tar.gz
 taskledger<span class="w"> </span>next-action
-taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Continue imported implementation.&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Continue imported implementation."</span>
 </pre></div>
 </div>
 <p>Imported runtime locks are quarantined by default, which makes archive transfer
 safer than syncing an active lock between machines.</p>
 </section>
 <section id="syncthing-rclone-caveats">
-<h2>Syncthing/rclone caveats</h2>
+<span id="syncthingrclone-caveats"></span><h2>Syncthing/rclone caveats</h2>
 <p>Syncthing and <code class="docutils literal notranslate"><span class="pre">rclone</span> <span class="pre">bisync</span></code> can transport the external state directory, but
 Git is the safer default for Taskledger’s text-first state because it preserves
 history and exposes conflicts directly.</p>
@@ -703,7 +703,7 @@ opaque link refs, source refs, evidence refs, changes, reviews, and handoffs.</p
 </section>
 <section id="canonical-mounts">
 <h2>Canonical mounts</h2>
-<p>Canonical state sync includes the durable <code class="docutils literal notranslate"><span class="pre">data</span></code> mount by default. <code class="docutils literal notranslate"><span class="pre">runtime</span></code>, <code class="docutils literal notranslate"><span class="pre">logs</span></code>, and cache <code class="docutils literal notranslate"><span class="pre">indexes</span></code> are excluded from application-source sync; indexes can be deleted and rebuilt from data. An explicit audit policy may include selected logs. Workspace, user-data, and cache roots are resolved by Ledgercore and are not changed by <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">storage</span> <span class="pre">move</span></code>.</p>
+<p>Canonical state sync includes the durable <code class="docutils literal notranslate"><span class="pre">data</span></code> mount by default. <code class="docutils literal notranslate"><span class="pre">runtime</span></code>, <code class="docutils literal notranslate"><span class="pre">logs</span></code>, and cache <code class="docutils literal notranslate"><span class="pre">indexes</span></code> are excluded from application-source sync; indexes can be deleted and rebuilt from data. An explicit audit policy may include selected logs. Workspace, user-data, and cache roots are resolved by Ledgercore.</p>
 </section>
 </section>
 </div>

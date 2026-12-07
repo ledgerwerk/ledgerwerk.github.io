@@ -563,11 +563,11 @@ resolution is confined by the project and Ledgercore bindings.</p>
 <dt class="field-even">param start<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
 <dt class="field-odd">type loaded<span class="colon">:</span></dt>
-<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:data\:\</span></code>~typing.Any` | :py:obj:`None``</p>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:data\:\</span></code>~typing.Any` | :sphinx_autodoc_typehints_constant:`None``</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param loaded<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~memoryledger.models.Workspace``</p>
@@ -592,7 +592,7 @@ resolution is confined by the project and Ledgercore bindings.</p>
 <dt class="field-odd">type start<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :py:obj:`None``</p>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :sphinx_autodoc_typehints_constant:`None``</p>
 </dd>
 </dl>
 </dd>
@@ -603,7 +603,7 @@ resolution is confined by the project and Ledgercore bindings.</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param allow_legacy<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~memoryledger.models.Workspace``</p>
@@ -634,7 +634,7 @@ resolution is confined by the project and Ledgercore bindings.</p>
 </dd>
 <dt class="field-even">param workspace<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~memoryledger.models.Config``</p>
@@ -655,18 +655,18 @@ resolution is confined by the project and Ledgercore bindings.</p>
 <dt class="field-odd">type project_name<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :py:obj:`None``</p>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :sphinx_autodoc_typehints_constant:`None``</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">param project_name<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
 <dt class="field-odd">type root<span class="colon">:</span></dt>
-<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :py:obj:`None``</p>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :sphinx_autodoc_typehints_constant:`None``</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param root<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~memoryledger.models.Workspace``</p>
@@ -697,7 +697,7 @@ resolution is confined by the project and Ledgercore bindings.</p>
 </dd>
 <dt class="field-even">param workspace<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path``</p>
@@ -718,16 +718,223 @@ resolution is confined by the project and Ledgercore bindings.</p>
 <dt class="field-odd">type start<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :py:obj:`None``</p>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :sphinx_autodoc_typehints_constant:`None``</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">param start<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~memoryledger.models.StorageDiscovery``</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>.. py:module:: memoryledger.ledgercore_compat</p>
+<p>Explicit Ledgercore 0.6.x compatibility boundary.</p>
+<p>Re-export only the public APIs Memoryledger needs and provide a runtime
+version check for source-tree / editable installs where the package
+resolver may not enforce the declared range.</p>
+<p>.. py:exception:: CLIError(code, message, exit_code=ExitCode.DOMAIN_FAILURE, remediation=(), details=dict())</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.ledgercore_compat</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">canonical<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ledgercore.cli.errors.CLIError</p>
+</dd>
+</dl>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Framework-neutral CLI error.</p>
+<p>Memoryledger’s domain exceptions can remain, but the CLI boundary must
+translate them into <code class="docutils literal notranslate"><span class="pre">CLIError</span></code>.</p>
+<p>Recommended canonical error code format: lowercase snake case.
+Preserve the old uppercase code under <code class="docutils literal notranslate"><span class="pre">details[&quot;domain_code&quot;]</span></code>.</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">type code<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">param code<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="myst field-list simple">
+<dt class="field-odd">type message<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param message<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type exit_code<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~ledgercore.cli.errors.ExitCode``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param exit_code<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type remediation<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>tuple`\ \[:py:class:`str`, :py:data:`…&lt;Ellipsis&gt;`]`</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param remediation<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type details<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~collections.abc.Mapping`\ \[:py:class:`str`, :py:class:`object`]`</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param details<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>.. py:class:: CLIWarning(code, message, replacement=None)</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.ledgercore_compat</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">canonical<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ledgercore.cli.deprecation.CLIWarning</p>
+</dd>
+</dl>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Collected, not printed immediately.</p>
+<p>The final emitter decides whether they appear on stderr or in the
+JSON envelope.</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">type code<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">param code<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="myst field-list simple">
+<dt class="field-odd">type message<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param message<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type replacement<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :sphinx_autodoc_typehints_constant:`None``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param replacement<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>.. py:class:: CommandInventory(entries)</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.ledgercore_compat</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">canonical<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ledgercore.cli.inventory.CommandInventory</p>
+</dd>
+</dl>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Immutable catalog of all registered commands.</p>
+<dl class="myst field-list">
+<dt class="field-odd">type entries<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>tuple`\ \[:py:class:`~ledgercore.cli.inventory.CommandMetadata`, :py:data:`…&lt;Ellipsis&gt;`]`</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">param entries<span class="colon">:</span></dt>
+<dd class="field-even"><p>.. py:method:: CommandInventory.resolve(path_or_alias)
+:module: memoryledger.ledgercore_compat</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Find metadata by canonical path or alias.
+
+:type path_or_alias: :sphinx_autodoc_typehints_type:`\:py\:class\:\`str\``
+:param path_or_alias:
+
+:sphinx_autodoc_typehints_rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~ledgercore.cli.inventory.CommandMetadata\` \| \:sphinx\_autodoc\_typehints\_constant\:\`None\``
+</pre></div>
+</div>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>.. py:class:: CommandMetadata(path, summary, audience=’both’, stability=’stable’, effect=’read’, requires_workspace=True, requires_active_record=False, targeting=’none’, supports_json=True, aliases=(), deprecated=False, replacement=None)</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.ledgercore_compat</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">canonical<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ledgercore.cli.inventory.CommandMetadata</p>
+</dd>
+</dl>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Metadata for one canonical command or alias.</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">type path<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">param path<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="myst field-list simple">
+<dt class="field-odd">type summary<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param summary<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type audience<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:data\:\</span></code>~typing.Literal`\ \[:sphinx_autodoc_typehints_value:`’agent’`, :sphinx_autodoc_typehints_value:`’human’`, :sphinx_autodoc_typehints_value:`’both’`]`</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param audience<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type stability<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:data\:\</span></code>~typing.Literal`\ \[:sphinx_autodoc_typehints_value:`’stable’`, :sphinx_autodoc_typehints_value:`’beta’`, :sphinx_autodoc_typehints_value:`’experimental’`, :sphinx_autodoc_typehints_value:`’deprecated’`]`</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param stability<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type effect<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:data\:\</span></code>~typing.Literal`\ \[:sphinx_autodoc_typehints_value:`’read’`, :sphinx_autodoc_typehints_value:`’ledger-write’`, :sphinx_autodoc_typehints_value:`’workspace-write’`, :sphinx_autodoc_typehints_value:`’external-write’`, :sphinx_autodoc_typehints_value:`’external-process’`]`</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param effect<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
 </dd>
 </dl>
 </dd>

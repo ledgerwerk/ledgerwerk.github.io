@@ -575,11 +575,11 @@ literal blocks — no external tool is required.</p>
 <p>Optional materialization for converter-backed outputs can be enabled with:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[diagrams]</span>
 <span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">renderer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mermaid-cli&quot;</span>
-<span class="n">default_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;text&quot;</span>
-<span class="n">output_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;diagrams&quot;</span>
-<span class="n">image_format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;svg&quot;</span>
-<span class="n">kroki_url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+<span class="n">renderer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mermaid-cli"</span>
+<span class="n">default_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"text"</span>
+<span class="n">output_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"diagrams"</span>
+<span class="n">image_format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"svg"</span>
+<span class="n">kroki_url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span>
 </pre></div>
 </div>
 <p>Notes:</p>

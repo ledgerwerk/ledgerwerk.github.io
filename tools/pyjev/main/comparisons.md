@@ -6,7 +6,7 @@ nav_tool: pyjev-main
 docs_project: "pyjev"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "13619052ee14766fcfa2a83fdd0ed679e615e836"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -566,43 +566,47 @@ explanation.</p>
 <td><p>Yes</p></td>
 <td><p>Yes, with pyjev decision and recipe APIs</p></td>
 </tr>
-<tr class="row-even"><td><p>Typed questions and answers</p></td>
+<tr class="row-even"><td><p>Box and structured content</p></td>
+<td><p>Official question models and content types</p></td>
+<td><p>Typed Box result and structured direct/named contracts</p></td>
+</tr>
+<tr class="row-odd"><td><p>Typed questions and answers</p></td>
 <td><p>Yes, SDK models</p></td>
 <td><p>Stable pyjev-facing result and workflow contracts around SDK results</p></td>
 </tr>
-<tr class="row-odd"><td><p>Low-level retry, transport, and request controls</p></td>
+<tr class="row-even"><td><p>Low-level retry, transport, and request controls</p></td>
 <td><p>Yes</p></td>
 <td><p>Intentionally delegated to the SDK</p></td>
 </tr>
-<tr class="row-even"><td><p>Named project decisions</p></td>
+<tr class="row-odd"><td><p>Named project decisions</p></td>
 <td><p>Build your own application abstraction</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.pyjev.toml</span></code> declarations</p></td>
 </tr>
-<tr class="row-odd"><td><p>Offline decision validation and request preview</p></td>
+<tr class="row-even"><td><p>Offline decision validation and request preview</p></td>
 <td><p>Build your own tooling</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">decision</span> <span class="pre">validate</span></code> and <code class="docutils literal notranslate"><span class="pre">compile_decision()</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Deterministic decision-spec fingerprint</p></td>
+<tr class="row-odd"><td><p>Deterministic decision-spec fingerprint</p></td>
 <td><p>Build your own</p></td>
 <td><p>Yes</p></td>
 </tr>
-<tr class="row-odd"><td><p>Reuse one named decision from Python and shell/CI</p></td>
+<tr class="row-even"><td><p>Reuse one named decision from Python and shell/CI</p></td>
 <td><p>Build your own</p></td>
 <td><p>Yes</p></td>
 </tr>
-<tr class="row-even"><td><p>Shell-safe confidence gate and exit contract</p></td>
+<tr class="row-odd"><td><p>Shell-safe confidence gate and exit contract</p></td>
 <td><p>Build your own</p></td>
 <td><p>Yes</p></td>
 </tr>
-<tr class="row-odd"><td><p>Inspectable <code class="docutils literal notranslate"><span class="pre">build</span> <span class="pre">-&gt;</span> <span class="pre">execute</span> <span class="pre">-&gt;</span> <span class="pre">interpret</span></code> recipes</p></td>
+<tr class="row-even"><td><p>Inspectable <code class="docutils literal notranslate"><span class="pre">build</span> <span class="pre">-&gt;</span> <span class="pre">execute</span> <span class="pre">-&gt;</span> <span class="pre">interpret</span></code> recipes</p></td>
 <td><p>Cookbook or application code</p></td>
 <td><p>Yes</p></td>
 </tr>
-<tr class="row-even"><td><p>Bounded, ordered async batch records</p></td>
+<tr class="row-odd"><td><p>Bounded, ordered async batch records</p></td>
 <td><p>Build your own</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pyjev.amap</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Latest or lower-level SDK features</p></td>
+<tr class="row-even"><td><p>Latest or lower-level SDK features</p></td>
 <td><p>Yes</p></td>
 <td><p>Use the SDK directly when pyjev does not expose them</p></td>
 </tr>
@@ -641,10 +645,7 @@ contract;</p></li>
 <li><p>low-level SDK controls are needed; or</p></li>
 <li><p>a TypeSafe primitive is not currently exposed by pyjev.</p></li>
 </ul>
-<p>For example, the current pyjev decision model covers Noul, Choice, Score, and
-bundles of those primitives, not TypeSafe’s <code class="docutils literal notranslate"><span class="pre">Box</span></code> primitive. The SDK also exposes
-lower-level request controls that pyjev intentionally does not mirror. Direct SDK
-use is an expected escape hatch, not a promise of complete SDK parity.</p>
+<p>pyjev wraps Noul, Choice, Score, and Box in its decision and result model and preserves structured question content in direct and named calls. It adds source-controlled identity, offline validation, deterministic fingerprints, and reusable results without replacing SDK question schemas or transport. Direct SDK use remains appropriate for low-level request controls or future features not yet represented by pyjev. The CLI deliberately does not transport images or execute live Box requests.</p>
 </section>
 <section id="when-pyjev-pays-for-itself">
 <h2>When pyjev pays for itself</h2>
@@ -693,7 +694,7 @@ product.</p>
 <td><p>Direct provider-aware HTTP/request translation</p></td>
 </tr>
 <tr class="row-odd"><td><p>Typed application results</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">NoulResult</span></code>, <code class="docutils literal notranslate"><span class="pre">ChoiceResult</span></code>, <code class="docutils literal notranslate"><span class="pre">ScoreResult</span></code>, <code class="docutils literal notranslate"><span class="pre">BundleResult</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NoulResult</span></code>, <code class="docutils literal notranslate"><span class="pre">ChoiceResult</span></code>, <code class="docutils literal notranslate"><span class="pre">ScoreResult</span></code>, <code class="docutils literal notranslate"><span class="pre">BoxResult</span></code>, <code class="docutils literal notranslate"><span class="pre">BundleResult</span></code></p></td>
 <td><p>JSON close to the provider/remote contract</p></td>
 </tr>
 <tr class="row-even"><td><p>Version-controlled named decisions</p></td>
@@ -747,7 +748,7 @@ result wrappers are a stable Python-facing contract; the distinction is not that
 <code class="docutils literal notranslate"><span class="pre">jev-cli</span></code> discards uncertainty.</p>
 </section>
 <section id="pyjev-and-nasrallah-al-jev-cli">
-<h2>pyjev and Nasrallah-AL/jev-cli</h2>
+<span id="pyjev-and-nasrallah-aljev-cli"></span><h2>pyjev and Nasrallah-AL/jev-cli</h2>
 <p>This is a separate comparison from the <code class="docutils literal notranslate"><span class="pre">tumf/jev-cli</span></code> section above. It covers
 <code class="docutils literal notranslate"><span class="pre">Nasrallah-AL/jev-cli</span></code>, the TypeScript project distributed as npm package <code class="docutils literal notranslate"><span class="pre">jevctl</span></code>
 0.2.3, executable <code class="docutils literal notranslate"><span class="pre">jev</span></code>, at main commit

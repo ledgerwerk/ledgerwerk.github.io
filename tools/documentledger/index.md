@@ -5,8 +5,8 @@ permalink: /tools/documentledger/
 nav_tool: documentledger
 docs_project: "documentledger"
 docs_variant: "release"
-docs_ref: "v0.2.2"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_ref: "v0.2.3"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -578,8 +578,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l2"><a class="reference internal" href="usage/#inspect-documents-and-source-units">Inspect documents and source units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#add-broad-and-precise-links">Add broad and precise links</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#propose-import-and-audit-links">Propose, import, and audit links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage/#review-current-changes">Review current changes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#build-context-update-and-validate">Build context, update, and validate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/#mark-fresh">Mark fresh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage/#finish-freshness">Finish freshness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#json-human-and-profile-output">JSON, human, and profile output</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#ledger-state-and-commit-policy">Ledger state and commit policy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#storage-commands">Storage commands</a></li>
@@ -623,6 +624,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l1"><a class="reference internal" href="configuration/">Configuration reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="configuration/#example">Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration/#fields">Fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration/#source-root-discovery">Source-root discovery</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration/#inspect-and-validate">Inspect and validate</a></li>
 </ul>
 </li>
@@ -636,7 +638,10 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l2"><a class="reference internal" href="cli/#check">check</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli/#next-action">next-action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli/#scan">scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/#review">review</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/#finish">finish</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli/#coverage">coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/#capabilities">capabilities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli/#commands">commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli/#help">help</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli/#config-show">config show</a></li>
@@ -755,6 +760,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="changelog/">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-2-3-2026-11-27">[v0.2.3] - 2026-11-27</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-2-2-2026-10-09">[v0.2.2] - 2026-10-09</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-2-1-2026-08-20">[v0.2.1] - 2026-08-20</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-2-0-2026-07-28">[v0.2.0] - 2026-07-28</a></li>
@@ -766,16 +772,16 @@ html[data-theme="dark"] .sphinxpress-doc {
 <!-- docledger-section: documentation-freshness-workflow -->
 <section id="documentation-freshness-workflow">
 <h2>Documentation freshness workflow</h2>
-<p>The supported workflow is:</p>
+<p>Use the capability-aware workflow:</p>
 <ol class="arabic simple">
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">status</span></code> to inspect the canonical workspace.</p></li>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">scan</span></code> to compare current source and documentation hashes with the latest baseline.</p></li>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">document</span> <span class="pre">affected</span></code> to find sections affected by linked source-unit changes.</p></li>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">document</span> <span class="pre">build-context</span> <span class="pre">--affected</span> <span class="pre">--out</span> <span class="pre">/tmp/documentledger-context.md</span></code> to render bounded update context.</p></li>
-<li><p>Inspect the affected sections and linked source evidence before editing.</p></li>
-<li><p>Update the affected sections, run configured validation commands, then mark them fresh with <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">document</span> <span class="pre">mark-fresh</span> <span class="pre">--doc</span> <span class="pre">DOC</span> <span class="pre">--section</span> <span class="pre">SECTION</span> <span class="pre">--reason</span> <span class="pre">&quot;Docs</span> <span class="pre">updated</span> <span class="pre">after</span> <span class="pre">scan</span> <span class="pre">version</span> <span class="pre">VERSION.&quot;</span></code>.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">capabilities</span></code> to discover advertised commands and features.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">status</span></code> to inspect workspace state and the recommended action.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">review</span></code> to scan current files and inspect affected documentation and relevant mapping candidates.</p></li>
+<li><p>Resolve ambiguous mappings and edit the affected sections with the bounded context you need.</p></li>
+<li><p>Run configured validation, then <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">finish</span></code>. Supply an explicit <code class="docutils literal notranslate"><span class="pre">--reviewed-no-change</span></code> or <code class="docutils literal notranslate"><span class="pre">--generated-verified</span></code> decision for affected sections whose text did not change.</p></li>
+<li><p>Check <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">check</span></code> before committing.</p></li>
 </ol>
-<p>Documentledger stores durable state in the resolved <code class="docutils literal notranslate"><span class="pre">data</span></code> mount under <code class="docutils literal notranslate"><span class="pre">.ledger/documentledger/</span></code>. Do not edit canonical <code class="docutils literal notranslate"><span class="pre">.ledger/</span></code> records directly.</p>
+<p><code class="docutils literal notranslate"><span class="pre">finish</span></code> audits links and runs configured validation before writing freshness. If capabilities do not advertise both <code class="docutils literal notranslate"><span class="pre">review.v1</span></code> and <code class="docutils literal notranslate"><span class="pre">finish.v1</span></code>, or for bootstrap and manual control, use the lower-level <code class="docutils literal notranslate"><span class="pre">scan</span></code>, <code class="docutils literal notranslate"><span class="pre">document</span> <span class="pre">affected</span></code>, <code class="docutils literal notranslate"><span class="pre">document</span> <span class="pre">build-context</span></code>, link commands, and <code class="docutils literal notranslate"><span class="pre">document</span> <span class="pre">mark-fresh</span></code>. Documentledger stores durable state in the resolved <code class="docutils literal notranslate"><span class="pre">data</span></code> mount under <code class="docutils literal notranslate"><span class="pre">.ledger/documentledger/</span></code>. Do not edit canonical <code class="docutils literal notranslate"><span class="pre">.ledger/</span></code> records directly.</p>
 </section>
 </section>
 </div>

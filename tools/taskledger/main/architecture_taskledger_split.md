@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -542,74 +542,75 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="taskledger-architecture">
 <h1>Taskledger architecture</h1>
-<p><code class="docutils literal notranslate"><span class="pre">taskledger</span></code> is a task-first CLI and Python package for staged coding work.
-The canonical workflow is:</p>
+<p><code class="docutils literal notranslate"><span class="pre">taskledger</span></code> is a task-first CLI and Python package for staged coding work. Its
+canonical workflow is:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>task -&gt; plan -&gt; approval -&gt; implement -&gt; validate -&gt; done
 </pre></div>
 </div>
 <section id="owning-layers">
 <h2>Owning layers</h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/domain/</span></code> owns lifecycle enums, policies, record models, and the
-canonical <code class="docutils literal notranslate"><span class="pre">TASKLEDGER_STORAGE_LAYOUT_VERSION</span></code> constant.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/</span></code> owns persisted task bundles, locks, and the
-<code class="docutils literal notranslate"><span class="pre">task_sidecars.json</span></code> summary index. Low-level atomic I/O, JSON I/O, YAML
-I/O, front matter parsing, and cross-ledger ref parsing are delegated to
-<code class="docutils literal notranslate"><span class="pre">ledgercore</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/</span></code> owns task lifecycle orchestration, including
-<code class="docutils literal notranslate"><span class="pre">plan_input.py</span></code>, <code class="docutils literal notranslate"><span class="pre">plan_lint.py</span></code>, <code class="docutils literal notranslate"><span class="pre">plan_review.py</span></code>, <code class="docutils literal notranslate"><span class="pre">planning_flow.py</span></code>,
-<code class="docutils literal notranslate"><span class="pre">implementation_flow.py</span></code>, <code class="docutils literal notranslate"><span class="pre">workspace_snapshot.py</span></code>, <code class="docutils literal notranslate"><span class="pre">validation_flow.py</span></code>,
-<code class="docutils literal notranslate"><span class="pre">handoff.py</span></code>, <code class="docutils literal notranslate"><span class="pre">doctor.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">navigation.py</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/api/*</span></code> exposes stable public wrappers.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli*.py</span></code> wires Typer commands only.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/domain/</span></code> owns lifecycle policies, states, and persisted record
+models.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/</span></code> owns canonical task bundles, locks, and derived indexes.
+Project identity and named mounts come from Ledgercore. The historical
+<code class="docutils literal notranslate"><span class="pre">.taskledger/</span></code> layout and root <code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code> are migration inputs only.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/</span></code> owns lifecycle orchestration and focused read models.
+Task operations are split across <code class="docutils literal notranslate"><span class="pre">task_lifecycle.py</span></code>, <code class="docutils literal notranslate"><span class="pre">task_collections.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">task_queries.py</span></code>, <code class="docutils literal notranslate"><span class="pre">task_views.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">run_store.py</span></code>. Doctor inspection is
+split across <code class="docutils literal notranslate"><span class="pre">doctor_checks/</span></code>, with <code class="docutils literal notranslate"><span class="pre">doctor.py</span></code> kept as a thin facade.
+Capability decisions and Markdown report rendering live in
+<code class="docutils literal notranslate"><span class="pre">task_capabilities.py</span></code> and <code class="docutils literal notranslate"><span class="pre">task_report_rendering.py</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/api/</span></code> defines the supported Python API boundary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_*.py</span></code> registers command groups and translates CLI input to API
+or service calls.</p></li>
 </ul>
 </section>
 <section id="storage-model">
 <h2>Storage model</h2>
-<p>Markdown records are canonical. Task, plan, and run reads come from those
-records directly. Canonical Taskledger uses four Ledgercore mounts: durable
-<code class="docutils literal notranslate"><span class="pre">data</span></code>, checkout-local <code class="docutils literal notranslate"><span class="pre">runtime</span></code>, diagnostic <code class="docutils literal notranslate"><span class="pre">logs</span></code>, and rebuildable cache
-<code class="docutils literal notranslate"><span class="pre">indexes</span></code>. The default data mount is external sibling storage; runtime and logs
-use user-data and indexes use cache. Local machine overrides live in
-<code class="docutils literal notranslate"><span class="pre">.ledger/ledger.local.toml</span></code>.</p>
-<p>Active/session state and workspace snapshot manifests are runtime data. Raw event
-and agent-command logs are diagnostic logs. Small semantic run summaries and
-task records remain in data. Indexes are always derived from data and may be
-deleted and rebuilt without task-history loss. The historical <code class="docutils literal notranslate"><span class="pre">.taskledger/</span></code>
-layout and root <code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code> are compatibility and migration inputs only.</p>
+<p>Markdown records are canonical. Task bundles use UUIDv7 directory identity;
+indexes are derived caches and may be rebuilt. Ledgercore resolves the durable
+<code class="docutils literal notranslate"><span class="pre">data</span></code>, checkout-local <code class="docutils literal notranslate"><span class="pre">runtime</span></code>, diagnostic <code class="docutils literal notranslate"><span class="pre">logs</span></code>, and rebuildable <code class="docutils literal notranslate"><span class="pre">indexes</span></code>
+mounts. Local machine overrides live in <code class="docutils literal notranslate"><span class="pre">.ledger/ledger.local.toml</span></code>.</p>
+</section>
+<section id="deferred-imports-and-scc-policy">
+<h2>Deferred imports and SCC policy</h2>
+<p>The strict architecture gate requires zero eager multi-module SCCs, no layer violations,
+and no module or function size violations. The function-scope import budget is 504.
+The current count is 503, with one import of headroom.</p>
+<p>One all-scope multi-module SCC remains across storage, migration, and opaque-reference
+support. Its 35 function-scope internal edges are listed with per-edge rationales in
+<code class="docutils literal notranslate"><span class="pre">scripts/check_architecture.py</span></code>. These imports defer operation-specific work such as
+migration, cache bootstrap and rebuild, project-context resolution, derived-index
+updates, and resource-reference parsing. They are not a general exemption for imports
+that only hide architectural coupling.</p>
+<p>The strict checker rejects any new function-scope edge inside a multi-module SCC
+unless it is explicitly reviewed and given a rationale. The eager import graph must
+continue to have zero multi-module SCCs.</p>
 </section>
 <section id="lifecycle-flow">
 <h2>Lifecycle flow</h2>
-<p><code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">start</span></code> opens planning. <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">guidance</span></code> reports the active project
-planning profile. <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">template</span></code> writes a fresh plan skeleton, and
-<code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">check</span> <span class="pre">--file</span> <span class="pre">plan.md</span></code> runs the preflight parser in
-<code class="docutils literal notranslate"><span class="pre">taskledger/services/plan_input.py</span></code> without mutating state. <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">upsert</span></code>
-persists the plan; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">lint</span></code> surfaces blocking issues; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">review</span></code>
-produces the approval brief; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">accept</span> <span class="pre">--note</span> <span class="pre">&quot;...&quot;</span></code> records the
-user-only decision.</p>
-<p><code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">start</span></code> acquires a lock, starts a run, and captures a workspace
-snapshot through <code class="docutils literal notranslate"><span class="pre">taskledger/services/workspace_snapshot.py</span></code>. <code class="docutils literal notranslate"><span class="pre">validate</span> <span class="pre">start</span></code>
-blocks when the current workspace diverges; <code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">snapshot</span> <span class="pre">refresh</span> <span class="pre">--reason</span> <span class="pre">&quot;...&quot;</span></code> is the only sanctioned recovery path. Validation checks
-gate completion. Code-review records extend traceability as append-only
-evidence without creating a new lifecycle stage.</p>
+<p><code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">start</span></code> opens planning. <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">guidance</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">template</span></code>, and <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">check</span></code>
+help prepare input; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">upsert</span></code> persists the proposal, and <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">accept</span></code>
+records the user-only approval decision. Implementation and validation use
+matching runs and locks, preserve workspace snapshot checks, and require todo
+and acceptance-criterion evidence before completion. Code-review records extend
+traceability without creating a lifecycle stage.</p>
 </section>
 <section id="command-surface">
 <h2>Command surface</h2>
-<p>The supported command groups are <code class="docutils literal notranslate"><span class="pre">task</span></code>, <code class="docutils literal notranslate"><span class="pre">plan</span></code>, <code class="docutils literal notranslate"><span class="pre">question</span></code>, <code class="docutils literal notranslate"><span class="pre">implement</span></code>,
-<code class="docutils literal notranslate"><span class="pre">validate</span></code>, <code class="docutils literal notranslate"><span class="pre">todo</span></code>, <code class="docutils literal notranslate"><span class="pre">intro</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">link</span></code>, <code class="docutils literal notranslate"><span class="pre">require</span></code>, <code class="docutils literal notranslate"><span class="pre">release</span></code>, <code class="docutils literal notranslate"><span class="pre">lock</span></code>,
-<code class="docutils literal notranslate"><span class="pre">handoff</span></code>, <code class="docutils literal notranslate"><span class="pre">context</span></code>, <code class="docutils literal notranslate"><span class="pre">actor</span></code>, <code class="docutils literal notranslate"><span class="pre">harness</span></code>, <code class="docutils literal notranslate"><span class="pre">view</span></code>, <code class="docutils literal notranslate"><span class="pre">tree</span></code>, <code class="docutils literal notranslate"><span class="pre">next-action</span></code>,
-<code class="docutils literal notranslate"><span class="pre">can</span></code>, <code class="docutils literal notranslate"><span class="pre">search</span></code>, <code class="docutils literal notranslate"><span class="pre">grep</span></code>, <code class="docutils literal notranslate"><span class="pre">symbols</span></code>, <code class="docutils literal notranslate"><span class="pre">deps</span></code>, <code class="docutils literal notranslate"><span class="pre">doctor</span></code>, <code class="docutils literal notranslate"><span class="pre">repair</span></code>,
-<code class="docutils literal notranslate"><span class="pre">migrate</span></code>, <code class="docutils literal notranslate"><span class="pre">init</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">export</span></code>, <code class="docutils literal notranslate"><span class="pre">import</span></code>, <code class="docutils literal notranslate"><span class="pre">snapshot</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span></code>,
-<code class="docutils literal notranslate"><span class="pre">sync</span></code>, <code class="docutils literal notranslate"><span class="pre">ledger</span></code>, <code class="docutils literal notranslate"><span class="pre">pipeline</span></code>, <code class="docutils literal notranslate"><span class="pre">commands</span></code>, <code class="docutils literal notranslate"><span class="pre">review</span></code>, <code class="docutils literal notranslate"><span class="pre">monitor</span></code>, <code class="docutils literal notranslate"><span class="pre">usage</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">ref</span></code>. The authoritative source for the complete command surface and flags
-is <code class="docutils literal notranslate"><span class="pre">taskledger/command_inventory.py</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/command_contract.md</span></code>.</p>
+<p>The registered CLI inventory is authoritative in
+<code class="docutils literal notranslate"><span class="pre">taskledger/command_inventory.py</span></code>. Use <code class="docutils literal notranslate"><span class="pre">docs/command_contract.md</span></code> for grammar,
+options, migration and journal workflows, and <code class="docutils literal notranslate"><span class="pre">docs/public_surface.md</span></code> for the
+supported surface and agent path. Removed beta source-intelligence commands are
+not part of the supported CLI.</p>
 </section>
 <section id="architecture-records">
 <h2>Architecture records</h2>
-<p>Arc42 architecture records live under the canonical Archledger data mount
-<code class="docutils literal notranslate"><span class="pre">.ledger/archledger/data/</span></code> and are the source of <code class="docutils literal notranslate"><span class="pre">docs/architecture.md</span></code>. Skills
-(<code class="docutils literal notranslate"><span class="pre">skills/taskledger/SKILL.md</span></code>) and <code class="docutils literal notranslate"><span class="pre">docs/architecture_taskledger_split.md</span></code> live
-outside the Python package and outside the Archledger build output.</p>
+<p>Arc42 records live under <code class="docutils literal notranslate"><span class="pre">.ledger/archledger/data/</span></code> and generate
+<code class="docutils literal notranslate"><span class="pre">docs/architecture.md</span></code>. This focused architecture note and
+<code class="docutils literal notranslate"><span class="pre">skills/taskledger/SKILL.md</span></code> are maintained separately from the Archledger
+build output.</p>
 </section>
 </section>
 </div>

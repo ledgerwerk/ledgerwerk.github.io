@@ -541,17 +541,17 @@ html[data-theme="dark"] .sphinxpress-doc {
 
 <div class="sphinxpress-doc">
 <section id="adopt-existing-agents-md">
-<h1>Adopt existing <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></h1>
+<span id="adopt-existing-agentsmd"></span><h1>Adopt existing <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></h1>
 <p>Adoption is a preview-first migration that preserves the source and extracts
 candidate memories:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>--json<span class="w"> </span>agents<span class="w"> </span>adopt<span class="w"> </span>AGENTS.md
 memoryledger<span class="w"> </span>--json<span class="w"> </span>agents<span class="w"> </span>adopt<span class="w"> </span>AGENTS.md<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--apply<span class="w"> </span>--backup<span class="w"> </span>--accept<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;User approved migration.&quot;</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"User approved migration."</span>
 memoryledger<span class="w"> </span>--json<span class="w"> </span>agents<span class="w"> </span>verify-adoption<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--source<span class="w"> </span><span class="s2">&quot;&lt;exact result.backup path from apply&gt;&quot;</span>
+<span class="w">  </span>--source<span class="w"> </span><span class="s2">"&lt;exact result.backup path from apply&gt;"</span>
 memoryledger<span class="w"> </span>--json<span class="w"> </span>finalize<span class="w"> </span>--accept-all<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;User approved migration.&quot;</span><span class="w"> </span>--export
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"User approved migration."</span><span class="w"> </span>--export
 </pre></div>
 </div>
 <p>Preview is read-only. The plan records a source hash, heading inventory, and

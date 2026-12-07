@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -547,19 +547,6 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p>The whitelist is debt tracking, not a permanent exception list. When an item
 drops below budget or is removed, update this note and the related test
 constants.</p>
-<section id="module-line-budget-whitelist-2000-lines">
-<h2>Module line budget whitelist (&gt;2000 lines)</h2>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/tasks.py</span></code></p>
-<ul>
-<li><p>Current reason: Temporary compatibility facade while workflow services
-are extracted.</p></li>
-<li><p>Target split direction: Continue reducing to a smaller compatibility
-facade and move residual helpers into focused modules.</p></li>
-</ul>
-</li>
-</ul>
-</section>
 <section id="current-split-status">
 <h2>Current split status</h2>
 <p>Implemented in this tranche:</p>
@@ -567,41 +554,30 @@ facade and move residual helpers into focused modules.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/planning_flow.py</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/implementation_flow.py</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/validation_flow.py</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/tasks.py</span></code> delegates plan, implement, and validate
-entrypoints to the new modules.</p></li>
+<li><p>The task service facade has been removed. Operations now live in focused service
+owners including <code class="docutils literal notranslate"><span class="pre">task_lifecycle.py</span></code>, <code class="docutils literal notranslate"><span class="pre">task_collections.py</span></code>, <code class="docutils literal notranslate"><span class="pre">task_views.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">task_queries.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">run_store.py</span></code>.</p></li>
+<li><p>Doctor orchestration is a thin <code class="docutils literal notranslate"><span class="pre">services/doctor.py</span></code> facade over focused checks;
+task capability decisions and Markdown report rendering have dedicated owners.</p></li>
 </ul>
-<p>Remaining target: continue reducing <code class="docutils literal notranslate"><span class="pre">taskledger/services/tasks.py</span></code> to a
-smaller compatibility facade and move residual helpers into focused modules.</p>
 </section>
-<section id="function-line-budget-whitelist-250-lines">
-<h2>Function line budget whitelist (&gt;250 lines)</h2>
+<section id="function-line-budget-250-lines">
+<h2>Function line budget (&gt;250 lines)</h2>
+<p>No production functions currently exceed the 250-line budget.</p>
+</section>
+<section id="module-line-budget-1200-lines">
+<h2>Module line budget (&gt;1200 lines)</h2>
+<p>The limits below ratchet at each module’s current size. Reduce a module’s cap as
+it shrinks, and split only when ownership becomes clearer.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/task_checks.py::_scan_task_integrity_phases</span></code></p>
-<ul>
-<li><p>Current reason: Sub-phases of scan_task_integrity with per-task lock, run, and validation checks.</p></li>
-</ul>
-</li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor.py::_inspect_v2_project_phases</span></code></p>
-<ul>
-<li><p>Current reason: Project doctor phases collect independent corruption-tolerant diagnostics.</p></li>
-</ul>
-</li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_sync.py::register_sync_commands</span></code></p>
-<ul>
-<li><p>Current reason: Git-sync and hook commands are registered together in the
-sync group.</p></li>
-</ul>
-</li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/layout_migration.py::_apply_migration_phases</span></code></p>
-<ul>
-<li><p>Current reason: Migration apply logic covers file moves, UUID resolution, and config rewriting.</p></li>
-</ul>
-</li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/layout_migration.py::_inspect_migration_phases</span></code></p>
-<ul>
-<li><p>Current reason: Migration inspect logic covers candidate discovery, config analysis, and issue assembly.</p></li>
-</ul>
-</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_repair.py</span></code> (1336): Repair CLI command family remains cohesive.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/exchange.py</span></code> (1401): Archive validation and import/export are one cohesive boundary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/allocation_recovery.py</span></code> (1472): Allocation recovery preserves transaction and identity invariants.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/project_inspection.py</span></code> (1346): Project inspection coordinates ordered read-only diagnostics.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/repair.py</span></code> (1394): Repair facade coordinates domain-specific repair flows.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/mixed_layout_journal.py</span></code> (1710): Coordinates resumable mixed-layout apply, verification, and rollback.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/mixed_layout_recovery.py</span></code> (1468): Builds read-only proofs for mixed-layout recovery plans.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_directory_migration.py</span></code> (1220): Migrates UUID bundles with durable journal and recovery semantics.</p></li>
 </ul>
 </section>
 <section id="cliservices-import-whitelist">
@@ -661,12 +637,13 @@ transcript rendering lives in services.</p></li>
 rendering and options are service-owned.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_task.py:taskledger.services.task_export</span></code> — Task export service
 for compiled LLM-ready Markdown.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_task.py:taskledger.services.tasks</span></code> — Task events read model
-and lifecycle mutations.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_task.py:taskledger.services.change_tracking</span></code> — Task event history reads from the change-tracking service.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_trace.py:taskledger.services.trace</span></code> — Trace CLI delegates to
 the trace service.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_migrate.py:taskledger.services.storage_migration</span></code> — Migration
 CLI delegates to the storage migration service.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_migrate.py:taskledger.services.storage_commands</span></code> — Migration CLI
+uses storage command services for reviewed task-directory recovery.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_runtime.py:taskledger.services.runtime_info</span></code> — Runtime CLI
 delegates provenance collection to the runtime service.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_lock.py:taskledger.services.actors</span></code> — Lock commands resolve

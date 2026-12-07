@@ -562,14 +562,14 @@ title: Use plans
 status: candidate
 priority: 100
 scope: repo
-scope_path: &quot;&quot;
+scope_path: ""
 render_target: root_agents
 source: cli
 created_version: 1
 modified_version: 1
 tags: [workflow]
-origin: &quot;&quot;
-section: &quot;&quot;
+origin: ""
+section: ""
 <span class="gu">evidence_refs: []</span>
 <span class="gu">---</span>
 

@@ -551,11 +551,11 @@ repository can log observations without writing into the current source tree.</p
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">config_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
 
 <span class="k">[ledger]</span>
-<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;rl&quot;</span>
-<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;repairledger&quot;</span>
+<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rl"</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"repairledger"</span>
 
 <span class="k">[storage]</span>
-<span class="n">data_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;~/.local/share/ledger/repairledger&quot;</span>
+<span class="n">data_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"~/.local/share/ledger/repairledger"</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">[storage].data_path</span></code> accepts absolute paths, <code class="docutils literal notranslate"><span class="pre">~</span></code>-expanded paths, and paths

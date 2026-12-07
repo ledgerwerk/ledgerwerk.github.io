@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "e2ee78a1dd69faca9708fc220c8b028b5efe3824"
+docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
 search_enabled: true
 ---
 
@@ -561,10 +561,10 @@ and adds the Memoryledger registration to the shared manifest.</p>
 </div>
 <p>The generated registration uses project data and cache artifacts:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[ledgers.memoryledger.mounts.data]</span>
-<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;project&quot;</span>
+<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"project"</span>
 
 <span class="k">[ledgers.memoryledger.mounts.artifacts]</span>
-<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;cache&quot;</span>
+<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cache"</span>
 </pre></div>
 </div>
 <p>The project manifest carries the project UUID. Rendered artifacts are placed in

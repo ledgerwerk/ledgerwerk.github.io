@@ -5,8 +5,8 @@ permalink: /tools/releaseledger/storage/
 nav_tool: releaseledger
 docs_project: "releaseledger"
 docs_variant: "release"
-docs_ref: "v0.4.12"
-docs_commit: "5fd1bec1eaa1656c08b928050649785a628e8eb8"
+docs_ref: "v0.5.0"
+docs_commit: "c8fc276c94a783ef8ae01e5b695153adb24a060e"
 search_enabled: true
 ---
 
@@ -565,11 +565,11 @@ with <code class="docutils literal notranslate"><span class="pre">storage</span>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>releaseledger<span class="w"> </span>migrate<span class="w"> </span>status
 releaseledger<span class="w"> </span>migrate<span class="w"> </span>plan<span class="w"> </span>storage-layout<span class="w"> </span>--output<span class="w"> </span>migration-plan.json
 releaseledger<span class="w"> </span>migrate<span class="w"> </span>apply<span class="w"> </span>storage-layout<span class="w"> </span>--plan-file<span class="w"> </span>migration-plan.json<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;Adopt the canonical Ledgercore storage layout&quot;</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"Adopt the canonical Ledgercore storage layout"</span>
 releaseledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--journal<span class="w"> </span>PATH<span class="w"> </span>--policy<span class="w"> </span>auto<span class="w"> </span>--dry-run
 releaseledger<span class="w"> </span>migrate<span class="w"> </span>cleanup<span class="w"> </span>storage-layout<span class="w"> </span>--dry-run
 releaseledger<span class="w"> </span>migrate<span class="w"> </span>cleanup<span class="w"> </span>storage-layout<span class="w"> </span>--yes<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;Remove verified legacy artifacts&quot;</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"Remove verified legacy artifacts"</span>
 </pre></div>
 </div>
 <p>Plans are deterministic and hash-protected. The v2 plan carries one shared
@@ -583,20 +583,20 @@ they are not the canonical configuration format.</p>
 <h2>Default layout</h2>
 <p>A normal project stores release state inside the workspace:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">config_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
-<span class="n">releaseledger_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;.releaseledger&quot;</span>
+<span class="n">releaseledger_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">".releaseledger"</span>
 
-<span class="n">ledger_ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;main&quot;</span>
-<span class="n">ledger_parent_ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+<span class="n">ledger_ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"main"</span>
+<span class="n">ledger_parent_ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span>
 <span class="n">ledger_next_entry_number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
-<span class="n">ledger_branch_guard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;off&quot;</span>
+<span class="n">ledger_branch_guard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"off"</span>
 
 <span class="k">[ledger]</span>
-<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;rl&quot;</span>
-<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;releaseledger&quot;</span>
+<span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rl"</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"releaseledger"</span>
 
 <span class="k">[release]</span>
-<span class="n">default_changelog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CHANGELOG.md&quot;</span>
-<span class="n">default_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;planned&quot;</span>
+<span class="n">default_changelog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"CHANGELOG.md"</span>
+<span class="n">default_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"planned"</span>
 <span class="n">allow_dirty_worktree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 </pre></div>
 </div>
@@ -637,8 +637,8 @@ chronology and exact before/after content.</p>
 <h2>External state directories</h2>
 <p>Projects that keep generated state in a sibling repository can opt in to an
 external path:</p>
-<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">releaseledger_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;../ledger/release/releaseledger&quot;</span>
-<span class="n">releaseledger_dir_policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;external&quot;</span>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">releaseledger_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"../ledger/release/releaseledger"</span>
+<span class="n">releaseledger_dir_policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"external"</span>
 </pre></div>
 </div>
 <p>The CLI form is:</p>

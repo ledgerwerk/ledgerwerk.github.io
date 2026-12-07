@@ -1,12 +1,12 @@
 ---
 layout: tool-doc
-title: "taskledger API reference"
+title: "taskledger API contract"
 permalink: /tools/taskledger/api/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.7.7"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_ref: "v0.8.6"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -540,12 +540,11 @@ html[data-theme="dark"] .sphinxpress-doc {
 </style>
 
 <div class="sphinxpress-doc">
-<section id="api-reference">
-<h1>API reference</h1>
-<p><code class="docutils literal notranslate"><span class="pre">taskledger</span></code> exposes a task-first public API through <code class="docutils literal notranslate"><span class="pre">taskledger.api</span></code>.</p>
-<section id="supported-modules">
-<h2>Supported modules</h2>
+<section id="taskledger-api-contract">
+<h1>taskledger API contract</h1>
+<p>This repository exposes a task-first public API. The supported modules are:</p>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger.errors</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.project</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.tasks</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.plans</span></code></p></li>
@@ -559,17 +558,43 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.repair</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.storage</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.sync</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.search</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger.api.maintenance</span></code></p></li>
 </ul>
-</section>
 <section id="import-boundary">
 <h2>Import boundary</h2>
-<p>Consumers should not import from <code class="docutils literal notranslate"><span class="pre">taskledger.storage</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger.services</span></code>,
-<code class="docutils literal notranslate"><span class="pre">taskledger.domain</span></code>, or <code class="docutils literal notranslate"><span class="pre">taskledger.search</span></code> directly.</p>
+<p>Consumers must not import from:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger.storage</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger.storage.*</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger.services</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger.domain</span></code></p></li>
+</ul>
+<p>If a capability is missing, add it under <code class="docutils literal notranslate"><span class="pre">taskledger.api.*</span></code>.</p>
 </section>
-<section id="project-api">
-<h2>Project API</h2>
+<section id="global-rule">
+<h2>Global rule</h2>
+<p>All workspace-bound public entrypoints accept <code class="docutils literal notranslate"><span class="pre">workspace_root:</span> <span class="pre">Path</span></code> as the first
+argument.</p>
+<p>Task records keep local IDs as canonical persisted identity. Cross-ledger refs
+(<code class="docutils literal notranslate"><span class="pre">&lt;ledger.code&gt;:&lt;local_id&gt;</span></code>) are derived in output payloads and must not be
+persisted as <code class="docutils literal notranslate"><span class="pre">global_id</span></code> fields in canonical task records.</p>
+</section>
+<section id="canonical-errors">
+<h2>Canonical errors</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">taskledger.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">TaskledgerError</span><span class="p">,</span>
+    <span class="n">LaunchError</span><span class="p">,</span>
+    <span class="n">InvalidPromptError</span><span class="p">,</span>
+    <span class="n">UnsupportedAgentError</span><span class="p">,</span>
+    <span class="n">AgentNotInstalledError</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="public-modules">
+<h2>Public modules</h2>
+<section id="taskledger-api-project">
+<span id="taskledgerapiproject"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.project</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">init_project</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">project_status</span></code></p></li>
@@ -583,8 +608,8 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">project_tree</span></code></p></li>
 </ul>
 </section>
-<section id="task-api">
-<h2>Task API</h2>
+<section id="taskledger-api-tasks">
+<span id="taskledgerapitasks"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.tasks</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">create_task</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">record_completed_task</span></code></p></li>
@@ -612,6 +637,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">list_file_links</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">refresh_file_baseline</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">add_todo</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">start_todo</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">set_todo_done</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">show_todo</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">todo_status</span></code></p></li>
@@ -627,10 +653,11 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">repair_task_record</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">repair_orphaned_planning_run</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">repair_planning_command_changes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">repair_non_implementation_changes</span></code></p></li>
 </ul>
 </section>
-<section id="plan-api">
-<h2>Plan API</h2>
+<section id="taskledger-api-plans">
+<span id="taskledgerapiplans"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.plans</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">start_planning</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">propose_plan</span></code></p></li>
@@ -643,6 +670,8 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">render_plan_review</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">export_plan</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">amend_plan</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">regenerate_plan_from_answers</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">materialize_plan_todos</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">list_plan_versions</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">show_plan</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">diff_plan</span></code></p></li>
@@ -651,33 +680,33 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">approve_plan</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">reject_plan</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">revise_plan</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">regenerate_plan_from_answers</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">materialize_plan_todos</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">run_planning_command</span></code></p></li>
 </ul>
-<p>Planning guidance example:</p>
+<p>Planning guidance API example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">taskledger.api.plans</span><span class="w"> </span><span class="kn">import</span> <span class="n">plan_guidance</span>
 
-<span class="n">payload</span> <span class="o">=</span> <span class="n">plan_guidance</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">(),</span> <span class="s2">&quot;task-0001&quot;</span><span class="p">)</span>
+<span class="n">payload</span> <span class="o">=</span> <span class="n">plan_guidance</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">(),</span> <span class="s2">"task-0001"</span><span class="p">)</span>
+<span class="c1"># payload includes: kind, task_id, has_project_guidance, guidance, profile, question_policy</span>
 </pre></div>
 </div>
 </section>
-<section id="question-api">
-<h2>Question API</h2>
+<section id="taskledger-api-questions">
+<span id="taskledgerapiquestions"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.questions</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">add_question</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">add_questions</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">answer_question</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">answer_questions</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">list_questions</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">list_open_questions</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">answer_question</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">answer_questions</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">dismiss_question</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">question_status</span></code></p></li>
 </ul>
 </section>
-<section id="run-api">
-<h2>Run API</h2>
+<section id="taskledger-api-task-runs">
+<span id="taskledgerapitask_runs"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.task_runs</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">start_implementation</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">restart_implementation</span></code></p></li>
@@ -702,18 +731,16 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">list_changes</span></code></p></li>
 </ul>
 </section>
-<section id="review-api">
-<h2>Review API</h2>
+<section id="taskledger-api-reviews">
+<span id="taskledgerapireviews"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.reviews</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">record_code_review</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">list_code_review_records</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">show_code_review</span></code></p></li>
 </ul>
 </section>
-<section id="other-apis">
-<h2>Other APIs</h2>
-<section id="introduction-api">
-<h3>Introduction API</h3>
+<section id="taskledger-api-introductions">
+<span id="taskledgerapiintroductions"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.introductions</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">create_introduction</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">list_introductions</span></code></p></li>
@@ -721,8 +748,8 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">link_introduction</span></code></p></li>
 </ul>
 </section>
-<section id="lock-api">
-<h3>Lock API</h3>
+<section id="taskledger-api-locks">
+<span id="taskledgerapilocks"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.locks</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">show_lock</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">break_lock</span></code></p></li>
@@ -730,8 +757,8 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">load_active_locks</span></code></p></li>
 </ul>
 </section>
-<section id="handoff-api">
-<h3>Handoff API</h3>
+<section id="taskledger-api-handoff">
+<span id="taskledgerapihandoff"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.handoff</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">render_handoff</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">create_handoff</span></code></p></li>
@@ -744,21 +771,60 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">release_handoff_api</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">retarget_handoff_api</span></code></p></li>
 </ul>
+<p>Current focused-context signatures:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">render_handoff</span><span class="p">(</span>
+    <span class="n">workspace_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">task_ref</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">context_for</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">worker_step_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">scope</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">todo_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">focus_run_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">format_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"markdown"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span>
+
+<span class="n">create_handoff</span><span class="p">(</span>
+    <span class="n">workspace_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">task_ref</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">context_for</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">worker_step_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">scope</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">todo_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">focus_run_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">intended_actor_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">intended_actor_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">intended_harness</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">summary</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">next_action</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">actor</span><span class="p">:</span> <span class="n">ActorRef</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">harness</span><span class="p">:</span> <span class="n">HarnessRef</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Focused handoffs store the generated Markdown context snapshot in the handoff
+record body and return compact metadata, including <code class="docutils literal notranslate"><span class="pre">context_hash</span></code> and
+<code class="docutils literal notranslate"><span class="pre">context_path</span></code>. When <code class="docutils literal notranslate"><span class="pre">worker_step_id</span></code> is supplied, taskledger derives the
+handoff mode and context from the configured worker step, persists
+<code class="docutils literal notranslate"><span class="pre">worker_step_id</span></code> in the handoff record, and includes the resolved worker-step
+details in JSON context payloads.</p>
 </section>
-<section id="release-api">
-<h3>Release API</h3>
+<section id="taskledger-api-releases">
+<span id="taskledgerapireleases"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.releases</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">list_release_records</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">show_release</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tag_release</span></code></p></li>
 </ul>
 </section>
-<section id="storage-api">
-<h3>Storage API</h3>
+<section id="taskledger-api-storage">
+<span id="taskledgerapistorage"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.storage</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">storage_where</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">storage_path</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">storage_move</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">storage_validate</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">storage_set</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">storage_clear_override</span></code></p></li>
@@ -771,45 +837,8 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">sync_commit</span></code></p></li>
 </ul>
 </section>
-<section id="search-api">
-<h3>Search API</h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">search_workspace</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">grep_workspace</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">symbols_workspace</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dependencies_for_module</span></code></p></li>
-</ul>
-</section>
-<section id="maintenance-api">
-<h3>Maintenance API</h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">garbage_collect</span></code></p></li>
-</ul>
-<p><code class="docutils literal notranslate"><span class="pre">garbage_collect(workspace_root,</span> <span class="pre">*,</span> <span class="pre">scope=&quot;all&quot;,</span> <span class="pre">task_id=None,</span> <span class="pre">older_than=None,</span> <span class="pre">apply=False,</span> <span class="pre">reason=&quot;&quot;)</span></code> reports eligible cache, runtime snapshot, and unreferenced artifact files. It is dry-run by default. Evidence/runtime deletion requires <code class="docutils literal notranslate"><span class="pre">apply=True</span></code> and a non-empty <code class="docutils literal notranslate"><span class="pre">reason</span></code>; canonical task records are never targets.</p>
-</section>
-<section id="recovery-api">
-<h3>Recovery API</h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">repair_project_identity</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">repair_locks</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">repair_allocations</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">repair_allocation_conflicts</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">repair_active_task</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">list_allocation_repair_transactions</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">recover_allocation_repair_transaction</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">audit_allocation_repairs</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">reconcile_allocation_tombstone</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">repair_task_relation</span></code></p></li>
-</ul>
-<p><code class="docutils literal notranslate"><span class="pre">repair_allocation_conflicts</span></code> returns a fingerprinted dry-run plan by default and
-applies only that exact plan with a non-empty reason. Unverifiable tombstone
-retirement additionally requires the same explicit override posture at review
-and apply. A committed subset may leave <code class="docutils literal notranslate"><span class="pre">ledger_healthy</span></code> false while returning
-expected <code class="docutils literal notranslate"><span class="pre">remaining_conflicts</span></code>.</p>
-<p>Allocation transaction and active-task recovery use reviewed plans and explicit reasons for mutation. Listing, diagnosis, and dry-run plans are read-only. These are exceptional recovery APIs, not lifecycle shortcuts.</p>
-</section>
-<section id="sync-api">
-<h3>Sync API</h3>
+<section id="taskledger-api-sync">
+<span id="taskledgerapisync"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.sync</span></code></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">sync_git_init</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sync_git_paths</span></code></p></li>
@@ -825,10 +854,41 @@ expected <code class="docutils literal notranslate"><span class="pre">remaining_
 <li><p><code class="docutils literal notranslate"><span class="pre">sync_git_hooks_uninstall</span></code></p></li>
 </ul>
 </section>
+<section id="taskledger-api-maintenance">
+<span id="taskledgerapimaintenance"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.maintenance</span></code></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">garbage_collect</span></code></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">garbage_collect(workspace_root,</span> <span class="pre">*,</span> <span class="pre">scope=&quot;all&quot;,</span> <span class="pre">task_id=None,</span> <span class="pre">older_than=None,</span> <span class="pre">apply=False,</span> <span class="pre">reason=&quot;&quot;)</span></code> reports eligible cache, runtime snapshot, and unreferenced artifact files. It is dry-run by default. Evidence/runtime deletion requires <code class="docutils literal notranslate"><span class="pre">apply=True</span></code> and a non-empty <code class="docutils literal notranslate"><span class="pre">reason</span></code>; canonical task records are never targets.</p>
 </section>
-<section id="canonical-layout-apis">
-<h2>Canonical layout APIs</h2>
-<p>Project and storage APIs resolve identity from <code class="docutils literal notranslate"><span class="pre">.ledger/ledger.toml</span></code> and expose named mount reports. Taskledger does not expose Ledgercore dataclasses as a public API.</p>
+<section id="taskledger-api-repair">
+<span id="taskledgerapirepair"></span><h3><code class="docutils literal notranslate"><span class="pre">taskledger.api.repair</span></code></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">repair_project_identity</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">repair_locks</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">repair_allocations</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">repair_allocation_conflicts</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">repair_active_task</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">list_allocation_repair_transactions</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recover_allocation_repair_transaction</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">audit_allocation_repairs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reconcile_allocation_tombstone</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">repair_task_relation</span></code></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">repair_allocation_conflicts</span></code> plans or applies a fingerprinted identity-conflict
+batch. Tombstone retirement requires an explicit <code class="docutils literal notranslate"><span class="pre">allow_unverifiable</span></code> plan
+posture and non-empty apply reason; a committed selector-scoped repair can
+return expected remaining conflicts with <code class="docutils literal notranslate"><span class="pre">ledger_healthy:</span> <span class="pre">false</span></code>.</p>
+<p>Allocation transaction and active-task recovery APIs use reviewed plans and explicit reasons for mutation. Transaction listing, diagnosis, and dry-run plans do not mutate canonical state. Never use these exceptional recovery APIs as normal lifecycle shortcuts.</p>
+</section>
+</section>
+<section id="cli-reference">
+<h2>CLI reference</h2>
+<p>The registered CLI inventory and command grammar are maintained in
+<a class="reference internal" href="../command_contract/"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">command_contract.md</span></code></span></a>. The supported CLI categories and
+agent path are summarized in <a class="reference internal" href="../public_surface/"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">public_surface.md</span></code></span></a>. The CLI
+uses root-level <code class="docutils literal notranslate"><span class="pre">--root</span></code> and <code class="docutils literal notranslate"><span class="pre">--json</span></code> options. <code class="docutils literal notranslate"><span class="pre">--cwd</span></code> is not part of the
+supported contract.</p>
 </section>
 </section>
 </div>

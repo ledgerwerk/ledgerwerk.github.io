@@ -594,21 +594,21 @@ wikimason<span class="w"> </span>init<span class="w"> </span>logseq<span class="
 <h2>Profile configuration</h2>
 <p>Profiles can be overridden in <code class="docutils literal notranslate"><span class="pre">wikimason.toml</span></code>:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[wiki]</span>
-<span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;logseq&quot;</span>
+<span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"logseq"</span>
 
 <span class="k">[profile.logseq]</span>
 <span class="n">flat_pages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">property_style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;logseq&quot;</span>
-<span class="n">outliner_prefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;- &quot;</span>
-<span class="n">pages_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;pages&quot;</span>
+<span class="n">property_style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"logseq"</span>
+<span class="n">outliner_prefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"- "</span>
+<span class="n">pages_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"pages"</span>
 
 <span class="k">[profile.obsidian]</span>
-<span class="n">hub_filename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;_index.md&quot;</span>
-<span class="n">exclude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;.obsidian/workspace.json&quot;</span><span class="p">]</span>
+<span class="n">hub_filename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"_index.md"</span>
+<span class="n">exclude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">".obsidian/workspace.json"</span><span class="p">]</span>
 
 <span class="k">[profile.markdown]</span>
-<span class="n">hub_filename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;index.md&quot;</span>
-<span class="n">pages_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Wiki&quot;</span>
+<span class="n">hub_filename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"index.md"</span>
+<span class="n">pages_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Wiki"</span>
 </pre></div>
 </div>
 </section>

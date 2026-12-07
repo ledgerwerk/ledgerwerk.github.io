@@ -597,7 +597,7 @@ deterministic; export and artifact initialization are the side-effecting steps.<
 </dd>
 <dt class="field-even">param config<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~memoryledger.render.RenderResult``</p>
@@ -630,11 +630,11 @@ deterministic; export and artifact initialization are the side-effecting steps.<
 <dt class="field-odd">param result<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">type out<span class="colon">:</span></dt>
-<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :py:obj:`None``</p>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :sphinx_autodoc_typehints_constant:`None``</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param out<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>list`\ \[:py:class:`~pathlib.Path`]`</p>
@@ -675,7 +675,7 @@ deterministic; export and artifact initialization are the side-effecting steps.<
 <dt class="field-odd">param result<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">type out<span class="colon">:</span></dt>
-<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :py:obj:`None``</p>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :sphinx_autodoc_typehints_constant:`None``</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param out<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">

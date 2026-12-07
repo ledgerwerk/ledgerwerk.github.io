@@ -26,16 +26,13 @@ permalink: /tools/
       <h2 id="tools-index-title">All tools</h2>
     </div>
   </div>
-  <div class="tool-groups catalog-tool-groups">
-<section class="tool-group catalog-tool-group" aria-labelledby="tools-category-1">
-  <h3 id="tools-category-1">Tools</h3>
   <div class="cards tool-cards">
     <article class="card tool-card">
       <p class="card-label">Tool</p>
       <h3>releaseledger</h3>
       <div class="card-links">
         <a href="/tools/releaseledger/">Read docs <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/ledgerwerk/releaseledger/releases/tag/v0.4.12" rel="external noopener">Latest release: v0.4.12 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ledgerwerk/releaseledger/releases/tag/v0.5.0" rel="external noopener">Latest release: v0.5.0 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ledgerwerk/releaseledger" rel="external noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -44,7 +41,7 @@ permalink: /tools/
       <h3>taskledger</h3>
       <div class="card-links">
         <a href="/tools/taskledger/">Read docs <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/ledgerwerk/taskledger/releases/tag/v0.7.7" rel="external noopener">Latest release: v0.7.7 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ledgerwerk/taskledger/releases/tag/v0.8.6" rel="external noopener">Latest release: v0.8.6 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ledgerwerk/taskledger" rel="external noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -62,7 +59,7 @@ permalink: /tools/
       <h3>ledgercore</h3>
       <div class="card-links">
         <a href="/tools/ledgercore/">Read docs <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/ledgerwerk/ledgercore/releases/tag/v0.6.2" rel="external noopener">Latest release: v0.6.2 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ledgerwerk/ledgercore/releases/tag/v0.6.1" rel="external noopener">Latest release: v0.6.1 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ledgerwerk/ledgercore" rel="external noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -71,7 +68,7 @@ permalink: /tools/
       <h3>documentledger</h3>
       <div class="card-links">
         <a href="/tools/documentledger/">Read docs <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/ledgerwerk/documentledger/releases/tag/v0.2.2" rel="external noopener">Latest release: v0.2.2 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ledgerwerk/documentledger/releases/tag/v0.2.3" rel="external noopener">Latest release: v0.2.3 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ledgerwerk/documentledger" rel="external noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -107,12 +104,10 @@ permalink: /tools/
       <h3>pyjev</h3>
       <div class="card-links">
         <a href="/tools/pyjev/">Read docs <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/ledgerwerk/pyjev/releases/tag/v0.1.3" rel="external noopener">Latest release: v0.1.3 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ledgerwerk/pyjev/releases/tag/v0.2.1" rel="external noopener">Latest release: v0.2.1 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ledgerwerk/pyjev" rel="external noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </article>
-  </div>
-</section>
   </div>
 </section>
 

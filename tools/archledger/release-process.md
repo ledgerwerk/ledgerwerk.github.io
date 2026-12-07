@@ -546,7 +546,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="pre-release-checks">
 <h2>Pre-release checks</h2>
 <p>Run the standard quality gates from a clean checkout:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev,docs]&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,docs]"</span>
 python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
 python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.
 python<span class="w"> </span>-m<span class="w"> </span>mypy<span class="w"> </span>archledger<span class="w"> </span>tests
@@ -568,19 +568,19 @@ python<span class="w"> </span>-m<span class="w"> </span>twine<span class="w"> </
 <p>Always verify the built wheel from outside the source checkout:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>/tmp/archledger-wheel-test
 /tmp/archledger-wheel-test/bin/python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>dist/*.whl
-/tmp/archledger-wheel-test/bin/python<span class="w"> </span>-I<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;&#39;PY&#39;</span>
+/tmp/archledger-wheel-test/bin/python<span class="w"> </span>-I<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
 <span class="s">import importlib.metadata</span>
 <span class="s">import archledger</span>
 
-<span class="s">assert importlib.metadata.version(&quot;archledger&quot;) == archledger.__version__</span>
+<span class="s">assert importlib.metadata.version("archledger") == archledger.__version__</span>
 <span class="s">print(archledger.__version__)</span>
 <span class="s">PY</span>
-<span class="nv">workdir</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">&quot;</span>
-<span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$workdir</span><span class="s2">&quot;</span>
+<span class="nv">workdir</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
+<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$workdir</span><span class="s2">"</span>
 /tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>--version
 /tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>init<span class="w"> </span>--source-format<span class="w"> </span>markdown
 /tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>seed<span class="w"> </span>arc42-minimal
-/tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>new<span class="w"> </span>requirement<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;Smoke&quot;</span><span class="w"> </span>--status<span class="w"> </span>accepted
+/tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>new<span class="w"> </span>requirement<span class="w"> </span>--title<span class="w"> </span><span class="s2">"Smoke"</span><span class="w"> </span>--status<span class="w"> </span>accepted
 /tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>build<span class="w"> </span>--format<span class="w"> </span>markdown
 /tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>--json<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--body
 </pre></div>

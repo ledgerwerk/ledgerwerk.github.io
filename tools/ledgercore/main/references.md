@@ -601,31 +601,31 @@ file-safe forms.</p>
 <h2>Parsing</h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ledgercore.refs</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_resource_ref</span>
 
-<span class="n">ref</span> <span class="o">=</span> <span class="n">parse_resource_ref</span><span class="p">(</span><span class="s2">&quot;tl:task-0001&quot;</span><span class="p">)</span>
+<span class="n">ref</span> <span class="o">=</span> <span class="n">parse_resource_ref</span><span class="p">(</span><span class="s2">"tl:task-0001"</span><span class="p">)</span>
 
-<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">ledger</span> <span class="o">==</span> <span class="s2">&quot;tl&quot;</span>
-<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;task&quot;</span>
+<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">ledger</span> <span class="o">==</span> <span class="s2">"tl"</span>
+<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"task"</span>
 <span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">number</span> <span class="o">==</span> <span class="mi">1</span>
-<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">local_id</span> <span class="o">==</span> <span class="s2">&quot;task-0001&quot;</span>
-<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">global_ref</span> <span class="o">==</span> <span class="s2">&quot;tl:task-0001&quot;</span>
-<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">file_ref</span> <span class="o">==</span> <span class="s2">&quot;tl-task-0001&quot;</span>
+<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">local_id</span> <span class="o">==</span> <span class="s2">"task-0001"</span>
+<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">global_ref</span> <span class="o">==</span> <span class="s2">"tl:task-0001"</span>
+<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">file_ref</span> <span class="o">==</span> <span class="s2">"tl-task-0001"</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">parse_resource_ref</span></code> accepts canonical, file-safe, legacy, and local forms.</p>
 <p>For UUIDv7 references, use the parallel parser family:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ledgercore</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_uuid_resource_ref</span>
 
-<span class="n">ref</span> <span class="o">=</span> <span class="n">parse_uuid_resource_ref</span><span class="p">(</span><span class="s2">&quot;tl:task-0199a1b2-3c4d-7e5f-8a90-123456789abc&quot;</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">global_ref</span> <span class="o">==</span> <span class="s2">&quot;tl:task-0199a1b2-3c4d-7e5f-8a90-123456789abc&quot;</span>
-<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">file_ref</span> <span class="o">==</span> <span class="s2">&quot;tl-task-0199a1b2-3c4d-7e5f-8a90-123456789abc&quot;</span>
+<span class="n">ref</span> <span class="o">=</span> <span class="n">parse_uuid_resource_ref</span><span class="p">(</span><span class="s2">"tl:task-0199a1b2-3c4d-7e5f-8a90-123456789abc"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">global_ref</span> <span class="o">==</span> <span class="s2">"tl:task-0199a1b2-3c4d-7e5f-8a90-123456789abc"</span>
+<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">file_ref</span> <span class="o">==</span> <span class="s2">"tl-task-0199a1b2-3c4d-7e5f-8a90-123456789abc"</span>
 </pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">parse_uuid_global_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">parse_uuid_local_ref</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">is_uuid_resource_ref</span></code> when a UUID-specific type or validation result is needed.
 The numeric parser remains separate and continues to return <code class="docutils literal notranslate"><span class="pre">LedgerResourceRef</span></code>.
 When parsing a local ref, set <code class="docutils literal notranslate"><span class="pre">default_ledger</span></code> to attach a namespace:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ref</span> <span class="o">=</span> <span class="n">parse_resource_ref</span><span class="p">(</span><span class="s2">&quot;task-0001&quot;</span><span class="p">,</span> <span class="n">default_ledger</span><span class="o">=</span><span class="s2">&quot;tl&quot;</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">global_ref</span> <span class="o">==</span> <span class="s2">&quot;tl:task-0001&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ref</span> <span class="o">=</span> <span class="n">parse_resource_ref</span><span class="p">(</span><span class="s2">"task-0001"</span><span class="p">,</span> <span class="n">default_ledger</span><span class="o">=</span><span class="s2">"tl"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">ref</span><span class="o">.</span><span class="n">global_ref</span> <span class="o">==</span> <span class="s2">"tl:task-0001"</span>
 </pre></div>
 </div>
 </section>
@@ -635,9 +635,9 @@ When parsing a local ref, set <code class="docutils literal notranslate"><span c
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ledgercore.refs</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_resource_ref</span>
 
 <span class="n">ref</span> <span class="o">=</span> <span class="n">parse_resource_ref</span><span class="p">(</span>
-    <span class="s2">&quot;tl:task-0001&quot;</span><span class="p">,</span>
-    <span class="n">allowed_ledgers</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;tl&quot;</span><span class="p">,</span> <span class="s2">&quot;al&quot;</span><span class="p">},</span>
-    <span class="n">allowed_kinds</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;task&quot;</span><span class="p">,</span> <span class="s2">&quot;adr&quot;</span><span class="p">},</span>
+    <span class="s2">"tl:task-0001"</span><span class="p">,</span>
+    <span class="n">allowed_ledgers</span><span class="o">=</span><span class="p">{</span><span class="s2">"tl"</span><span class="p">,</span> <span class="s2">"al"</span><span class="p">},</span>
+    <span class="n">allowed_kinds</span><span class="o">=</span><span class="p">{</span><span class="s2">"task"</span><span class="p">,</span> <span class="s2">"adr"</span><span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -655,11 +655,11 @@ When parsing a local ref, set <code class="docutils literal notranslate"><span c
 <h2>Formatting</h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ledgercore.refs</span><span class="w"> </span><span class="kn">import</span> <span class="n">LedgerResourceRef</span>
 
-<span class="n">ref</span> <span class="o">=</span> <span class="n">LedgerResourceRef</span><span class="p">(</span><span class="n">ledger</span><span class="o">=</span><span class="s2">&quot;tl&quot;</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;task&quot;</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ref</span> <span class="o">=</span> <span class="n">LedgerResourceRef</span><span class="p">(</span><span class="n">ledger</span><span class="o">=</span><span class="s2">"tl"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"task"</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-<span class="n">ref</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">&quot;canonical&quot;</span><span class="p">)</span>  <span class="c1"># &quot;tl:task-0001&quot;</span>
-<span class="n">ref</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">&quot;file&quot;</span><span class="p">)</span>  <span class="c1"># &quot;tl-task-0001&quot;</span>
-<span class="n">ref</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">&quot;local&quot;</span><span class="p">)</span>  <span class="c1"># &quot;task-0001&quot;</span>
+<span class="n">ref</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"canonical"</span><span class="p">)</span>  <span class="c1"># "tl:task-0001"</span>
+<span class="n">ref</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"file"</span><span class="p">)</span>  <span class="c1"># "tl-task-0001"</span>
+<span class="n">ref</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"local"</span><span class="p">)</span>  <span class="c1"># "task-0001"</span>
 </pre></div>
 </div>
 </section>
@@ -667,8 +667,8 @@ When parsing a local ref, set <code class="docutils literal notranslate"><span c
 <h2>Checking validity</h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ledgercore.refs</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_resource_ref</span>
 
-<span class="k">assert</span> <span class="n">is_resource_ref</span><span class="p">(</span><span class="s2">&quot;tl:task-0001&quot;</span><span class="p">)</span>
-<span class="k">assert</span> <span class="ow">not</span> <span class="n">is_resource_ref</span><span class="p">(</span><span class="s2">&quot;not-a-ref&quot;</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">is_resource_ref</span><span class="p">(</span><span class="s2">"tl:task-0001"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">is_resource_ref</span><span class="p">(</span><span class="s2">"not-a-ref"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

@@ -547,15 +547,15 @@ The normal configuration is schema 3:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">schema_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
 
 <span class="k">[project]</span>
-<span class="n">uuid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;081c7c05-2d10-42b7-9b37-3d814c2f400a&quot;</span>
-<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;taskledger&quot;</span>
+<span class="n">uuid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"081c7c05-2d10-42b7-9b37-3d814c2f400a"</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"taskledger"</span>
 
 <span class="k">[ledgers.taskledger.mounts.data]</span>
-<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;external&quot;</span>
-<span class="n">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;../ledger&quot;</span>
+<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"external"</span>
+<span class="n">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"../ledger"</span>
 
 <span class="k">[ledgers.taskledger.mounts.indexes]</span>
-<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;cache&quot;</span>
+<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cache"</span>
 </pre></div>
 </div>
 <p>The tool configuration path is always:</p>
@@ -567,7 +567,7 @@ override can change one existing mount:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">schema_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
 
 <span class="k">[ledgers.taskledger.mounts.data]</span>
-<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;user-data&quot;</span>
+<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"user-data"</span>
 </pre></div>
 </div>
 <section id="storage-kinds">
@@ -613,11 +613,11 @@ Relative roots resolve from the project root. Committed absolute roots are rejec
 <span class="n">layout</span> <span class="o">=</span> <span class="n">resolve_ledger_layout</span><span class="p">(</span>
     <span class="n">project</span><span class="o">.</span><span class="n">locator</span><span class="p">,</span>
     <span class="n">project</span><span class="o">.</span><span class="n">manifest</span><span class="p">,</span>
-    <span class="s2">&quot;taskledger&quot;</span><span class="p">,</span>
+    <span class="s2">"taskledger"</span><span class="p">,</span>
     <span class="n">local_overrides</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">local_overrides</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">layout</span><span class="o">.</span><span class="n">tool_config_path</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">layout</span><span class="o">.</span><span class="n">mounts</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">layout</span><span class="o">.</span><span class="n">mounts</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">load_ledger_project</span></code> reads <code class="docutils literal notranslate"><span class="pre">.ledger/ledger.toml</span></code>, reads an optional
@@ -671,12 +671,12 @@ locations are not corruption when validation allows missing locations.</p>
     <span class="n">project</span><span class="p">,</span>
     <span class="n">project</span><span class="o">.</span><span class="n">manifest</span><span class="p">,</span>
     <span class="n">target_overrides</span><span class="p">,</span>
-    <span class="s2">&quot;taskledger&quot;</span><span class="p">,</span>
-    <span class="n">mounts</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;data&quot;</span><span class="p">,),</span>
+    <span class="s2">"taskledger"</span><span class="p">,</span>
+    <span class="n">mounts</span><span class="o">=</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,),</span>
 <span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">execute_storage_migration</span><span class="p">(</span>
     <span class="n">plan</span><span class="p">,</span>
-    <span class="n">verify</span><span class="o">=</span><span class="s2">&quot;sha256&quot;</span><span class="p">,</span>
+    <span class="n">verify</span><span class="o">=</span><span class="s2">"sha256"</span><span class="p">,</span>
     <span class="n">quiescence_check</span><span class="o">=</span><span class="n">downstream_has_no_active_writers</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>

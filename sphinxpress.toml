@@ -39,6 +39,7 @@ upgrade_pip = true
 packages = [
     "sphinx>=7",
     "myst-parser",
+    "sphinx-autodoc-typehints",
     "sphinx-rtd-theme",
     "pydantic>=2",
     "tomli-w",
@@ -50,6 +51,7 @@ packages = [
     "taskledger",
     "releaseledger",
     "ledgercore",
+    "pyjev",
     "documentledger",
     "memoryledger",
     "repairledger",

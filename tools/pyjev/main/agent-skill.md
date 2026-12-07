@@ -6,7 +6,7 @@ nav_tool: pyjev-main
 docs_project: "pyjev"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "13619052ee14766fcfa2a83fdd0ed679e615e836"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -557,10 +557,19 @@ integration.</p>
 <li><p>preserve uncertainty and metadata unless a scalar is explicitly safe;</p></li>
 <li><p>apply confidence thresholds as caller policy;</p></li>
 <li><p>keep deterministic constraints in normal application code.</p></li>
+<li><p>test labeled behavior and create or check reviewed baselines;</p></li>
+<li><p>append decision records with state and raw payload omitted by default;</p></li>
+<li><p>replay typed results under a named policy without credentials or provider calls;</p></li>
+<li><p>re-evaluate only records with explicitly included state, and write results to a separate append-only output log.</p></li>
 </ol>
 <p>The skill also documents credential-safe setup, <code class="docutils literal notranslate"><span class="pre">auth</span> <span class="pre">test</span></code>, and pyjev’s
 project-specific exit codes. It does not expose a generic primitive MCP server;
 a future agent adapter should expose named-decision and offline tooling instead.</p>
+<section id="structured-content-and-box">
+<h2>Structured content and Box</h2>
+<p>Prefer object or array question content when named fields, relationships, or an existing taxonomy become clearer. Keep it structured through direct calls, named schema-1 contracts, inspection, and compilation. Do not serialize objects into prompt strings. Use the official SDK content aliases and let <code class="docutils literal notranslate"><span class="pre">typesafe-sdk</span></code> validate schemas and own serialization and transport.</p>
+<p>Box and image requests are experimental upstream. Live Box execution requires <code class="docutils literal notranslate"><span class="pre">Jev(images=True)</span></code> or <code class="docutils literal notranslate"><span class="pre">AsyncJev(images=True)</span></code> with SDK image content. A Box result is one set of coordinates, not a not-found outcome. Add a companion Noul in the same bundle when presence matters; choose thresholds in application policy. Use <code class="docutils literal notranslate"><span class="pre">typesafe-sdk</span></code> directly for lower-level controls not exposed by pyjev. The pyjev CLI supports offline Box inspection and compilation, but not image upload or live Box execution.</p>
+</section>
 <section id="choosing-a-pattern">
 <h2>Choosing a pattern</h2>
 <ul class="simple">

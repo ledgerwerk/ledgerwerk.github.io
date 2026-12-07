@@ -5,8 +5,8 @@ permalink: /tools/ledgercore/api/
 nav_tool: ledgercore
 docs_project: "ledgercore"
 docs_variant: "release"
-docs_ref: "v0.6.2"
-docs_commit: "555dfcd190d0865f9634d13dc35ebb0f28d135da"
+docs_ref: "v0.6.1"
+docs_commit: "16b2a3cc86b8b5b44e39bb1fd11ed524314c08d9"
 search_enabled: true
 ---
 
@@ -543,8 +543,8 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="api-reference">
 <h1>API reference</h1>
 <p>Public API grouped by module.</p>
-<section id="ledgercore-config">
-<span id="ledgercoreconfig"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.config</span></code></h2>
+<section id="ledgercoreconfig">
+<span id="ledgercore-config"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.config</span></code></h2>
 <p>Shared ledger workspace config discovery and namespaced mapping selection.
 This module does not parse TOML or define tool-specific schemas.</p>
 <dl class="simple myst">
@@ -571,8 +571,8 @@ This module does not parse TOML or define tool-specific schemas.</p>
 </dd>
 </dl>
 </section>
-<section id="ledgercore-atomic">
-<span id="ledgercoreatomic"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.atomic</span></code></h2>
+<section id="ledgercoreatomic">
+<span id="ledgercore-atomic"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.atomic</span></code></h2>
 <p>Atomic UTF-8 text writes and race-safe file creation.</p>
 <table class="docutils align-default">
 <thead>
@@ -590,8 +590,8 @@ This module does not parse TOML or define tool-specific schemas.</p>
 </tbody>
 </table>
 </section>
-<section id="ledgercore-errors">
-<span id="ledgercoreerrors"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.errors</span></code></h2>
+<section id="ledgercoreerrors">
+<span id="ledgercore-errors"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.errors</span></code></h2>
 <p>Shared exception hierarchy with stable error codes.</p>
 <table class="docutils align-default">
 <thead>
@@ -645,8 +645,8 @@ This module does not parse TOML or define tool-specific schemas.</p>
 </table>
 <p>All exceptions accept an optional <code class="docutils literal notranslate"><span class="pre">code</span></code> keyword argument to override the default code.</p>
 </section>
-<section id="ledgercore-frontmatter">
-<span id="ledgercorefrontmatter"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.frontmatter</span></code></h2>
+<section id="ledgercorefrontmatter">
+<span id="ledgercore-frontmatter"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.frontmatter</span></code></h2>
 <p>YAML front matter reader/writer and source file iteration.</p>
 <table class="docutils align-default">
 <thead>
@@ -706,9 +706,9 @@ This module does not parse TOML or define tool-specific schemas.</p>
 </tbody>
 </table>
 </section>
-<section id="ledgercore-ids">
-<span id="ledgercoreids"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.ids</span></code></h2>
-<p>Numeric and UUIDv7 ID formatting, parsing, generation, and slug helpers.</p>
+<section id="ledgercoreids">
+<span id="ledgercore-ids"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.ids</span></code></h2>
+<p>Prefixed numeric ID formatting, parsing, next-ID generation, and slug helpers.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Symbol</p></th>
@@ -725,47 +725,20 @@ This module does not parse TOML or define tool-specific schemas.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NumericIdFormat(prefix,</span> <span class="pre">separator=&quot;-&quot;,</span> <span class="pre">width=4)</span></code></p></td>
 <td><p>Simpler ID format for compatibility. Methods: <code class="docutils literal notranslate"><span class="pre">format</span></code>, <code class="docutils literal notranslate"><span class="pre">parse</span></code>, <code class="docutils literal notranslate"><span class="pre">next</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Uuid7IdFormat(prefix,</span> <span class="pre">separator=&quot;-&quot;)</span></code></p></td>
-<td><p>UUIDv7 ID format. Methods: <code class="docutils literal notranslate"><span class="pre">new</span></code>, <code class="docutils literal notranslate"><span class="pre">format</span></code>, <code class="docutils literal notranslate"><span class="pre">parse</span></code>, <code class="docutils literal notranslate"><span class="pre">is_valid</span></code>, <code class="docutils literal notranslate"><span class="pre">filename</span></code>, <code class="docutils literal notranslate"><span class="pre">timestamp_ms</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parse_prefixed_number(value,</span> <span class="pre">*,</span> <span class="pre">prefix,</span> <span class="pre">separator=&quot;-&quot;,</span> <span class="pre">width=4)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parse_prefixed_number(value,</span> <span class="pre">*,</span> <span class="pre">prefix,</span> <span class="pre">separator=&quot;-&quot;,</span> <span class="pre">width=4)</span></code></p></td>
 <td><p>Parse a prefixed numeric ID and return the number.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">next_prefixed_id(prefix,</span> <span class="pre">existing_ids,</span> <span class="pre">*,</span> <span class="pre">separator=&quot;-&quot;,</span> <span class="pre">width=4)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">next_prefixed_id(prefix,</span> <span class="pre">existing_ids,</span> <span class="pre">*,</span> <span class="pre">separator=&quot;-&quot;,</span> <span class="pre">width=4)</span></code></p></td>
 <td><p>Return the next prefixed ID given existing IDs.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slugify_ref(value,</span> <span class="pre">*,</span> <span class="pre">empty=&quot;item&quot;)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slugify_ref(value,</span> <span class="pre">*,</span> <span class="pre">empty=&quot;item&quot;)</span></code></p></td>
 <td><p>Lowercase, trim, collapse non-alphanumeric runs to dashes.</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="ledgercore-uuids">
-<span id="ledgercoreio"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.uuids</span></code></h2>
-<p>UUIDv7 generation, validation, and timestamp extraction backed by <code class="docutils literal notranslate"><span class="pre">uuid6</span></code> for
-Python 3.10 through 3.13. Generation is serialized for concurrent callers in one
-process; UUIDv7 values are not globally causal or monotonic across machines.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Symbol</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uuid7()</span></code></p></td>
-<td><p>Generate a standard <code class="docutils literal notranslate"><span class="pre">uuid.UUID</span></code> with version 7.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parse_uuid7(value)</span></code></p></td>
-<td><p>Normalize and require a UUIDv7 value.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uuid7_timestamp_ms(value)</span></code></p></td>
-<td><p>Extract the embedded Unix millisecond timestamp.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="ledgercore-io">
-<h2><code class="docutils literal notranslate"><span class="pre">ledgercore.io</span></code></h2>
+<section id="ledgercoreio">
+<span id="ledgercore-io"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.io</span></code></h2>
 <p>UTF-8 text helpers, newline normalization, content hash, text merging.</p>
 <table class="docutils align-default">
 <thead>
@@ -798,8 +771,8 @@ process; UUIDv7 values are not globally causal or monotonic across machines.</p>
 </tbody>
 </table>
 </section>
-<section id="ledgercore-jsonio">
-<span id="ledgercorejsonio"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.jsonio</span></code></h2>
+<section id="ledgercorejsonio">
+<span id="ledgercore-jsonio"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.jsonio</span></code></h2>
 <p>Validated JSON object/array loading and deterministic JSON writing.</p>
 <table class="docutils align-default">
 <thead>
@@ -826,8 +799,8 @@ process; UUIDv7 values are not globally causal or monotonic across machines.</p>
 </tbody>
 </table>
 </section>
-<section id="ledgercore-jsonl">
-<span id="ledgercorejsonl"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.jsonl</span></code></h2>
+<section id="ledgercorejsonl">
+<span id="ledgercore-jsonl"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.jsonl</span></code></h2>
 <p>Recoverable JSON Lines object loading and deterministic writing.</p>
 <table class="docutils align-default">
 <thead>
@@ -869,8 +842,8 @@ process; UUIDv7 values are not globally causal or monotonic across machines.</p>
 </tbody>
 </table>
 </section>
-<section id="ledgercore-paths">
-<span id="ledgercorepaths"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.paths</span></code></h2>
+<section id="ledgercorepaths">
+<span id="ledgercore-paths"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.paths</span></code></h2>
 <p>Safe relative POSIX path validation, config discovery, config-relative resolution.</p>
 <table class="docutils align-default">
 <thead>
@@ -912,8 +885,8 @@ process; UUIDv7 values are not globally causal or monotonic across machines.</p>
 </tbody>
 </table>
 </section>
-<section id="ledgercore-manifest-ledgercore-overrides-and-ledgercore-tomlio">
-<span id="ledgercoremanifest"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.manifest</span></code>, <code class="docutils literal notranslate"><span class="pre">ledgercore.overrides</span></code>, and <code class="docutils literal notranslate"><span class="pre">ledgercore.tomlio</span></code></h2>
+<section id="ledgercoremanifest">
+<span id="ledgercore-manifest-ledgercore-overrides-and-ledgercore-tomlio"></span><span id="ledgercoremanifest-ledgercoreoverrides-and-ledgercoretomlio"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.manifest</span></code>, <code class="docutils literal notranslate"><span class="pre">ledgercore.overrides</span></code>, and <code class="docutils literal notranslate"><span class="pre">ledgercore.tomlio</span></code></h2>
 <p>Schema 3 is the normal project layout. <code class="docutils literal notranslate"><span class="pre">StorageKind</span></code> is one of <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">external</span></code>, <code class="docutils literal notranslate"><span class="pre">user-data</span></code>, or <code class="docutils literal notranslate"><span class="pre">cache</span></code>. <code class="docutils literal notranslate"><span class="pre">LedgerProjectManifest</span></code>, <code class="docutils literal notranslate"><span class="pre">LedgerRegistration</span></code>, and <code class="docutils literal notranslate"><span class="pre">MountDefinition</span></code> are frozen values. <code class="docutils literal notranslate"><span class="pre">LedgerLocalOverrides</span></code> contains only overrides for existing tools and mounts.</p>
 <table class="docutils align-default">
 <thead>
@@ -950,15 +923,15 @@ process; UUIDv7 values are not globally causal or monotonic across machines.</p>
 </table>
 </section>
 <section id="ledgercore-storage-paths">
-<h2><code class="docutils literal notranslate"><span class="pre">ledgercore.storage_paths</span></code></h2>
+<span id="ledgercorestorage_paths"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.storage_paths</span></code></h2>
 <p>Pure path helpers derive <code class="docutils literal notranslate"><span class="pre">.ledger/&lt;tool&gt;/config.toml</span></code>, project mounts, external mounts below <code class="docutils literal notranslate"><span class="pre">&lt;root&gt;/&lt;tool&gt;/&lt;uuid&gt;/&lt;mount&gt;</span></code>, user-data mounts, and checkout cache mounts below <code class="docutils literal notranslate"><span class="pre">&lt;cache&gt;/&lt;tool&gt;/&lt;uuid&gt;/&lt;checkout&gt;/&lt;mount&gt;</span></code>.</p>
 </section>
 <section id="ledgercore-storage-binding">
-<h2><code class="docutils literal notranslate"><span class="pre">ledgercore.storage_binding</span></code></h2>
+<span id="ledgercorestorage_binding"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.storage_binding</span></code></h2>
 <p><code class="docutils literal notranslate"><span class="pre">StorageBinding</span></code> describes a <code class="docutils literal notranslate"><span class="pre">.ledger-project.toml</span></code> marker. <code class="docutils literal notranslate"><span class="pre">initialize_storage_binding</span></code>, <code class="docutils literal notranslate"><span class="pre">initialize_config_binding</span></code>, <code class="docutils literal notranslate"><span class="pre">read_storage_binding</span></code>, <code class="docutils literal notranslate"><span class="pre">write_storage_binding</span></code>, <code class="docutils literal notranslate"><span class="pre">validate_storage_binding</span></code>, and <code class="docutils literal notranslate"><span class="pre">validate_ledger_layout_storage</span></code> provide explicit marker lifecycle and read-only validation. <code class="docutils literal notranslate"><span class="pre">storage_binding_to_mapping</span></code> and <code class="docutils literal notranslate"><span class="pre">storage_binding_from_mapping</span></code> convert bindings to and from plain mappings for serialization in journals. <code class="docutils literal notranslate"><span class="pre">initialize_external_store</span></code> and <code class="docutils literal notranslate"><span class="pre">validate_external_store</span></code> manage <code class="docutils literal notranslate"><span class="pre">.ledger-store.toml</span></code>.</p>
 </section>
 <section id="ledgercore-migration">
-<h2><code class="docutils literal notranslate"><span class="pre">ledgercore.migration</span></code></h2>
+<span id="ledgercoremigration"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.migration</span></code></h2>
 <p><code class="docutils literal notranslate"><span class="pre">plan_storage_migration</span></code> resolves source and target layouts without writes.
 <code class="docutils literal notranslate"><span class="pre">execute_storage_migration</span></code> performs a copy-only, fingerprint-verified atomic
 activation transaction with <code class="docutils literal notranslate"><span class="pre">StorageMigrationHooks</span></code> and a durable schema-3
@@ -975,11 +948,11 @@ recommended policy. Invalid or ambiguous journals raise
 responses using the <code class="docutils literal notranslate"><span class="pre">ledgerwerk.cli.v1</span></code> JSON envelope.</p>
 </section>
 <section id="ledgercore-layout-compatibility-facade">
-<h2><code class="docutils literal notranslate"><span class="pre">ledgercore.layout</span></code> compatibility facade</h2>
+<span id="ledgercorelayout-compatibility-facade"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.layout</span></code> compatibility facade</h2>
 <p><code class="docutils literal notranslate"><span class="pre">parse_ledger_project_manifest</span></code> dispatches schema 2 and schema 3 mappings. The schema-2 layout dataclasses and provider vocabulary remain compatibility inputs and emit deprecation warnings. Schema-3 resolution is side-effect free and returns deterministic config and mount paths.</p>
 </section>
 <section id="ledgercore-path-text">
-<h2><code class="docutils literal notranslate"><span class="pre">ledgercore.path_text</span></code></h2>
+<span id="ledgercorepath_text"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.path_text</span></code></h2>
 <p>Human-authored path matching helpers. These functions do not authorize
 filesystem access.</p>
 <table class="docutils align-default">
@@ -1001,8 +974,8 @@ filesystem access.</p>
 </tbody>
 </table>
 </section>
-<section id="ledgercore-hashing">
-<span id="ledgercorehashing"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.hashing</span></code></h2>
+<section id="ledgercorehashing">
+<span id="ledgercore-hashing"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.hashing</span></code></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Symbol</p></th>
@@ -1025,9 +998,9 @@ filesystem access.</p>
 </tbody>
 </table>
 </section>
-<section id="ledgercore-refs">
-<span id="ledgercorerefs"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.refs</span></code></h2>
-<p>Canonical numeric and UUIDv7 cross-ledger resource references.</p>
+<section id="ledgercorerefs">
+<span id="ledgercore-refs"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.refs</span></code></h2>
+<p>Canonical cross-ledger resource references.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Symbol</p></th>
@@ -1041,44 +1014,29 @@ filesystem access.</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LedgerResourceRef</span></code></p></td>
 <td><p>Frozen dataclass with properties: <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">is_global</span></code>, <code class="docutils literal notranslate"><span class="pre">global_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">file_ref</span></code>. Methods: <code class="docutils literal notranslate"><span class="pre">format</span></code>, <code class="docutils literal notranslate"><span class="pre">with_ledger</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LedgerUuidResourceRef</span></code></p></td>
-<td><p>Frozen UUIDv7 reference with <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">is_global</span></code>, <code class="docutils literal notranslate"><span class="pre">global_ref</span></code>, and <code class="docutils literal notranslate"><span class="pre">file_ref</span></code> properties.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parse_resource_ref(value,</span> <span class="pre">*,</span> <span class="pre">...)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parse_resource_ref(value,</span> <span class="pre">*,</span> <span class="pre">...)</span></code></p></td>
 <td><p>Parse a canonical, file-safe, legacy, or local resource reference.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parse_global_ref(value,</span> <span class="pre">**kwargs)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parse_global_ref(value,</span> <span class="pre">**kwargs)</span></code></p></td>
 <td><p>Parse and require a ledger namespace.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parse_local_ref(value,</span> <span class="pre">*,</span> <span class="pre">width=4)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parse_local_ref(value,</span> <span class="pre">*,</span> <span class="pre">width=4)</span></code></p></td>
 <td><p>Parse a local kind-number ID without assigning a ledger.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_resource_ref(value,</span> <span class="pre">**kwargs)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_resource_ref(value,</span> <span class="pre">**kwargs)</span></code></p></td>
 <td><p>Return True if value is a valid resource ref.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parse_uuid_resource_ref(value,</span> <span class="pre">*,</span> <span class="pre">...)</span></code></p></td>
-<td><p>Parse UUIDv7 local, canonical global, or file-safe global references.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parse_uuid_global_ref(value,</span> <span class="pre">**kwargs)</span></code></p></td>
-<td><p>Parse a UUIDv7 reference and require a ledger namespace.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parse_uuid_local_ref(value)</span></code></p></td>
-<td><p>Parse a local UUIDv7 resource ID without assigning a ledger.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_uuid_resource_ref(value,</span> <span class="pre">**kwargs)</span></code></p></td>
-<td><p>Return True if value is a valid UUIDv7 resource reference.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">normalize_ref_token(value,</span> <span class="pre">*,</span> <span class="pre">label)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">normalize_ref_token(value,</span> <span class="pre">*,</span> <span class="pre">label)</span></code></p></td>
 <td><p>Lowercase and validate a short token.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">normalize_kind(value)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">normalize_kind(value)</span></code></p></td>
 <td><p>Lowercase, replace underscores with hyphens, and validate a resource kind.</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="ledgercore-time">
-<span id="ledgercoretime"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.time</span></code></h2>
+<section id="ledgercoretime">
+<span id="ledgercore-time"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.time</span></code></h2>
 <p>UTC timestamp generation with configurable precision and suffix style.</p>
 <table class="docutils align-default">
 <thead>
@@ -1099,8 +1057,8 @@ filesystem access.</p>
 </tbody>
 </table>
 </section>
-<section id="ledgercore-yamlio">
-<span id="ledgercoreyamlio"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.yamlio</span></code></h2>
+<section id="ledgercoreyamlio">
+<span id="ledgercore-yamlio"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.yamlio</span></code></h2>
 <p>Validated YAML mapping loading and deterministic YAML writing.</p>
 <table class="docutils align-default">
 <thead>

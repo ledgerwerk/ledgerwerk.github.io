@@ -5,8 +5,8 @@ permalink: /tools/documentledger/quickstart/
 nav_tool: documentledger
 docs_project: "documentledger"
 docs_variant: "release"
-docs_ref: "v0.2.2"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_ref: "v0.2.3"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -545,33 +545,66 @@ html[data-theme="dark"] .sphinxpress-doc {
 <!-- docledger-section: quickstart-canonical-path -->
 <section id="canonical-path">
 <h2>Canonical path</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>init<span class="w"> </span>--project-name<span class="w"> </span>example
+<p>Check the installed command contract before using optional workflow features. Initialize a repository, establish a baseline, and inspect bootstrap context before adding mappings.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>capabilities
+documentledger<span class="w"> </span>init<span class="w"> </span>--project-name<span class="w"> </span>example
 documentledger<span class="w"> </span>--json<span class="w"> </span>status
 documentledger<span class="w"> </span>--json<span class="w"> </span>scan
-documentledger<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--bootstrap<span class="w"> </span>--out<span class="w"> </span>/tmp/documentledger-bootstrap.md
-documentledger<span class="w"> </span>link<span class="w"> </span>propose<span class="w"> </span>--all-docs<span class="w"> </span>--out-dir<span class="w"> </span>/tmp/documentledger-maps
-documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--directory<span class="w"> </span>/tmp/documentledger-maps<span class="w"> </span>--check-and-apply
-documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>audit
+documentledger<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--bootstrap<span class="w"> </span>--out<span class="w"> </span>-
+</pre></div>
+</div>
+<p>If the context is truncated and <code class="docutils literal notranslate"><span class="pre">context_pagination.v1</span></code> is advertised, follow each <code class="docutils literal notranslate"><span class="pre">next_cursor</span></code> with another page request until <code class="docutils literal notranslate"><span class="pre">truncated</span></code> is false. If pagination is unavailable, narrow the requested documents or sections and stop if relevant evidence remains omitted.</p>
+<!-- requires-capability: context_pagination.v1 -->
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--bootstrap<span class="w"> </span>--page-size<span class="w"> </span><span class="m">40</span><span class="w"> </span>--out<span class="w"> </span>-
+documentledger<span class="w"> </span>--json<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--bootstrap<span class="w"> </span>--cursor<span class="w"> </span>NEXT_CURSOR<span class="w"> </span>--page-size<span class="w"> </span><span class="m">40</span><span class="w"> </span>--out<span class="w"> </span>-
+</pre></div>
+</div>
+<p>Generate proposals only after reviewing the source and documentation context:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>propose<span class="w"> </span>--all-docs<span class="w"> </span>--out-dir<span class="w"> </span>./documentledger-maps
+</pre></div>
+</div>
+<p>When both <code class="docutils literal notranslate"><span class="pre">proposal_manifest.v1</span></code> and <code class="docutils literal notranslate"><span class="pre">import_map_review.v1</span></code> are advertised, inspect the scan-bound manifest and proposal files, review the owned batch, then apply it:</p>
+<!-- requires-capability: proposal_manifest.v1, import_map_review.v1 -->
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--directory<span class="w"> </span>./documentledger-maps<span class="w"> </span>--review
+documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--directory<span class="w"> </span>./documentledger-maps<span class="w"> </span>--check-and-apply
+</pre></div>
+</div>
+<p>Do not use directory imports when either capability is absent. Inspect the installed <code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">import-map</span></code> help and use only its supported file-based validation and apply options. If proposals cannot be safely reviewed and applied, stop rather than bypassing review.</p>
+<p>After applying reviewed mappings, audit links and inspect coverage:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>audit
 documentledger<span class="w"> </span>--json<span class="w"> </span>coverage
 </pre></div>
 </div>
-<p>Review generated proposals before applying them. The first scan creates a baseline and therefore reports no deltas.</p>
+<p>The first scan creates a baseline and reports no source deltas. See <a class="reference internal" href="../bootstrap/"><span class="std std-doc">Bootstrap</span></a> for documentation and validation gates.</p>
 <!-- docledger-section: quickstart-incremental-path -->
 </section>
 <section id="incremental-path">
 <h2>Incremental path</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>scan
-documentledger<span class="w"> </span>--json<span class="w"> </span>document<span class="w"> </span>affected
-documentledger<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--affected<span class="w"> </span>--out<span class="w"> </span>/tmp/documentledger-context.md
-<span class="c1"># edit and validate documentation</span>
-documentledger<span class="w"> </span>document<span class="w"> </span>mark-fresh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--doc<span class="w"> </span>docs/usage.md<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--section<span class="w"> </span>usage-scan<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;Updated after scan version VERSION.&quot;</span>
-documentledger<span class="w"> </span>--json<span class="w"> </span>check
+<p>For normal source changes, review the affected documentation, update it from source evidence, and finish only through advertised capabilities.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>capabilities
+documentledger<span class="w"> </span>--json<span class="w"> </span>status
 </pre></div>
 </div>
-<p>The section-level freshness operation updates the live affected projection and records the current tracked hashes.</p>
+<!-- requires-capability: review.v1 -->
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>review
+</pre></div>
+</div>
+<p>Update affected documentation and run configured validation. When <code class="docutils literal notranslate"><span class="pre">finish.v1</span></code> is advertised, finish audits links and runs validation before recording freshness. Use <code class="docutils literal notranslate"><span class="pre">--reviewed-no-change</span> <span class="pre">DOC#SECTION=REASON</span></code> only when the claim remains accurate, and use <code class="docutils literal notranslate"><span class="pre">--generated-verified</span> <span class="pre">DOC#SECTION=REASON</span></code> only after checking a generated reference.</p>
+<!-- requires-capability: finish.v1 -->
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>finish
+documentledger<span class="w"> </span>--json<span class="w"> </span>status
+documentledger<span class="w"> </span>--json<span class="w"> </span>check<span class="w"> </span>--complete
+</pre></div>
+</div>
+<p>If finish is unavailable, require <code class="docutils literal notranslate"><span class="pre">validation.v1</span></code> before using manual freshness controls. Run validation and link audit, record only truthful scoped freshness dispositions, then run the strict completion check. If validation is unavailable, leave the work incomplete.</p>
+<!-- requires-capability: validation.v1 -->
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>validate
+documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>audit
+documentledger<span class="w"> </span>document<span class="w"> </span>mark-fresh<span class="w"> </span>--doc<span class="w"> </span>PATH<span class="w"> </span>--section<span class="w"> </span>SECTION_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Validated update."</span>
+documentledger<span class="w"> </span>--json<span class="w"> </span>check<span class="w"> </span>--complete
+documentledger<span class="w"> </span>--json<span class="w"> </span>status
+</pre></div>
+</div>
 </section>
 </section>
 </div>

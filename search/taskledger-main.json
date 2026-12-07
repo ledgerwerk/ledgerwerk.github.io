@@ -4,122 +4,122 @@
   "entries": [
     {
       "url": "/tools/taskledger/main/api/",
-      "title": "taskledger API reference",
-      "snippet": "taskledger exposes a task-first public API through taskledger.api.\ntaskledger.api.project\n\n\ntaskledger.api.tasks\n\n\ntaskledger.api.plans\n\n\nta …",
+      "title": "taskledger API contract",
+      "snippet": "This repository exposes a task-first public API. The supported modules are:\n\n\ntaskledger.errors\n\n\ntaskledger.api.project\n\n\ntaskledger.api.ta …",
       "sections": [
         {
           "anchor": "",
-          "heading": "API reference",
-          "text": "taskledger exposes a task-first public API through taskledger.api.",
-          "lower": "taskledger exposes a task-first public api through taskledger.api."
-        },
-        {
-          "anchor": "",
-          "heading": "Supported modules",
-          "text": "taskledger.api.project\n\n\ntaskledger.api.tasks\n\n\ntaskledger.api.plans\n\n\ntaskledger.api.questions\n\n\ntaskledger.api.task_runs\n\n\ntaskledger.api.reviews\n\n\ntaskledger.api.introductions\n\n\ntaskledger.api.locks\n\n\ntaskledger.api.handoff\n\n\ntaskledger.api.releases\n\n\ntaskledger.api.repair\n\n\ntaskledger.api.storage\n\n\ntaskledger.api.sync\n\n\ntaskledger.api.search\n\n\ntaskledger.api.maintenance",
-          "lower": "taskledger.api.project\n\n\ntaskledger.api.tasks\n\n\ntaskledger.api.plans\n\n\ntaskledger.api.questions\n\n\ntaskledger.api.task_runs\n\n\ntaskledger.api.reviews\n\n\ntaskledger.api.introductions\n\n\ntaskledger.api.locks\n\n\ntaskledger.api.handoff\n\n\ntaskledger.api.releases\n\n\ntaskledger.api.repair\n\n\ntaskledger.api.storage\n\n\ntaskledger.api.sync\n\n\ntaskledger.api.search\n\n\ntaskledger.api.maintenance"
+          "heading": "taskledger API contract",
+          "text": "This repository exposes a task-first public API. The supported modules are:\n\n\ntaskledger.errors\n\n\ntaskledger.api.project\n\n\ntaskledger.api.tasks\n\n\ntaskledger.api.plans\n\n\ntaskledger.api.questions\n\n\ntaskledger.api.task_runs\n\n\ntaskledger.api.reviews\n\n\ntaskledger.api.introductions\n\n\ntaskledger.api.locks\n\n\ntaskledger.api.handoff\n\n\ntaskledger.api.releases\n\n\ntaskledger.api.repair\n\n\ntaskledger.api.storage\n\n\ntaskledger.api.sync\n\n\ntaskledger.api.maintenance",
+          "lower": "this repository exposes a task-first public api. the supported modules are:\n\n\ntaskledger.errors\n\n\ntaskledger.api.project\n\n\ntaskledger.api.tasks\n\n\ntaskledger.api.plans\n\n\ntaskledger.api.questions\n\n\ntaskledger.api.task_runs\n\n\ntaskledger.api.reviews\n\n\ntaskledger.api.introductions\n\n\ntaskledger.api.locks\n\n\ntaskledger.api.handoff\n\n\ntaskledger.api.releases\n\n\ntaskledger.api.repair\n\n\ntaskledger.api.storage\n\n\ntaskledger.api.sync\n\n\ntaskledger.api.maintenance"
         },
         {
           "anchor": "",
           "heading": "Import boundary",
-          "text": "Consumers should not import from taskledger.storage, taskledger.services,\ntaskledger.domain, or taskledger.search directly.",
-          "lower": "consumers should not import from taskledger.storage, taskledger.services,\ntaskledger.domain, or taskledger.search directly."
+          "text": "Consumers must not import from:\n\n\ntaskledger.storage\n\n\ntaskledger.storage.*\n\n\ntaskledger.services\n\n\ntaskledger.domain\n\n\n\nIf a capability is missing, add it under taskledger.api.*.",
+          "lower": "consumers must not import from:\n\n\ntaskledger.storage\n\n\ntaskledger.storage.*\n\n\ntaskledger.services\n\n\ntaskledger.domain\n\n\n\nif a capability is missing, add it under taskledger.api.*."
         },
         {
           "anchor": "",
-          "heading": "Project API",
+          "heading": "Global rule",
+          "text": "All workspace-bound public entrypoints accept workspace_root: Path as the first\nargument.\n\nTask records keep local IDs as canonical persisted identity. Cross-ledger refs\n(<ledger.code>:<local_id>) are derived in output payloads and must not be\npersisted as global_id fields in canonical task records.",
+          "lower": "all workspace-bound public entrypoints accept workspace_root: path as the first\nargument.\n\ntask records keep local ids as canonical persisted identity. cross-ledger refs\n(<ledger.code>:<local_id>) are derived in output payloads and must not be\npersisted as global_id fields in canonical task records."
+        },
+        {
+          "anchor": "",
+          "heading": "Canonical errors",
+          "text": "from taskledger.errors import (\n    TaskledgerError,\n    LaunchError,\n    InvalidPromptError,\n    UnsupportedAgentError,\n    AgentNotInstalledError,\n)",
+          "lower": "from taskledger.errors import (\n    taskledgererror,\n    launcherror,\n    invalidprompterror,\n    unsupportedagenterror,\n    agentnotinstallederror,\n)"
+        },
+        {
+          "anchor": "",
+          "heading": "taskledger.api.project",
           "text": "init_project\n\n\nproject_status\n\n\nproject_status_summary\n\n\nproject_doctor\n\n\nproject_export\n\n\nproject_import\n\n\nproject_export_archive\n\n\nproject_import_archive\n\n\nproject_snapshot\n\n\nproject_tree",
           "lower": "init_project\n\n\nproject_status\n\n\nproject_status_summary\n\n\nproject_doctor\n\n\nproject_export\n\n\nproject_import\n\n\nproject_export_archive\n\n\nproject_import_archive\n\n\nproject_snapshot\n\n\nproject_tree"
         },
         {
           "anchor": "",
-          "heading": "Task API",
-          "text": "create_task\n\n\nrecord_completed_task\n\n\nshow_active_task\n\n\nactivate_task\n\n\ndeactivate_task\n\n\nclear_active_task\n\n\nresolve_active_task\n\n\nlist_task_summaries\n\n\nshow_task\n\n\nedit_task\n\n\ncancel_task\n\n\nuncancel_task\n\n\nclose_task\n\n\narchive_task\n\n\nunarchive_task\n\n\ncreate_follow_up_task\n\n\nlist_archived_task_summaries\n\n\nadd_requirement\n\n\nremove_requirement\n\n\nwaive_requirement\n\n\nadd_file_link\n\n\nfile_status\n\n\nremove_file_link\n\n\nlist_file_links\n\n\nrefresh_file_baseline\n\n\nadd_todo\n\n\nset_todo_done\n\n\nshow_todo\n\n\ntodo_status\n\n\nnext_todo\n\n\ntask_dossier\n\n\nrender_task_report\n\n\nTaskReportOptions\n\n\nexport_task_markdown\n\n\nTaskMarkdownExportOptions\n\n\nnext_action\n\n\ncan_perform\n\n\nreindex\n\n\nrepair_task_record\n\n\nrepair_orphaned_planning_run\n\n\nrepair_planning_command_changes",
-          "lower": "create_task\n\n\nrecord_completed_task\n\n\nshow_active_task\n\n\nactivate_task\n\n\ndeactivate_task\n\n\nclear_active_task\n\n\nresolve_active_task\n\n\nlist_task_summaries\n\n\nshow_task\n\n\nedit_task\n\n\ncancel_task\n\n\nuncancel_task\n\n\nclose_task\n\n\narchive_task\n\n\nunarchive_task\n\n\ncreate_follow_up_task\n\n\nlist_archived_task_summaries\n\n\nadd_requirement\n\n\nremove_requirement\n\n\nwaive_requirement\n\n\nadd_file_link\n\n\nfile_status\n\n\nremove_file_link\n\n\nlist_file_links\n\n\nrefresh_file_baseline\n\n\nadd_todo\n\n\nset_todo_done\n\n\nshow_todo\n\n\ntodo_status\n\n\nnext_todo\n\n\ntask_dossier\n\n\nrender_task_report\n\n\ntaskreportoptions\n\n\nexport_task_markdown\n\n\ntaskmarkdownexportoptions\n\n\nnext_action\n\n\ncan_perform\n\n\nreindex\n\n\nrepair_task_record\n\n\nrepair_orphaned_planning_run\n\n\nrepair_planning_command_changes"
+          "heading": "taskledger.api.tasks",
+          "text": "create_task\n\n\nrecord_completed_task\n\n\nshow_active_task\n\n\nactivate_task\n\n\ndeactivate_task\n\n\nclear_active_task\n\n\nresolve_active_task\n\n\nlist_task_summaries\n\n\nshow_task\n\n\nedit_task\n\n\ncancel_task\n\n\nuncancel_task\n\n\nclose_task\n\n\narchive_task\n\n\nunarchive_task\n\n\ncreate_follow_up_task\n\n\nlist_archived_task_summaries\n\n\nadd_requirement\n\n\nremove_requirement\n\n\nwaive_requirement\n\n\nadd_file_link\n\n\nfile_status\n\n\nremove_file_link\n\n\nlist_file_links\n\n\nrefresh_file_baseline\n\n\nadd_todo\n\n\nstart_todo\n\n\nset_todo_done\n\n\nshow_todo\n\n\ntodo_status\n\n\nnext_todo\n\n\ntask_dossier\n\n\nrender_task_report\n\n\nTaskReportOptions\n\n\nexport_task_markdown\n\n\nTaskMarkdownExportOptions\n\n\nnext_action\n\n\ncan_perform\n\n\nreindex\n\n\nrepair_task_record\n\n\nrepair_orphaned_planning_run\n\n\nrepair_planning_command_changes\n\n\nrepair_non_implementation_chang…",
+          "lower": "create_task\n\n\nrecord_completed_task\n\n\nshow_active_task\n\n\nactivate_task\n\n\ndeactivate_task\n\n\nclear_active_task\n\n\nresolve_active_task\n\n\nlist_task_summaries\n\n\nshow_task\n\n\nedit_task\n\n\ncancel_task\n\n\nuncancel_task\n\n\nclose_task\n\n\narchive_task\n\n\nunarchive_task\n\n\ncreate_follow_up_task\n\n\nlist_archived_task_summaries\n\n\nadd_requirement\n\n\nremove_requirement\n\n\nwaive_requirement\n\n\nadd_file_link\n\n\nfile_status\n\n\nremove_file_link\n\n\nlist_file_links\n\n\nrefresh_file_baseline\n\n\nadd_todo\n\n\nstart_todo\n\n\nset_todo_done\n\n\nshow_todo\n\n\ntodo_status\n\n\nnext_todo\n\n\ntask_dossier\n\n\nrender_task_report\n\n\ntaskreportoptions\n\n\nexport_task_markdown\n\n\ntaskmarkdownexportoptions\n\n\nnext_action\n\n\ncan_perform\n\n\nreindex\n\n\nrepair_task_record\n\n\nrepair_orphaned_planning_run\n\n\nrepair_planning_command_changes\n\n\nrepair_non_implementation_chang…"
         },
         {
           "anchor": "",
-          "heading": "Plan API",
-          "text": "start_planning\n\n\npropose_plan\n\n\nplan_template\n\n\nupsert_plan\n\n\ncheck_plan_input\n\n\nplan_input_schema_text\n\n\nPlanReviewOptions\n\n\nbuild_plan_review_payload\n\n\nrender_plan_review\n\n\nexport_plan\n\n\namend_plan\n\n\nlist_plan_versions\n\n\nshow_plan\n\n\ndiff_plan\n\n\nlint_plan\n\n\nplan_guidance\n\n\napprove_plan\n\n\nreject_plan\n\n\nrevise_plan\n\n\nregenerate_plan_from_answers\n\n\nmaterialize_plan_todos\n\n\nrun_planning_command\n\n\n\nPlanning guidance example:\n\nfrom pathlib import Path\nfrom taskledger.api.plans import plan_guidance\n\npayload = plan_guidance(Path.cwd(), \"task-0001\")",
-          "lower": "start_planning\n\n\npropose_plan\n\n\nplan_template\n\n\nupsert_plan\n\n\ncheck_plan_input\n\n\nplan_input_schema_text\n\n\nplanreviewoptions\n\n\nbuild_plan_review_payload\n\n\nrender_plan_review\n\n\nexport_plan\n\n\namend_plan\n\n\nlist_plan_versions\n\n\nshow_plan\n\n\ndiff_plan\n\n\nlint_plan\n\n\nplan_guidance\n\n\napprove_plan\n\n\nreject_plan\n\n\nrevise_plan\n\n\nregenerate_plan_from_answers\n\n\nmaterialize_plan_todos\n\n\nrun_planning_command\n\n\n\nplanning guidance example:\n\nfrom pathlib import path\nfrom taskledger.api.plans import plan_guidance\n\npayload = plan_guidance(path.cwd(), \"task-0001\")"
+          "heading": "taskledger.api.plans",
+          "text": "start_planning\n\n\npropose_plan\n\n\nplan_template\n\n\nupsert_plan\n\n\ncheck_plan_input\n\n\nplan_input_schema_text\n\n\nPlanReviewOptions\n\n\nbuild_plan_review_payload\n\n\nrender_plan_review\n\n\nexport_plan\n\n\namend_plan\n\n\nregenerate_plan_from_answers\n\n\nmaterialize_plan_todos\n\n\nlist_plan_versions\n\n\nshow_plan\n\n\ndiff_plan\n\n\nlint_plan\n\n\nplan_guidance\n\n\napprove_plan\n\n\nreject_plan\n\n\nrevise_plan\n\n\nrun_planning_command\n\n\n\nPlanning guidance API example:\n\nfrom pathlib import Path\n\nfrom taskledger.api.plans import plan_guidance\n\npayload = plan_guidance(Path.cwd(), \"task-0001\")\n# payload includes: kind, task_id, has_project_guidance, guidance, profile, question_policy",
+          "lower": "start_planning\n\n\npropose_plan\n\n\nplan_template\n\n\nupsert_plan\n\n\ncheck_plan_input\n\n\nplan_input_schema_text\n\n\nplanreviewoptions\n\n\nbuild_plan_review_payload\n\n\nrender_plan_review\n\n\nexport_plan\n\n\namend_plan\n\n\nregenerate_plan_from_answers\n\n\nmaterialize_plan_todos\n\n\nlist_plan_versions\n\n\nshow_plan\n\n\ndiff_plan\n\n\nlint_plan\n\n\nplan_guidance\n\n\napprove_plan\n\n\nreject_plan\n\n\nrevise_plan\n\n\nrun_planning_command\n\n\n\nplanning guidance api example:\n\nfrom pathlib import path\n\nfrom taskledger.api.plans import plan_guidance\n\npayload = plan_guidance(path.cwd(), \"task-0001\")\n# payload includes: kind, task_id, has_project_guidance, guidance, profile, question_policy"
         },
         {
           "anchor": "",
-          "heading": "Question API",
-          "text": "add_question\n\n\nadd_questions\n\n\nanswer_question\n\n\nanswer_questions\n\n\nlist_questions\n\n\nlist_open_questions\n\n\ndismiss_question\n\n\nquestion_status",
-          "lower": "add_question\n\n\nadd_questions\n\n\nanswer_question\n\n\nanswer_questions\n\n\nlist_questions\n\n\nlist_open_questions\n\n\ndismiss_question\n\n\nquestion_status"
+          "heading": "taskledger.api.questions",
+          "text": "add_question\n\n\nadd_questions\n\n\nlist_questions\n\n\nlist_open_questions\n\n\nanswer_question\n\n\nanswer_questions\n\n\ndismiss_question\n\n\nquestion_status",
+          "lower": "add_question\n\n\nadd_questions\n\n\nlist_questions\n\n\nlist_open_questions\n\n\nanswer_question\n\n\nanswer_questions\n\n\ndismiss_question\n\n\nquestion_status"
         },
         {
           "anchor": "",
-          "heading": "Run API",
+          "heading": "taskledger.api.task_runs",
           "text": "start_implementation\n\n\nrestart_implementation\n\n\nresume_implementation\n\n\nrefresh_implementation_snapshot\n\n\nlog_implementation\n\n\nadd_implementation_deviation\n\n\nadd_implementation_artifact\n\n\nadd_change\n\n\nscan_changes\n\n\nrun_implementation_command\n\n\nrun_validation_command\n\n\nfinish_implementation\n\n\nshow_task_run\n\n\nresume_validation\n\n\nstart_validation\n\n\nadd_validation_check\n\n\nvalidation_status\n\n\nwaive_criterion\n\n\nfinish_validation\n\n\nlist_runs\n\n\nlist_changes",
           "lower": "start_implementation\n\n\nrestart_implementation\n\n\nresume_implementation\n\n\nrefresh_implementation_snapshot\n\n\nlog_implementation\n\n\nadd_implementation_deviation\n\n\nadd_implementation_artifact\n\n\nadd_change\n\n\nscan_changes\n\n\nrun_implementation_command\n\n\nrun_validation_command\n\n\nfinish_implementation\n\n\nshow_task_run\n\n\nresume_validation\n\n\nstart_validation\n\n\nadd_validation_check\n\n\nvalidation_status\n\n\nwaive_criterion\n\n\nfinish_validation\n\n\nlist_runs\n\n\nlist_changes"
         },
         {
           "anchor": "",
-          "heading": "Review API",
+          "heading": "taskledger.api.reviews",
           "text": "record_code_review\n\n\nlist_code_review_records\n\n\nshow_code_review",
           "lower": "record_code_review\n\n\nlist_code_review_records\n\n\nshow_code_review"
         },
         {
           "anchor": "",
-          "heading": "Introduction API",
+          "heading": "taskledger.api.introductions",
           "text": "create_introduction\n\n\nlist_introductions\n\n\nresolve_introduction\n\n\nlink_introduction",
           "lower": "create_introduction\n\n\nlist_introductions\n\n\nresolve_introduction\n\n\nlink_introduction"
         },
         {
           "anchor": "",
-          "heading": "Lock API",
+          "heading": "taskledger.api.locks",
           "text": "show_lock\n\n\nbreak_lock\n\n\nlist_locks\n\n\nload_active_locks",
           "lower": "show_lock\n\n\nbreak_lock\n\n\nlist_locks\n\n\nload_active_locks"
         },
         {
           "anchor": "",
-          "heading": "Handoff API",
-          "text": "render_handoff\n\n\ncreate_handoff\n\n\nlist_all_handoffs\n\n\nshow_handoff\n\n\nclaim_handoff_api\n\n\nclose_handoff_api\n\n\ncancel_handoff_api\n\n\ncreate_review_handoff\n\n\nrelease_handoff_api\n\n\nretarget_handoff_api",
-          "lower": "render_handoff\n\n\ncreate_handoff\n\n\nlist_all_handoffs\n\n\nshow_handoff\n\n\nclaim_handoff_api\n\n\nclose_handoff_api\n\n\ncancel_handoff_api\n\n\ncreate_review_handoff\n\n\nrelease_handoff_api\n\n\nretarget_handoff_api"
+          "heading": "taskledger.api.handoff",
+          "text": "render_handoff\n\n\ncreate_handoff\n\n\nlist_all_handoffs\n\n\nshow_handoff\n\n\nclaim_handoff_api\n\n\nclose_handoff_api\n\n\ncancel_handoff_api\n\n\ncreate_review_handoff\n\n\nrelease_handoff_api\n\n\nretarget_handoff_api\n\n\n\nCurrent focused-context signatures:\n\nrender_handoff(\n    workspace_root: Path,\n    task_ref: str,\n    *,\n    mode: str | None = None,\n    context_for: str | None = None,\n    worker_step_id: str | None = None,\n    scope: str | None = None,\n    todo_id: str | None = None,\n    focus_run_id: str | None = None,\n    format_name: str = \"markdown\",\n) -> str | dict[str, object]\n\ncreate_handoff(\n    workspace_root: Path,\n    task_ref: str,\n    *,\n    mode: str | None = None,\n    context_for: str | None = None,\n    worker_step_id: str | None = None,\n    scope: str | None = None,\n    todo_id: str | None…",
+          "lower": "render_handoff\n\n\ncreate_handoff\n\n\nlist_all_handoffs\n\n\nshow_handoff\n\n\nclaim_handoff_api\n\n\nclose_handoff_api\n\n\ncancel_handoff_api\n\n\ncreate_review_handoff\n\n\nrelease_handoff_api\n\n\nretarget_handoff_api\n\n\n\ncurrent focused-context signatures:\n\nrender_handoff(\n    workspace_root: path,\n    task_ref: str,\n    *,\n    mode: str | none = none,\n    context_for: str | none = none,\n    worker_step_id: str | none = none,\n    scope: str | none = none,\n    todo_id: str | none = none,\n    focus_run_id: str | none = none,\n    format_name: str = \"markdown\",\n) -> str | dict[str, object]\n\ncreate_handoff(\n    workspace_root: path,\n    task_ref: str,\n    *,\n    mode: str | none = none,\n    context_for: str | none = none,\n    worker_step_id: str | none = none,\n    scope: str | none = none,\n    todo_id: str | none…"
         },
         {
           "anchor": "",
-          "heading": "Release API",
+          "heading": "taskledger.api.releases",
           "text": "list_release_records\n\n\nshow_release\n\n\ntag_release",
           "lower": "list_release_records\n\n\nshow_release\n\n\ntag_release"
         },
         {
           "anchor": "",
-          "heading": "Storage API",
-          "text": "storage_where\n\n\nstorage_path\n\n\nstorage_move\n\n\nstorage_validate\n\n\nstorage_set\n\n\nstorage_clear_override\n\n\nstorage_migration_inspect\n\n\nstorage_migration_apply\n\n\nstorage_migration_status\n\n\nstorage_migration_recover\n\n\nsync_preflight\n\n\nsync_status\n\n\nsync_commit",
-          "lower": "storage_where\n\n\nstorage_path\n\n\nstorage_move\n\n\nstorage_validate\n\n\nstorage_set\n\n\nstorage_clear_override\n\n\nstorage_migration_inspect\n\n\nstorage_migration_apply\n\n\nstorage_migration_status\n\n\nstorage_migration_recover\n\n\nsync_preflight\n\n\nsync_status\n\n\nsync_commit"
+          "heading": "taskledger.api.storage",
+          "text": "storage_where\n\n\nstorage_path\n\n\nstorage_validate\n\n\nstorage_set\n\n\nstorage_clear_override\n\n\nstorage_migration_inspect\n\n\nstorage_migration_apply\n\n\nstorage_migration_status\n\n\nstorage_migration_recover\n\n\nsync_preflight\n\n\nsync_status\n\n\nsync_commit",
+          "lower": "storage_where\n\n\nstorage_path\n\n\nstorage_validate\n\n\nstorage_set\n\n\nstorage_clear_override\n\n\nstorage_migration_inspect\n\n\nstorage_migration_apply\n\n\nstorage_migration_status\n\n\nstorage_migration_recover\n\n\nsync_preflight\n\n\nsync_status\n\n\nsync_commit"
         },
         {
           "anchor": "",
-          "heading": "Search API",
-          "text": "search_workspace\n\n\ngrep_workspace\n\n\nsymbols_workspace\n\n\ndependencies_for_module",
-          "lower": "search_workspace\n\n\ngrep_workspace\n\n\nsymbols_workspace\n\n\ndependencies_for_module"
-        },
-        {
-          "anchor": "",
-          "heading": "Maintenance API",
-          "text": "garbage_collect\n\n\n\ngarbage_collect(workspace_root, *, scope=\"all\", task_id=None, older_than=None, apply=False, reason=\"\") reports eligible cache, runtime snapshot, and unreferenced artifact files. It is dry-run by default. Evidence/runtime deletion requires apply=True and a non-empty reason; canonical task records are never targets.",
-          "lower": "garbage_collect\n\n\n\ngarbage_collect(workspace_root, *, scope=\"all\", task_id=none, older_than=none, apply=false, reason=\"\") reports eligible cache, runtime snapshot, and unreferenced artifact files. it is dry-run by default. evidence/runtime deletion requires apply=true and a non-empty reason; canonical task records are never targets."
-        },
-        {
-          "anchor": "",
-          "heading": "Recovery API",
-          "text": "repair_project_identity\n\n\nrepair_locks\n\n\nrepair_allocations\n\n\nrepair_allocation_conflicts\n\n\nrepair_active_task\n\n\nlist_allocation_repair_transactions\n\n\nrecover_allocation_repair_transaction\n\n\naudit_allocation_repairs\n\n\nreconcile_allocation_tombstone\n\n\nrepair_task_relation\n\n\n\nrepair_allocation_conflicts returns a fingerprinted dry-run plan by default and\napplies only that exact plan with a non-empty reason. Unverifiable tombstone\nretirement additionally requires the same explicit override posture at review\nand apply. A committed subset may leave ledger_healthy false while returning\nexpected remaining_conflicts.\n\nAllocation transaction and active-task recovery use reviewed plans and explicit reasons for mutation. Listing, diagnosis, and dry-run plans are read-only. These are exceptional reco…",
-          "lower": "repair_project_identity\n\n\nrepair_locks\n\n\nrepair_allocations\n\n\nrepair_allocation_conflicts\n\n\nrepair_active_task\n\n\nlist_allocation_repair_transactions\n\n\nrecover_allocation_repair_transaction\n\n\naudit_allocation_repairs\n\n\nreconcile_allocation_tombstone\n\n\nrepair_task_relation\n\n\n\nrepair_allocation_conflicts returns a fingerprinted dry-run plan by default and\napplies only that exact plan with a non-empty reason. unverifiable tombstone\nretirement additionally requires the same explicit override posture at review\nand apply. a committed subset may leave ledger_healthy false while returning\nexpected remaining_conflicts.\n\nallocation transaction and active-task recovery use reviewed plans and explicit reasons for mutation. listing, diagnosis, and dry-run plans are read-only. these are exceptional reco…"
-        },
-        {
-          "anchor": "",
-          "heading": "Sync API",
+          "heading": "taskledger.api.sync",
           "text": "sync_git_init\n\n\nsync_git_paths\n\n\nsync_git_status\n\n\nsync_git_import_local\n\n\nsync_git_commit\n\n\nsync_git_export_local\n\n\nsync_git_pull\n\n\nsync_git_push\n\n\nsync_git_sync\n\n\nsync_git_hooks_install\n\n\nsync_git_hooks_status\n\n\nsync_git_hooks_uninstall",
           "lower": "sync_git_init\n\n\nsync_git_paths\n\n\nsync_git_status\n\n\nsync_git_import_local\n\n\nsync_git_commit\n\n\nsync_git_export_local\n\n\nsync_git_pull\n\n\nsync_git_push\n\n\nsync_git_sync\n\n\nsync_git_hooks_install\n\n\nsync_git_hooks_status\n\n\nsync_git_hooks_uninstall"
         },
         {
           "anchor": "",
-          "heading": "Canonical layout APIs",
-          "text": "Project and storage APIs resolve identity from .ledger/ledger.toml and expose named mount reports. Taskledger does not expose Ledgercore dataclasses as a public API.",
-          "lower": "project and storage apis resolve identity from .ledger/ledger.toml and expose named mount reports. taskledger does not expose ledgercore dataclasses as a public api."
+          "heading": "taskledger.api.maintenance",
+          "text": "garbage_collect\n\n\n\ngarbage_collect(workspace_root, *, scope=\"all\", task_id=None, older_than=None, apply=False, reason=\"\") reports eligible cache, runtime snapshot, and unreferenced artifact files. It is dry-run by default. Evidence/runtime deletion requires apply=True and a non-empty reason; canonical task records are never targets.",
+          "lower": "garbage_collect\n\n\n\ngarbage_collect(workspace_root, *, scope=\"all\", task_id=none, older_than=none, apply=false, reason=\"\") reports eligible cache, runtime snapshot, and unreferenced artifact files. it is dry-run by default. evidence/runtime deletion requires apply=true and a non-empty reason; canonical task records are never targets."
+        },
+        {
+          "anchor": "",
+          "heading": "taskledger.api.repair",
+          "text": "repair_project_identity\n\n\nrepair_locks\n\n\nrepair_allocations\n\n\nrepair_allocation_conflicts\n\n\nrepair_active_task\n\n\nlist_allocation_repair_transactions\n\n\nrecover_allocation_repair_transaction\n\n\naudit_allocation_repairs\n\n\nreconcile_allocation_tombstone\n\n\nrepair_task_relation\n\n\n\nrepair_allocation_conflicts plans or applies a fingerprinted identity-conflict\nbatch. Tombstone retirement requires an explicit allow_unverifiable plan\nposture and non-empty apply reason; a committed selector-scoped repair can\nreturn expected remaining conflicts with ledger_healthy: false.\n\nAllocation transaction and active-task recovery APIs use reviewed plans and explicit reasons for mutation. Transaction listing, diagnosis, and dry-run plans do not mutate canonical state. Never use these exceptional recovery APIs as…",
+          "lower": "repair_project_identity\n\n\nrepair_locks\n\n\nrepair_allocations\n\n\nrepair_allocation_conflicts\n\n\nrepair_active_task\n\n\nlist_allocation_repair_transactions\n\n\nrecover_allocation_repair_transaction\n\n\naudit_allocation_repairs\n\n\nreconcile_allocation_tombstone\n\n\nrepair_task_relation\n\n\n\nrepair_allocation_conflicts plans or applies a fingerprinted identity-conflict\nbatch. tombstone retirement requires an explicit allow_unverifiable plan\nposture and non-empty apply reason; a committed selector-scoped repair can\nreturn expected remaining conflicts with ledger_healthy: false.\n\nallocation transaction and active-task recovery apis use reviewed plans and explicit reasons for mutation. transaction listing, diagnosis, and dry-run plans do not mutate canonical state. never use these exceptional recovery apis as…"
+        },
+        {
+          "anchor": "",
+          "heading": "CLI reference",
+          "text": "The registered CLI inventory and command grammar are maintained in\ncommand_contract.md. The supported CLI categories and\nagent path are summarized in public_surface.md. The CLI\nuses root-level --root and --json options. --cwd is not part of the\nsupported contract.",
+          "lower": "the registered cli inventory and command grammar are maintained in\ncommand_contract.md. the supported cli categories and\nagent path are summarized in public_surface.md. the cli\nuses root-level --root and --json options. --cwd is not part of the\nsupported contract."
         }
       ]
     },
@@ -137,8 +137,8 @@
         {
           "anchor": "",
           "heading": "Current canonical storage boundary",
-          "text": "The current canonical design uses the schema-3 Ledgercore project at .ledger/ledger.toml with Taskledger configuration at .ledger/task/config.toml. Taskledger mounts are separated into authoritative durable data, checkout-local runtime, diagnostic logs, and rebuildable cache indexes. Canonical initialization never creates .taskledger/ or root taskledger.toml; those names are legacy migration inputs only.\n\nTaskledger operational state is resolved outside the application source repository by default. .ledger/ledger.local.toml is a machine-local override and .taskledger/ is ignored as legacy residue. The legacy .taskledger layout described in older sections remains compatibility and migration material, not the canonical storage design.\n\nTaskledger is a task-first durable state layer for stag…",
-          "lower": "the current canonical design uses the schema-3 ledgercore project at .ledger/ledger.toml with taskledger configuration at .ledger/task/config.toml. taskledger mounts are separated into authoritative durable data, checkout-local runtime, diagnostic logs, and rebuildable cache indexes. canonical initialization never creates .taskledger/ or root taskledger.toml; those names are legacy migration inputs only.\n\ntaskledger operational state is resolved outside the application source repository by default. .ledger/ledger.local.toml is a machine-local override and .taskledger/ is ignored as legacy residue. the legacy .taskledger layout described in older sections remains compatibility and migration material, not the canonical storage design.\n\ntaskledger is a task-first durable state layer for stag…"
+          "text": "The current canonical design uses the schema-3 Ledgercore project at .ledger/ledger.toml with Taskledger configuration at .ledger/taskledger/config.toml. Taskledger mounts are separated into authoritative durable data, checkout-local runtime, diagnostic logs, and rebuildable cache indexes. Canonical initialization never creates .taskledger/ or root taskledger.toml; those names are legacy migration inputs only.\n\nTaskledger operational state is resolved outside the application source repository by default. .ledger/ledger.local.toml is a machine-local override and .taskledger/ is ignored as legacy residue. The legacy .taskledger layout described in older sections remains compatibility and migration material, not the canonical storage design.\n\nTaskledger is a task-first durable state layer fo…",
+          "lower": "the current canonical design uses the schema-3 ledgercore project at .ledger/ledger.toml with taskledger configuration at .ledger/taskledger/config.toml. taskledger mounts are separated into authoritative durable data, checkout-local runtime, diagnostic logs, and rebuildable cache indexes. canonical initialization never creates .taskledger/ or root taskledger.toml; those names are legacy migration inputs only.\n\ntaskledger operational state is resolved outside the application source repository by default. .ledger/ledger.local.toml is a machine-local override and .taskledger/ is ignored as legacy residue. the legacy .taskledger layout described in older sections remains compatibility and migration material, not the canonical storage design.\n\ntaskledger is a task-first durable state layer fo…"
         },
         {
           "anchor": "",
@@ -161,8 +161,8 @@
         {
           "anchor": "",
           "heading": "Context and Scope",
-          "text": "Taskledger operates as a self-contained tool within a software development project. It interacts with four categories of external actors:\n\n\nAgent harnesses (pi, codex, chatgpt, and similar) invoke taskledger CLI commands to create tasks, propose plans, log implementation changes, run validation checks, and manage handoffs. They consume --json output.\n\n\nHuman developers use the CLI directly in terminals for task creation, plan review, approval, lock management, and inspection (status, context, next-action, doctor, monitor).\n\n\nCI systems may invoke taskledger for status checks, validation, snapshot/export operations, and taskledger trace bundles.\n\n\nPython library consumers import from taskledger.api.* to programmatically manage tasks without the CLI subprocess.\n\n\n\nThe system boundary is the…",
-          "lower": "taskledger operates as a self-contained tool within a software development project. it interacts with four categories of external actors:\n\n\nagent harnesses (pi, codex, chatgpt, and similar) invoke taskledger cli commands to create tasks, propose plans, log implementation changes, run validation checks, and manage handoffs. they consume --json output.\n\n\nhuman developers use the cli directly in terminals for task creation, plan review, approval, lock management, and inspection (status, context, next-action, doctor, monitor).\n\n\nci systems may invoke taskledger for status checks, validation, snapshot/export operations, and taskledger trace bundles.\n\n\npython library consumers import from taskledger.api.* to programmatically manage tasks without the cli subprocess.\n\n\n\nthe system boundary is the…"
+          "text": "Taskledger operates within a software development project registered by Ledgercore. The canonical project manifest is .ledger/ledger.toml, with Taskledger configuration at .ledger/taskledger/config.toml; Ledgercore resolves the Taskledger data, runtime, logs, and indexes mounts. These logical mounts, rather than a checkout-local directory boundary, identify Taskledger-owned state. Root taskledger.toml and .taskledger/ are legacy migration inputs only. Taskledger does not depend on external services, databases, or network endpoints. It manages task state and opaque references, and does not provide source search or symbol-analysis operations.",
+          "lower": "taskledger operates within a software development project registered by ledgercore. the canonical project manifest is .ledger/ledger.toml, with taskledger configuration at .ledger/taskledger/config.toml; ledgercore resolves the taskledger data, runtime, logs, and indexes mounts. these logical mounts, rather than a checkout-local directory boundary, identify taskledger-owned state. root taskledger.toml and .taskledger/ are legacy migration inputs only. taskledger does not depend on external services, databases, or network endpoints. it manages task state and opaque references, and does not provide source search or symbol-analysis operations."
         },
         {
           "anchor": "",
@@ -185,8 +185,8 @@
         {
           "anchor": "",
           "heading": "Strategy",
-          "text": "The codebase is organized into five layers with target dependency direction: CLI (taskledger/cli*.py) -> API (taskledger/api/) -> Services (taskledger/services/) -> Domain (taskledger/domain/) + Storage (taskledger/storage/). The Domain layer has no I/O dependencies. Storage owns canonical taskledger persistence and atomic record I/O, delegating low-level primitives (atomic writes, JSON I/O, YAML I/O, front matter parsing, cross-ledger ref parsing) to ledgercore. Other layers may perform bounded filesystem operations for external inputs and outputs (reports, Git sync, search, CLI file arguments). CLI should prefer API wrappers for public workflows, but current sanctioned exceptions are tracked in tests/test_service_boundaries.py.",
-          "lower": "the codebase is organized into five layers with target dependency direction: cli (taskledger/cli*.py) -> api (taskledger/api/) -> services (taskledger/services/) -> domain (taskledger/domain/) + storage (taskledger/storage/). the domain layer has no i/o dependencies. storage owns canonical taskledger persistence and atomic record i/o, delegating low-level primitives (atomic writes, json i/o, yaml i/o, front matter parsing, cross-ledger ref parsing) to ledgercore. other layers may perform bounded filesystem operations for external inputs and outputs (reports, git sync, search, cli file arguments). cli should prefer api wrappers for public workflows, but current sanctioned exceptions are tracked in tests/test_service_boundaries.py."
+          "text": "The codebase is organized into five layers with target dependency direction: CLI (taskledger/cli*.py) -> API (taskledger/api/) -> Services (taskledger/services/) -> Domain (taskledger/domain/) + Storage (taskledger/storage/). The Domain layer has no I/O dependencies. Storage owns canonical Taskledger persistence and atomic record I/O, delegating low-level primitives (atomic writes, JSON I/O, YAML I/O, front matter parsing, cross-ledger ref parsing) to ledgercore. Other layers may perform bounded filesystem operations for external inputs and outputs such as reports, Git sync, and CLI file arguments. CLI should prefer API wrappers for public workflows, but current sanctioned exceptions are tracked in tests/test_service_boundaries.py.",
+          "lower": "the codebase is organized into five layers with target dependency direction: cli (taskledger/cli*.py) -> api (taskledger/api/) -> services (taskledger/services/) -> domain (taskledger/domain/) + storage (taskledger/storage/). the domain layer has no i/o dependencies. storage owns canonical taskledger persistence and atomic record i/o, delegating low-level primitives (atomic writes, json i/o, yaml i/o, front matter parsing, cross-ledger ref parsing) to ledgercore. other layers may perform bounded filesystem operations for external inputs and outputs such as reports, git sync, and cli file arguments. cli should prefer api wrappers for public workflows, but current sanctioned exceptions are tracked in tests/test_service_boundaries.py."
         },
         {
           "anchor": "",
@@ -215,20 +215,20 @@
         {
           "anchor": "",
           "heading": "JSON indexes as rebuildable derived caches",
-          "text": "Drivers: fast list and query operations, canonical records remain source of truth\nConstraints: summary index rebuildable on miss, index repair after out of band changes\nRelated ADRs: adr-0047",
-          "lower": "drivers: fast list and query operations, canonical records remain source of truth\nconstraints: summary index rebuildable on miss, index repair after out of band changes\nrelated adrs: adr-0047"
+          "text": "Drivers: fast list and query operations, canonical records remain source of truth\nConstraints: summary index rebuildable on miss, reindex after out of band changes\nRelated ADRs: adr-0047",
+          "lower": "drivers: fast list and query operations, canonical records remain source of truth\nconstraints: summary index rebuildable on miss, reindex after out of band changes\nrelated adrs: adr-0047"
         },
         {
           "anchor": "",
           "heading": "Strategy",
-          "text": "The task sidecar summary index is a derived cache stored in the configured rebuildable indexes mount, not alongside canonical task data. It is keyed by stable UUID identity and rebuilt from canonical Markdown records by taskledger repair index; human-readable task aliases remain available in the read models. Per-task sidecar writes update the summary through update_sidecar_summary in taskledger/storage/sidecar_index.py. taskledger doctor indexes checks for staleness.",
-          "lower": "the task sidecar summary index is a derived cache stored in the configured rebuildable indexes mount, not alongside canonical task data. it is keyed by stable uuid identity and rebuilt from canonical markdown records by taskledger repair index; human-readable task aliases remain available in the read models. per-task sidecar writes update the summary through update_sidecar_summary in taskledger/storage/sidecar_index.py. taskledger doctor indexes checks for staleness."
+          "text": "The task sidecar summary index is a derived cache stored in the configured rebuildable indexes mount, not alongside canonical task data. It is keyed by stable UUID identity and rebuilt from canonical Markdown records by taskledger reindex; human-readable task aliases remain available in the read models. Per-task sidecar writes update the summary through update_sidecar_summary in taskledger/storage/sidecar_index.py. taskledger doctor indexes checks for staleness.",
+          "lower": "the task sidecar summary index is a derived cache stored in the configured rebuildable indexes mount, not alongside canonical task data. it is keyed by stable uuid identity and rebuilt from canonical markdown records by taskledger reindex; human-readable task aliases remain available in the read models. per-task sidecar writes update the summary through update_sidecar_summary in taskledger/storage/sidecar_index.py. taskledger doctor indexes checks for staleness."
         },
         {
           "anchor": "",
           "heading": "Trade-offs",
-          "text": "Avoids the complexity of a query engine on front matter files.\n\n\nIndexes can become stale if writes bypass taskledger (for example manual edits). taskledger doctor indexes and taskledger repair index address this.\n\n\nThe summary index is a JSON document with a schema version and an object_type field; it is rebuildable from canonical records.",
-          "lower": "avoids the complexity of a query engine on front matter files.\n\n\nindexes can become stale if writes bypass taskledger (for example manual edits). taskledger doctor indexes and taskledger repair index address this.\n\n\nthe summary index is a json document with a schema version and an object_type field; it is rebuildable from canonical records."
+          "text": "Avoids the complexity of a query engine on front matter files.\n\n\nIndexes can become stale if writes bypass taskledger (for example manual edits). taskledger doctor and reindex address this.\n\n\nThe summary index is a JSON document with a schema version and an object_type field; it is rebuildable from canonical records.",
+          "lower": "avoids the complexity of a query engine on front matter files.\n\n\nindexes can become stale if writes bypass taskledger (for example manual edits). taskledger doctor and reindex address this.\n\n\nthe summary index is a json document with a schema version and an object_type field; it is rebuildable from canonical records."
         },
         {
           "anchor": "",
@@ -299,14 +299,14 @@
         {
           "anchor": "",
           "heading": "API Layer",
-          "text": "Parent: block-0029\nInterfaces:\nLocation:\n\nStable Python function wrappers under taskledger/api/ that mirror the CLI surface for programmatic use. Each module (tasks, plans, handoff, locks, task runs, sync, reviews, search, etc.) exposes functions that accept workspace paths and return dictionaries matching the JSON output shape. The API layer calls Services directly.",
-          "lower": "parent: block-0029\ninterfaces:\nlocation:\n\nstable python function wrappers under taskledger/api/ that mirror the cli surface for programmatic use. each module (tasks, plans, handoff, locks, task runs, sync, reviews, search, etc.) exposes functions that accept workspace paths and return dictionaries matching the json output shape. the api layer calls services directly."
+          "text": "Parent: block-0029\nInterfaces:\nLocation:\n\nStable Python function wrappers under taskledger/api/ expose the explicitly supported public API for programmatic task management. API modules provide task, planning, question, run, review, lock, handoff, introduction, release-boundary, storage, configuration, sync, repair, and maintenance operations. Their functions accept workspace paths and return structured Python values corresponding to the public API contracts. The API layer calls Services directly; removed source-intelligence operations are not part of the current API.",
+          "lower": "parent: block-0029\ninterfaces:\nlocation:\n\nstable python function wrappers under taskledger/api/ expose the explicitly supported public api for programmatic task management. api modules provide task, planning, question, run, review, lock, handoff, introduction, release-boundary, storage, configuration, sync, repair, and maintenance operations. their functions accept workspace paths and return structured python values corresponding to the public api contracts. the api layer calls services directly; removed source-intelligence operations are not part of the current api."
         },
         {
           "anchor": "",
           "heading": "Services Layer",
-          "text": "Parent: block-0029\nInterfaces:\nLocation:\n\nOrchestrates lifecycle flows by coordinating Domain policies and records with Storage. Focused services own planning (planning_flow.py, plan_input.py, plan_review.py, plan_lint.py, plan_materialization.py), implementation (implementation_flow.py, workspace_snapshot.py), validation (validation_flow.py), handoffs (handoff.py, handoff_lifecycle.py, worker_context.py), doctor checks (doctor.py, doctor_checks/), navigation (navigation.py, next_action_model.py, next_action_payload.py, ready_work.py), worker pipelines (worker_pipeline.py, workflow_guidance.py), archival (task_archive.py, task_export.py, task_reports.py), code-review evidence (code_review.py), event logging (task_events.py, agent_transcripts.py, agent_logging.py, change_tracking.py, check…",
-          "lower": "parent: block-0029\ninterfaces:\nlocation:\n\norchestrates lifecycle flows by coordinating domain policies and records with storage. focused services own planning (planning_flow.py, plan_input.py, plan_review.py, plan_lint.py, plan_materialization.py), implementation (implementation_flow.py, workspace_snapshot.py), validation (validation_flow.py), handoffs (handoff.py, handoff_lifecycle.py, worker_context.py), doctor checks (doctor.py, doctor_checks/), navigation (navigation.py, next_action_model.py, next_action_payload.py, ready_work.py), worker pipelines (worker_pipeline.py, workflow_guidance.py), archival (task_archive.py, task_export.py, task_reports.py), code-review evidence (code_review.py), event logging (task_events.py, agent_transcripts.py, agent_logging.py, change_tracking.py, check…"
+          "text": "Parent: block-0029\nInterfaces:\nLocation:\n\nThe service layer coordinates domain policies and canonical records through focused lifecycle, recovery, read-model, and diagnostic owners. Planning uses planning_flow.py with dedicated plan input, review, lint, and materialization modules; implementation and validation use implementation_flow.py, validation_flow.py, and workspace_snapshot.py. Task lifecycle operations are split across task_lifecycle.py, task_collections.py, task_queries.py, task_views.py, and run_store.py; the former services/tasks.py facade has been removed. Handoffs, navigation, task capability checks, report rendering, worker-pipeline overlays, event logging, archive/export, and dashboards have dedicated service modules. doctor.py is a thin facade over focused doctor_checks/ m…",
+          "lower": "parent: block-0029\ninterfaces:\nlocation:\n\nthe service layer coordinates domain policies and canonical records through focused lifecycle, recovery, read-model, and diagnostic owners. planning uses planning_flow.py with dedicated plan input, review, lint, and materialization modules; implementation and validation use implementation_flow.py, validation_flow.py, and workspace_snapshot.py. task lifecycle operations are split across task_lifecycle.py, task_collections.py, task_queries.py, task_views.py, and run_store.py; the former services/tasks.py facade has been removed. handoffs, navigation, task capability checks, report rendering, worker-pipeline overlays, event logging, archive/export, and dashboards have dedicated service modules. doctor.py is a thin facade over focused doctor_checks/ m…"
         },
         {
           "anchor": "",
@@ -329,14 +329,14 @@
         {
           "anchor": "",
           "heading": "Task lifecycle: create through done",
-          "text": "Trigger: User or agent runs taskledger task create.\n\nFlow:\n\n\ntask create → TaskRecord persisted in draft stage with task.created event\n\n\nplan start → Lock acquired, planning run started, stage → planning\n\n\nplan propose → PlanRecord persisted, todos materialized, stage → plan_review\n\n\nplan approve (user-only) → Stage → approved, lock released, run finished\n\n\nimplement start → Lock acquired, implementation run started, stage → implementing\n\n\nimplement log / implement finish → Changes logged, todos completed, stage → implemented\n\n\nvalidate start → Lock acquired, validation run started, stage → validating\n\n\nvalidate check / validate finish → Criteria checked, stage → done (or failed_validation)\n\n\n\nResult: Task reaches done with all todos complete and all mandatory criteria passed. Events trai…",
-          "lower": "trigger: user or agent runs taskledger task create.\n\nflow:\n\n\ntask create → taskrecord persisted in draft stage with task.created event\n\n\nplan start → lock acquired, planning run started, stage → planning\n\n\nplan propose → planrecord persisted, todos materialized, stage → plan_review\n\n\nplan approve (user-only) → stage → approved, lock released, run finished\n\n\nimplement start → lock acquired, implementation run started, stage → implementing\n\n\nimplement log / implement finish → changes logged, todos completed, stage → implemented\n\n\nvalidate start → lock acquired, validation run started, stage → validating\n\n\nvalidate check / validate finish → criteria checked, stage → done (or failed_validation)\n\n\n\nresult: task reaches done with all todos complete and all mandatory criteria passed. events trai…"
+          "text": "Trigger: User or agent runs taskledger task create.\n\nFlow:\n\n\ntask create → TaskRecord persisted in draft stage with task.created event\n\n\nplan start → Lock acquired, planning run started, stage → planning\n\n\nplan propose → PlanRecord persisted, todos materialized, stage → plan_review\n\n\nplan accept (user-only) → Stage → approved, lock released, run finished\n\n\nimplement start → Lock acquired, implementation run started, stage → implementing\n\n\nimplement log / implement finish → Changes logged, todos completed, stage → implemented\n\n\nvalidate start → Lock acquired, validation run started, stage → validating\n\n\nvalidate check / validate finish → Criteria checked, stage → done (or failed_validation)\n\n\n\nResult: Task reaches done with all todos complete and all mandatory criteria passed. Events trail…",
+          "lower": "trigger: user or agent runs taskledger task create.\n\nflow:\n\n\ntask create → taskrecord persisted in draft stage with task.created event\n\n\nplan start → lock acquired, planning run started, stage → planning\n\n\nplan propose → planrecord persisted, todos materialized, stage → plan_review\n\n\nplan accept (user-only) → stage → approved, lock released, run finished\n\n\nimplement start → lock acquired, implementation run started, stage → implementing\n\n\nimplement log / implement finish → changes logged, todos completed, stage → implemented\n\n\nvalidate start → lock acquired, validation run started, stage → validating\n\n\nvalidate check / validate finish → criteria checked, stage → done (or failed_validation)\n\n\n\nresult: task reaches done with all todos complete and all mandatory criteria passed. events trail…"
         },
         {
           "anchor": "",
           "heading": "Lock acquisition, heartbeat, and release",
-          "text": "Trigger: Service calls _start_run (e.g., plan start, implement start, validate start).\n\nFlow:\n\n\nCheck no existing active lock for the task\n\n\nCreate TaskLock record via atomic_create_text (exclusive file creation)\n\n\nCreate TaskRunRecord with status running\n\n\nAppend lock.acquired and run.started events\n\n\nUpdate task stage to active stage (planning/implementing/validating)\n\n\nHeartbeat updates last_heartbeat_at on the lock\n\n\nOn finish: run status → finished, lock removed, lock.released event appended\n\n\n\nStale lock handling:\n\n\nlock_is_expired checks lease expiry\n\n\nrepair lock requires explicit user action, records broken_at, broken_by, broken_reason\n\n\ndoctor detects lock/run mismatches\n\n\n\nKey source: taskledger/services/tasks.py (_start_run), taskledger/storage/locks.py, taskledger/domain/lock…",
-          "lower": "trigger: service calls _start_run (e.g., plan start, implement start, validate start).\n\nflow:\n\n\ncheck no existing active lock for the task\n\n\ncreate tasklock record via atomic_create_text (exclusive file creation)\n\n\ncreate taskrunrecord with status running\n\n\nappend lock.acquired and run.started events\n\n\nupdate task stage to active stage (planning/implementing/validating)\n\n\nheartbeat updates last_heartbeat_at on the lock\n\n\non finish: run status → finished, lock removed, lock.released event appended\n\n\n\nstale lock handling:\n\n\nlock_is_expired checks lease expiry\n\n\nrepair lock requires explicit user action, records broken_at, broken_by, broken_reason\n\n\ndoctor detects lock/run mismatches\n\n\n\nkey source: taskledger/services/tasks.py (_start_run), taskledger/storage/locks.py, taskledger/domain/lock…"
+          "text": "Key source: taskledger/services/run_store.py (_start_run), taskledger/storage/locks.py, taskledger/domain/lock.py.",
+          "lower": "key source: taskledger/services/run_store.py (_start_run), taskledger/storage/locks.py, taskledger/domain/lock.py."
         },
         {
           "anchor": "",
@@ -347,20 +347,20 @@
         {
           "anchor": "",
           "heading": "Editable plan input preflight",
-          "text": "Trigger: Agent or user edits a plan file and runs taskledger plan check and taskledger plan upsert.\n\nFlow:\n\n\nplan check --file plan.md -> Pure preflight parser in taskledger/services/plan_input.py returns a plan_input_check payload with passed, indexed issues, and parsed counts. No state mutation.\n\n\nWorker-pipeline configuration in taskledger.toml is consulted to validate worker_step todo tags when present.\n\n\nplan upsert --file plan.md (or --from-answers) runs the same parser, persists the plan as a PlanRecord, and materializes todos.\n\n\nplan lint --version N runs structural lint over the proposed plan body and front matter.\n\n\nplan review --version N renders the approval brief used by the user-only approval command.\n\n\n\nResult: Plan is persisted with no parse errors, no lint errors, and no…",
-          "lower": "trigger: agent or user edits a plan file and runs taskledger plan check and taskledger plan upsert.\n\nflow:\n\n\nplan check --file plan.md -> pure preflight parser in taskledger/services/plan_input.py returns a plan_input_check payload with passed, indexed issues, and parsed counts. no state mutation.\n\n\nworker-pipeline configuration in taskledger.toml is consulted to validate worker_step todo tags when present.\n\n\nplan upsert --file plan.md (or --from-answers) runs the same parser, persists the plan as a planrecord, and materializes todos.\n\n\nplan lint --version n runs structural lint over the proposed plan body and front matter.\n\n\nplan review --version n renders the approval brief used by the user-only approval command.\n\n\n\nresult: plan is persisted with no parse errors, no lint errors, and no…"
+          "text": "Trigger: An agent or user edits a plan file and runs taskledger plan check and taskledger plan upsert.\n\nFlow:\n\n\nplan check --file plan.md runs the pure preflight parser in taskledger/services/plan_input.py, returning indexed issues and parsed counts without mutating state.\n\n\nFor canonical projects, worker-pipeline settings are read from .ledger/taskledger/config.toml and validate worker_step todo tags when configured. Legacy root configuration is read only through explicit migration compatibility.\n\n\nplan upsert --file plan.md (or --from-answers) runs the same parser, persists the plan as a PlanRecord, and materializes todos.\n\n\nplan lint --version N checks plan structure; plan review --version N renders the approval brief.\n\n\n\nResult: A valid plan is persisted without parse errors or stale…",
+          "lower": "trigger: an agent or user edits a plan file and runs taskledger plan check and taskledger plan upsert.\n\nflow:\n\n\nplan check --file plan.md runs the pure preflight parser in taskledger/services/plan_input.py, returning indexed issues and parsed counts without mutating state.\n\n\nfor canonical projects, worker-pipeline settings are read from .ledger/taskledger/config.toml and validate worker_step todo tags when configured. legacy root configuration is read only through explicit migration compatibility.\n\n\nplan upsert --file plan.md (or --from-answers) runs the same parser, persists the plan as a planrecord, and materializes todos.\n\n\nplan lint --version n checks plan structure; plan review --version n renders the approval brief.\n\n\n\nresult: a valid plan is persisted without parse errors or stale…"
         },
         {
           "anchor": "",
           "heading": "Doctor integrity check",
-          "text": "Trigger: User runs taskledger doctor.\n\nFlow:\n\n\nResolve project paths and locator\n\n\nCheck storage layout version against current version\n\n\nScan all tasks: verify front matter validity, lock/run consistency, active task state\n\n\nCheck index staleness (comparing index contents against canonical records)\n\n\nCheck for stale locks (expired leases)\n\n\nCollect structured diagnostics with severity, code, message, and repair hints\n\n\nReport diagnostics to user (human text or JSON)\n\n\n\nKey source: taskledger/services/doctor.py, taskledger/services/doctor_checks/task_checks.py, taskledger/services/doctor_checks/project_scan.py, taskledger/services/doctor_checks/migration_checks.py.",
-          "lower": "trigger: user runs taskledger doctor.\n\nflow:\n\n\nresolve project paths and locator\n\n\ncheck storage layout version against current version\n\n\nscan all tasks: verify front matter validity, lock/run consistency, active task state\n\n\ncheck index staleness (comparing index contents against canonical records)\n\n\ncheck for stale locks (expired leases)\n\n\ncollect structured diagnostics with severity, code, message, and repair hints\n\n\nreport diagnostics to user (human text or json)\n\n\n\nkey source: taskledger/services/doctor.py, taskledger/services/doctor_checks/task_checks.py, taskledger/services/doctor_checks/project_scan.py, taskledger/services/doctor_checks/migration_checks.py."
+          "text": "Key source: taskledger/services/doctor.py (facade), taskledger/services/doctor_checks/project_inspection.py, taskledger/services/doctor_checks/lock_inspection.py, taskledger/services/doctor_checks/schema_inspection.py, taskledger/services/doctor_checks/index_inspection.py, taskledger/services/doctor_checks/task_checks.py, and taskledger/services/doctor_checks/migration_checks.py.",
+          "lower": "key source: taskledger/services/doctor.py (facade), taskledger/services/doctor_checks/project_inspection.py, taskledger/services/doctor_checks/lock_inspection.py, taskledger/services/doctor_checks/schema_inspection.py, taskledger/services/doctor_checks/index_inspection.py, taskledger/services/doctor_checks/task_checks.py, and taskledger/services/doctor_checks/migration_checks.py."
         },
         {
           "anchor": "",
           "heading": "Branch-scoped ledger selection and fork",
-          "text": "Trigger: Developer creates a long-lived Git branch and runs taskledger ledger fork REF.\n\nFlow:\n\n\nledger fork feature-a → Creates a new ledger directory under .taskledger/ledgers/feature-a/\n\n\nCommits the updated taskledger.toml (with new ledger_ref) with the branch work\n\n\nDefault commands now read/write only the current ledger under .taskledger/ledgers/<ledger_ref>/\n\n\nTasks in different ledgers are isolated; duplicate logical task IDs are expected across ledgers\n\n\nledger adopt --from feature-a task-0030 copies a branch-local task into the current ledger when merging\n\n\n\nResult: Each long-lived branch has its own isolated task ledger. The active ledger is determined by ledger_ref in taskledger.toml.\n\nKey source: taskledger/cli_ledger.py, taskledger/storage/ledger_config.py, taskledger/storag…",
-          "lower": "trigger: developer creates a long-lived git branch and runs taskledger ledger fork ref.\n\nflow:\n\n\nledger fork feature-a → creates a new ledger directory under .taskledger/ledgers/feature-a/\n\n\ncommits the updated taskledger.toml (with new ledger_ref) with the branch work\n\n\ndefault commands now read/write only the current ledger under .taskledger/ledgers/<ledger_ref>/\n\n\ntasks in different ledgers are isolated; duplicate logical task ids are expected across ledgers\n\n\nledger adopt --from feature-a task-0030 copies a branch-local task into the current ledger when merging\n\n\n\nresult: each long-lived branch has its own isolated task ledger. the active ledger is determined by ledger_ref in taskledger.toml.\n\nkey source: taskledger/cli_ledger.py, taskledger/storage/ledger_config.py, taskledger/storag…"
+          "text": "This scenario describes legacy branch-scoped ledgers only. It applies to projects without canonical Ledgercore registration and is migration-era behavior, not the current storage model.\n\nTrigger: A developer in a legacy project runs taskledger ledger fork REF while preparing branch-local task state.\n\nFlow:\n\n\nThe legacy command records the selected ledger in root taskledger.toml and creates branch-scoped state under .taskledger/ledgers/<ledger_ref>/.\n\n\nDefault legacy commands read and write only the selected branch ledger.\n\n\nDuplicate logical task IDs can exist in separate legacy ledgers.\n\n\ntaskledger ledger adopt copies a selected task into the current legacy ledger when needed.\n\n\n\nResult: This legacy layout is an explicit migration input. Canonical projects instead use .ledger/ledger.tom…",
+          "lower": "this scenario describes legacy branch-scoped ledgers only. it applies to projects without canonical ledgercore registration and is migration-era behavior, not the current storage model.\n\ntrigger: a developer in a legacy project runs taskledger ledger fork ref while preparing branch-local task state.\n\nflow:\n\n\nthe legacy command records the selected ledger in root taskledger.toml and creates branch-scoped state under .taskledger/ledgers/<ledger_ref>/.\n\n\ndefault legacy commands read and write only the selected branch ledger.\n\n\nduplicate logical task ids can exist in separate legacy ledgers.\n\n\ntaskledger ledger adopt copies a selected task into the current legacy ledger when needed.\n\n\n\nresult: this legacy layout is an explicit migration input. canonical projects instead use .ledger/ledger.tom…"
         },
         {
           "anchor": "",
@@ -371,14 +371,14 @@
         {
           "anchor": "",
           "heading": "Git sync workflow for shared state",
-          "text": "Trigger: Developer runs taskledger sync git init to set up an external sync repo.\n\nFlow:\n\n\nsync git init → Sets up a dedicated repository and registers its external data directory.\n\n\nsync preflight → Checks that no active locks would conflict with a sync operation.\n\n\nsync git status → Shows the working tree status of the sync repository.\n\n\nsync git path → Shows the resolved paths for the sync repository and project.\n\n\nsync git commit --message \"...\" → Commits current state to the sync repository.\n\n\nUse cd \"$(taskledger sync git cd)\" for manual Git operations; run git pull or git push explicitly when needed.\nResult: Taskledger state is stored in a separate Git repository that can be versioned and shared manually. The design intentionally avoids automated push/pull to prevent merge conflict…",
-          "lower": "trigger: developer runs taskledger sync git init to set up an external sync repo.\n\nflow:\n\n\nsync git init → sets up a dedicated repository and registers its external data directory.\n\n\nsync preflight → checks that no active locks would conflict with a sync operation.\n\n\nsync git status → shows the working tree status of the sync repository.\n\n\nsync git path → shows the resolved paths for the sync repository and project.\n\n\nsync git commit --message \"...\" → commits current state to the sync repository.\n\n\nuse cd \"$(taskledger sync git cd)\" for manual git operations; run git pull or git push explicitly when needed.\nresult: taskledger state is stored in a separate git repository that can be versioned and shared manually. the design intentionally avoids automated push/pull to prevent merge conflict…"
+          "text": "Trigger: A developer configures Git synchronization for a shared Taskledger state store.\n\nFlow:\n\n\ntaskledger sync git init configures a Git-backed repository for the Ledgercore-resolved Taskledger data mount, with an optional explicit repository and project path.\n\n\nsync git status and sync git paths inspect the resolved data location and repository state.\n\n\nsync git pull and sync git push exchange the durable data mount through user-controlled Git operations.\n\n\nruntime, logs, and cache indexes are not part of the canonical durable-data sync; indexes are rebuildable from data.\n\n\n\nResult: Shared task data follows the canonical Ledgercore mount layout. The physical path is resolved by Ledgercore, not by root taskledger.toml or a .taskledger/ directory. Users control Git network operations; T…",
+          "lower": "trigger: a developer configures git synchronization for a shared taskledger state store.\n\nflow:\n\n\ntaskledger sync git init configures a git-backed repository for the ledgercore-resolved taskledger data mount, with an optional explicit repository and project path.\n\n\nsync git status and sync git paths inspect the resolved data location and repository state.\n\n\nsync git pull and sync git push exchange the durable data mount through user-controlled git operations.\n\n\nruntime, logs, and cache indexes are not part of the canonical durable-data sync; indexes are rebuildable from data.\n\n\n\nresult: shared task data follows the canonical ledgercore mount layout. the physical path is resolved by ledgercore, not by root taskledger.toml or a .taskledger/ directory. users control git network operations; t…"
         },
         {
           "anchor": "",
-          "heading": "Migration, index repair, and doctor interaction",
-          "text": "Trigger: A developer updates a project using layout-5 numeric task bundles and a mutating Taskledger command needs canonical layout 6.\n\nFlow:\n\n\nBefore mutation, storage checks the project layout and inventories task identities. Read-only commands continue to read without migrating.\n\n\nThe migration maps legacy task aliases to deterministic UUIDv7 identities while preserving ordering, ordinal gaps, and reserved or incomplete allocations.\n\n\nThe migration verifies that the source is safe to transform; mixed layouts, active locks, and unresolved repository conflicts block automatic migration rather than being guessed through.\n\n\nCanonical task records and sidecars are moved into UUID-named task bundle directories with recovery information retained.\n\n\nLayout metadata is advanced to version 6 and…",
-          "lower": "trigger: a developer updates a project using layout-5 numeric task bundles and a mutating taskledger command needs canonical layout 6.\n\nflow:\n\n\nbefore mutation, storage checks the project layout and inventories task identities. read-only commands continue to read without migrating.\n\n\nthe migration maps legacy task aliases to deterministic uuidv7 identities while preserving ordering, ordinal gaps, and reserved or incomplete allocations.\n\n\nthe migration verifies that the source is safe to transform; mixed layouts, active locks, and unresolved repository conflicts block automatic migration rather than being guessed through.\n\n\ncanonical task records and sidecars are moved into uuid-named task bundle directories with recovery information retained.\n\n\nlayout metadata is advanced to version 6 and…"
+          "heading": "Migration, reindex, and doctor interaction",
+          "text": "Key source: taskledger/storage/task_directory_migration.py, taskledger/storage/task_identity.py, taskledger/storage/task_layout.py, taskledger/storage/task_store.py, and the taskledger/services/doctor.py facade.",
+          "lower": "key source: taskledger/storage/task_directory_migration.py, taskledger/storage/task_identity.py, taskledger/storage/task_layout.py, taskledger/storage/task_store.py, and the taskledger/services/doctor.py facade."
         },
         {
           "anchor": "",
@@ -391,56 +391,122 @@
     {
       "url": "/tools/taskledger/main/architecture_taskledger_split/",
       "title": "Taskledger architecture",
-      "snippet": "taskledger is a task-first CLI and Python package for staged coding work.\nThe canonical workflow is:\n\ntask -> plan -> approval -> implement …",
+      "snippet": "taskledger is a task-first CLI and Python package for staged coding work. Its\ncanonical workflow is:\n\ntask -> plan -> approval -> implement …",
       "sections": [
         {
           "anchor": "",
           "heading": "Taskledger architecture",
-          "text": "taskledger is a task-first CLI and Python package for staged coding work.\nThe canonical workflow is:\n\ntask -> plan -> approval -> implement -> validate -> done",
-          "lower": "taskledger is a task-first cli and python package for staged coding work.\nthe canonical workflow is:\n\ntask -> plan -> approval -> implement -> validate -> done"
+          "text": "taskledger is a task-first CLI and Python package for staged coding work. Its\ncanonical workflow is:\n\ntask -> plan -> approval -> implement -> validate -> done",
+          "lower": "taskledger is a task-first cli and python package for staged coding work. its\ncanonical workflow is:\n\ntask -> plan -> approval -> implement -> validate -> done"
         },
         {
           "anchor": "",
           "heading": "Owning layers",
-          "text": "taskledger/domain/ owns lifecycle enums, policies, record models, and the\ncanonical TASKLEDGER_STORAGE_LAYOUT_VERSION constant.\n\n\ntaskledger/storage/ owns persisted task bundles, locks, and the\ntask_sidecars.json summary index. Low-level atomic I/O, JSON I/O, YAML\nI/O, front matter parsing, and cross-ledger ref parsing are delegated to\nledgercore.\n\n\ntaskledger/services/ owns task lifecycle orchestration, including\nplan_input.py, plan_lint.py, plan_review.py, planning_flow.py,\nimplementation_flow.py, workspace_snapshot.py, validation_flow.py,\nhandoff.py, doctor.py, and navigation.py.\n\n\ntaskledger/api/* exposes stable public wrappers.\n\n\ntaskledger/cli*.py wires Typer commands only.",
-          "lower": "taskledger/domain/ owns lifecycle enums, policies, record models, and the\ncanonical taskledger_storage_layout_version constant.\n\n\ntaskledger/storage/ owns persisted task bundles, locks, and the\ntask_sidecars.json summary index. low-level atomic i/o, json i/o, yaml\ni/o, front matter parsing, and cross-ledger ref parsing are delegated to\nledgercore.\n\n\ntaskledger/services/ owns task lifecycle orchestration, including\nplan_input.py, plan_lint.py, plan_review.py, planning_flow.py,\nimplementation_flow.py, workspace_snapshot.py, validation_flow.py,\nhandoff.py, doctor.py, and navigation.py.\n\n\ntaskledger/api/* exposes stable public wrappers.\n\n\ntaskledger/cli*.py wires typer commands only."
+          "text": "taskledger/domain/ owns lifecycle policies, states, and persisted record\nmodels.\n\n\ntaskledger/storage/ owns canonical task bundles, locks, and derived indexes.\nProject identity and named mounts come from Ledgercore. The historical\n.taskledger/ layout and root taskledger.toml are migration inputs only.\n\n\ntaskledger/services/ owns lifecycle orchestration and focused read models.\nTask operations are split across task_lifecycle.py, task_collections.py,\ntask_queries.py, task_views.py, and run_store.py. Doctor inspection is\nsplit across doctor_checks/, with doctor.py kept as a thin facade.\nCapability decisions and Markdown report rendering live in\ntask_capabilities.py and task_report_rendering.py.\n\n\ntaskledger/api/ defines the supported Python API boundary.\n\n\ntaskledger/cli_*.py registers comma…",
+          "lower": "taskledger/domain/ owns lifecycle policies, states, and persisted record\nmodels.\n\n\ntaskledger/storage/ owns canonical task bundles, locks, and derived indexes.\nproject identity and named mounts come from ledgercore. the historical\n.taskledger/ layout and root taskledger.toml are migration inputs only.\n\n\ntaskledger/services/ owns lifecycle orchestration and focused read models.\ntask operations are split across task_lifecycle.py, task_collections.py,\ntask_queries.py, task_views.py, and run_store.py. doctor inspection is\nsplit across doctor_checks/, with doctor.py kept as a thin facade.\ncapability decisions and markdown report rendering live in\ntask_capabilities.py and task_report_rendering.py.\n\n\ntaskledger/api/ defines the supported python api boundary.\n\n\ntaskledger/cli_*.py registers comma…"
         },
         {
           "anchor": "",
           "heading": "Storage model",
-          "text": "Markdown records are canonical. Task, plan, and run reads come from those\nrecords directly. Canonical Taskledger uses four Ledgercore mounts: durable\ndata, checkout-local runtime, diagnostic logs, and rebuildable cache\nindexes. The default data mount is external sibling storage; runtime and logs\nuse user-data and indexes use cache. Local machine overrides live in\n.ledger/ledger.local.toml.\n\nActive/session state and workspace snapshot manifests are runtime data. Raw event\nand agent-command logs are diagnostic logs. Small semantic run summaries and\ntask records remain in data. Indexes are always derived from data and may be\ndeleted and rebuilt without task-history loss. The historical .taskledger/\nlayout and root taskledger.toml are compatibility and migration inputs only.",
-          "lower": "markdown records are canonical. task, plan, and run reads come from those\nrecords directly. canonical taskledger uses four ledgercore mounts: durable\ndata, checkout-local runtime, diagnostic logs, and rebuildable cache\nindexes. the default data mount is external sibling storage; runtime and logs\nuse user-data and indexes use cache. local machine overrides live in\n.ledger/ledger.local.toml.\n\nactive/session state and workspace snapshot manifests are runtime data. raw event\nand agent-command logs are diagnostic logs. small semantic run summaries and\ntask records remain in data. indexes are always derived from data and may be\ndeleted and rebuilt without task-history loss. the historical .taskledger/\nlayout and root taskledger.toml are compatibility and migration inputs only."
+          "text": "Markdown records are canonical. Task bundles use UUIDv7 directory identity;\nindexes are derived caches and may be rebuilt. Ledgercore resolves the durable\ndata, checkout-local runtime, diagnostic logs, and rebuildable indexes\nmounts. Local machine overrides live in .ledger/ledger.local.toml.",
+          "lower": "markdown records are canonical. task bundles use uuidv7 directory identity;\nindexes are derived caches and may be rebuilt. ledgercore resolves the durable\ndata, checkout-local runtime, diagnostic logs, and rebuildable indexes\nmounts. local machine overrides live in .ledger/ledger.local.toml."
+        },
+        {
+          "anchor": "",
+          "heading": "Deferred imports and SCC policy",
+          "text": "The strict architecture gate requires zero eager multi-module SCCs, no layer violations,\nand no module or function size violations. The function-scope import budget is 504.\nThe current count is 503, with one import of headroom.\n\nOne all-scope multi-module SCC remains across storage, migration, and opaque-reference\nsupport. Its 35 function-scope internal edges are listed with per-edge rationales in\nscripts/check_architecture.py. These imports defer operation-specific work such as\nmigration, cache bootstrap and rebuild, project-context resolution, derived-index\nupdates, and resource-reference parsing. They are not a general exemption for imports\nthat only hide architectural coupling.\n\nThe strict checker rejects any new function-scope edge inside a multi-module SCC\nunless it is explicitly re…",
+          "lower": "the strict architecture gate requires zero eager multi-module sccs, no layer violations,\nand no module or function size violations. the function-scope import budget is 504.\nthe current count is 503, with one import of headroom.\n\none all-scope multi-module scc remains across storage, migration, and opaque-reference\nsupport. its 35 function-scope internal edges are listed with per-edge rationales in\nscripts/check_architecture.py. these imports defer operation-specific work such as\nmigration, cache bootstrap and rebuild, project-context resolution, derived-index\nupdates, and resource-reference parsing. they are not a general exemption for imports\nthat only hide architectural coupling.\n\nthe strict checker rejects any new function-scope edge inside a multi-module scc\nunless it is explicitly re…"
         },
         {
           "anchor": "",
           "heading": "Lifecycle flow",
-          "text": "plan start opens planning. plan guidance reports the active project\nplanning profile. plan template writes a fresh plan skeleton, and\nplan check --file plan.md runs the preflight parser in\ntaskledger/services/plan_input.py without mutating state. plan upsert\npersists the plan; plan lint surfaces blocking issues; plan review\nproduces the approval brief; plan accept --note \"...\" records the\nuser-only decision.\n\nimplement start acquires a lock, starts a run, and captures a workspace\nsnapshot through taskledger/services/workspace_snapshot.py. validate start\nblocks when the current workspace diverges; implement snapshot refresh --reason \"...\" is the only sanctioned recovery path. Validation checks\ngate completion. Code-review records extend traceability as append-only\nevidence without creating…",
-          "lower": "plan start opens planning. plan guidance reports the active project\nplanning profile. plan template writes a fresh plan skeleton, and\nplan check --file plan.md runs the preflight parser in\ntaskledger/services/plan_input.py without mutating state. plan upsert\npersists the plan; plan lint surfaces blocking issues; plan review\nproduces the approval brief; plan accept --note \"...\" records the\nuser-only decision.\n\nimplement start acquires a lock, starts a run, and captures a workspace\nsnapshot through taskledger/services/workspace_snapshot.py. validate start\nblocks when the current workspace diverges; implement snapshot refresh --reason \"...\" is the only sanctioned recovery path. validation checks\ngate completion. code-review records extend traceability as append-only\nevidence without creating…"
+          "text": "plan start opens planning. plan guidance, plan template, and plan check\nhelp prepare input; plan upsert persists the proposal, and plan accept\nrecords the user-only approval decision. Implementation and validation use\nmatching runs and locks, preserve workspace snapshot checks, and require todo\nand acceptance-criterion evidence before completion. Code-review records extend\ntraceability without creating a lifecycle stage.",
+          "lower": "plan start opens planning. plan guidance, plan template, and plan check\nhelp prepare input; plan upsert persists the proposal, and plan accept\nrecords the user-only approval decision. implementation and validation use\nmatching runs and locks, preserve workspace snapshot checks, and require todo\nand acceptance-criterion evidence before completion. code-review records extend\ntraceability without creating a lifecycle stage."
         },
         {
           "anchor": "",
           "heading": "Command surface",
-          "text": "The supported command groups are task, plan, question, implement,\nvalidate, todo, intro, file, link, require, release, lock,\nhandoff, context, actor, harness, view, tree, next-action,\ncan, search, grep, symbols, deps, doctor, repair,\nmigrate, init, status, export, import, snapshot, storage,\nsync, ledger, pipeline, commands, review, monitor, usage, and\nref. The authoritative source for the complete command surface and flags\nis taskledger/command_inventory.py and docs/command_contract.md.",
-          "lower": "the supported command groups are task, plan, question, implement,\nvalidate, todo, intro, file, link, require, release, lock,\nhandoff, context, actor, harness, view, tree, next-action,\ncan, search, grep, symbols, deps, doctor, repair,\nmigrate, init, status, export, import, snapshot, storage,\nsync, ledger, pipeline, commands, review, monitor, usage, and\nref. the authoritative source for the complete command surface and flags\nis taskledger/command_inventory.py and docs/command_contract.md."
+          "text": "The registered CLI inventory is authoritative in\ntaskledger/command_inventory.py. Use docs/command_contract.md for grammar,\noptions, migration and journal workflows, and docs/public_surface.md for the\nsupported surface and agent path. Removed beta source-intelligence commands are\nnot part of the supported CLI.",
+          "lower": "the registered cli inventory is authoritative in\ntaskledger/command_inventory.py. use docs/command_contract.md for grammar,\noptions, migration and journal workflows, and docs/public_surface.md for the\nsupported surface and agent path. removed beta source-intelligence commands are\nnot part of the supported cli."
         },
         {
           "anchor": "",
           "heading": "Architecture records",
-          "text": "Arc42 architecture records live under the canonical Archledger data mount\n.ledger/archledger/data/ and are the source of docs/architecture.md. Skills\n(skills/taskledger/SKILL.md) and docs/architecture_taskledger_split.md live\noutside the Python package and outside the Archledger build output.",
-          "lower": "arc42 architecture records live under the canonical archledger data mount\n.ledger/archledger/data/ and are the source of docs/architecture.md. skills\n(skills/taskledger/skill.md) and docs/architecture_taskledger_split.md live\noutside the python package and outside the archledger build output."
+          "text": "Arc42 records live under .ledger/archledger/data/ and generate\ndocs/architecture.md. This focused architecture note and\nskills/taskledger/SKILL.md are maintained separately from the Archledger\nbuild output.",
+          "lower": "arc42 records live under .ledger/archledger/data/ and generate\ndocs/architecture.md. this focused architecture note and\nskills/taskledger/skill.md are maintained separately from the archledger\nbuild output."
         }
       ]
     },
     {
       "url": "/tools/taskledger/main/changelog/",
       "title": "taskledger Changelog",
-      "snippet": "Generated by releaseledger. Manual edits may be overwritten. Update releaseledger entries and rebuild this file instead.\nFixed cross-PC init …",
+      "snippet": "Generated by releaseledger. Manual edits may be overwritten. Update releaseledger entries and rebuild this file instead.\nAdded focused imple …",
       "sections": [
         {
           "anchor": "",
           "heading": "Changelog",
           "text": "Generated by releaseledger. Manual edits may be overwritten. Update releaseledger entries and rebuild this file instead.",
           "lower": "generated by releaseledger. manual edits may be overwritten. update releaseledger entries and rebuild this file instead."
+        },
+        {
+          "anchor": "",
+          "heading": "Added",
+          "text": "Added focused implementation work with linked evidence and explicit completion from passing checks\n\n\nAdded audited repair for change records without verified implementation runs",
+          "lower": "added focused implementation work with linked evidence and explicit completion from passing checks\n\n\nadded audited repair for change records without verified implementation runs"
+        },
+        {
+          "anchor": "",
+          "heading": "Fixed",
+          "text": "Fixed relation repair and migration recovery to resolve task identities safely and report actionable repair guidance",
+          "lower": "fixed relation repair and migration recovery to resolve task identities safely and report actionable repair guidance"
+        },
+        {
+          "anchor": "",
+          "heading": "Changed",
+          "text": "Changed mixed-layout recovery with reviewed event ownership and explicit active-task resolution",
+          "lower": "changed mixed-layout recovery with reviewed event ownership and explicit active-task resolution"
+        },
+        {
+          "anchor": "",
+          "heading": "Documentation",
+          "text": "Documented supported storage layouts and legacy migration paths",
+          "lower": "documented supported storage layouts and legacy migration paths"
+        },
+        {
+          "anchor": "",
+          "heading": "Added",
+          "text": "Added reviewed recovery for reused task IDs after completed migrations, preserving event ownership",
+          "lower": "added reviewed recovery for reused task ids after completed migrations, preserving event ownership"
+        },
+        {
+          "anchor": "",
+          "heading": "Fixed",
+          "text": "Fixed mixed-layout recovery to validate and safely repair task relationships",
+          "lower": "fixed mixed-layout recovery to validate and safely repair task relationships"
+        },
+        {
+          "anchor": "",
+          "heading": "Added",
+          "text": "Added reviewed recovery for mixed task-directory layouts and legacy tombstone drift",
+          "lower": "added reviewed recovery for mixed task-directory layouts and legacy tombstone drift"
+        },
+        {
+          "anchor": "",
+          "heading": "Changed",
+          "text": "BREAKING: Changed plan approval to use plan accept as the sole command\n\n\nBREAKING: Changed storage migration command paths to the migrate family",
+          "lower": "breaking: changed plan approval to use plan accept as the sole command\n\n\nbreaking: changed storage migration command paths to the migrate family"
+        },
+        {
+          "anchor": "",
+          "heading": "Removed",
+          "text": "BREAKING: Removed beta source-intelligence commands and unsupported search import paths\n\n\nBREAKING: Removed the ineffective storage_move Python API wrapper",
+          "lower": "breaking: removed beta source-intelligence commands and unsupported search import paths\n\n\nbreaking: removed the ineffective storage_move python api wrapper"
+        },
+        {
+          "anchor": "",
+          "heading": "Added",
+          "text": "Added cross-ledger task-directory migration with drift diagnostics and safe reconciliation",
+          "lower": "added cross-ledger task-directory migration with drift diagnostics and safe reconciliation"
         },
         {
           "anchor": "",
@@ -543,84 +609,6 @@
           "heading": "Added",
           "text": "Added managed validation command evidence with durable output capture and explicit probe-failure classification",
           "lower": "added managed validation command evidence with durable output capture and explicit probe-failure classification"
-        },
-        {
-          "anchor": "",
-          "heading": "Added",
-          "text": "Added run-scoped read-only review handoffs with cross-harness claims, durable evidence, and snapshot-drift detection",
-          "lower": "added run-scoped read-only review handoffs with cross-harness claims, durable evidence, and snapshot-drift detection"
-        },
-        {
-          "anchor": "",
-          "heading": "Changed",
-          "text": "Changed workspace snapshot validation to track added and deleted project files and reject unstable snapshot baselines",
-          "lower": "changed workspace snapshot validation to track added and deleted project files and reject unstable snapshot baselines"
-        },
-        {
-          "anchor": "",
-          "heading": "Quality",
-          "text": "Improved regression coverage for review-handoff identity, claims, command registration, and service boundaries",
-          "lower": "improved regression coverage for review-handoff identity, claims, command registration, and service boundaries"
-        },
-        {
-          "anchor": "",
-          "heading": "Added",
-          "text": "Added separate runtime and log storage mounts and closed uninitialized projects against legacy storage creation",
-          "lower": "added separate runtime and log storage mounts and closed uninitialized projects against legacy storage creation"
-        },
-        {
-          "anchor": "",
-          "heading": "Changed",
-          "text": "Improved managed command virtualenv selection for planning and implementation",
-          "lower": "improved managed command virtualenv selection for planning and implementation"
-        },
-        {
-          "anchor": "",
-          "heading": "Documentation",
-          "text": "Documented the architecture source and generated output under docs/architecture.md",
-          "lower": "documented the architecture source and generated output under docs/architecture.md"
-        },
-        {
-          "anchor": "",
-          "heading": "Changed",
-          "text": "Improved managed commands to preserve child arguments, working directories, output, and execution context",
-          "lower": "improved managed commands to preserve child arguments, working directories, output, and execution context"
-        },
-        {
-          "anchor": "",
-          "heading": "Changed",
-          "text": "Automatic indexes cache bootstrapping before canonical mutations with quarantine-based recovery for unbound caches\n\n\nIndexes mount is fixed to cache storage; storage set indexes cache is now an idempotent topology request and non-cache indexes storage is rejected directly",
-          "lower": "automatic indexes cache bootstrapping before canonical mutations with quarantine-based recovery for unbound caches\n\n\nindexes mount is fixed to cache storage; storage set indexes cache is now an idempotent topology request and non-cache indexes storage is rejected directly"
-        },
-        {
-          "anchor": "",
-          "heading": "Fixed",
-          "text": "reindex command now reports cache recovery results and surfaces structured errors for recovery failures",
-          "lower": "reindex command now reports cache recovery results and surfaces structured errors for recovery failures"
-        },
-        {
-          "anchor": "",
-          "heading": "Documentation",
-          "text": "Documented indexes cache recovery behavior and multi-machine sync workflow",
-          "lower": "documented indexes cache recovery behavior and multi-machine sync workflow"
-        },
-        {
-          "anchor": "",
-          "heading": "Added",
-          "text": "Atomic index update functions for dependency and introduction indexes\n\n\nLedgercore version inspection with module and distribution provenance tracking",
-          "lower": "atomic index update functions for dependency and introduction indexes\n\n\nledgercore version inspection with module and distribution provenance tracking"
-        },
-        {
-          "anchor": "",
-          "heading": "Changed",
-          "text": "Ledgercore minimum version requirement updated to >=0.6.1",
-          "lower": "ledgercore minimum version requirement updated to >=0.6.1"
-        },
-        {
-          "anchor": "",
-          "heading": "Fixed",
-          "text": "Workspace snapshot hash exclusions now resolve Taskledger state roots relative to the Git root",
-          "lower": "workspace snapshot hash exclusions now resolve taskledger state roots relative to the git root"
         }
       ]
     },
@@ -709,15 +697,15 @@
         },
         {
           "anchor": "",
-          "heading": "Legacy branch-scoped ledger commands (migration only)",
-          "text": "In legacy projects without a canonical manifest, branch-scoped ledgers isolate\nignored local task state by the checked-in\nledger_ref stored in taskledger.toml:\n\ntaskledger ledger status\ntaskledger ledger list\ntaskledger ledger fork feature-a\ntaskledger ledger switch main\ntaskledger ledger adopt --from feature-a task-0030\ntaskledger ledger doctor\n\n\n\n\nledger fork creates a new local namespace under\n.taskledger/ledgers/<ref>/ and updates only Taskledger-owned ledger keys in\ntaskledger.toml. ledger switch changes the checked-in pointer to an\nexisting local ledger. ledger adopt copies a task from another local ledger\ninto the current ledger and renumbers on collision.",
-          "lower": "in legacy projects without a canonical manifest, branch-scoped ledgers isolate\nignored local task state by the checked-in\nledger_ref stored in taskledger.toml:\n\ntaskledger ledger status\ntaskledger ledger list\ntaskledger ledger fork feature-a\ntaskledger ledger switch main\ntaskledger ledger adopt --from feature-a task-0030\ntaskledger ledger doctor\n\n\n\n\nledger fork creates a new local namespace under\n.taskledger/ledgers/<ref>/ and updates only taskledger-owned ledger keys in\ntaskledger.toml. ledger switch changes the checked-in pointer to an\nexisting local ledger. ledger adopt copies a task from another local ledger\ninto the current ledger and renumbers on collision."
+          "heading": "Branch-scoped ledger commands",
+          "text": "Canonical projects may optionally isolate task history by ledger ref. The\ncommands operate across Ledgercore-resolved mounts and update the active ref in\n.ledger/taskledger/config.toml:\n\ntaskledger ledger status\ntaskledger ledger list\ntaskledger ledger fork feature-a\ntaskledger ledger switch main\ntaskledger ledger adopt --from feature-a task-0030\ntaskledger ledger doctor\n\n\n\n\nledger fork creates a namespace and selects it. ledger switch selects an\nexisting namespace. ledger adopt copies a task from another namespace into the\ncurrent ledger and renumbers on collision. These commands are optional and do\nnot replace the normal task-first workflow. Legacy root taskledger.toml\npointers and .taskledger/ directories are migration inputs only.",
+          "lower": "canonical projects may optionally isolate task history by ledger ref. the\ncommands operate across ledgercore-resolved mounts and update the active ref in\n.ledger/taskledger/config.toml:\n\ntaskledger ledger status\ntaskledger ledger list\ntaskledger ledger fork feature-a\ntaskledger ledger switch main\ntaskledger ledger adopt --from feature-a task-0030\ntaskledger ledger doctor\n\n\n\n\nledger fork creates a namespace and selects it. ledger switch selects an\nexisting namespace. ledger adopt copies a task from another namespace into the\ncurrent ledger and renumbers on collision. these commands are optional and do\nnot replace the normal task-first workflow. legacy root taskledger.toml\npointers and .taskledger/ directories are migration inputs only."
         },
         {
           "anchor": "",
           "heading": "Storage and sync helper commands",
-          "text": "Taskledger also exposes local storage discovery and sync helpers:\n\ntaskledger storage where\ntaskledger storage move --to ../taskledger-state/project-a --mode copy|move [--adopt-existing] [--force]\ntaskledger sync preflight\ntaskledger sync status\ntaskledger sync commit --message \"Sync project-a taskledger state\"\ntaskledger export --output ./taskledger-transfer.tar.gz\ntaskledger import ./taskledger-transfer.tar.gz --dry-run\ntaskledger sync git status\ntaskledger sync git init --repo ../taskledger-state --project-path project-a\ntaskledger sync git commit --message \"Sync project-a taskledger state\"\ncd \"$(taskledger sync git cd)\"\ngit pull --ff-only\ngit push\ntaskledger sync git hooks install\ntaskledger sync git hooks status\ntaskledger sync git hooks uninstall\n\n\n\n\nRules:\n\n\nstorage where is read-o…",
-          "lower": "taskledger also exposes local storage discovery and sync helpers:\n\ntaskledger storage where\ntaskledger storage move --to ../taskledger-state/project-a --mode copy|move [--adopt-existing] [--force]\ntaskledger sync preflight\ntaskledger sync status\ntaskledger sync commit --message \"sync project-a taskledger state\"\ntaskledger export --output ./taskledger-transfer.tar.gz\ntaskledger import ./taskledger-transfer.tar.gz --dry-run\ntaskledger sync git status\ntaskledger sync git init --repo ../taskledger-state --project-path project-a\ntaskledger sync git commit --message \"sync project-a taskledger state\"\ncd \"$(taskledger sync git cd)\"\ngit pull --ff-only\ngit push\ntaskledger sync git hooks install\ntaskledger sync git hooks status\ntaskledger sync git hooks uninstall\n\n\n\n\nrules:\n\n\nstorage where is read-o…"
+          "text": "Taskledger also exposes local storage discovery and sync helpers:\n\ntaskledger storage where\ntaskledger migrate journal status JOURNAL\ntaskledger migrate journal recover JOURNAL\ntaskledger migrate recover --ledger-ref main\ntaskledger sync preflight\ntaskledger sync status\ntaskledger sync commit --message \"Sync project-a taskledger state\"\ntaskledger export --output ./taskledger-transfer.tar.gz\ntaskledger import ./taskledger-transfer.tar.gz --dry-run\ntaskledger sync git status\ntaskledger sync git init --repo ../taskledger-state --project-path project-a\ntaskledger sync git commit --message \"Sync project-a taskledger state\"\ncd \"$(taskledger sync git cd)\"\ngit pull --ff-only\ngit push\ntaskledger sync git hooks install\ntaskledger sync git hooks status\ntaskledger sync git hooks uninstall\n\n\n\n\nRules:…",
+          "lower": "taskledger also exposes local storage discovery and sync helpers:\n\ntaskledger storage where\ntaskledger migrate journal status journal\ntaskledger migrate journal recover journal\ntaskledger migrate recover --ledger-ref main\ntaskledger sync preflight\ntaskledger sync status\ntaskledger sync commit --message \"sync project-a taskledger state\"\ntaskledger export --output ./taskledger-transfer.tar.gz\ntaskledger import ./taskledger-transfer.tar.gz --dry-run\ntaskledger sync git status\ntaskledger sync git init --repo ../taskledger-state --project-path project-a\ntaskledger sync git commit --message \"sync project-a taskledger state\"\ncd \"$(taskledger sync git cd)\"\ngit pull --ff-only\ngit push\ntaskledger sync git hooks install\ntaskledger sync git hooks status\ntaskledger sync git hooks uninstall\n\n\n\n\nrules:…"
         },
         {
           "anchor": "",
@@ -820,31 +808,37 @@
     {
       "url": "/tools/taskledger/main/documentation_freshness/",
       "title": "taskledger Documentation freshness",
-      "snippet": "Taskledger uses Documentledger to connect sections under docs/ to the Python source units they describe. The committed .documentledger.toml …",
+      "snippet": "Taskledger uses Documentledger to connect sections under docs/ to the Python source units they describe. Ledgercore owns project identity an …",
       "sections": [
         {
           "anchor": "",
           "heading": "Documentation freshness",
-          "text": "Taskledger uses Documentledger to connect sections under docs/ to the Python source units they describe. The committed .documentledger.toml defines the scan roots and validation commands. The committed .documentledger/ records hold the current scan baseline, section links, tracked source hashes, and freshness state.\n\nDo not edit .documentledger/ records directly. Use the docledger commands below so record validation and versioning remain intact.",
-          "lower": "taskledger uses documentledger to connect sections under docs/ to the python source units they describe. the committed .documentledger.toml defines the scan roots and validation commands. the committed .documentledger/ records hold the current scan baseline, section links, tracked source hashes, and freshness state.\n\ndo not edit .documentledger/ records directly. use the docledger commands below so record validation and versioning remain intact."
+          "text": "Taskledger uses Documentledger to connect sections under docs/ to the Python source units they describe. Ledgercore owns project identity and mount resolution through .ledger/ledger.toml. Documentledger’s canonical configuration is .ledger/documentledger/config.toml; its authoritative records and scan state are stored under the Ledgercore-resolved Documentledger data mount, which is .ledger/documentledger/data/ in this checkout. The config defines source roots, documentation roots, and validation commands.\n\nRoot-level .documentledger.toml and .documentledger/ are not the canonical configuration or state locations. Do not edit .ledger/documentledger/data/ records directly. Use the documentledger CLI so validation and record versioning remain intact.",
+          "lower": "taskledger uses documentledger to connect sections under docs/ to the python source units they describe. ledgercore owns project identity and mount resolution through .ledger/ledger.toml. documentledger’s canonical configuration is .ledger/documentledger/config.toml; its authoritative records and scan state are stored under the ledgercore-resolved documentledger data mount, which is .ledger/documentledger/data/ in this checkout. the config defines source roots, documentation roots, and validation commands.\n\nroot-level .documentledger.toml and .documentledger/ are not the canonical configuration or state locations. do not edit .ledger/documentledger/data/ records directly. use the documentledger cli so validation and record versioning remain intact."
+        },
+        {
+          "anchor": "",
+          "heading": "Check capabilities and ledger health",
+          "text": "Use the installed CLI capability handshake before relying on optional workflows. This repository requires review.v1, finish.v1, and validation.v1:\n\ndocumentledger --json capabilities\ndocumentledger --json status\ndocumentledger --json doctor\n\n\n\n\nRequire ok: true in JSON results and inspect reported health, bindings, missing sections, and mapping state. Stop and resolve ledger corruption or broken section links before treating scan or freshness output as complete. Do not infer that a clean scan means documentation is complete.",
+          "lower": "use the installed cli capability handshake before relying on optional workflows. this repository requires review.v1, finish.v1, and validation.v1:\n\ndocumentledger --json capabilities\ndocumentledger --json status\ndocumentledger --json doctor\n\n\n\n\nrequire ok: true in json results and inspect reported health, bindings, missing sections, and mapping state. stop and resolve ledger corruption or broken section links before treating scan or freshness output as complete. do not infer that a clean scan means documentation is complete."
         },
         {
           "anchor": "",
           "heading": "Detect documentation affected by code changes",
-          "text": "Run the freshness workflow from the repository root:\n\ndocledger --json status\ndocledger --json scan\ndocledger --json docs affected\ndocledger docs build-context --affected --print\n\n\n\n\nInspect each affected section and its linked changed source units before editing. Update only the affected sections unless the changed contract requires a broader consistency correction. The generated context also reports changed source files that have no documentation links. Review those files explicitly instead of treating an empty affected-section list as proof that no documentation work is needed.",
-          "lower": "run the freshness workflow from the repository root:\n\ndocledger --json status\ndocledger --json scan\ndocledger --json docs affected\ndocledger docs build-context --affected --print\n\n\n\n\ninspect each affected section and its linked changed source units before editing. update only the affected sections unless the changed contract requires a broader consistency correction. the generated context also reports changed source files that have no documentation links. review those files explicitly instead of treating an empty affected-section list as proof that no documentation work is needed."
+          "text": "Run the workflow from the repository root:\n\ndocumentledger --json scan\ndocumentledger --json document affected\ndocumentledger document build-context --affected --out -\n\n\n\n\nInspect each affected section and its linked changed source units before editing. The context also reports changed source files that have no documentation links. Review those files explicitly rather than treating an empty affected-section list as proof that no documentation work is needed. Update only affected sections unless the changed contract requires a broader consistency correction.",
+          "lower": "run the workflow from the repository root:\n\ndocumentledger --json scan\ndocumentledger --json document affected\ndocumentledger document build-context --affected --out -\n\n\n\n\ninspect each affected section and its linked changed source units before editing. the context also reports changed source files that have no documentation links. review those files explicitly rather than treating an empty affected-section list as proof that no documentation work is needed. update only affected sections unless the changed contract requires a broader consistency correction."
         },
         {
           "anchor": "",
           "heading": "Maintain section links",
-          "text": "Prefer links from one documentation section to the smallest source unit that owns the documented behavior. A CLI section should normally link to its command callback or owning CLI module. API reference sections should link to the corresponding public API module. Lifecycle and storage explanations may link to the owning service, policy, model, or storage module.\n\nFor a single edge, use links add-section with a source unit returned by docledger sources list or docledger sources show:\n\ndocledger links add-section \\\n  --doc docs/usage.md \\\n  --section planning-guidance-profiles \\\n  --source-unit py:module:taskledger/services/workflow_guidance.py \\\n  --coverage workflow \\\n  --impact behavior \\\n  --reason \"Documents project planning guidance behavior.\"\n\n\n\n\nFor a reviewed set of links, write a d…",
-          "lower": "prefer links from one documentation section to the smallest source unit that owns the documented behavior. a cli section should normally link to its command callback or owning cli module. api reference sections should link to the corresponding public api module. lifecycle and storage explanations may link to the owning service, policy, model, or storage module.\n\nfor a single edge, use links add-section with a source unit returned by docledger sources list or docledger sources show:\n\ndocledger links add-section \\\n  --doc docs/usage.md \\\n  --section planning-guidance-profiles \\\n  --source-unit py:module:taskledger/services/workflow_guidance.py \\\n  --coverage workflow \\\n  --impact behavior \\\n  --reason \"documents project planning guidance behavior.\"\n\n\n\n\nfor a reviewed set of links, write a d…"
+          "text": "Prefer links from a documentation section to the smallest source unit that owns the documented behavior. A CLI section should normally link to its command callback or owning CLI module. API reference sections should link to the corresponding public API module. Lifecycle and storage explanations may link to the owning service, policy, model, or storage module.\n\nFor a single edge, use documentledger link add-section with a source unit returned by documentledger source list or documentledger source show:\n\ndocumentledger link add-section \\\n  --doc docs/usage.md \\\n  --section planning-guidance-profiles \\\n  --source-unit py:module:taskledger/services/workflow_guidance.py \\\n  --coverage workflow \\\n  --impact behavior \\\n  --reason \"Documents project planning guidance behavior.\"\n\n\n\n\nFor a reviewed…",
+          "lower": "prefer links from a documentation section to the smallest source unit that owns the documented behavior. a cli section should normally link to its command callback or owning cli module. api reference sections should link to the corresponding public api module. lifecycle and storage explanations may link to the owning service, policy, model, or storage module.\n\nfor a single edge, use documentledger link add-section with a source unit returned by documentledger source list or documentledger source show:\n\ndocumentledger link add-section \\\n  --doc docs/usage.md \\\n  --section planning-guidance-profiles \\\n  --source-unit py:module:taskledger/services/workflow_guidance.py \\\n  --coverage workflow \\\n  --impact behavior \\\n  --reason \"documents project planning guidance behavior.\"\n\n\n\n\nfor a reviewed…"
         },
         {
           "anchor": "",
-          "heading": "Validate and mark sections fresh",
-          "text": "The configured validation commands are authoritative for this documentation set. Run them after updating affected sections:\n\npytest tests/test_docs_and_skill.py tests/test_command_example_linter.py\nsphinx-build -W -b html docs docs/_build/html\ndocledger --json links audit\n\n\n\n\nMark a section fresh only after its content and links have been validated against the latest scan:\n\ndocledger mark-fresh \\\n  --doc docs/usage.md \\\n  --section planning-guidance-profiles \\\n  --reason \"Docs updated and validated after scan version 3.\"\n\n\n\n\nThen run docledger --json docs affected again. A section-level mark updates its tracked source hashes immediately, so a follow-up scan is optional confirmation rather than a prerequisite for clearing affectedness.",
-          "lower": "the configured validation commands are authoritative for this documentation set. run them after updating affected sections:\n\npytest tests/test_docs_and_skill.py tests/test_command_example_linter.py\nsphinx-build -w -b html docs docs/_build/html\ndocledger --json links audit\n\n\n\n\nmark a section fresh only after its content and links have been validated against the latest scan:\n\ndocledger mark-fresh \\\n  --doc docs/usage.md \\\n  --section planning-guidance-profiles \\\n  --reason \"docs updated and validated after scan version 3.\"\n\n\n\n\nthen run docledger --json docs affected again. a section-level mark updates its tracked source hashes immediately, so a follow-up scan is optional confirmation rather than a prerequisite for clearing affectedness."
+          "heading": "Review, validate, and finish",
+          "text": "After updating documentation, review the changed source and affected sections. The configured validation commands are authoritative for this documentation set:\n\ndocumentledger review --doc docs/documentation_freshness.md\npytest tests/test_docs_and_skill.py tests/test_command_example_linter.py\nsphinx-build -W -b html docs docs/_build/html\ndocumentledger --json link audit\ndocumentledger finish\n\n\n\n\ndocumentledger finish runs the configured validation and freshness gates, audits links, and records freshness dispositions only after the checks pass. Do not mark a section fresh manually when finish.v1 is available. If review identifies an affected section that remains accurate, provide --reviewed-no-change DOC#SECTION=REASON to finish only after checking it. Use --generated-verified DOC#SECTION=…",
+          "lower": "after updating documentation, review the changed source and affected sections. the configured validation commands are authoritative for this documentation set:\n\ndocumentledger review --doc docs/documentation_freshness.md\npytest tests/test_docs_and_skill.py tests/test_command_example_linter.py\nsphinx-build -w -b html docs docs/_build/html\ndocumentledger --json link audit\ndocumentledger finish\n\n\n\n\ndocumentledger finish runs the configured validation and freshness gates, audits links, and records freshness dispositions only after the checks pass. do not mark a section fresh manually when finish.v1 is available. if review identifies an affected section that remains accurate, provide --reviewed-no-change doc#section=reason to finish only after checking it. use --generated-verified doc#section=…"
         },
         {
           "anchor": "",
@@ -977,8 +971,8 @@
         {
           "anchor": "",
           "heading": "Contents",
-          "text": "Documentation\n\n\nUsage\nInstallation\n\nShell completion\n\nInitialize state\n\nStorage migration recovery\n\nLegacy branch-local task work (migration only)\n\nOpaque links and external artifacts\n\nPlanning guidance profiles\n\nOptional worker pipelines\n\nRelease boundary tags\n\nRecording manually completed work\n\nArchiving tasks\n\nPost-completion follow-up deltas\n\nFresh-context entrypoint\n\nCompact implementation loop\n\nFresh-session startup and monitoring\n\nMachine-readable output\n\nResolved storage\n\nIntegrity and recovery\n\nExport and snapshots\n\nArtifact file-size policy\n\nSingle-task transfer from a config-only checkout\n\nTask-centered traceability\n\nCanonical project layout\n\n\n\n\nFull Task Cycle\n1. Initialize The Ledger\n\n2. Create And Activate A Task\n\n3. Start Planning\n\n4. Ask And Answer Questions\n\n5. Propose A…",
-          "lower": "documentation\n\n\nusage\ninstallation\n\nshell completion\n\ninitialize state\n\nstorage migration recovery\n\nlegacy branch-local task work (migration only)\n\nopaque links and external artifacts\n\nplanning guidance profiles\n\noptional worker pipelines\n\nrelease boundary tags\n\nrecording manually completed work\n\narchiving tasks\n\npost-completion follow-up deltas\n\nfresh-context entrypoint\n\ncompact implementation loop\n\nfresh-session startup and monitoring\n\nmachine-readable output\n\nresolved storage\n\nintegrity and recovery\n\nexport and snapshots\n\nartifact file-size policy\n\nsingle-task transfer from a config-only checkout\n\ntask-centered traceability\n\ncanonical project layout\n\n\n\n\nfull task cycle\n1. initialize the ledger\n\n2. create and activate a task\n\n3. start planning\n\n4. ask and answer questions\n\n5. propose a…"
+          "text": "Documentation\n\n\nUsage\nInstallation\n\nShell completion\n\nInitialize state\n\nStorage migration recovery\n\nBranch-scoped ledger work\n\nOpaque links and external artifacts\n\nPlanning guidance profiles\n\nOptional worker pipelines\n\nRelease boundary tags\n\nRecording manually completed work\n\nArchiving tasks\n\nPost-completion follow-up deltas\n\nFresh-context entrypoint\n\nCompact implementation loop\n\nFresh-session startup and monitoring\n\nMachine-readable output\n\nResolved storage\n\nIntegrity and recovery\n\nExport and snapshots\n\nArtifact file-size policy\n\nSingle-task transfer from a config-only checkout\n\nTask-centered traceability\n\nCanonical project layout\n\n\n\n\nFull Task Cycle\n1. Initialize The Ledger\n\n2. Create And Activate A Task\n\n3. Start Planning\n\n4. Ask And Answer Questions\n\n5. Propose A Plan\n\n6. Materialize…",
+          "lower": "documentation\n\n\nusage\ninstallation\n\nshell completion\n\ninitialize state\n\nstorage migration recovery\n\nbranch-scoped ledger work\n\nopaque links and external artifacts\n\nplanning guidance profiles\n\noptional worker pipelines\n\nrelease boundary tags\n\nrecording manually completed work\n\narchiving tasks\n\npost-completion follow-up deltas\n\nfresh-context entrypoint\n\ncompact implementation loop\n\nfresh-session startup and monitoring\n\nmachine-readable output\n\nresolved storage\n\nintegrity and recovery\n\nexport and snapshots\n\nartifact file-size policy\n\nsingle-task transfer from a config-only checkout\n\ntask-centered traceability\n\ncanonical project layout\n\n\n\n\nfull task cycle\n1. initialize the ledger\n\n2. create and activate a task\n\n3. start planning\n\n4. ask and answer questions\n\n5. propose a plan\n\n6. materialize…"
         },
         {
           "anchor": "",
@@ -990,26 +984,26 @@
     },
     {
       "url": "/tools/taskledger/main/multi_repo/",
-      "title": "taskledger Multi-repo context",
-      "snippet": "taskledger does not own repository checkout orchestration. It records the\ntask, links the files and external resources that matter, and rend …",
+      "title": "taskledger Multi-repository task context",
+      "snippet": "Taskledger does not orchestrate repository checkouts or provide workspace-wide source\nsearch, symbol indexing, or dependency inspection. Use …",
       "sections": [
         {
           "anchor": "",
-          "heading": "Multi-repo context",
-          "text": "taskledger does not own repository checkout orchestration. It records the\ntask, links the files and external resources that matter, and renders handoff\ncontext that another harness can use.",
-          "lower": "taskledger does not own repository checkout orchestration. it records the\ntask, links the files and external resources that matter, and renders handoff\ncontext that another harness can use."
+          "heading": "Multi-repository task context",
+          "text": "Taskledger does not orchestrate repository checkouts or provide workspace-wide source\nsearch, symbol indexing, or dependency inspection. Use a code-intelligence tool for\nthose operations. Taskledger records task-specific file and external-resource links\nand renders continuation context across the stages of a coding task.",
+          "lower": "taskledger does not orchestrate repository checkouts or provide workspace-wide source\nsearch, symbol indexing, or dependency inspection. use a code-intelligence tool for\nthose operations. taskledger records task-specific file and external-resource links\nand renders continuation context across the stages of a coding task."
         },
         {
           "anchor": "",
           "heading": "Common workflow",
-          "text": "Create or activate the task first:\n\ntaskledger init\ntaskledger task create \"Fix sale customization\" --description \"Repair sale order behavior.\"\n\n\n\n\nAttach files from the current workspace or from neighboring checkouts:\n\ntaskledger file add --path ../odoo/addons/sale/models/sale_order.py --kind code --label \"Upstream sale order reference\"\ntaskledger file add --path custom_sale/models/sale_order.py --kind code --label \"Custom sale implementation\" --required-for-validation\ntaskledger link add --url https://example.invalid/ticket/123 --label \"Support ticket\"\n\n\n\n\nUse search helpers to inspect the workspace:\n\ntaskledger search sale_order\ntaskledger grep \"action_confirm\"\ntaskledger symbols sale_order.py\ntaskledger deps custom_sale.models.sale_order\n\n\n\n\nThen render fresh context for the next stag…",
-          "lower": "create or activate the task first:\n\ntaskledger init\ntaskledger task create \"fix sale customization\" --description \"repair sale order behavior.\"\n\n\n\n\nattach files from the current workspace or from neighboring checkouts:\n\ntaskledger file add --path ../odoo/addons/sale/models/sale_order.py --kind code --label \"upstream sale order reference\"\ntaskledger file add --path custom_sale/models/sale_order.py --kind code --label \"custom sale implementation\" --required-for-validation\ntaskledger link add --url https://example.invalid/ticket/123 --label \"support ticket\"\n\n\n\n\nuse search helpers to inspect the workspace:\n\ntaskledger search sale_order\ntaskledger grep \"action_confirm\"\ntaskledger symbols sale_order.py\ntaskledger deps custom_sale.models.sale_order\n\n\n\n\nthen render fresh context for the next stag…"
+          "text": "Create or activate the task first:\n\ntaskledger init\ntaskledger task create \"Fix sale customization\" --description \"Repair sale order behavior.\"\n\n\n\n\nAttach relevant files from the current workspace or neighboring checkouts:\n\ntaskledger file add --path ../odoo/addons/sale/models/sale_order.py --kind code --label \"Upstream sale order reference\"\ntaskledger file add --path custom_sale/models/sale_order.py --kind code --label \"Custom sale implementation\" --required-for-validation\ntaskledger link add --url https://example.invalid/ticket/123 --label \"Support ticket\"\n\n\n\n\nThen render fresh context for the next stage:\n\ntaskledger context --for implementer --format markdown\ntaskledger handoff create --mode implementation --intended-actor agent --intended-harness codex",
+          "lower": "create or activate the task first:\n\ntaskledger init\ntaskledger task create \"fix sale customization\" --description \"repair sale order behavior.\"\n\n\n\n\nattach relevant files from the current workspace or neighboring checkouts:\n\ntaskledger file add --path ../odoo/addons/sale/models/sale_order.py --kind code --label \"upstream sale order reference\"\ntaskledger file add --path custom_sale/models/sale_order.py --kind code --label \"custom sale implementation\" --required-for-validation\ntaskledger link add --url https://example.invalid/ticket/123 --label \"support ticket\"\n\n\n\n\nthen render fresh context for the next stage:\n\ntaskledger context --for implementer --format markdown\ntaskledger handoff create --mode implementation --intended-actor agent --intended-harness codex"
         },
         {
           "anchor": "",
           "heading": "Mental model",
-          "text": "file add records task-specific source and implementation files.\n\n\nlink add records issue trackers, design notes, pull requests, or other\nexternal references.\n\n\nsearch, grep, symbols, and deps are read-only helpers.\n\n\nThe active task remains explicit. Without an active task, task-scoped commands\nrequire --task or a positional task reference.",
-          "lower": "file add records task-specific source and implementation files.\n\n\nlink add records issue trackers, design notes, pull requests, or other\nexternal references.\n\n\nsearch, grep, symbols, and deps are read-only helpers.\n\n\nthe active task remains explicit. without an active task, task-scoped commands\nrequire --task or a positional task reference."
+          "text": "file add records task-specific source and implementation files.\n\n\nlink add records issue trackers, design notes, pull requests, and other external references.\n\n\nThe active task remains explicit. Without an active task, task-scoped commands require --task or a positional task reference where supported.\n\n\nTaskledger stores references and task state, not repository checkout or source-index semantics.",
+          "lower": "file add records task-specific source and implementation files.\n\n\nlink add records issue trackers, design notes, pull requests, and other external references.\n\n\nthe active task remains explicit. without an active task, task-scoped commands require --task or a positional task reference where supported.\n\n\ntaskledger stores references and task state, not repository checkout or source-index semantics."
         }
       ]
     },
@@ -1039,8 +1033,8 @@
         {
           "anchor": "",
           "heading": "Top-level entry categories",
-          "text": "Primary groups — core task-first lifecycle:\n\n\ntask, plan, question, implement, validate, review, todo\n\n\ncontext, next-action, init, handoff\n\n\n\nSupport entries — auxiliary operations:\n\n\nintro, file, link, require, lock, config, actor, harness, usage\n\n\nexport, import, snapshot, pipeline, can, commands\n\n\n\nAdvanced entries — power-user, storage, transfer, and project operations:\n\n\nledger, storage, sync, release, migrate, maintenance\n\n\n\nHuman-oriented entries — interactive inspection and reporting:\n\n\nstatus, view, monitor, tree, search, grep, symbols, deps\n\n\n\nRepair and migration groups — exceptional recovery:\n\n\ndoctor, repair, migrate\n\n\n\nusage is the compact fresh-session startup command. It summarizes actor,\nharness, active work, inbox items, and ready tasks without mutating ledger\nstate.\n\nm…",
-          "lower": "primary groups — core task-first lifecycle:\n\n\ntask, plan, question, implement, validate, review, todo\n\n\ncontext, next-action, init, handoff\n\n\n\nsupport entries — auxiliary operations:\n\n\nintro, file, link, require, lock, config, actor, harness, usage\n\n\nexport, import, snapshot, pipeline, can, commands\n\n\n\nadvanced entries — power-user, storage, transfer, and project operations:\n\n\nledger, storage, sync, release, migrate, maintenance\n\n\n\nhuman-oriented entries — interactive inspection and reporting:\n\n\nstatus, view, monitor, tree, search, grep, symbols, deps\n\n\n\nrepair and migration groups — exceptional recovery:\n\n\ndoctor, repair, migrate\n\n\n\nusage is the compact fresh-session startup command. it summarizes actor,\nharness, active work, inbox items, and ready tasks without mutating ledger\nstate.\n\nm…"
+          "text": "Primary groups — core task-first lifecycle:\n\n\ntask, plan, question, implement, validate, review, todo\n\n\ncontext, next-action, init, handoff\n\n\n\nSupport entries — auxiliary operations:\n\n\nintro, file, link, require, lock, config, actor, harness, usage\n\n\nexport, import, snapshot, pipeline, can, commands\n\n\n\nAdvanced entries — power-user, storage, transfer, and project operations:\n\n\nledger, storage, sync, release, migrate, maintenance\n\n\n\nHuman-oriented entries — interactive inspection and reporting:\n\n\nstatus, view, monitor, tree\n\n\n\nRepair and migration groups — exceptional recovery:\n\n\ndoctor, repair, migrate\n\n\n\nusage is the compact fresh-session startup command. It summarizes actor,\nharness, active work, inbox items, and ready tasks without mutating ledger\nstate.\n\nmonitor is the human-oriented,…",
+          "lower": "primary groups — core task-first lifecycle:\n\n\ntask, plan, question, implement, validate, review, todo\n\n\ncontext, next-action, init, handoff\n\n\n\nsupport entries — auxiliary operations:\n\n\nintro, file, link, require, lock, config, actor, harness, usage\n\n\nexport, import, snapshot, pipeline, can, commands\n\n\n\nadvanced entries — power-user, storage, transfer, and project operations:\n\n\nledger, storage, sync, release, migrate, maintenance\n\n\n\nhuman-oriented entries — interactive inspection and reporting:\n\n\nstatus, view, monitor, tree\n\n\n\nrepair and migration groups — exceptional recovery:\n\n\ndoctor, repair, migrate\n\n\n\nusage is the compact fresh-session startup command. it summarizes actor,\nharness, active work, inbox items, and ready tasks without mutating ledger\nstate.\n\nmonitor is the human-oriented,…"
         },
         {
           "anchor": "",
@@ -1051,8 +1045,8 @@
         {
           "anchor": "",
           "heading": "plan subcommands",
-          "text": "Normal path: plan start -> plan guidance -> plan template -> plan check -> plan upsert -> plan lint -> plan accept\n\n\nSupport reads/records: plan show, plan review, plan list, plan diff, plan export, plan command -- ...\n\n\nAdvanced or compatibility paths: plan approve, plan propose, plan draft, plan regenerate --from-answers, plan materialize-todos, plan revise, plan amend, plan reject\n\n\n\nPrefer plan accept for explicit chat approval. plan approve remains for\nadvanced metadata control and compatibility.",
-          "lower": "normal path: plan start -> plan guidance -> plan template -> plan check -> plan upsert -> plan lint -> plan accept\n\n\nsupport reads/records: plan show, plan review, plan list, plan diff, plan export, plan command -- ...\n\n\nadvanced or compatibility paths: plan approve, plan propose, plan draft, plan regenerate --from-answers, plan materialize-todos, plan revise, plan amend, plan reject\n\n\n\nprefer plan accept for explicit chat approval. plan approve remains for\nadvanced metadata control and compatibility."
+          "text": "Normal path: plan start -> plan guidance -> plan template -> plan check -> plan upsert -> plan lint -> plan accept\n\n\nSupport reads/records: plan show, plan review, plan list, plan diff, plan export, plan command -- ...\n\n\nAdvanced planning paths: plan propose, plan draft, plan regenerate --from-answers, plan materialize-todos, plan revise, plan amend, plan reject\n\n\n\nplan accept is the single CLI command for recording explicit user approval.",
+          "lower": "normal path: plan start -> plan guidance -> plan template -> plan check -> plan upsert -> plan lint -> plan accept\n\n\nsupport reads/records: plan show, plan review, plan list, plan diff, plan export, plan command -- ...\n\n\nadvanced planning paths: plan propose, plan draft, plan regenerate --from-answers, plan materialize-todos, plan revise, plan amend, plan reject\n\n\n\nplan accept is the single cli command for recording explicit user approval."
         },
         {
           "anchor": "",
@@ -1075,14 +1069,14 @@
         {
           "anchor": "",
           "heading": "storage and sync subcommands",
-          "text": "storage where, storage move --to PATH --mode copy|move [--adopt-existing] [--force]\n\n\nsync preflight, sync status, sync commit --message \"...\"",
-          "lower": "storage where, storage move --to path --mode copy|move [--adopt-existing] [--force]\n\n\nsync preflight, sync status, sync commit --message \"...\""
+          "text": "storage where, storage path, storage validate, storage set, storage clear-override\n\n\nmigrate journal status JOURNAL, migrate journal recover JOURNAL\n\n\nsync preflight, sync status, sync commit --message \"...\"",
+          "lower": "storage where, storage path, storage validate, storage set, storage clear-override\n\n\nmigrate journal status journal, migrate journal recover journal\n\n\nsync preflight, sync status, sync commit --message \"...\""
         },
         {
           "anchor": "",
           "heading": "Supported Python API modules",
-          "text": "taskledger.api.project\n\n\ntaskledger.api.tasks\n\n\ntaskledger.api.plans\n\n\ntaskledger.api.questions\n\n\ntaskledger.api.task_runs\n\n\ntaskledger.api.reviews\n\n\ntaskledger.api.introductions\n\n\ntaskledger.api.locks\n\n\ntaskledger.api.handoff\n\n\ntaskledger.api.releases\n\n\ntaskledger.api.repair\n\n\ntaskledger.api.storage\n\n\ntaskledger.api.sync\n\n\ntaskledger.api.search\n\n\ntaskledger.api.maintenance\n\n\n\ntaskledger.api.task_runs includes the public lifecycle helpers\nstart_implementation, restart_implementation, resume_implementation,\nstart_validation, and finish_validation. taskledger.api.tasks also\nexposes uncancel_task for restoring truly cancelled tasks to a safe durable\nstage.",
-          "lower": "taskledger.api.project\n\n\ntaskledger.api.tasks\n\n\ntaskledger.api.plans\n\n\ntaskledger.api.questions\n\n\ntaskledger.api.task_runs\n\n\ntaskledger.api.reviews\n\n\ntaskledger.api.introductions\n\n\ntaskledger.api.locks\n\n\ntaskledger.api.handoff\n\n\ntaskledger.api.releases\n\n\ntaskledger.api.repair\n\n\ntaskledger.api.storage\n\n\ntaskledger.api.sync\n\n\ntaskledger.api.search\n\n\ntaskledger.api.maintenance\n\n\n\ntaskledger.api.task_runs includes the public lifecycle helpers\nstart_implementation, restart_implementation, resume_implementation,\nstart_validation, and finish_validation. taskledger.api.tasks also\nexposes uncancel_task for restoring truly cancelled tasks to a safe durable\nstage."
+          "text": "taskledger.api.project\n\n\ntaskledger.api.tasks\n\n\ntaskledger.api.plans\n\n\ntaskledger.api.questions\n\n\ntaskledger.api.task_runs\n\n\ntaskledger.api.reviews\n\n\ntaskledger.api.introductions\n\n\ntaskledger.api.locks\n\n\ntaskledger.api.handoff\n\n\ntaskledger.api.releases\n\n\ntaskledger.api.repair\n\n\ntaskledger.api.storage\n\n\ntaskledger.api.sync\n\n\ntaskledger.api.maintenance\n\n\n\ntaskledger.api.task_runs includes the public lifecycle helpers\nstart_implementation, restart_implementation, resume_implementation,\nstart_validation, and finish_validation. taskledger.api.tasks also\nexposes uncancel_task for restoring truly cancelled tasks to a safe durable\nstage.",
+          "lower": "taskledger.api.project\n\n\ntaskledger.api.tasks\n\n\ntaskledger.api.plans\n\n\ntaskledger.api.questions\n\n\ntaskledger.api.task_runs\n\n\ntaskledger.api.reviews\n\n\ntaskledger.api.introductions\n\n\ntaskledger.api.locks\n\n\ntaskledger.api.handoff\n\n\ntaskledger.api.releases\n\n\ntaskledger.api.repair\n\n\ntaskledger.api.storage\n\n\ntaskledger.api.sync\n\n\ntaskledger.api.maintenance\n\n\n\ntaskledger.api.task_runs includes the public lifecycle helpers\nstart_implementation, restart_implementation, resume_implementation,\nstart_validation, and finish_validation. taskledger.api.tasks also\nexposes uncancel_task for restoring truly cancelled tasks to a safe durable\nstage."
         },
         {
           "anchor": "",
@@ -1174,13 +1168,13 @@
     {
       "url": "/tools/taskledger/main/release_checklist/",
       "title": "taskledger Release checklist",
-      "snippet": "Build Taskledger from the intended release tag or commit in a clean\nenvironment. The artifact version must agree across package metadata, th …",
+      "snippet": "Build Taskledger from the intended release tag or commit in a clean environment.\nSet VERSION to the package version without the Git tag pref …",
       "sections": [
         {
           "anchor": "",
           "heading": "Release checklist",
-          "text": "Build Taskledger from the intended release tag or commit in a clean\nenvironment. The artifact version must agree across package metadata, the\nimported module, and the CLI before publishing.\n\nVERSION=0.7.0\npython -m build\npython -m twine check dist/*\npython -m pip install --force-reinstall \"dist/taskledger-${VERSION}-\"*.whl\n\ntest \"$(taskledger --version)\" = \"taskledger ${VERSION}\"\ntest \"$(python -c 'import taskledger; print(taskledger.__version__)')\" = \"${VERSION}\"\ntest \"$(python -c 'from importlib.metadata import version; print(version(\"taskledger\"))')\" = \"${VERSION}\"\n\n\n\n\nUse a Ledgercore version satisfying the declared dependency range (>=0.6.1,<0.7.0). Confirm that the wheel contains taskledger/py.typed\nand required runtime package files. Run the full test, lint, type, Sphinx,\nDocumentl…",
-          "lower": "build taskledger from the intended release tag or commit in a clean\nenvironment. the artifact version must agree across package metadata, the\nimported module, and the cli before publishing.\n\nversion=0.7.0\npython -m build\npython -m twine check dist/*\npython -m pip install --force-reinstall \"dist/taskledger-${version}-\"*.whl\n\ntest \"$(taskledger --version)\" = \"taskledger ${version}\"\ntest \"$(python -c 'import taskledger; print(taskledger.__version__)')\" = \"${version}\"\ntest \"$(python -c 'from importlib.metadata import version; print(version(\"taskledger\"))')\" = \"${version}\"\n\n\n\n\nuse a ledgercore version satisfying the declared dependency range (>=0.6.1,<0.7.0). confirm that the wheel contains taskledger/py.typed\nand required runtime package files. run the full test, lint, type, sphinx,\ndocumentl…"
+          "text": "Build Taskledger from the intended release tag or commit in a clean environment.\nSet VERSION to the package version without the Git tag prefix. Before publishing,\nverify that the artifact version agrees across package metadata, the imported\nmodule, and CLI output.\n\n: \"${VERSION:?Set VERSION to the intended package version}\"\npython -m build\npython -m twine check dist/*\npython -m pip install --force-reinstall \"dist/taskledger-${VERSION}-\"*.whl\n\ntest \"$(taskledger --version)\" = \"taskledger ${VERSION}\"\ntest \"$(python -c 'import taskledger; print(taskledger.__version__)')\" = \"${VERSION}\"\ntest \"$(python -c 'from importlib.metadata import version; print(version(\"taskledger\"))')\" = \"${VERSION}\"\n\n\n\n\nUse a Ledgercore version satisfying the declared dependency range (>=0.6.1,<0.7.0).\nConfirm that th…",
+          "lower": "build taskledger from the intended release tag or commit in a clean environment.\nset version to the package version without the git tag prefix. before publishing,\nverify that the artifact version agrees across package metadata, the imported\nmodule, and cli output.\n\n: \"${version:?set version to the intended package version}\"\npython -m build\npython -m twine check dist/*\npython -m pip install --force-reinstall \"dist/taskledger-${version}-\"*.whl\n\ntest \"$(taskledger --version)\" = \"taskledger ${version}\"\ntest \"$(python -c 'import taskledger; print(taskledger.__version__)')\" = \"${version}\"\ntest \"$(python -c 'from importlib.metadata import version; print(version(\"taskledger\"))')\" = \"${version}\"\n\n\n\n\nuse a ledgercore version satisfying the declared dependency range (>=0.6.1,<0.7.0).\nconfirm that th…"
         }
       ]
     },
@@ -1197,21 +1191,21 @@
         },
         {
           "anchor": "",
-          "heading": "Module line budget whitelist (>2000 lines)",
-          "text": "taskledger/services/tasks.py\n\n\nCurrent reason: Temporary compatibility facade while workflow services\nare extracted.\n\n\nTarget split direction: Continue reducing to a smaller compatibility\nfacade and move residual helpers into focused modules.",
-          "lower": "taskledger/services/tasks.py\n\n\ncurrent reason: temporary compatibility facade while workflow services\nare extracted.\n\n\ntarget split direction: continue reducing to a smaller compatibility\nfacade and move residual helpers into focused modules."
-        },
-        {
-          "anchor": "",
           "heading": "Current split status",
-          "text": "Implemented in this tranche:\n\n\ntaskledger/services/planning_flow.py\n\n\ntaskledger/services/implementation_flow.py\n\n\ntaskledger/services/validation_flow.py\n\n\ntaskledger/services/tasks.py delegates plan, implement, and validate\nentrypoints to the new modules.\n\n\n\nRemaining target: continue reducing taskledger/services/tasks.py to a\nsmaller compatibility facade and move residual helpers into focused modules.",
-          "lower": "implemented in this tranche:\n\n\ntaskledger/services/planning_flow.py\n\n\ntaskledger/services/implementation_flow.py\n\n\ntaskledger/services/validation_flow.py\n\n\ntaskledger/services/tasks.py delegates plan, implement, and validate\nentrypoints to the new modules.\n\n\n\nremaining target: continue reducing taskledger/services/tasks.py to a\nsmaller compatibility facade and move residual helpers into focused modules."
+          "text": "Implemented in this tranche:\n\n\ntaskledger/services/planning_flow.py\n\n\ntaskledger/services/implementation_flow.py\n\n\ntaskledger/services/validation_flow.py\n\n\nThe task service facade has been removed. Operations now live in focused service\nowners including task_lifecycle.py, task_collections.py, task_views.py,\ntask_queries.py, and run_store.py.\n\n\nDoctor orchestration is a thin services/doctor.py facade over focused checks;\ntask capability decisions and Markdown report rendering have dedicated owners.",
+          "lower": "implemented in this tranche:\n\n\ntaskledger/services/planning_flow.py\n\n\ntaskledger/services/implementation_flow.py\n\n\ntaskledger/services/validation_flow.py\n\n\nthe task service facade has been removed. operations now live in focused service\nowners including task_lifecycle.py, task_collections.py, task_views.py,\ntask_queries.py, and run_store.py.\n\n\ndoctor orchestration is a thin services/doctor.py facade over focused checks;\ntask capability decisions and markdown report rendering have dedicated owners."
         },
         {
           "anchor": "",
-          "heading": "Function line budget whitelist (>250 lines)",
-          "text": "taskledger/services/doctor_checks/task_checks.py::_scan_task_integrity_phases\n\n\nCurrent reason: Sub-phases of scan_task_integrity with per-task lock, run, and validation checks.\n\n\n\n\n\ntaskledger/services/doctor.py::_inspect_v2_project_phases\n\n\nCurrent reason: Project doctor phases collect independent corruption-tolerant diagnostics.\n\n\n\n\n\ntaskledger/cli_sync.py::register_sync_commands\n\n\nCurrent reason: Git-sync and hook commands are registered together in the\nsync group.\n\n\n\n\n\ntaskledger/storage/layout_migration.py::_apply_migration_phases\n\n\nCurrent reason: Migration apply logic covers file moves, UUID resolution, and config rewriting.\n\n\n\n\n\ntaskledger/storage/layout_migration.py::_inspect_migration_phases\n\n\nCurrent reason: Migration inspect logic covers candidate discovery, config analysis,…",
-          "lower": "taskledger/services/doctor_checks/task_checks.py::_scan_task_integrity_phases\n\n\ncurrent reason: sub-phases of scan_task_integrity with per-task lock, run, and validation checks.\n\n\n\n\n\ntaskledger/services/doctor.py::_inspect_v2_project_phases\n\n\ncurrent reason: project doctor phases collect independent corruption-tolerant diagnostics.\n\n\n\n\n\ntaskledger/cli_sync.py::register_sync_commands\n\n\ncurrent reason: git-sync and hook commands are registered together in the\nsync group.\n\n\n\n\n\ntaskledger/storage/layout_migration.py::_apply_migration_phases\n\n\ncurrent reason: migration apply logic covers file moves, uuid resolution, and config rewriting.\n\n\n\n\n\ntaskledger/storage/layout_migration.py::_inspect_migration_phases\n\n\ncurrent reason: migration inspect logic covers candidate discovery, config analysis,…"
+          "heading": "Function line budget (>250 lines)",
+          "text": "No production functions currently exceed the 250-line budget.",
+          "lower": "no production functions currently exceed the 250-line budget."
+        },
+        {
+          "anchor": "",
+          "heading": "Module line budget (>1200 lines)",
+          "text": "The limits below ratchet at each module’s current size. Reduce a module’s cap as\nit shrinks, and split only when ownership becomes clearer.\n\n\ntaskledger/cli_repair.py (1336): Repair CLI command family remains cohesive.\n\n\ntaskledger/exchange.py (1401): Archive validation and import/export are one cohesive boundary.\n\n\ntaskledger/services/allocation_recovery.py (1472): Allocation recovery preserves transaction and identity invariants.\n\n\ntaskledger/services/doctor_checks/project_inspection.py (1346): Project inspection coordinates ordered read-only diagnostics.\n\n\ntaskledger/services/repair.py (1394): Repair facade coordinates domain-specific repair flows.\n\n\ntaskledger/storage/mixed_layout_journal.py (1710): Coordinates resumable mixed-layout apply, verification, and rollback.\n\n\ntaskledger/sto…",
+          "lower": "the limits below ratchet at each module’s current size. reduce a module’s cap as\nit shrinks, and split only when ownership becomes clearer.\n\n\ntaskledger/cli_repair.py (1336): repair cli command family remains cohesive.\n\n\ntaskledger/exchange.py (1401): archive validation and import/export are one cohesive boundary.\n\n\ntaskledger/services/allocation_recovery.py (1472): allocation recovery preserves transaction and identity invariants.\n\n\ntaskledger/services/doctor_checks/project_inspection.py (1346): project inspection coordinates ordered read-only diagnostics.\n\n\ntaskledger/services/repair.py (1394): repair facade coordinates domain-specific repair flows.\n\n\ntaskledger/storage/mixed_layout_journal.py (1710): coordinates resumable mixed-layout apply, verification, and rollback.\n\n\ntaskledger/sto…"
         },
         {
           "anchor": "",
@@ -1224,6 +1218,19 @@
           "heading": "Catch-all exception whitelist (except Exception)",
           "text": "Current allowed sites are listed with reasons in\ntests/test_service_boundaries.py under EXCEPT_EXCEPTION_WHITELIST. Each\ncatch-all key uses the stable form\npath::qualified_function:except-N, where N is the ordinal of the\ncatch-all handler within that function. It intentionally does not use source\nline numbers, so unrelated edits above an approved handler do not create\npolicy churn.\n\nThe reviewed resilience sites include storage validation, migration command\nand hook handling, and project-config parsing boundaries listed in the test\nconstants.\n\nPolicy intent:\n\n\nAllow catch-all handling only in doctor/repair and resilience wrappers.\n\n\nBlock new catch-all sites unless explicitly reviewed and justified.\n\n\nRequire whitelist edits to be intentional and reasoned.\n\n\nFail when a new handler is add…",
           "lower": "current allowed sites are listed with reasons in\ntests/test_service_boundaries.py under except_exception_whitelist. each\ncatch-all key uses the stable form\npath::qualified_function:except-n, where n is the ordinal of the\ncatch-all handler within that function. it intentionally does not use source\nline numbers, so unrelated edits above an approved handler do not create\npolicy churn.\n\nthe reviewed resilience sites include storage validation, migration command\nand hook handling, and project-config parsing boundaries listed in the test\nconstants.\n\npolicy intent:\n\n\nallow catch-all handling only in doctor/repair and resilience wrappers.\n\n\nblock new catch-all sites unless explicitly reviewed and justified.\n\n\nrequire whitelist edits to be intentional and reasoned.\n\n\nfail when a new handler is add…"
+        }
+      ]
+    },
+    {
+      "url": "/tools/taskledger/main/storage_support/",
+      "title": "taskledger Storage layout support",
+      "snippet": "Taskledger creates canonical Ledgercore registrations and layout-6 UUID task\nbundles. Older formats are accepted only in the roles listed be …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Storage layout support",
+          "text": "Taskledger creates canonical Ledgercore registrations and layout-6 UUID task\nbundles. Older formats are accepted only in the roles listed below. A read or\ninspection never migrates storage or treats an index as authoritative.\n\n\n\nSource layout\n\nRead\n\nMigrate\n\nCreate\n\nRetirement\n\n\n\n\n\nCanonical schema-3 manifest, layout-6 UUID bundles\n\nNormal operations\n\nNot needed for current layout\n\nYes\n\nNot scheduled\n\n\n\nNumeric layout-5 bundles in a canonical project\n\nRead-only access and inspection\n\nYes, reconcile before mutation\n\nTest fixtures only\n\nNo cutoff approved\n\n\n\nSchema-2 Ledgercore manifest with existing Taskledger registration\n\nMigration inspection\n\nYes, to schema 3\n\nTest fixtures only\n\nNo cutoff approved\n\n\n\nRoot taskledger.toml or .taskledger.toml, including external legacy storage pointers…",
+          "lower": "taskledger creates canonical ledgercore registrations and layout-6 uuid task\nbundles. older formats are accepted only in the roles listed below. a read or\ninspection never migrates storage or treats an index as authoritative.\n\n\n\nsource layout\n\nread\n\nmigrate\n\ncreate\n\nretirement\n\n\n\n\n\ncanonical schema-3 manifest, layout-6 uuid bundles\n\nnormal operations\n\nnot needed for current layout\n\nyes\n\nnot scheduled\n\n\n\nnumeric layout-5 bundles in a canonical project\n\nread-only access and inspection\n\nyes, reconcile before mutation\n\ntest fixtures only\n\nno cutoff approved\n\n\n\nschema-2 ledgercore manifest with existing taskledger registration\n\nmigration inspection\n\nyes, to schema 3\n\ntest fixtures only\n\nno cutoff approved\n\n\n\nroot taskledger.toml or .taskledger.toml, including external legacy storage pointers…"
         }
       ]
     },
@@ -1295,8 +1302,8 @@
         {
           "anchor": "",
           "heading": "Canonical mounts",
-          "text": "Canonical state sync includes the durable data mount by default. runtime, logs, and cache indexes are excluded from application-source sync; indexes can be deleted and rebuilt from data. An explicit audit policy may include selected logs. Workspace, user-data, and cache roots are resolved by Ledgercore and are not changed by taskledger storage move.",
-          "lower": "canonical state sync includes the durable data mount by default. runtime, logs, and cache indexes are excluded from application-source sync; indexes can be deleted and rebuilt from data. an explicit audit policy may include selected logs. workspace, user-data, and cache roots are resolved by ledgercore and are not changed by taskledger storage move."
+          "text": "Canonical state sync includes the durable data mount by default. runtime, logs, and cache indexes are excluded from application-source sync; indexes can be deleted and rebuilt from data. An explicit audit policy may include selected logs. Workspace, user-data, and cache roots are resolved by Ledgercore.",
+          "lower": "canonical state sync includes the durable data mount by default. runtime, logs, and cache indexes are excluded from application-source sync; indexes can be deleted and rebuilt from data. an explicit audit policy may include selected logs. workspace, user-data, and cache roots are resolved by ledgercore."
         }
       ]
     },
@@ -1386,9 +1393,9 @@
         },
         {
           "anchor": "",
-          "heading": "Legacy branch-local task work (migration only)",
-          "text": "When creating a long-lived Git branch, fork the Taskledger ledger pointer so\nactive task state, plans, todos, events, indexes, and releases stay isolated\nfrom the parent branch:\n\ngit checkout -b feature-a\ntaskledger ledger fork feature-a\ngit add taskledger.toml\n\n\n\n\nWhen Git later restores the parent branch’s taskledger.toml, default\ncommands read the parent ledger again. Duplicate logical IDs such as\ntask-0030 in two ledgers are expected. Use taskledger ledger adopt --from feature-a task-0030 to copy branch-local task history into the current ledger.\nTask-first workflow\n——————-\n\ntaskledger task create rewrite-v2 --description \"Migrate to the task-first design.\"\ntaskledger task activate rewrite-v2\ntaskledger plan start\ntaskledger question add --text \"Should exports include v2?\"\ntaskledger…",
-          "lower": "when creating a long-lived git branch, fork the taskledger ledger pointer so\nactive task state, plans, todos, events, indexes, and releases stay isolated\nfrom the parent branch:\n\ngit checkout -b feature-a\ntaskledger ledger fork feature-a\ngit add taskledger.toml\n\n\n\n\nwhen git later restores the parent branch’s taskledger.toml, default\ncommands read the parent ledger again. duplicate logical ids such as\ntask-0030 in two ledgers are expected. use taskledger ledger adopt --from feature-a task-0030 to copy branch-local task history into the current ledger.\ntask-first workflow\n——————-\n\ntaskledger task create rewrite-v2 --description \"migrate to the task-first design.\"\ntaskledger task activate rewrite-v2\ntaskledger plan start\ntaskledger question add --text \"should exports include v2?\"\ntaskledger…"
+          "heading": "Branch-scoped ledger work",
+          "text": "Canonical projects may optionally isolate task history by ledger ref. These\ncommands create and select namespaces across Ledgercore-resolved mounts; they\nare not required for the normal task workflow:\n\ngit checkout -b feature-a\ntaskledger ledger fork feature-a\ngit add .ledger/taskledger/config.toml\n\n\n\n\nWhen Git restores the parent branch’s .ledger/taskledger/config.toml, commands\nuse the parent ledger again. Duplicate logical task IDs across ledgers are\nexpected. Use taskledger ledger switch REF to select an existing namespace or\ntaskledger ledger adopt --from REF TASK_REF to copy a task into the current\nledger. Legacy root taskledger.toml pointers and .taskledger/ directories are\nmigration inputs only.\n\nTask-first workflow\n——————-\n\ntaskledger task create rewrite-v2 --description \"Migrate…",
+          "lower": "canonical projects may optionally isolate task history by ledger ref. these\ncommands create and select namespaces across ledgercore-resolved mounts; they\nare not required for the normal task workflow:\n\ngit checkout -b feature-a\ntaskledger ledger fork feature-a\ngit add .ledger/taskledger/config.toml\n\n\n\n\nwhen git restores the parent branch’s .ledger/taskledger/config.toml, commands\nuse the parent ledger again. duplicate logical task ids across ledgers are\nexpected. use taskledger ledger switch ref to select an existing namespace or\ntaskledger ledger adopt --from ref task_ref to copy a task into the current\nledger. legacy root taskledger.toml pointers and .taskledger/ directories are\nmigration inputs only.\n\ntask-first workflow\n——————-\n\ntaskledger task create rewrite-v2 --description \"migrate…"
         },
         {
           "anchor": "",
@@ -1503,6 +1510,55 @@
           "heading": "Canonical project layout",
           "text": "Taskledger uses a schema-3 .ledger/ledger.toml manifest and .ledger/taskledger/config.toml. The canonical mounts are durable data (external storage rooted at ../ledger), checkout-local runtime (user-data), diagnostic logs (user-data), and rebuildable indexes (cache). A machine-local .ledger/ledger.local.toml may select user-data for data. Use taskledger storage where, taskledger storage path data|runtime|logs|indexes, taskledger storage set, and taskledger storage clear-override to inspect or change mounts.\n\nWhen moving a canonical checkout to another PC, copy or pull both the project and its sibling ../ledger data store, then run taskledger init on that PC. Init preserves the project UUID and task numbering, creates missing runtime/log directories in the machine-local Ledgercore roots, a…",
           "lower": "taskledger uses a schema-3 .ledger/ledger.toml manifest and .ledger/taskledger/config.toml. the canonical mounts are durable data (external storage rooted at ../ledger), checkout-local runtime (user-data), diagnostic logs (user-data), and rebuildable indexes (cache). a machine-local .ledger/ledger.local.toml may select user-data for data. use taskledger storage where, taskledger storage path data|runtime|logs|indexes, taskledger storage set, and taskledger storage clear-override to inspect or change mounts.\n\nwhen moving a canonical checkout to another pc, copy or pull both the project and its sibling ../ledger data store, then run taskledger init on that pc. init preserves the project uuid and task numbering, creates missing runtime/log directories in the machine-local ledgercore roots, a…"
+        }
+      ]
+    },
+    {
+      "url": "/tools/taskledger/main/v0.8-compatibility/",
+      "title": "taskledger v0.8 Compatibility and Removal Matrix",
+      "snippet": "This document freezes the 0.7.8 baseline and defines the normative v0.8 cleanup contract. No separate cleanup-plan document is required. Any …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "v0.8 Compatibility and Removal Matrix",
+          "text": "This document freezes the 0.7.8 baseline and defines the normative v0.8 cleanup contract. No separate cleanup-plan document is required. Any change to a frozen surface must update this matrix and its contract test in the work package that intentionally changes it.",
+          "lower": "this document freezes the 0.7.8 baseline and defines the normative v0.8 cleanup contract. no separate cleanup-plan document is required. any change to a frozen surface must update this matrix and its contract test in the work package that intentionally changes it."
+        },
+        {
+          "anchor": "",
+          "heading": "Baseline snapshot",
+          "text": "Checkout release: v0.7.8, commit ae8e12c.\n\n\nThe supplied cleanup plan reviewed reconstructed v0.7.7 sources. This checkout is the authoritative implementation baseline and differs in some details.\n\n\nProduction package: 193 Python files and 73,808 lines.\n\n\nTests: 125 test_*.py files.\n\n\nCommand inventory: 207 entries across 47 top-level groups. The agent golden path contains 46 commands. SHA-256 of sorted command paths joined by LF: 67d352f66004a0cef3e88686afa192595e12acedc88a03d6b521692e860bfc45.\n\n\nPublic API: 15 modules and 156 explicitly exported names. SHA-256 of sorted module.name exports joined by LF: 4d57fba54baf53e8cf4a90c7e41504f7bbcc3b87167e1f4b25e2131e20e26e1c.\n\n\nBaseline python -m pytest -q: 1,646 passed, 9 Ledgercore manifest deprecation warnings. Evidence is implementation che…",
+          "lower": "checkout release: v0.7.8, commit ae8e12c.\n\n\nthe supplied cleanup plan reviewed reconstructed v0.7.7 sources. this checkout is the authoritative implementation baseline and differs in some details.\n\n\nproduction package: 193 python files and 73,808 lines.\n\n\ntests: 125 test_*.py files.\n\n\ncommand inventory: 207 entries across 47 top-level groups. the agent golden path contains 46 commands. sha-256 of sorted command paths joined by lf: 67d352f66004a0cef3e88686afa192595e12acedc88a03d6b521692e860bfc45.\n\n\npublic api: 15 modules and 156 explicitly exported names. sha-256 of sorted module.name exports joined by lf: 4d57fba54baf53e8cf4a90c7e41504f7bbcc3b87167e1f4b25e2131e20e26e1c.\n\n\nbaseline python -m pytest -q: 1,646 passed, 9 ledgercore manifest deprecation warnings. evidence is implementation che…"
+        },
+        {
+          "anchor": "",
+          "heading": "PRESERVE",
+          "text": "The following are product and data contracts, not cleanup candidates:\n\n\nThe lifecycle task -> plan -> approval -> implementation -> validation -> done, explicit user-only plan approval and criterion waivers, required question/todo/acceptance-criterion gates, and stage/run/lock consistency.\n\n\nValidation workspace snapshot checks, stale-lock diagnostics and explicit recovery, append-only audit/event behavior where configured, atomic writes, and corruption-resistant persistence.\n\n\nOpaque external references, UUID-backed durable task identity, rebuildable indexes, and canonical Ledgercore project and mount resolution.\n\n\nJSON success and error envelope structure and deterministic exit behavior. Preserve ok, command, result, events, warnings, result_type when present, and structured error field…",
+          "lower": "the following are product and data contracts, not cleanup candidates:\n\n\nthe lifecycle task -> plan -> approval -> implementation -> validation -> done, explicit user-only plan approval and criterion waivers, required question/todo/acceptance-criterion gates, and stage/run/lock consistency.\n\n\nvalidation workspace snapshot checks, stale-lock diagnostics and explicit recovery, append-only audit/event behavior where configured, atomic writes, and corruption-resistant persistence.\n\n\nopaque external references, uuid-backed durable task identity, rebuildable indexes, and canonical ledgercore project and mount resolution.\n\n\njson success and error envelope structure and deterministic exit behavior. preserve ok, command, result, events, warnings, result_type when present, and structured error field…"
+        },
+        {
+          "anchor": "",
+          "heading": "BREAK IN 0.8",
+          "text": "The following private or explicitly selected compatibility surfaces may be removed or changed after replacement behavior is covered:\n\n\nDelete taskledger.services.tasks; no production caller may import it. Redirect APIs, CLI callers, and service tests to the owning focused modules.\n\n\nRemove private _v2 naming for current internals, stale aliases such as ensure_v2_layout, and compatibility properties used only by current Python callers. Durable file_version and schema values remain governed by migration, not renaming.\n\n\nDelete taskledger/cli_misc.py, unused private ID helpers, duplicate TaskVisibility, and pure re-export modules where they have no declared public role.\n\n\nMake API exports explicit and deliberately selected. The baseline is 156 names across 15 modules; update the frozen hash…",
+          "lower": "the following private or explicitly selected compatibility surfaces may be removed or changed after replacement behavior is covered:\n\n\ndelete taskledger.services.tasks; no production caller may import it. redirect apis, cli callers, and service tests to the owning focused modules.\n\n\nremove private _v2 naming for current internals, stale aliases such as ensure_v2_layout, and compatibility properties used only by current python callers. durable file_version and schema values remain governed by migration, not renaming.\n\n\ndelete taskledger/cli_misc.py, unused private id helpers, duplicate taskvisibility, and pure re-export modules where they have no declared public role.\n\n\nmake api exports explicit and deliberately selected. the baseline is 156 names across 15 modules; update the frozen hash…"
+        },
+        {
+          "anchor": "",
+          "heading": "MIGRATE ONCE",
+          "text": "Old durable layout knowledge belongs in explicit migration code, not transparent normal runtime behavior:\n\n\nLegacy .taskledger/ and root taskledger.toml state is an input to migration. Normal project operations must require canonical Ledgercore registration and mounts and must not silently fall back to legacy paths.\n\n\nPreserve upgrade of the latest supported 0.7 state, including legacy task directories and UUID allocation, old root configuration, task/todo/criterion field aliases, indexes, locks, runs, and migration journals. Normalize old durable fields during the migration and make current readers strict where safe.\n\n\nLegacy layouts require an explicit plan/apply flow, reviewed conflicts, backups, journals, and post-migration verification. Interrupted work must be recoverable; ambiguous…",
+          "lower": "old durable layout knowledge belongs in explicit migration code, not transparent normal runtime behavior:\n\n\nlegacy .taskledger/ and root taskledger.toml state is an input to migration. normal project operations must require canonical ledgercore registration and mounts and must not silently fall back to legacy paths.\n\n\npreserve upgrade of the latest supported 0.7 state, including legacy task directories and uuid allocation, old root configuration, task/todo/criterion field aliases, indexes, locks, runs, and migration journals. normalize old durable fields during the migration and make current readers strict where safe.\n\n\nlegacy layouts require an explicit plan/apply flow, reviewed conflicts, backups, journals, and post-migration verification. interrupted work must be recoverable; ambiguous…"
+        },
+        {
+          "anchor": "",
+          "heading": "Baseline command and API freeze",
+          "text": "The command and API hashes above are enforced by tests/test_compatibility_baseline.py. Update those expected values only when the corresponding work package deliberately changes the inventory. The JSON contract remains covered by tests/test_json_contracts.py; do not update its assertions merely to make refactored output pass.\n\nThe command inventory source is taskledger/command_inventory.py. The API export source is each taskledger.api.* module’s __all__, with the public module list in taskledger/api/__init__.py. Existing command registration, API parity, and docs/skill tests remain part of the release contract.",
+          "lower": "the command and api hashes above are enforced by tests/test_compatibility_baseline.py. update those expected values only when the corresponding work package deliberately changes the inventory. the json contract remains covered by tests/test_json_contracts.py; do not update its assertions merely to make refactored output pass.\n\nthe command inventory source is taskledger/command_inventory.py. the api export source is each taskledger.api.* module’s __all__, with the public module list in taskledger/api/__init__.py. existing command registration, api parity, and docs/skill tests remain part of the release contract."
+        },
+        {
+          "anchor": "",
+          "heading": "v0.8 command dispositions",
+          "text": "The 207 command paths in the frozen v0.7.8 inventory are partitioned into KEEP\n(the active inventory) and the explicit decisions below. COMMAND_DISPOSITIONS\nand the compatibility test enforce the partition. The final active inventory has\n201 paths, including the three moved journal paths.\n\n\n\nBaseline path\n\nDecision\n\nCurrent path\n\nRationale\n\n\n\n\n\nplan approve\n\nMERGE\n\nplan accept\n\nKeep one explicit user-approval CLI command.\n\n\n\nstorage migration\n\nMOVE\n\nmigrate journal\n\nKeep journal operations under the migration command family.\n\n\n\nstorage migration status\n\nMOVE\n\nmigrate journal status\n\nPreserve read-only journal inspection.\n\n\n\nstorage migration recover\n\nMOVE\n\nmigrate journal recover\n\nPreserve explicit journal recovery.\n\n\n\nstorage move\n\nMOVE\n\nmigrate apply\n\nThe old command rejected canonical…",
+          "lower": "the 207 command paths in the frozen v0.7.8 inventory are partitioned into keep\n(the active inventory) and the explicit decisions below. command_dispositions\nand the compatibility test enforce the partition. the final active inventory has\n201 paths, including the three moved journal paths.\n\n\n\nbaseline path\n\ndecision\n\ncurrent path\n\nrationale\n\n\n\n\n\nplan approve\n\nmerge\n\nplan accept\n\nkeep one explicit user-approval cli command.\n\n\n\nstorage migration\n\nmove\n\nmigrate journal\n\nkeep journal operations under the migration command family.\n\n\n\nstorage migration status\n\nmove\n\nmigrate journal status\n\npreserve read-only journal inspection.\n\n\n\nstorage migration recover\n\nmove\n\nmigrate journal recover\n\npreserve explicit journal recovery.\n\n\n\nstorage move\n\nmove\n\nmigrate apply\n\nthe old command rejected canonical…"
         }
       ]
     }

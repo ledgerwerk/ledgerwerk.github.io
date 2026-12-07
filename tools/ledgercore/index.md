@@ -5,8 +5,8 @@ permalink: /tools/ledgercore/
 nav_tool: ledgercore
 docs_project: "ledgercore"
 docs_variant: "release"
-docs_ref: "v0.6.2"
-docs_commit: "555dfcd190d0865f9634d13dc35ebb0f28d135da"
+docs_ref: "v0.6.1"
+docs_commit: "16b2a3cc86b8b5b44e39bb1fd11ed524314c08d9"
 search_enabled: true
 ---
 
@@ -565,26 +565,25 @@ hands-on introduction.</p>
 <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api/">API reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-config"><code class="docutils literal notranslate"><span class="pre">ledgercore.config</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-atomic"><code class="docutils literal notranslate"><span class="pre">ledgercore.atomic</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-errors"><code class="docutils literal notranslate"><span class="pre">ledgercore.errors</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-frontmatter"><code class="docutils literal notranslate"><span class="pre">ledgercore.frontmatter</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-ids"><code class="docutils literal notranslate"><span class="pre">ledgercore.ids</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-uuids"><code class="docutils literal notranslate"><span class="pre">ledgercore.uuids</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-io"><code class="docutils literal notranslate"><span class="pre">ledgercore.io</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-jsonio"><code class="docutils literal notranslate"><span class="pre">ledgercore.jsonio</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-jsonl"><code class="docutils literal notranslate"><span class="pre">ledgercore.jsonl</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-paths"><code class="docutils literal notranslate"><span class="pre">ledgercore.paths</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-manifest-ledgercore-overrides-and-ledgercore-tomlio"><code class="docutils literal notranslate"><span class="pre">ledgercore.manifest</span></code>, <code class="docutils literal notranslate"><span class="pre">ledgercore.overrides</span></code>, and <code class="docutils literal notranslate"><span class="pre">ledgercore.tomlio</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercoreconfig"><code class="docutils literal notranslate"><span class="pre">ledgercore.config</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercoreatomic"><code class="docutils literal notranslate"><span class="pre">ledgercore.atomic</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercoreerrors"><code class="docutils literal notranslate"><span class="pre">ledgercore.errors</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercorefrontmatter"><code class="docutils literal notranslate"><span class="pre">ledgercore.frontmatter</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercoreids"><code class="docutils literal notranslate"><span class="pre">ledgercore.ids</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercoreio"><code class="docutils literal notranslate"><span class="pre">ledgercore.io</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercorejsonio"><code class="docutils literal notranslate"><span class="pre">ledgercore.jsonio</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercorejsonl"><code class="docutils literal notranslate"><span class="pre">ledgercore.jsonl</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercorepaths"><code class="docutils literal notranslate"><span class="pre">ledgercore.paths</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercoremanifest"><code class="docutils literal notranslate"><span class="pre">ledgercore.manifest</span></code>, <code class="docutils literal notranslate"><span class="pre">ledgercore.overrides</span></code>, and <code class="docutils literal notranslate"><span class="pre">ledgercore.tomlio</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-storage-paths"><code class="docutils literal notranslate"><span class="pre">ledgercore.storage_paths</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-storage-binding"><code class="docutils literal notranslate"><span class="pre">ledgercore.storage_binding</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-migration"><code class="docutils literal notranslate"><span class="pre">ledgercore.migration</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-layout-compatibility-facade"><code class="docutils literal notranslate"><span class="pre">ledgercore.layout</span></code> compatibility facade</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-path-text"><code class="docutils literal notranslate"><span class="pre">ledgercore.path_text</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-hashing"><code class="docutils literal notranslate"><span class="pre">ledgercore.hashing</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-refs"><code class="docutils literal notranslate"><span class="pre">ledgercore.refs</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-time"><code class="docutils literal notranslate"><span class="pre">ledgercore.time</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/#ledgercore-yamlio"><code class="docutils literal notranslate"><span class="pre">ledgercore.yamlio</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercorehashing"><code class="docutils literal notranslate"><span class="pre">ledgercore.hashing</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercorerefs"><code class="docutils literal notranslate"><span class="pre">ledgercore.refs</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercoretime"><code class="docutils literal notranslate"><span class="pre">ledgercore.time</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/#ledgercoreyamlio"><code class="docutils literal notranslate"><span class="pre">ledgercore.yamlio</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="references/">Cross-ledger references</a><ul>
@@ -620,14 +619,13 @@ hands-on introduction.</p>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="changelog/">Changelog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id1">[0.5.1] - 2026-07-27</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id2">[0.5.0] - 2026-07-17</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id4">[0.2.1] - 2026-06-17</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id7">[0.2.0] - 2026-06-13</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id11">[0.1.0] - 2026-06-12</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#unreleased">[0.6.2] - Unreleased</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id16">[0.6.1] - 2026-07-28</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id20">[0.6.0] - 2026-07-27</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id1">[0.6.1] - 2026-07-28</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id2">[0.6.0] - 2026-07-27</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id6">[0.5.0] - 2026-07-17</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id9">[0.5.1] - 2026-07-27</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id12">[0.2.1] - 2026-06-17</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id15">[0.2.0] - 2026-06-13</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id19">[0.1.0] - 2026-06-12</a></li>
 </ul>
 </li>
 </ul>

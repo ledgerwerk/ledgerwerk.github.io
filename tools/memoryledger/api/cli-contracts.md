@@ -545,6 +545,142 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p>These modules define result envelopes and command metadata used by automation
 and generated documentation. The command catalog, not raw Typer implementation
 details, is the source of truth for the generated reference.</p>
+<p>.. py:module:: memoryledger.cli_common</p>
+<p>Central CLI execution, error handling, and output emission.</p>
+<p>Resolve <code class="docutils literal notranslate"><span class="pre">CommonCLIState</span></code>, centralize command execution, catch and translate
+exceptions, emit human or JSON output, add deprecation warnings, provide
+common input-source validation, and provide helpers for legacy command-local
+<code class="docutils literal notranslate"><span class="pre">--json</span></code>.</p>
+<p>.. py:function:: resolve_global_state(root=None, json_output=False)</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.cli_common</p>
+<p>Resolve global CLI state once at startup.</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">type root<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :sphinx_autodoc_typehints_constant:`None``</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">param root<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="myst field-list simple">
+<dt class="field-odd">type json_output<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>bool``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param json_output<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~ledgercore.cli.model.CommonCLIState``</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>.. py:function:: state_with_local_json(state, enabled)</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.cli_common</p>
+<p>Merge a deprecated command-local JSON flag into global CLI state.</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">type state<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~ledgercore.cli.model.CommonCLIState``</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">param state<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="myst field-list simple">
+<dt class="field-odd">type enabled<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>bool``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param enabled<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~ledgercore.cli.model.CommonCLIState``</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>.. py:function:: emit_success(state, command, result=None, events=(), human_output=None)</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.cli_common</p>
+<p>Emit a successful command result in JSON or human mode.</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">type state<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~ledgercore.cli.model.CommonCLIState``</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">param state<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="myst field-list simple">
+<dt class="field-odd">type command<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param command<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type result<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~collections.abc.Mapping`\ \[:py:class:`str`, :py:class:`object`] | :sphinx_autodoc_typehints_constant:`None``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param result<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type events<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>tuple`\ \[:py:class:`dict`\ \[:py:class:`str`, :py:class:`object`], :py:data:`…&lt;Ellipsis&gt;`]`</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param events<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type human_output<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :sphinx_autodoc_typehints_constant:`None``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param human_output<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>.. py:module:: memoryledger.command_catalog</p>
+<p>Command metadata catalog for every canonical command and alias.</p>
+<p>Define metadata for every canonical command and alias.
+Expose inventory to <code class="docutils literal notranslate"><span class="pre">commands</span></code>, <code class="docutils literal notranslate"><span class="pre">help</span></code>, tests, and generated docs.</p>
 <p>.. py:module:: memoryledger.command_results</p>
 <p>Typed result dataclasses for major commands.</p>
 <p>Use these instead of constructing unrelated dictionaries in command handlers.</p>
@@ -575,12 +711,12 @@ details, is the source of truth for the generated reference.</p>
 <dt class="field-odd">param layout<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">type config_path<span class="colon">:</span></dt>
-<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :py:obj:`None``</p>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :sphinx_autodoc_typehints_constant:`None``</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param config_path<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">type storage_path<span class="colon">:</span></dt>
-<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :py:obj:`None``</p>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :sphinx_autodoc_typehints_constant:`None``</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param storage_path<span class="colon">:</span></dt>
 <dd class="field-odd"><p></p></dd>

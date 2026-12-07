@@ -541,7 +541,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 
 <div class="sphinxpress-doc">
 <section id="nested-agents-md">
-<h1>Nested <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></h1>
+<span id="nested-agentsmd"></span><h1>Nested <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></h1>
 <p>Set <code class="docutils literal notranslate"><span class="pre">nested_agents_enabled</span> <span class="pre">=</span> <span class="pre">true</span></code> in the project render configuration. A
 memory with a directory scope and <code class="docutils literal notranslate"><span class="pre">scope_path</span></code> such as <code class="docutils literal notranslate"><span class="pre">src/package</span></code> may use
 the <code class="docutils literal notranslate"><span class="pre">nested_agents</span></code> render target. Include nested output explicitly when

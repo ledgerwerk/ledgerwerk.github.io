@@ -574,9 +574,9 @@ that point at relative workspace paths:</p>
 <span class="w">    </span><span class="nt">symbols</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProjectConfig</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">load_project_config</span>
-<span class="w">    </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Tracking</span><span class="nv"> </span><span class="s">configuration</span><span class="nv"> </span><span class="s">validation&quot;</span>
+<span class="w">    </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="s">"Tracking</span><span class="nv"> </span><span class="s">configuration</span><span class="nv"> </span><span class="s">validation"</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">archledger/templates/</span>
-<span class="w">    </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Bundled</span><span class="nv"> </span><span class="s">templates&quot;</span>
+<span class="w">    </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="s">"Bundled</span><span class="nv"> </span><span class="s">templates"</span>
 </pre></div>
 </div>
 <p>Use POSIX separators, keep the paths relative to the workspace root, and end

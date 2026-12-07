@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "e2ee78a1dd69faca9708fc220c8b028b5efe3824"
+docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
 search_enabled: true
 ---
 
@@ -575,7 +575,7 @@ CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param reason<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p></p></dd>
@@ -605,7 +605,7 @@ CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 <dd class="field-odd"><p>memoryledger.templates</p>
 <p>Return the user-level template configuration path.</p>
 <dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path``</p>
@@ -630,7 +630,7 @@ CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 </dd>
 <dt class="field-even">param content<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
@@ -651,13 +651,13 @@ CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 <dt class="field-odd">type path<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :py:obj:`None``</p>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path` | :sphinx_autodoc_typehints_constant:`None``</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">param path<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~memoryledger.models.GlobalConfig``</p>
@@ -684,7 +684,7 @@ CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 </dd>
 <dt class="field-even">param template<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
@@ -716,7 +716,7 @@ CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param template_id<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~memoryledger.models.Template``</p>
@@ -752,7 +752,7 @@ CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param template<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>tuple`\ \[:py:class:`str`, :py:class:`~memoryledger.models.Memory`]`</p>
@@ -793,7 +793,7 @@ CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param reason<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~memoryledger.models.Memory``</p>
@@ -895,7 +895,7 @@ CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param source<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>list`\ \[:py:class:`str`]`</p>
@@ -935,7 +935,7 @@ CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param path<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">rtype<span class="colon">:</span></dt>
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>list`\ \[:py:class:`str`]`</p>

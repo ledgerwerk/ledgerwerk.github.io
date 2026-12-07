@@ -5,8 +5,8 @@ permalink: /tools/taskledger/transfer/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.7.7"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_ref: "v0.8.6"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -579,7 +579,7 @@ safety still depends on UUID checks, not name matching.</p>
 <h2>Single-task transfer from a config-only checkout</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># fresh checkout on another PC</span>
 taskledger<span class="w"> </span>init
-taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;Fix import edge case&quot;</span><span class="w"> </span>--slug<span class="w"> </span>fix-import-edge-case<span class="w"> </span>--description<span class="w"> </span><span class="s2">&quot;...&quot;</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span><span class="s2">"Fix import edge case"</span><span class="w"> </span>--slug<span class="w"> </span>fix-import-edge-case<span class="w"> </span>--description<span class="w"> </span><span class="s2">"..."</span>
 <span class="c1"># ... normal plan/implement/validate workflow ...</span>
 taskledger<span class="w"> </span><span class="nb">export</span><span class="w"> </span>task-0040
 
@@ -615,7 +615,7 @@ taskledger<span class="w"> </span>import<span class="w"> </span>./taskledger-exp
 <h2>Lock policy and next action</h2>
 <p>Imported runtime locks are quarantined by default. After import, follow:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>next-action
-taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Continue imported implementation.&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Continue imported implementation."</span>
 </pre></div>
 </div>
 </section>

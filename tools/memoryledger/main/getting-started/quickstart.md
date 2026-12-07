@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "e2ee78a1dd69faca9708fc220c8b028b5efe3824"
+docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
 search_enabled: true
 ---
 
@@ -546,16 +546,16 @@ html[data-theme="dark"] .sphinxpress-doc {
 explicit review transition.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>init
 
-cat<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39; | memoryledger memory create \</span>
+cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' | memoryledger memory create \</span>
 <span class="s">  --kind rule \</span>
-<span class="s">  --title &quot;Use plans&quot; \</span>
+<span class="s">  --title "Use plans" \</span>
 <span class="s">  --scope repo \</span>
 <span class="s">  --stdin</span>
 <span class="s">Always create and review a plan before implementation.</span>
 <span class="s">EOF</span>
 
 memoryledger<span class="w"> </span>review<span class="w"> </span>accept<span class="w"> </span>memory-0001<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;User approved the project rule.&quot;</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"User approved the project rule."</span>
 
 memoryledger<span class="w"> </span>preview
 memoryledger<span class="w"> </span>build
@@ -565,7 +565,7 @@ memoryledger<span class="w"> </span><span class="nb">export</span>
 <p>For an agent-oriented batch workflow:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>finalize<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--accept-all<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;User approved the candidate memories.&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"User approved the candidate memories."</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--export
 </pre></div>
 </div>

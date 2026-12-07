@@ -6,7 +6,7 @@ nav_tool: documentledger-main
 docs_project: "documentledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -544,13 +544,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h1>Bootstrapping a new repository</h1>
 <p>Bootstrap is the first documentation pass in a newly initialized project.</p>
 <section id="id1">
-<h2>Bootstrapping a new repository</h2>
+<span id="bootstrapping-a-new-repository-1"></span><h2>Bootstrapping a new repository</h2>
 <p>Create the canonical project, establish a baseline, and build bounded context before adding or reviewing links.</p>
 <!-- docledger-section: why-the-first-scan-is-a-baseline -->
 </section>
 <section id="first-scan-baseline">
 <h2>First scan baseline</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>init<span class="w"> </span>--project-name<span class="w"> </span>example
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>capabilities
+documentledger<span class="w"> </span>init<span class="w"> </span>--project-name<span class="w"> </span>example
 documentledger<span class="w"> </span>--json<span class="w"> </span>scan
 </pre></div>
 </div>
@@ -559,20 +560,31 @@ documentledger<span class="w"> </span>--json<span class="w"> </span>scan
 </section>
 <section id="build-bootstrap-context">
 <h2>Build bootstrap context</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--bootstrap<span class="w"> </span>--out<span class="w"> </span>/tmp/documentledger-bootstrap.md
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--bootstrap<span class="w"> </span>--out<span class="w"> </span>-
 </pre></div>
 </div>
 <p>The output contains the current inventory and unlinked source evidence. Use it to decide what documentation should exist before adding links.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">context_pagination.v1</span></code> is advertised, follow each <code class="docutils literal notranslate"><span class="pre">next_cursor</span></code> until <code class="docutils literal notranslate"><span class="pre">truncated</span></code> is false:</p>
+<!-- requires-capability: context_pagination.v1 -->
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--bootstrap<span class="w"> </span>--page-size<span class="w"> </span><span class="m">40</span><span class="w"> </span>--out<span class="w"> </span>-
+documentledger<span class="w"> </span>--json<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--bootstrap<span class="w"> </span>--cursor<span class="w"> </span>NEXT_CURSOR<span class="w"> </span>--page-size<span class="w"> </span><span class="m">40</span><span class="w"> </span>--out<span class="w"> </span>-
+</pre></div>
+</div>
+<p>Without pagination support, narrow the requested scope and stop if relevant evidence remains omitted.</p>
 <!-- docledger-section: bootstrap-proposals -->
 </section>
 <section id="review-deterministic-proposals">
 <h2>Review deterministic proposals</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>propose<span class="w"> </span>--all-docs<span class="w"> </span>--out-dir<span class="w"> </span>/tmp/documentledger-maps
-documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--directory<span class="w"> </span>/tmp/documentledger-maps<span class="w"> </span>--validate
-documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--directory<span class="w"> </span>/tmp/documentledger-maps<span class="w"> </span>--check-and-apply
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>propose<span class="w"> </span>--all-docs<span class="w"> </span>--out-dir<span class="w"> </span>./documentledger-maps
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">--validate</span></code> checks the complete batch without writing. Review and correct proposal files, then use <code class="docutils literal notranslate"><span class="pre">--check-and-apply</span></code> for an atomic application.</p>
+<p>Inspect generated proposal files. When <code class="docutils literal notranslate"><span class="pre">proposal_manifest.v1</span></code> is advertised, also inspect the scan-bound manifest. Use manifest-owned imports only when both proposal capabilities are advertised.</p>
+<!-- requires-capability: proposal_manifest.v1, import_map_review.v1 -->
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--directory<span class="w"> </span>./documentledger-maps<span class="w"> </span>--review
+documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--directory<span class="w"> </span>./documentledger-maps<span class="w"> </span>--check-and-apply
+</pre></div>
+</div>
+<p>If either capability is absent, do not use directory imports. Inspect the installed command help and use only supported file-based validation and apply options. Never bypass proposal review.</p>
 <p>An empty top-level <code class="docutils literal notranslate"><span class="pre">sections:</span> <span class="pre">[]</span></code> file is a valid reviewed no-op for a document. Empty <code class="docutils literal notranslate"><span class="pre">links:</span> <span class="pre">[]</span></code> inside a named section remains invalid unless an explicit clearing operation is requested.</p>
 <!-- docledger-section: setup-sequence -->
 </section>
@@ -582,9 +594,9 @@ documentledger<span class="w"> </span>--json<span class="w"> </span>link<span cl
 documentledger<span class="w"> </span>--json<span class="w"> </span>coverage
 </pre></div>
 </div>
-<p>Review coverage before freshness marking: every configured document must be linked or explicitly accepted as intentionally unlinked, while internal and test source units may remain intentionally omitted. Run configured tests and documentation validation before freshness marking. For a reviewed bootstrap batch, finish with:</p>
+<p>Review coverage before freshness marking: every configured document must be linked or explicitly accepted as intentionally unlinked, while internal and test source units may remain intentionally omitted. Run configured tests, documentation validation, and the link audit. For a regular affected-document update, use <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">finish</span></code> after resolving mappings and recording any required no-change decisions. For this broad bootstrap-only transition, the explicit low-level <code class="docutils literal notranslate"><span class="pre">mark-fresh</span> <span class="pre">--all</span> <span class="pre">--allow-unlinked</span></code> command remains available:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>mark-fresh<span class="w"> </span>--all<span class="w"> </span>--allow-unlinked<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;Bootstrap documentation completed after scan version VERSION.&quot;</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"Bootstrap documentation completed after scan version VERSION."</span>
 </pre></div>
 </div>
 <p>Do not weaken lint, Sphinx, type-check, or documentation validation settings solely to make this gate pass.</p>

@@ -556,20 +556,20 @@ validation, <code class="docutils literal notranslate"><span class="pre">source<
 integration scaffolds and refuses overwrites unless <code class="docutils literal notranslate"><span class="pre">--force</span></code> is supplied.</p>
 <p>The canonical record and migration syntax is:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>storage<span class="w"> </span>where
-archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span>create<span class="w"> </span>adr<span class="w"> </span><span class="s2">&quot;Architecture decision&quot;</span>
+archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span>create<span class="w"> </span>adr<span class="w"> </span><span class="s2">"Architecture decision"</span>
 archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span>list
 archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span>show<span class="w"> </span>adr-0001
 archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--body
-archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span>archive<span class="w"> </span>adr-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;superseded&quot;</span>
+archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span>archive<span class="w"> </span>adr-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"superseded"</span>
 archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>plan<span class="w"> </span>identity-ledgercore
-archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>apply<span class="w"> </span>identity-ledgercore<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;approved migration&quot;</span>
+archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>apply<span class="w"> </span>identity-ledgercore<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"approved migration"</span>
 </pre></div>
 </div>
 <p>Compatibility aliases remain available with structured deprecation warnings.
 The complete inventory is in the <a class="reference internal" href="../cli-reference/"><span class="std std-doc">generated CLI reference</span></a>.</p>
 </section>
-<section id="init-initialize-a-workspace">
-<span id="init"></span><h2><code class="docutils literal notranslate"><span class="pre">init</span></code> — Initialize a workspace</h2>
+<section id="init">
+<span id="init-initialize-a-workspace"></span><h2><code class="docutils literal notranslate"><span class="pre">init</span></code> — Initialize a workspace</h2>
 <p>Creates <code class="docutils literal notranslate"><span class="pre">.ledger/ledger.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">.ledger/archledger/config.toml</span></code>, canonical repository data, section stubs, record-type subdirectories, and <code class="docutils literal notranslate"><span class="pre">storage.yaml</span></code> in one step.</p>
 <p>Legacy layouts fail with migration instructions. A valid canonical project is idempotent.</p>
 <section id="synopsis">
@@ -742,10 +742,10 @@ tracking excludes:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>init<span class="w"> </span>--source-format<span class="w"> </span>asciidoc<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--diagrams<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--diagram-default-type<span class="w"> </span>mermaid<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--arc42-title<span class="w"> </span><span class="s2">&quot;Meine Systemarchitektur&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--arc42-title<span class="w"> </span><span class="s2">"Meine Systemarchitektur"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--arc42-language<span class="w"> </span>de<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--tracking-exclude<span class="w"> </span><span class="s2">&quot;vendor/**&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--tracking-exclude<span class="w"> </span><span class="s2">&quot;**/__pycache__/**&quot;</span>
+<span class="w">  </span>--tracking-exclude<span class="w"> </span><span class="s2">"vendor/**"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tracking-exclude<span class="w"> </span><span class="s2">"**/__pycache__/**"</span>
 </pre></div>
 </div>
 <p>External state directory:</p>
@@ -784,21 +784,21 @@ archledger<span class="w"> </span>--json<span class="w"> </span><span class="nb"
 </pre></div>
 </div>
 <p>Create records:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>requirement<span class="w"> </span><span class="s2">&quot;Render architecture document&quot;</span><span class="w"> </span>--status<span class="w"> </span>proposed
-archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>adr<span class="w"> </span><span class="s2">&quot;Treat source fragments as canonical&quot;</span><span class="w"> </span>--status<span class="w"> </span>proposed
-archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>diagram<span class="w"> </span><span class="s2">&quot;Runtime login flow&quot;</span><span class="w"> </span>--section<span class="w"> </span>runtime_view<span class="w"> </span>--status<span class="w"> </span>proposed
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>requirement<span class="w"> </span><span class="s2">"Render architecture document"</span><span class="w"> </span>--status<span class="w"> </span>proposed
+archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>adr<span class="w"> </span><span class="s2">"Treat source fragments as canonical"</span><span class="w"> </span>--status<span class="w"> </span>proposed
+archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>diagram<span class="w"> </span><span class="s2">"Runtime login flow"</span><span class="w"> </span>--section<span class="w"> </span>runtime_view<span class="w"> </span>--status<span class="w"> </span>proposed
 </pre></div>
 </div>
 <p>Capture the returned <code class="docutils literal notranslate"><span class="pre">result.id</span></code> from <code class="docutils literal notranslate"><span class="pre">new</span></code>; do not predict record IDs.</p>
 <p>Typed metadata mutation:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>record<span class="w"> </span>meta<span class="w"> </span><span class="nb">set</span><span class="w"> </span>runtime-0013<span class="w"> </span>participants<span class="w"> </span>--json-value<span class="w"> </span><span class="s1">&#39;[&quot;caller&quot;, &quot;service&quot;]&#39;</span>
-archledger<span class="w"> </span>record<span class="w"> </span>meta<span class="w"> </span><span class="nb">set</span><span class="w"> </span>content-0013<span class="w"> </span><span class="nb">source</span><span class="w"> </span>--string-value<span class="w"> </span><span class="s2">&quot;--json envelopes are supported&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>record<span class="w"> </span>meta<span class="w"> </span><span class="nb">set</span><span class="w"> </span>runtime-0013<span class="w"> </span>participants<span class="w"> </span>--json-value<span class="w"> </span><span class="s1">'["caller", "service"]'</span>
+archledger<span class="w"> </span>record<span class="w"> </span>meta<span class="w"> </span><span class="nb">set</span><span class="w"> </span>content-0013<span class="w"> </span><span class="nb">source</span><span class="w"> </span>--string-value<span class="w"> </span><span class="s2">"--json envelopes are supported"</span>
 archledger<span class="w"> </span>record<span class="w"> </span>meta<span class="w"> </span><span class="nb">set</span><span class="w"> </span>runtime-0013<span class="w"> </span>participants<span class="w"> </span>--from-file<span class="w"> </span>participants.yaml
 archledger<span class="w"> </span>record<span class="w"> </span>body<span class="w"> </span><span class="nb">set</span><span class="w"> </span>runtime-0013<span class="w"> </span>--from-file<span class="w"> </span>/tmp/runtime-body.md
 </pre></div>
 </div>
 <p>Archive and repair:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>archive<span class="w"> </span>content-0022<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;obsolete after content-0041&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>archive<span class="w"> </span>content-0022<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"obsolete after content-0041"</span>
 archledger<span class="w"> </span>doctor
 archledger<span class="w"> </span>doctor<span class="w"> </span>--repair
 </pre></div>

@@ -5,8 +5,8 @@ permalink: /tools/pyjev/named-decisions/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -558,42 +558,77 @@ No migration machinery is implied by the marker.</p>
 <section id="primitive-declarations">
 <h2>Primitive declarations</h2>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[decision.ticket-route]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;choice&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Which team should handle this?&quot;</span>
-<span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;jev-latest&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"choice"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Which team should handle this?"</span>
+<span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"jev-latest"</span>
 
 <span class="k">[decision.ticket-route.options]</span>
-<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Billing or refunds&quot;</span>
-<span class="n">engineering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Technical problem&quot;</span>
-<span class="n">sales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Purchasing question&quot;</span>
+<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Billing or refunds"</span>
+<span class="n">engineering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Technical problem"</span>
+<span class="n">sales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Purchasing question"</span>
 
 <span class="k">[decision.urgency]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;score&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;How urgent is this?&quot;</span>
-<span class="n">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Can wait&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Normal&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Urgent&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Critical&quot;</span><span class="p">]</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"score"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"How urgent is this?"</span>
+<span class="n">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"Can wait"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Normal"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Urgent"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Critical"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Noul uses <code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">false</span></code> criteria. Choice requires 2–255 options; Score requires
 2–10 ordered levels. Unknown fields and invalid criteria are rejected before API access.</p>
 </section>
+<section id="structured-questions-and-box">
+<h2>Structured questions and Box</h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">question</span></code> field may be a string, object, or array. Structured content is passed to the official SDK as <code class="docutils literal notranslate"><span class="pre">instructions</span></code>; it is not formatted into a prompt string. Choice option values and Noul criteria become SDK <code class="docutils literal notranslate"><span class="pre">criteria</span></code>, while Score <code class="docutils literal notranslate"><span class="pre">levels</span></code> remain ordered criteria. Schema version 1 and existing string questions remain valid.</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[decision.sender-check]</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"noul"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Check sender identity"</span><span class="p">,</span><span class="w"> </span><span class="n">compare</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"sender.name"</span><span class="p">,</span><span class="w"> </span><span class="s2">"sender.email"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">[decision.sender-check.true]</span>
+<span class="n">definition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"The claimed sender identity conflicts with the email domain"</span>
+
+<span class="k">[decision.route]</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"choice"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Choose a team"</span><span class="p">,</span><span class="w"> </span><span class="n">consider</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"subject"</span><span class="p">,</span><span class="w"> </span><span class="s2">"body"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">[decision.route.options.billing]</span>
+<span class="n">covers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"invoice"</span><span class="p">,</span><span class="w"> </span><span class="s2">"refund"</span><span class="p">]</span>
+
+<span class="k">[decision.urgency]</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"score"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Rate impact"</span><span class="p">,</span><span class="w"> </span><span class="n">consider</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"blocked_work"</span><span class="p">,</span><span class="w"> </span><span class="s2">"customer_impact"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"routine"</span><span class="p">,</span><span class="w"> </span><span class="n">definition</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Normal handling"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"urgent"</span><span class="p">,</span><span class="w"> </span><span class="n">definition</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Work is blocked"</span><span class="w"> </span><span class="p">},</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>Box can also use structured instructions:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[decision.find-logo]</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"box"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"logo"</span><span class="p">,</span><span class="w"> </span><span class="n">image</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"photo"</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">decision</span> <span class="pre">show</span> <span class="pre">--json</span></code>, <code class="docutils literal notranslate"><span class="pre">decision</span> <span class="pre">validate</span></code>, and <code class="docutils literal notranslate"><span class="pre">decision</span> <span class="pre">compile</span></code> inspect Box contracts offline. Live Box execution is available through the Python API only and requires <code class="docutils literal notranslate"><span class="pre">Jev(images=True)</span></code> or <code class="docutils literal notranslate"><span class="pre">AsyncJev(images=True)</span></code> with an SDK <code class="docutils literal notranslate"><span class="pre">Image</span></code> in state or an SDK asset. The CLI does not upload images.</p>
+<p>TOML contracts must remain JSON-compatible and cannot hold runtime SDK <code class="docutils literal notranslate"><span class="pre">Image</span></code> objects or image bytes. Use textual placeholders and provide actual image values through <code class="docutils literal notranslate"><span class="pre">state</span></code> or <code class="docutils literal notranslate"><span class="pre">assets=</span></code> at execution time. Object key order does not change a declaration fingerprint; array order does. See <a class="reference internal" href="../structured-content/"><span class="std std-doc">Structured question content</span></a> and <a class="reference internal" href="../images/"><span class="std std-doc">Image inputs</span></a> for details.</p>
+</section>
 <section id="bundles">
 <h2>Bundles</h2>
 <p>A bundle asks several independent typed questions about one state in one SDK request:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[decision.ticket-triage]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;bundle&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"bundle"</span>
 
 <span class="k">[decision.ticket-triage.questions.refund]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;noul&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Does the customer request a refund?&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"noul"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Does the customer request a refund?"</span>
 
 <span class="k">[decision.ticket-triage.questions.route]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;choice&quot;</span>
-<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Which team should handle this?&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"choice"</span>
+<span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Which team should handle this?"</span>
 
 <span class="k">[decision.ticket-triage.questions.route.options]</span>
-<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Billing issue&quot;</span>
-<span class="n">engineering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Technical issue&quot;</span>
-<span class="n">sales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Purchase question&quot;</span>
+<span class="n">billing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Billing issue"</span>
+<span class="n">engineering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Technical issue"</span>
+<span class="n">sales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Purchase question"</span>
 </pre></div>
 </div>
 <p>Child keys become answer identifiers. Nested bundles and child <code class="docutils literal notranslate"><span class="pre">model</span></code> fields are not
@@ -607,14 +642,14 @@ model, usage, raw response, and request ID. Bundles have no aggregate confidence
 <h2>Compiled output contract</h2>
 <p><code class="docutils literal notranslate"><span class="pre">decision</span> <span class="pre">compile</span></code> produces a credential-free JSON preview with this stable top-level shape:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;schema&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;decision&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ticket-route&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;choice&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;config&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.pyjev.toml&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;fingerprint&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;sha256&gt;&quot;</span>
+<span class="w">  </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ticket-route"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"choice"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"config"</span><span class="p">:</span><span class="w"> </span><span class="s2">".pyjev.toml"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fingerprint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;request&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;state&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;questions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"questions"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>

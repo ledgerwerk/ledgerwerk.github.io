@@ -545,10 +545,10 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p>Memoryledger uses Ledgercore’s shared schema-3 manifest. The manifest identifies
 the project UUID and registers a Memoryledger tool with:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[ledgers.memoryledger.mounts.data]</span>
-<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;project&quot;</span>
+<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"project"</span>
 
 <span class="k">[ledgers.memoryledger.mounts.artifacts]</span>
-<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;cache&quot;</span>
+<span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cache"</span>
 </pre></div>
 </div>
 <p>Project data contains the config binding, storage metadata, memories, and

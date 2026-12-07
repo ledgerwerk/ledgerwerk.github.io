@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "e2ee78a1dd69faca9708fc220c8b028b5efe3824"
+docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
 search_enabled: true
 ---
 
@@ -553,8 +553,8 @@ the memory, and <code class="docutils literal notranslate"><span class="pre">inc
 output.</p>
 <p>Add evidence with:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>memory<span class="w"> </span>evidence<span class="w"> </span>add<span class="w"> </span>memory-0001<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--kind<span class="w"> </span>file<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;Policy source&quot;</span><span class="w"> </span>--uri<span class="w"> </span>README.md<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;The repository states this rule.&quot;</span>
+<span class="w">  </span>--kind<span class="w"> </span>file<span class="w"> </span>--title<span class="w"> </span><span class="s2">"Policy source"</span><span class="w"> </span>--uri<span class="w"> </span>README.md<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"The repository states this rule."</span>
 </pre></div>
 </div>
 </section>

@@ -545,6 +545,63 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p>Migration orchestration is semi-public and intentionally stricter than ordinary
 file operations. Plans, fingerprints, journals, activation ordering, and
 cleanup are part of the safety contract.</p>
+<p>.. py:module:: memoryledger.migration</p>
+<p>Deterministic, copy-first migration from legacy Memoryledger storage.</p>
+<p>.. py:class:: MigrationPlan(migration_id, root, source_config, source_data, target_manifest, target_config, target_data, target_artifacts, project_uuid, legacy_project_uuid, canonical_project_uuid, requires_adoption, adoption_authorized, project_name, configured_version, maximum_record_version, target_version, next_memory_number, next_import_number, files, warnings=(), conflicts=())</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.migration</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Deterministic copy-first plan for a legacy-to-canonical migration.</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">type migration_id<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">param migration_id<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="myst field-list simple">
+<dt class="field-odd">type root<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param root<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type source_config<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param source_config<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type source_data<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param source_data<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">type target_manifest<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~pathlib.Path``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param target_manifest<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
 <p>.. py:module:: memoryledger.migrations</p>
 <p>Memoryledger migration handlers registry.</p>
 <p>Provides a common protocol for migration handlers and a registry
@@ -569,7 +626,7 @@ that maps migration names to their implementations.</p>
 </dl>
 </dd>
 <dt class="field-even">param root<span class="colon">:</span></dt>
-<dd class="field-even"><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>:rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]`
+<dd class="field-even"><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>:sphinx_autodoc_typehints_rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]`
 </pre></div>
 </div>
 <p>.. py:method:: MigrationHandler.plan(root, *, output=None, adopt_project_uuid=False)
@@ -578,12 +635,12 @@ that maps migration names to their implementations.</p>
 
 :type root: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~pathlib.Path\``
 :param root:
-:type output: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~pathlib.Path\` \| \:py\:obj\:\`None\``
+:type output: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~pathlib.Path\` \| \:sphinx\_autodoc\_typehints\_constant\:\`None\``
 :param output:
 :type adopt_project_uuid: :sphinx_autodoc_typehints_type:`\:py\:class\:\`bool\``
 :param adopt_project_uuid:
 
-:rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]`
+:sphinx_autodoc_typehints_rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]`
 </pre></div>
 </div>
 <p>.. py:method:: MigrationHandler.apply(root, *, plan_file=None, dry_run=False, adopt_project_uuid=False)
@@ -592,14 +649,14 @@ that maps migration names to their implementations.</p>
 
 :type root: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~pathlib.Path\``
 :param root:
-:type plan_file: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~pathlib.Path\` \| \:py\:obj\:\`None\``
+:type plan_file: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~pathlib.Path\` \| \:sphinx\_autodoc\_typehints\_constant\:\`None\``
 :param plan_file:
 :type dry_run: :sphinx_autodoc_typehints_type:`\:py\:class\:\`bool\``
 :param dry_run:
 :type adopt_project_uuid: :sphinx_autodoc_typehints_type:`\:py\:class\:\`bool\``
 :param adopt_project_uuid:
 
-:rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]`
+:sphinx_autodoc_typehints_rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]`
 </pre></div>
 </div>
 <p>.. py:method:: MigrationHandler.recover(root, *, journal, policy=’auto’, dry_run=False)
@@ -615,7 +672,7 @@ that maps migration names to their implementations.</p>
 :type dry_run: :sphinx_autodoc_typehints_type:`\:py\:class\:\`bool\``
 :param dry_run:
 
-:rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]`
+:sphinx_autodoc_typehints_rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]`
 </pre></div>
 </div>
 <p>.. py:method:: MigrationHandler.cleanup(root, *, dry_run=False, confirm=False)
@@ -629,7 +686,7 @@ that maps migration names to their implementations.</p>
 :type confirm: :sphinx_autodoc_typehints_type:`\:py\:class\:\`bool\``
 :param confirm:
 
-:rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]`
+:sphinx_autodoc_typehints_rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]`
 </pre></div>
 </div>
 </dd>
@@ -658,7 +715,7 @@ that maps migration names to their implementations.</p>
 </dl>
 </dd>
 <dt class="field-even">param handler<span class="colon">:</span></dt>
-<dd class="field-even"><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>:rtype: :sphinx_autodoc_typehints_type:`\:py\:obj\:\`None\``
+<dd class="field-even"><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>:sphinx_autodoc_typehints_rtype: :sphinx_autodoc_typehints_type:`\:sphinx\_autodoc\_typehints\_constant\:\`None\``
 </pre></div>
 </div>
 <p>.. py:method:: MigrationRegistry.get(name)
@@ -668,14 +725,14 @@ that maps migration names to their implementations.</p>
 :type name: :sphinx_autodoc_typehints_type:`\:py\:class\:\`str\``
 :param name:
 
-:rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~memoryledger.migrations.MigrationHandler\``
+:sphinx_autodoc_typehints_rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~memoryledger.migrations.MigrationHandler\``
 </pre></div>
 </div>
 <p>.. py:method:: MigrationRegistry.list()
 :module: memoryledger.migrations</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>List all registered migrations.
 
-:rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`list\`\\ \\\[\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]\]`
+:sphinx_autodoc_typehints_rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`list\`\\ \\\[\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]\]`
 </pre></div>
 </div>
 <p>.. py:method:: MigrationRegistry.status(root)
@@ -685,7 +742,7 @@ that maps migration names to their implementations.</p>
 :type root: :sphinx_autodoc_typehints_type:`\:py\:class\:\`\~pathlib.Path\``
 :param root:
 
-:rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`list\`\\ \\\[\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]\]`
+:sphinx_autodoc_typehints_rtype: :sphinx_autodoc_typehints_type:`\:py\:class\:\`list\`\\ \\\[\:py\:class\:\`\~collections.abc.Mapping\`\\ \\\[\:py\:class\:\`str\`\, \:py\:class\:\`object\`\]\]`
 </pre></div>
 </div>
 </dd>
@@ -714,7 +771,7 @@ that maps migration names to their implementations.</p>
 <dt class="field-even">param message<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
 <dt class="field-odd">type details<span class="colon">:</span></dt>
-<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>dict`\ \[:py:class:`str`, :py:data:`~typing.Any`] | :py:obj:`None``</p>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>dict`\ \[:py:class:`str`, :py:data:`~typing.Any`] | :sphinx_autodoc_typehints_constant:`None``</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param details<span class="colon">:</span></dt>
 <dd class="field-odd"><p></p></dd>
@@ -804,7 +861,7 @@ that maps migration names to their implementations.</p>
 <dt class="field-odd">type ledgercore_plan<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~collections.abc.Mapping`\ \[:py:class:`str`, :py:data:`~typing.Any`] | :py:obj:`None``</p>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>~collections.abc.Mapping`\ \[:py:class:`str`, :py:data:`~typing.Any`] | :sphinx_autodoc_typehints_constant:`None``</p>
 </dd>
 </dl>
 </dd>
@@ -814,7 +871,7 @@ that maps migration names to their implementations.</p>
 <dt class="field-odd">type warnings<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>list`\ \[:py:class:`str`] | :py:obj:`None``</p>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>list`\ \[:py:class:`str`] | :sphinx_autodoc_typehints_constant:`None``</p>
 </dd>
 </dl>
 </dd>
@@ -853,7 +910,7 @@ that maps migration names to their implementations.</p>
 <dt class="field-odd">type expected_migration<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :py:obj:`None``</p>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :sphinx_autodoc_typehints_constant:`None``</p>
 </dd>
 </dl>
 </dd>
@@ -934,7 +991,7 @@ that maps migration names to their implementations.</p>
 <dt class="field-odd">type expected_migration<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :py:obj:`None``</p>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str` | :sphinx_autodoc_typehints_constant:`None``</p>
 </dd>
 </dl>
 </dd>
@@ -950,6 +1007,25 @@ that maps migration names to their implementations.</p>
 </dd>
 <dt class="field-even">returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Validated plan dictionary</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>.. py:module:: memoryledger.migrations.registry</p>
+<p>Migration registry setup.</p>
+<p>Register all migration handlers with the global registry.</p>
+<p>.. py:function:: register_all_migrations()</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.migrations.registry</p>
+<p>Register all migration handlers.</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:sphinx\_autodoc\_typehints\_constant\:\</span></code>None``</p>
+</dd>
+</dl>
 </dd>
 </dl>
 </dd>

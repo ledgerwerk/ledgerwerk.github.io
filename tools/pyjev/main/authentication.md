@@ -6,7 +6,7 @@ nav_tool: pyjev-main
 docs_project: "pyjev"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "13619052ee14766fcfa2a83fdd0ed679e615e836"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -542,60 +542,45 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="authentication">
 <h1>Authentication</h1>
-<p>Credential lookup order for Python clients is:</p>
+<p>Credential lookup is scoped to a provider. The order is:</p>
 <ol class="arabic simple">
-<li><p>explicit Python <code class="docutils literal notranslate"><span class="pre">api_key=</span></code>;</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">TYPESAFE_API_KEY</span></code>;</p></li>
-<li><p>the OS keyring;</p></li>
-<li><p>a user-level plaintext fallback file.</p></li>
+<li><p>an explicit Python <code class="docutils literal notranslate"><span class="pre">api_key=</span></code> argument;</p></li>
+<li><p>the provider’s configured environment variable, such as <code class="docutils literal notranslate"><span class="pre">TYPESAFE_API_KEY</span></code> or <code class="docutils literal notranslate"><span class="pre">LIQUID_API_KEY</span></code>;</p></li>
+<li><p>that provider’s OS keyring entry;</p></li>
+<li><p>that provider’s user-level plaintext credential file.</p></li>
 </ol>
+<p>TypeSafe keeps its legacy keyring entry and credential-file path. Liquid and custom profiles use separate provider-scoped keyring usernames and credential files. Schema 2 may name the environment variable with <code class="docutils literal notranslate"><span class="pre">api_key_env</span></code>; it does not store the key.</p>
 <p>Decision validation and compilation do not read credentials or contact the Jev
 API.</p>
 <section id="cli-management">
 <h2>CLI management</h2>
-<p>For interactive local setup, omit the key argument so input stays hidden:</p>
+<p>For TypeSafe, the hidden interactive prompt and environment-variable workflow remain the default:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyjev<span class="w"> </span>auth<span class="w"> </span><span class="nb">set</span>
 pyjev<span class="w"> </span>auth<span class="w"> </span>status
 pyjev<span class="w"> </span>auth<span class="w"> </span><span class="nb">test</span>
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">auth</span> <span class="pre">test</span></code> performs exactly one minimal request through the official SDK. It
-reports only the credential source and returned model:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>credential: keyring
-status: valid
-model: jev-latest
-</pre></div>
-</div>
-<p>Use <code class="docutils literal notranslate"><span class="pre">--json</span></code> for automation:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyjev<span class="w"> </span>auth<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--json
-</pre></div>
-</div>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;credential_source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;keyring&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jev-latest&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;ok&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
-</pre></div>
-</div>
-<p>Missing credentials, authentication rejection, network failures, and API
-failures use runtime exit code <code class="docutils literal notranslate"><span class="pre">1</span></code> and safe status messages. The command never
-persists a credential and never prints the key.</p>
-<p>The explicit <code class="docutils literal notranslate"><span class="pre">--api-key</span></code> option remains available for compatibility:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyjev<span class="w"> </span>auth<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--api-key<span class="w"> </span><span class="s1">&#39;...&#39;</span>
-</pre></div>
-</div>
-<p>It is <strong>unsafe</strong> because shell history, process listings, or CI command logs may
-expose the value. Prefer the hidden prompt for interactive use and
-<code class="docutils literal notranslate"><span class="pre">TYPESAFE_API_KEY</span></code> for non-interactive use. If a secret must be supplied by a
-pipeline, keep it in the environment or protected stdin rather than command
-arguments.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TYPESAFE_API_KEY</span><span class="o">=</span><span class="s1">&#39;...&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">TYPESAFE_API_KEY</span><span class="o">=</span><span class="s1">'...'</span>
 pyjev<span class="w"> </span>auth<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--json
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">pyjev</span> <span class="pre">auth</span> <span class="pre">delete</span></code> removes pyjev-managed persisted credentials but does not
-unset an active <code class="docutils literal notranslate"><span class="pre">TYPESAFE_API_KEY</span></code> environment variable.</p>
+<p>Select Liquid explicitly to manage or test its separate credential. The built-in profile has no default model, so provide one to <code class="docutils literal notranslate"><span class="pre">auth</span> <span class="pre">test</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyjev<span class="w"> </span>auth<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--provider<span class="w"> </span>liquid
+pyjev<span class="w"> </span>auth<span class="w"> </span>status<span class="w"> </span>--provider<span class="w"> </span>liquid<span class="w"> </span>--json
+<span class="nb">export</span><span class="w"> </span><span class="nv">LIQUID_API_KEY</span><span class="o">=</span><span class="s1">'...'</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LIQUID_MODEL</span><span class="o">=</span><span class="s1">'your-model-id'</span>
+pyjev<span class="w"> </span>auth<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--provider<span class="w"> </span>liquid<span class="w"> </span>--model<span class="w"> </span><span class="s2">"</span><span class="nv">$LIQUID_MODEL</span><span class="s2">"</span><span class="w"> </span>--json
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">auth</span> <span class="pre">test</span></code> makes one minimal request through the selected provider adapter and reports only the credential source, status, and model metadata. Liquid test output also identifies the provider. Neither successful nor failed output includes a credential value. <code class="docutils literal notranslate"><span class="pre">auth</span> <span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">auth</span> <span class="pre">delete</span></code> also accept <code class="docutils literal notranslate"><span class="pre">--provider</span></code> and <code class="docutils literal notranslate"><span class="pre">--json</span></code>; deletion affects only the selected provider’s persisted credential and does not unset an active environment variable.
+Missing credentials, authentication rejection, network failures, and API failures use runtime exit code <code class="docutils literal notranslate"><span class="pre">1</span></code> and safe status messages.</p>
+<p>The explicit <code class="docutils literal notranslate"><span class="pre">--api-key</span></code> option remains available for compatibility:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyjev<span class="w"> </span>auth<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--api-key<span class="w"> </span><span class="s1">'...'</span>
+pyjev<span class="w"> </span>auth<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--provider<span class="w"> </span>liquid<span class="w"> </span>--api-key<span class="w"> </span><span class="s1">'...'</span>
+</pre></div>
+</div>
+<p>It is <strong>unsafe</strong> because shell history, process listings, or CI command logs may expose the value. Prefer the hidden prompt for interactive use and the provider’s environment variable for non-interactive use. If a secret must be supplied by a pipeline, keep it in the environment or protected stdin rather than command arguments.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code class="docutils literal notranslate"><span class="pre">--storage</span> <span class="pre">file</span></code> stores the key as plaintext in the user’s configuration
-directory. Restrictive permissions are helpful but do not make the key
-encrypted.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--storage</span> <span class="pre">file</span></code> stores the key as plaintext in a provider-specific file under the user’s configuration directory. Restrictive permissions are helpful but do not make the key encrypted.</p>
 </div>
 </section>
 <section id="credential-sources">

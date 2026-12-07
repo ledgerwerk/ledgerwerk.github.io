@@ -6,7 +6,7 @@ nav_tool: documentledger-main
 docs_project: "documentledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -581,6 +581,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="init">
 <h2>init</h2>
 <p>Initialize Documentledger storage for a project.</p>
+<p>Initialization discovers source roots once and records them in configuration. Use repeatable <code class="docutils literal notranslate"><span class="pre">--source-root</span></code> options when detection is ambiguous or a different explicit set is required.</p>
 <ul class="simple">
 <li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
 <li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
@@ -613,7 +614,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--source-root</span></code></p></td>
 <td><p>no</p></td>
 <td><p>``</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--documentledger-dir</span></code></p></td>
 <td><p>no</p></td>
@@ -632,9 +633,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="example">
-<h3>Example</h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>init
+<section id="examples">
+<h3>Examples</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>init<span class="w"> </span>--project-name<span class="w"> </span>example
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>init<span class="w"> </span>--source-root<span class="w"> </span>src/example<span class="w"> </span>--source-root<span class="w"> </span>tests
 </pre></div>
 </div>
 </section>
@@ -650,23 +654,23 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
 <section id="id1">
-<h3>Syntax</h3>
+<span id="syntax-1"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>status
 </pre></div>
 </div>
 </section>
 <section id="id2">
-<h3>Arguments and options</h3>
+<span id="arguments-and-options-1"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
 <section id="id3">
-<h3>JSON result and errors</h3>
+<span id="json-result-and-errors-1"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
 <section id="id4">
-<h3>Example</h3>
+<span id="examples-1"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>status
 </pre></div>
 </div>
@@ -683,23 +687,23 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
 <section id="id5">
-<h3>Syntax</h3>
+<span id="syntax-2"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>info
 </pre></div>
 </div>
 </section>
 <section id="id6">
-<h3>Arguments and options</h3>
+<span id="arguments-and-options-2"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
 <section id="id7">
-<h3>JSON result and errors</h3>
+<span id="json-result-and-errors-2"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
 <section id="id8">
-<h3>Example</h3>
+<span id="examples-2"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>info
 </pre></div>
 </div>
@@ -716,13 +720,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
 <section id="id9">
-<h3>Syntax</h3>
+<span id="syntax-3"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>doctor
 </pre></div>
 </div>
 </section>
 <section id="id10">
-<h3>Arguments and options</h3>
+<span id="arguments-and-options-3"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -741,11 +745,11 @@ html[data-theme="dark"] .sphinxpress-doc {
 </table>
 </section>
 <section id="id11">
-<h3>JSON result and errors</h3>
+<span id="json-result-and-errors-3"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
 <section id="id12">
-<h3>Example</h3>
+<span id="examples-3"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>doctor
 </pre></div>
 </div>
@@ -754,6 +758,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="check">
 <h2>check</h2>
 <p>Run deterministic CI validation gate.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--complete</span></code> for the strict completion gate. It checks global role-aware mapping coverage, documentation navigation, freshness, link integrity, and current validation attestations.</p>
 <ul class="simple">
 <li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
 <li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
@@ -762,13 +767,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
 <section id="id13">
-<h3>Syntax</h3>
+<span id="syntax-4"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>check
 </pre></div>
 </div>
 </section>
 <section id="id14">
-<h3>Arguments and options</h3>
+<span id="arguments-and-options-4"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -786,23 +791,23 @@ html[data-theme="dark"] .sphinxpress-doc {
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--required-page</span></code></p></td>
 <td><p>no</p></td>
 <td><p>``</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--navigation-target</span></code></p></td>
 <td><p>no</p></td>
 <td><p>``</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="id15">
-<h3>JSON result and errors</h3>
+<span id="json-result-and-errors-4"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
 <section id="id16">
-<h3>Example</h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>check
+<span id="examples-4"></span><h3>Examples</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>check<span class="w"> </span>--complete
 </pre></div>
 </div>
 </section>
@@ -818,23 +823,23 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
 <section id="id17">
-<h3>Syntax</h3>
+<span id="syntax-5"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>next-action
 </pre></div>
 </div>
 </section>
 <section id="id18">
-<h3>Arguments and options</h3>
+<span id="arguments-and-options-5"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
 <section id="id19">
-<h3>JSON result and errors</h3>
+<span id="json-result-and-errors-5"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
 <section id="id20">
-<h3>Example</h3>
+<span id="examples-5"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>next-action
 </pre></div>
 </div>
@@ -851,24 +856,137 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
 <section id="id21">
-<h3>Syntax</h3>
+<span id="syntax-6"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>scan
 </pre></div>
 </div>
 </section>
 <section id="id22">
-<h3>Arguments and options</h3>
+<span id="arguments-and-options-6"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
 <section id="id23">
-<h3>JSON result and errors</h3>
+<span id="json-result-and-errors-6"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
 <section id="id24">
-<h3>Example</h3>
+<span id="examples-6"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>scan
+</pre></div>
+</div>
+</section>
+</section>
+<section id="review">
+<h2>review</h2>
+<p>Review changed source, affected documentation, and safe exact mappings.</p>
+<p>Runs or reuses an incremental scan, proposes only exact policy-approved mappings, and reports affected sections and unresolved coverage gaps. Review does not mark sections fresh.</p>
+<ul class="simple">
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+<li><p><strong>Workspace required:</strong> <code class="docutils literal notranslate"><span class="pre">yes</span></code></p></li>
+<li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
+<li><p><strong>Compatibility aliases:</strong> None</p></li>
+</ul>
+<section id="id25">
+<span id="syntax-7"></span><h3>Syntax</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>review
+</pre></div>
+</div>
+</section>
+<section id="id26">
+<span id="arguments-and-options-7"></span><h3>Arguments and options</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--doc</span></code></p></td>
+<td><p>no</p></td>
+<td><p>``</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--details</span></code></p></td>
+<td><p>no</p></td>
+<td><p>``</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id27">
+<span id="json-result-and-errors-7"></span><h3>JSON result and errors</h3>
+<p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, returns <code class="docutils literal notranslate"><span class="pre">documentledger.review.v1</span></code> with affected sections, relevant unmapped changes, mapping candidates, ignored changes, and a next action. Output arrays are bounded by default; <code class="docutils literal notranslate"><span class="pre">--details</span></code> removes the limits.</p>
+</section>
+<section id="id28">
+<span id="examples-7"></span><h3>Examples</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>review
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>review<span class="w"> </span>--doc<span class="w"> </span>docs/api.md<span class="w"> </span>--details
+</pre></div>
+</div>
+</section>
+</section>
+<section id="finish">
+<h2>finish</h2>
+<p>Audit links, run configured validation, and record section freshness dispositions.</p>
+<p>Audits links, runs configured validation through the canonical verification pipeline, and records freshness only after all checks pass. Unchanged affected sections require an explicit review decision.</p>
+<ul class="simple">
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+<li><p><strong>Workspace required:</strong> <code class="docutils literal notranslate"><span class="pre">yes</span></code></p></li>
+<li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
+<li><p><strong>Compatibility aliases:</strong> None</p></li>
+</ul>
+<section id="id29">
+<span id="syntax-8"></span><h3>Syntax</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>finish
+</pre></div>
+</div>
+</section>
+<section id="id30">
+<span id="arguments-and-options-8"></span><h3>Arguments and options</h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--reviewed-no-change</span></code></p></td>
+<td><p>no</p></td>
+<td><p>``</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--generated-verified</span></code></p></td>
+<td><p>no</p></td>
+<td><p>``</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id31">
+<span id="json-result-and-errors-8"></span><h3>JSON result and errors</h3>
+<p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, returns <code class="docutils literal notranslate"><span class="pre">documentledger.finish.v1</span></code> with freshness dispositions, link-audit state, and validation results. Validation failure or content mutation leaves freshness unchanged.</p>
+</section>
+<section id="id32">
+<span id="examples-8"></span><h3>Examples</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>finish
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>finish<span class="w"> </span>--reviewed-no-change<span class="w"> </span><span class="s2">"docs/api.md#api=The claim remains accurate."</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>finish<span class="w"> </span>--generated-verified<span class="w"> </span><span class="s2">"docs/api.md#reference=Generated output verified."</span>
 </pre></div>
 </div>
 </section>
@@ -876,6 +994,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="coverage">
 <h2>coverage</h2>
 <p>Compute documentation coverage metrics.</p>
+<p>Reports global documentation and source coverage. Source units are grouped by role; only configured mapping-review roles block completion by remaining unlinked.</p>
 <ul class="simple">
 <li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
 <li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
@@ -883,25 +1002,59 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id25">
-<h3>Syntax</h3>
+<section id="id33">
+<span id="syntax-9"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>coverage
 </pre></div>
 </div>
 </section>
-<section id="id26">
-<h3>Arguments and options</h3>
+<section id="id34">
+<span id="arguments-and-options-9"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
-<section id="id27">
-<h3>JSON result and errors</h3>
+<section id="id35">
+<span id="json-result-and-errors-9"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id28">
-<h3>Example</h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>coverage
+<section id="id36">
+<span id="examples-9"></span><h3>Examples</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>coverage
+</pre></div>
+</div>
+</section>
+</section>
+<section id="capabilities">
+<h2>capabilities</h2>
+<p>Report versioned features and the canonical command surface.</p>
+<p>Probe this command before choosing optional automation. Each advertised capability is versioned and corresponds to an available workflow in the installed package.</p>
+<ul class="simple">
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+<li><p><strong>Workspace required:</strong> <code class="docutils literal notranslate"><span class="pre">no</span></code></p></li>
+<li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
+<li><p><strong>Compatibility aliases:</strong> None</p></li>
+</ul>
+<section id="id37">
+<span id="syntax-10"></span><h3>Syntax</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>capabilities
+</pre></div>
+</div>
+</section>
+<section id="id38">
+<span id="arguments-and-options-10"></span><h3>Arguments and options</h3>
+<ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</section>
+<section id="id39">
+<span id="json-result-and-errors-10"></span><h3>JSON result and errors</h3>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">documentledger.capabilities.v1</span></code>, the package version, storage schema, feature flags, versioned capability identifiers, and canonical command paths.</p>
+</section>
+<section id="id40">
+<span id="examples-10"></span><h3>Examples</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>capabilities
 </pre></div>
 </div>
 </section>
@@ -916,24 +1069,24 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id29">
-<h3>Syntax</h3>
+<section id="id41">
+<span id="syntax-11"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>commands
 </pre></div>
 </div>
 </section>
-<section id="id30">
-<h3>Arguments and options</h3>
+<section id="id42">
+<span id="arguments-and-options-11"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
-<section id="id31">
-<h3>JSON result and errors</h3>
+<section id="id43">
+<span id="json-result-and-errors-11"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id32">
-<h3>Example</h3>
+<section id="id44">
+<span id="examples-11"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>commands
 </pre></div>
 </div>
@@ -949,14 +1102,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">command-path</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id33">
-<h3>Syntax</h3>
+<section id="id45">
+<span id="syntax-12"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span><span class="nb">help</span>
 </pre></div>
 </div>
 </section>
-<section id="id34">
-<h3>Arguments and options</h3>
+<section id="id46">
+<span id="arguments-and-options-12"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -969,17 +1122,17 @@ html[data-theme="dark"] .sphinxpress-doc {
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">command_path</span></code></p></td>
 <td><p>no</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="id35">
-<h3>JSON result and errors</h3>
+<section id="id47">
+<span id="json-result-and-errors-12"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id36">
-<h3>Example</h3>
+<section id="id48">
+<span id="examples-12"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span><span class="nb">help</span>
 </pre></div>
 </div>
@@ -995,24 +1148,24 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id37">
-<h3>Syntax</h3>
+<section id="id49">
+<span id="syntax-13"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>config<span class="w"> </span>show
 </pre></div>
 </div>
 </section>
-<section id="id38">
-<h3>Arguments and options</h3>
+<section id="id50">
+<span id="arguments-and-options-13"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
-<section id="id39">
-<h3>JSON result and errors</h3>
+<section id="id51">
+<span id="json-result-and-errors-13"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id40">
-<h3>Example</h3>
+<section id="id52">
+<span id="examples-13"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>config<span class="w"> </span>show
 </pre></div>
 </div>
@@ -1028,14 +1181,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id41">
-<h3>Syntax</h3>
+<section id="id53">
+<span id="syntax-14"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>config<span class="w"> </span>validate
 </pre></div>
 </div>
 </section>
-<section id="id42">
-<h3>Arguments and options</h3>
+<section id="id54">
+<span id="arguments-and-options-14"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1053,12 +1206,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id43">
-<h3>JSON result and errors</h3>
+<section id="id55">
+<span id="json-result-and-errors-14"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id44">
-<h3>Example</h3>
+<section id="id56">
+<span id="examples-14"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>config<span class="w"> </span>validate
 </pre></div>
 </div>
@@ -1074,24 +1227,24 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id45">
-<h3>Syntax</h3>
+<section id="id57">
+<span id="syntax-15"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>schema<span class="w"> </span>list
 </pre></div>
 </div>
 </section>
-<section id="id46">
-<h3>Arguments and options</h3>
+<section id="id58">
+<span id="arguments-and-options-15"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
-<section id="id47">
-<h3>JSON result and errors</h3>
+<section id="id59">
+<span id="json-result-and-errors-15"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id48">
-<h3>Example</h3>
+<section id="id60">
+<span id="examples-15"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>schema<span class="w"> </span>list
 </pre></div>
 </div>
@@ -1107,14 +1260,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">schema-name</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id49">
-<h3>Syntax</h3>
+<section id="id61">
+<span id="syntax-16"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>schema<span class="w"> </span>show
 </pre></div>
 </div>
 </section>
-<section id="id50">
-<h3>Arguments and options</h3>
+<section id="id62">
+<span id="arguments-and-options-16"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1132,12 +1285,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id51">
-<h3>JSON result and errors</h3>
+<section id="id63">
+<span id="json-result-and-errors-16"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id52">
-<h3>Example</h3>
+<section id="id64">
+<span id="examples-16"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>schema<span class="w"> </span>show
 </pre></div>
 </div>
@@ -1153,14 +1306,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">schema-name</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id53">
-<h3>Syntax</h3>
+<section id="id65">
+<span id="syntax-17"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>schema<span class="w"> </span>values
 </pre></div>
 </div>
 </section>
-<section id="id54">
-<h3>Arguments and options</h3>
+<section id="id66">
+<span id="arguments-and-options-17"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1178,12 +1331,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id55">
-<h3>JSON result and errors</h3>
+<section id="id67">
+<span id="json-result-and-errors-17"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id56">
-<h3>Example</h3>
+<section id="id68">
+<span id="examples-17"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>schema<span class="w"> </span>values
 </pre></div>
 </div>
@@ -1199,24 +1352,24 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">docs</span> <span class="pre">list</span></code></p></li>
 </ul>
-<section id="id57">
-<h3>Syntax</h3>
+<section id="id69">
+<span id="syntax-18"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>list
 </pre></div>
 </div>
 </section>
-<section id="id58">
-<h3>Arguments and options</h3>
+<section id="id70">
+<span id="arguments-and-options-18"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
-<section id="id59">
-<h3>JSON result and errors</h3>
+<section id="id71">
+<span id="json-result-and-errors-18"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id60">
-<h3>Example</h3>
+<section id="id72">
+<span id="examples-18"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>list
 </pre></div>
 </div>
@@ -1232,14 +1385,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">document-or-section</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">docs</span> <span class="pre">sections</span></code></p></li>
 </ul>
-<section id="id61">
-<h3>Syntax</h3>
+<section id="id73">
+<span id="syntax-19"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>sections
 </pre></div>
 </div>
 </section>
-<section id="id62">
-<h3>Arguments and options</h3>
+<section id="id74">
+<span id="arguments-and-options-19"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1272,12 +1425,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id63">
-<h3>JSON result and errors</h3>
+<section id="id75">
+<span id="json-result-and-errors-19"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id64">
-<h3>Example</h3>
+<section id="id76">
+<span id="examples-19"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>sections
 </pre></div>
 </div>
@@ -1293,14 +1446,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">docs</span> <span class="pre">affected</span></code></p></li>
 </ul>
-<section id="id65">
-<h3>Syntax</h3>
+<section id="id77">
+<span id="syntax-20"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>affected
 </pre></div>
 </div>
 </section>
-<section id="id66">
-<h3>Arguments and options</h3>
+<section id="id78">
+<span id="arguments-and-options-20"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1318,12 +1471,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id67">
-<h3>JSON result and errors</h3>
+<section id="id79">
+<span id="json-result-and-errors-20"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id68">
-<h3>Example</h3>
+<section id="id80">
+<span id="examples-20"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>affected
 </pre></div>
 </div>
@@ -1339,24 +1492,24 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">docs</span> <span class="pre">stale</span></code></p></li>
 </ul>
-<section id="id69">
-<h3>Syntax</h3>
+<section id="id81">
+<span id="syntax-21"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>stale
 </pre></div>
 </div>
 </section>
-<section id="id70">
-<h3>Arguments and options</h3>
+<section id="id82">
+<span id="arguments-and-options-21"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
-<section id="id71">
-<h3>JSON result and errors</h3>
+<section id="id83">
+<span id="json-result-and-errors-21"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id72">
-<h3>Example</h3>
+<section id="id84">
+<span id="examples-21"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>stale
 </pre></div>
 </div>
@@ -1365,6 +1518,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="document-build-context">
 <h2>document build-context</h2>
 <p>Build a bounded documentation update context.</p>
+<p>Builds bounded source-backed context for bootstrap or documentation updates. When pagination is advertised, continue with <code class="docutils literal notranslate"><span class="pre">--cursor</span> <span class="pre">NEXT_CURSOR</span></code> until the result is not truncated; do not treat omitted evidence as reviewed.</p>
 <ul class="simple">
 <li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
 <li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
@@ -1372,14 +1526,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">document-or-section</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">docs</span> <span class="pre">build-context</span></code></p></li>
 </ul>
-<section id="id73">
-<h3>Syntax</h3>
+<section id="id85">
+<span id="syntax-22"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>build-context
 </pre></div>
 </div>
 </section>
-<section id="id74">
-<h3>Arguments and options</h3>
+<section id="id86">
+<span id="arguments-and-options-22"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1462,13 +1616,16 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id75">
-<h3>JSON result and errors</h3>
+<section id="id87">
+<span id="json-result-and-errors-22"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id76">
-<h3>Example</h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>build-context
+<section id="id88">
+<span id="examples-22"></span><h3>Examples</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--affected<span class="w"> </span>--include-unlinked<span class="w"> </span>--out<span class="w"> </span>-
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>document<span class="w"> </span>build-context<span class="w"> </span>--bootstrap<span class="w"> </span>--page-size<span class="w"> </span><span class="m">40</span><span class="w"> </span>--out<span class="w"> </span>-
 </pre></div>
 </div>
 </section>
@@ -1476,6 +1633,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="document-validate">
 <h2>document validate</h2>
 <p>Run configured validation and record a current-content attestation.</p>
+<p>Runs the configured documentation validation commands and records an attestation for the current source, documentation, configuration, and scan snapshot.</p>
 <ul class="simple">
 <li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
 <li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
@@ -1483,14 +1641,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">validation-command</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id77">
-<h3>Syntax</h3>
+<section id="id89">
+<span id="syntax-23"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>validate
 </pre></div>
 </div>
 </section>
-<section id="id78">
-<h3>Arguments and options</h3>
+<section id="id90">
+<span id="arguments-and-options-23"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1503,22 +1661,22 @@ html[data-theme="dark"] .sphinxpress-doc {
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--required-page</span></code></p></td>
 <td><p>no</p></td>
 <td><p>``</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--navigation-target</span></code></p></td>
 <td><p>no</p></td>
 <td><p>``</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="id79">
-<h3>JSON result and errors</h3>
+<section id="id91">
+<span id="json-result-and-errors-23"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id80">
-<h3>Example</h3>
+<section id="id92">
+<span id="examples-23"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>validate
 </pre></div>
 </div>
@@ -1534,14 +1692,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">document-or-section</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">mark-fresh</span></code></p></li>
 </ul>
-<section id="id81">
-<h3>Syntax</h3>
+<section id="id93">
+<span id="syntax-24"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>mark-fresh
 </pre></div>
 </div>
 </section>
-<section id="id82">
-<h3>Arguments and options</h3>
+<section id="id94">
+<span id="arguments-and-options-24"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1584,12 +1742,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id83">
-<h3>JSON result and errors</h3>
+<section id="id95">
+<span id="json-result-and-errors-24"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id84">
-<h3>Example</h3>
+<section id="id96">
+<span id="examples-24"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>mark-fresh
 </pre></div>
 </div>
@@ -1605,14 +1763,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">sources</span> <span class="pre">list</span></code></p></li>
 </ul>
-<section id="id85">
-<h3>Syntax</h3>
+<section id="id97">
+<span id="syntax-25"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span><span class="nb">source</span><span class="w"> </span>list
 </pre></div>
 </div>
 </section>
-<section id="id86">
-<h3>Arguments and options</h3>
+<section id="id98">
+<span id="arguments-and-options-25"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1625,7 +1783,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--kind</span></code></p></td>
 <td><p>no</p></td>
 <td><p>``</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--path</span></code></p></td>
 <td><p>no</p></td>
@@ -1670,12 +1828,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id87">
-<h3>JSON result and errors</h3>
+<section id="id99">
+<span id="json-result-and-errors-25"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id88">
-<h3>Example</h3>
+<section id="id100">
+<span id="examples-25"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span><span class="nb">source</span><span class="w"> </span>list
 </pre></div>
 </div>
@@ -1691,14 +1849,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">source-unit</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">sources</span> <span class="pre">show</span></code></p></li>
 </ul>
-<section id="id89">
-<h3>Syntax</h3>
+<section id="id101">
+<span id="syntax-26"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span><span class="nb">source</span><span class="w"> </span>show
 </pre></div>
 </div>
 </section>
-<section id="id90">
-<h3>Arguments and options</h3>
+<section id="id102">
+<span id="arguments-and-options-26"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1716,12 +1874,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id91">
-<h3>JSON result and errors</h3>
+<section id="id103">
+<span id="json-result-and-errors-26"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id92">
-<h3>Example</h3>
+<section id="id104">
+<span id="examples-26"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span><span class="nb">source</span><span class="w"> </span>show
 </pre></div>
 </div>
@@ -1737,24 +1895,24 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">links</span> <span class="pre">list</span></code></p></li>
 </ul>
-<section id="id93">
-<h3>Syntax</h3>
+<section id="id105">
+<span id="syntax-27"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>list
 </pre></div>
 </div>
 </section>
-<section id="id94">
-<h3>Arguments and options</h3>
+<section id="id106">
+<span id="arguments-and-options-27"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
-<section id="id95">
-<h3>JSON result and errors</h3>
+<section id="id107">
+<span id="json-result-and-errors-27"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id96">
-<h3>Example</h3>
+<section id="id108">
+<span id="examples-27"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>list
 </pre></div>
 </div>
@@ -1770,14 +1928,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">links</span> <span class="pre">add</span></code></p></li>
 </ul>
-<section id="id97">
-<h3>Syntax</h3>
+<section id="id109">
+<span id="syntax-28"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>add
 </pre></div>
 </div>
 </section>
-<section id="id98">
-<h3>Arguments and options</h3>
+<section id="id110">
+<span id="arguments-and-options-28"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1805,12 +1963,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id99">
-<h3>JSON result and errors</h3>
+<section id="id111">
+<span id="json-result-and-errors-28"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id100">
-<h3>Example</h3>
+<section id="id112">
+<span id="examples-28"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>add
 </pre></div>
 </div>
@@ -1826,14 +1984,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">links</span> <span class="pre">remove</span></code></p></li>
 </ul>
-<section id="id101">
-<h3>Syntax</h3>
+<section id="id113">
+<span id="syntax-29"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>remove
 </pre></div>
 </div>
 </section>
-<section id="id102">
-<h3>Arguments and options</h3>
+<section id="id114">
+<span id="arguments-and-options-29"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1856,12 +2014,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id103">
-<h3>JSON result and errors</h3>
+<section id="id115">
+<span id="json-result-and-errors-29"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id104">
-<h3>Example</h3>
+<section id="id116">
+<span id="examples-29"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>remove
 </pre></div>
 </div>
@@ -1877,14 +2035,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">links</span> <span class="pre">add-section</span></code></p></li>
 </ul>
-<section id="id105">
-<h3>Syntax</h3>
+<section id="id117">
+<span id="syntax-30"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>add-section
 </pre></div>
 </div>
 </section>
-<section id="id106">
-<h3>Arguments and options</h3>
+<section id="id118">
+<span id="arguments-and-options-30"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1927,12 +2085,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id107">
-<h3>JSON result and errors</h3>
+<section id="id119">
+<span id="json-result-and-errors-30"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id108">
-<h3>Example</h3>
+<section id="id120">
+<span id="examples-30"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>add-section
 </pre></div>
 </div>
@@ -1948,14 +2106,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">links</span> <span class="pre">remove-section</span></code></p></li>
 </ul>
-<section id="id109">
-<h3>Syntax</h3>
+<section id="id121">
+<span id="syntax-31"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>remove-section
 </pre></div>
 </div>
 </section>
-<section id="id110">
-<h3>Arguments and options</h3>
+<section id="id122">
+<span id="arguments-and-options-31"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -1983,12 +2141,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id111">
-<h3>JSON result and errors</h3>
+<section id="id123">
+<span id="json-result-and-errors-31"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id112">
-<h3>Example</h3>
+<section id="id124">
+<span id="examples-31"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>remove-section
 </pre></div>
 </div>
@@ -1997,6 +2155,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="link-import-map">
 <h2>link import-map</h2>
 <p>Import a mapping batch of links.</p>
+<p>For manifest-owned proposal directories, review the scan-bound batch before applying it. <code class="docutils literal notranslate"><span class="pre">--check-and-apply</span></code> accepts only files recorded as reviewed. Standalone mapping files can be validated or applied separately.</p>
 <ul class="simple">
 <li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
 <li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
@@ -2004,14 +2163,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">links</span> <span class="pre">import-map</span></code></p></li>
 </ul>
-<section id="id113">
-<h3>Syntax</h3>
+<section id="id125">
+<span id="syntax-32"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>import-map
 </pre></div>
 </div>
 </section>
-<section id="id114">
-<h3>Arguments and options</h3>
+<section id="id126">
+<span id="arguments-and-options-32"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -2024,7 +2183,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--file</span></code></p></td>
 <td><p>no</p></td>
 <td><p>``</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--directory</span></code></p></td>
 <td><p>no</p></td>
@@ -2059,13 +2218,19 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id115">
-<h3>JSON result and errors</h3>
+<section id="id127">
+<span id="json-result-and-errors-32"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id116">
-<h3>Example</h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>import-map
+<section id="id128">
+<span id="examples-32"></span><h3>Examples</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--directory<span class="w"> </span>./proposals<span class="w"> </span>--review
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--directory<span class="w"> </span>./proposals<span class="w"> </span>--check-and-apply
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>link<span class="w"> </span>import-map<span class="w"> </span>--file<span class="w"> </span>./mapping.yaml<span class="w"> </span>--validate
 </pre></div>
 </div>
 </section>
@@ -2080,24 +2245,24 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">links</span> <span class="pre">audit</span></code></p></li>
 </ul>
-<section id="id117">
-<h3>Syntax</h3>
+<section id="id129">
+<span id="syntax-33"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>audit
 </pre></div>
 </div>
 </section>
-<section id="id118">
-<h3>Arguments and options</h3>
+<section id="id130">
+<span id="arguments-and-options-33"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
-<section id="id119">
-<h3>JSON result and errors</h3>
+<section id="id131">
+<span id="json-result-and-errors-33"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id120">
-<h3>Example</h3>
+<section id="id132">
+<span id="examples-33"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>audit
 </pre></div>
 </div>
@@ -2106,6 +2271,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="link-propose">
 <h2>link propose</h2>
 <p>Propose new links from source inventory.</p>
+<p>Generates deterministic evidence-ranked mappings from a completed scan and writes a scan-bound manifest for the proposal batch. Documents without confident candidates remain represented in that manifest.</p>
 <ul class="simple">
 <li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
 <li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
@@ -2113,14 +2279,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">links</span> <span class="pre">propose</span></code></p></li>
 </ul>
-<section id="id121">
-<h3>Syntax</h3>
+<section id="id133">
+<span id="syntax-34"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>propose
 </pre></div>
 </div>
 </section>
-<section id="id122">
-<h3>Arguments and options</h3>
+<section id="id134">
+<span id="arguments-and-options-34"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -2153,13 +2319,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id123">
-<h3>JSON result and errors</h3>
+<section id="id135">
+<span id="json-result-and-errors-34"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id124">
-<h3>Example</h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>propose
+<section id="id136">
+<span id="examples-34"></span><h3>Examples</h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>link<span class="w"> </span>propose<span class="w"> </span>--all-docs<span class="w"> </span>--out-dir<span class="w"> </span>./proposals
 </pre></div>
 </div>
 </section>
@@ -2174,24 +2340,24 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id125">
-<h3>Syntax</h3>
+<section id="id137">
+<span id="syntax-35"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>storage<span class="w"> </span>where
 </pre></div>
 </div>
 </section>
-<section id="id126">
-<h3>Arguments and options</h3>
+<section id="id138">
+<span id="arguments-and-options-35"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
-<section id="id127">
-<h3>JSON result and errors</h3>
+<section id="id139">
+<span id="json-result-and-errors-35"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id128">
-<h3>Example</h3>
+<section id="id140">
+<span id="examples-35"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>storage<span class="w"> </span>where
 </pre></div>
 </div>
@@ -2207,14 +2373,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">verify</span></code></p></li>
 </ul>
-<section id="id129">
-<h3>Syntax</h3>
+<section id="id141">
+<span id="syntax-36"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>storage<span class="w"> </span>validate
 </pre></div>
 </div>
 </section>
-<section id="id130">
-<h3>Arguments and options</h3>
+<section id="id142">
+<span id="arguments-and-options-36"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -2232,12 +2398,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id131">
-<h3>JSON result and errors</h3>
+<section id="id143">
+<span id="json-result-and-errors-36"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id132">
-<h3>Example</h3>
+<section id="id144">
+<span id="examples-36"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>storage<span class="w"> </span>validate
 </pre></div>
 </div>
@@ -2253,24 +2419,24 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id133">
-<h3>Syntax</h3>
+<section id="id145">
+<span id="syntax-37"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>migrate<span class="w"> </span>status
 </pre></div>
 </div>
 </section>
-<section id="id134">
-<h3>Arguments and options</h3>
+<section id="id146">
+<span id="arguments-and-options-37"></span><h3>Arguments and options</h3>
 <ul class="simple">
 <li><p>None.</p></li>
 </ul>
 </section>
-<section id="id135">
-<h3>JSON result and errors</h3>
+<section id="id147">
+<span id="json-result-and-errors-37"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id136">
-<h3>Example</h3>
+<section id="id148">
+<span id="examples-37"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>migrate<span class="w"> </span>status
 </pre></div>
 </div>
@@ -2286,14 +2452,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">migration-name</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id137">
-<h3>Syntax</h3>
+<section id="id149">
+<span id="syntax-38"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>migrate<span class="w"> </span>plan
 </pre></div>
 </div>
 </section>
-<section id="id138">
-<h3>Arguments and options</h3>
+<section id="id150">
+<span id="arguments-and-options-38"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -2336,12 +2502,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id139">
-<h3>JSON result and errors</h3>
+<section id="id151">
+<span id="json-result-and-errors-38"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id140">
-<h3>Example</h3>
+<section id="id152">
+<span id="examples-38"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>migrate<span class="w"> </span>plan
 </pre></div>
 </div>
@@ -2357,14 +2523,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">migration-name</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id141">
-<h3>Syntax</h3>
+<section id="id153">
+<span id="syntax-39"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>migrate<span class="w"> </span>apply
 </pre></div>
 </div>
 </section>
-<section id="id142">
-<h3>Arguments and options</h3>
+<section id="id154">
+<span id="arguments-and-options-39"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -2402,12 +2568,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id143">
-<h3>JSON result and errors</h3>
+<section id="id155">
+<span id="json-result-and-errors-39"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id144">
-<h3>Example</h3>
+<section id="id156">
+<span id="examples-39"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>migrate<span class="w"> </span>apply
 </pre></div>
 </div>
@@ -2423,14 +2589,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id145">
-<h3>Syntax</h3>
+<section id="id157">
+<span id="syntax-40"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>migrate<span class="w"> </span>recover
 </pre></div>
 </div>
 </section>
-<section id="id146">
-<h3>Arguments and options</h3>
+<section id="id158">
+<span id="arguments-and-options-40"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -2453,12 +2619,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id147">
-<h3>JSON result and errors</h3>
+<section id="id159">
+<span id="json-result-and-errors-40"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id148">
-<h3>Example</h3>
+<section id="id160">
+<span id="examples-40"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>migrate<span class="w"> </span>recover
 </pre></div>
 </div>
@@ -2474,14 +2640,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Targeting:</strong> <code class="docutils literal notranslate"><span class="pre">migration-name</span></code></p></li>
 <li><p><strong>Compatibility aliases:</strong> None</p></li>
 </ul>
-<section id="id149">
-<h3>Syntax</h3>
+<section id="id161">
+<span id="syntax-41"></span><h3>Syntax</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>migrate<span class="w"> </span>cleanup
 </pre></div>
 </div>
 </section>
-<section id="id150">
-<h3>Arguments and options</h3>
+<section id="id162">
+<span id="arguments-and-options-41"></span><h3>Arguments and options</h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -2524,12 +2690,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tbody>
 </table>
 </section>
-<section id="id151">
-<h3>JSON result and errors</h3>
+<section id="id163">
+<span id="json-result-and-errors-41"></span><h3>JSON result and errors</h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--json</span></code>, the command returns <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, a command-specific <code class="docutils literal notranslate"><span class="pre">result</span></code>, and <code class="docutils literal notranslate"><span class="pre">events</span></code>. Failures return the normalized <code class="docutils literal notranslate"><span class="pre">error</span></code> object with <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">remediation</span></code>, and <code class="docutils literal notranslate"><span class="pre">details.domain_code</span></code>. Invalid workspace, selector, cursor, link, or migration state is reported before a write when applicable.</p>
 </section>
-<section id="id152">
-<h3>Example</h3>
+<section id="id164">
+<span id="examples-41"></span><h3>Examples</h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>migrate<span class="w"> </span>cleanup
 </pre></div>
 </div>

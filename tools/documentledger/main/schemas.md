@@ -6,7 +6,7 @@ nav_tool: documentledger-main
 docs_project: "documentledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -545,7 +545,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p>Schema names and versions below are read from the current storage implementation.</p>
 <!-- docledger-section: schemas-storage -->
 <section id="storage-yaml-schema-version-5">
-<h2><code class="docutils literal notranslate"><span class="pre">storage.yaml</span></code> — schema version 5</h2>
+<span id="storageyaml--schema-version-5"></span><h2><code class="docutils literal notranslate"><span class="pre">storage.yaml</span></code> — schema version 5</h2>
 <p>Owner: Documentledger durable data mount. Committed source of truth. Required keys include <code class="docutils literal notranslate"><span class="pre">schema_version</span></code>, <code class="docutils literal notranslate"><span class="pre">project_uuid</span></code>, positive <code class="docutils literal notranslate"><span class="pre">state_version</span></code>, latest scan version/counts, source-index filename, and source-index hash. Timestamp keys are stripped and not part of the contract. Unknown fields are normalized conservatively; incompatible versions fail.</p>
 <!-- docledger-section: schemas-scan-index -->
 </section>
@@ -556,7 +556,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="document-records-and-section-links">
 <h2>Document records and section links</h2>
-<p>Document records use <code class="docutils literal notranslate"><span class="pre">documentledger.doc_record.v4</span></code>. A record contains <code class="docutils literal notranslate"><span class="pre">doc_path</span></code>, section records, section hashes, <code class="docutils literal notranslate"><span class="pre">linked_sources</span></code>, <code class="docutils literal notranslate"><span class="pre">last_fresh_scan_version</span></code>, <code class="docutils literal notranslate"><span class="pre">last_fresh_hash</span></code>, notes, and integer <code class="docutils literal notranslate"><span class="pre">version</span></code>. Section links identify a source unit and carry coverage, impact, reason, and tracked hash dimensions. Missing sections or source units fail link audits.</p>
+<p>Document records use <code class="docutils literal notranslate"><span class="pre">documentledger.doc_record.v5</span></code>; v4 records remain readable and are normalized on write. A record contains <code class="docutils literal notranslate"><span class="pre">doc_path</span></code>, section records, section hashes, <code class="docutils literal notranslate"><span class="pre">linked_sources</span></code>, <code class="docutils literal notranslate"><span class="pre">last_fresh_scan_version</span></code>, <code class="docutils literal notranslate"><span class="pre">last_fresh_hash</span></code>, notes, and integer <code class="docutils literal notranslate"><span class="pre">version</span></code>. Section records include heading-independent <code class="docutils literal notranslate"><span class="pre">body_hash</span></code> and <code class="docutils literal notranslate"><span class="pre">body_length</span></code> for conservative rename reconciliation, plus optional freshness dispositions (<code class="docutils literal notranslate"><span class="pre">updated</span></code>, <code class="docutils literal notranslate"><span class="pre">reviewed-no-change</span></code>, or <code class="docutils literal notranslate"><span class="pre">generated-verified</span></code>) and a pending section hash used to preserve failed finish retries. Section links identify a source unit and carry coverage, impact, reason, and tracked hash dimensions. Missing sections or source units fail link audits.</p>
 <!-- docledger-section: schemas-mapping-migration -->
 </section>
 <section id="mapping-and-migration-payloads">
@@ -568,15 +568,15 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h2>CLI envelope</h2>
 <p>Successful JSON commands return an <code class="docutils literal notranslate"><span class="pre">ok:</span> <span class="pre">true</span></code> envelope with a command and result. Errors use:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;ok&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;scan&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;workspace-not-found&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;remediation&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">&quot;details&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;domain_code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;workspace_not_found&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"scan"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"workspace-not-found"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"remediation"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"details"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"domain_code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"workspace_not_found"</span><span class="w"> </span><span class="p">}</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;events&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="nt">"events"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">}</span>
 </pre></div>
 </div>

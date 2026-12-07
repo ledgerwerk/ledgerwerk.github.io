@@ -559,35 +559,35 @@ causes <code class="docutils literal notranslate"><span class="pre">--env</span>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">config_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
 
 <span class="k">[wiki]</span>
-<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;my_wiki&quot;</span>
-<span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;logseq&quot;</span>
-<span class="n">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;~/Documents/Logseq/MyGraph&quot;</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my_wiki"</span>
+<span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"logseq"</span>
+<span class="n">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"~/Documents/Logseq/MyGraph"</span>
 
 <span class="k">[paths]</span>
-<span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Raw&quot;</span>
-<span class="n">sources</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Raw/Sources&quot;</span>
-<span class="n">files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Raw/Files&quot;</span>
-<span class="n">wiki</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Wiki&quot;</span>
-<span class="n">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Schema&quot;</span>
-<span class="n">templates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;_templates&quot;</span>
-<span class="n">agents</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AGENTS.md&quot;</span>
+<span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Raw"</span>
+<span class="n">sources</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Raw/Sources"</span>
+<span class="n">files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Raw/Files"</span>
+<span class="n">wiki</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Wiki"</span>
+<span class="n">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Schema"</span>
+<span class="n">templates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"_templates"</span>
+<span class="n">agents</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AGENTS.md"</span>
 
 <span class="k">[links]</span>
-<span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;wikilink&quot;</span>
+<span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"wikilink"</span>
 
 <span class="k">[profile.logseq]</span>
 <span class="n">flat_pages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">namespace_separator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;___&quot;</span>
-<span class="n">property_style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;logseq&quot;</span>
-<span class="n">pages_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;pages&quot;</span>
+<span class="n">namespace_separator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"___"</span>
+<span class="n">property_style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"logseq"</span>
+<span class="n">pages_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"pages"</span>
 
 <span class="k">[profile.obsidian]</span>
-<span class="n">hub_filename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;_index.md&quot;</span>
+<span class="n">hub_filename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"_index.md"</span>
 <span class="n">nested_dirs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">exclude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;.obsidian/workspace.json&quot;</span><span class="p">]</span>
+<span class="n">exclude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">".obsidian/workspace.json"</span><span class="p">]</span>
 
 <span class="k">[profile.markdown]</span>
-<span class="n">hub_filename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;index.md&quot;</span>
+<span class="n">hub_filename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"index.md"</span>
 <span class="n">nested_dirs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 </pre></div>
 </div>
@@ -618,28 +618,28 @@ causes <code class="docutils literal notranslate"><span class="pre">--env</span>
 <p>WikiMason supports configurable operational logging and rotation.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[logging]</span>
 <span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Wiki/log.md&quot;</span>
-<span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;normal&quot;</span><span class="w">              </span><span class="c1"># quiet | normal | diagnostic</span>
-<span class="n">min_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;info&quot;</span><span class="w">           </span><span class="c1"># info | warning | error</span>
+<span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Wiki/log.md"</span>
+<span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"normal"</span><span class="w">              </span><span class="c1"># quiet | normal | diagnostic</span>
+<span class="n">min_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"info"</span><span class="w">           </span><span class="c1"># info | warning | error</span>
 <span class="n">include_audit_success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">include_metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
-<span class="n">include_counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;non_clean&quot;</span><span class="w"> </span><span class="c1"># never | non_clean | always</span>
+<span class="n">include_counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"non_clean"</span><span class="w"> </span><span class="c1"># never | non_clean | always</span>
 <span class="n">max_summary_chars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">160</span>
 <span class="n">include_commands</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>
 <span class="n">exclude_commands</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
-<span class="w">  </span><span class="s2">&quot;doctor&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="s2">&quot;vault.doctor&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="s2">&quot;links.check&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="s2">&quot;source.coverage&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="s2">&quot;ingest.plan&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"doctor"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"vault.doctor"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"links.check"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"source.coverage"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"ingest.plan"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="k">[logging.rotation]</span>
 <span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;size&quot;</span><span class="w">            </span><span class="c1"># none | size</span>
+<span class="n">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"size"</span><span class="w">            </span><span class="c1"># none | size</span>
 <span class="n">max_bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1048576</span>
 <span class="n">max_files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
-<span class="n">archive_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Wiki/logs&quot;</span>
+<span class="n">archive_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Wiki/logs"</span>
 </pre></div>
 </div>
 <p>Behavior:</p>

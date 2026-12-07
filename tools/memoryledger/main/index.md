@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "e2ee78a1dd69faca9708fc220c8b028b5efe3824"
+docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
 search_enabled: true
 ---
 
@@ -553,10 +553,10 @@ directly. Update memory records, review them, build, and export instead.</p>
 <section id="five-command-quick-start">
 <h2>Five-command quick start</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>init
-memoryledger<span class="w"> </span>memory<span class="w"> </span>create<span class="w"> </span>--kind<span class="w"> </span>rule<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;Use plans&quot;</span><span class="w"> </span>--stdin<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+memoryledger<span class="w"> </span>memory<span class="w"> </span>create<span class="w"> </span>--kind<span class="w"> </span>rule<span class="w"> </span>--title<span class="w"> </span><span class="s2">"Use plans"</span><span class="w"> </span>--stdin<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">Always create and review a plan before implementation.</span>
 <span class="s">EOF</span>
-memoryledger<span class="w"> </span>review<span class="w"> </span>accept<span class="w"> </span>memory-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;User approved the project rule.&quot;</span>
+memoryledger<span class="w"> </span>review<span class="w"> </span>accept<span class="w"> </span>memory-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"User approved the project rule."</span>
 memoryledger<span class="w"> </span>build
 memoryledger<span class="w"> </span><span class="nb">export</span>
 </pre></div>

@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "e2ee78a1dd69faca9708fc220c8b028b5efe3824"
+docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
 search_enabled: true
 ---
 
@@ -544,7 +544,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h1>Importing memory</h1>
 <p>Text, run HTML, and current-run import paths create candidates and preserve
 provenance:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>import<span class="w"> </span>text<span class="w"> </span>--stdin<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>import<span class="w"> </span>text<span class="w"> </span>--stdin<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">The focused test suite must pass before the full suite.</span>
 <span class="s">EOF</span>
 memoryledger<span class="w"> </span>import<span class="w"> </span>run-html<span class="w"> </span>--file<span class="w"> </span>run.html

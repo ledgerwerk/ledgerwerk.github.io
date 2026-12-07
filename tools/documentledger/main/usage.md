@@ -6,7 +6,7 @@ nav_tool: documentledger-main
 docs_project: "documentledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "cb6e19559142d93cf57e83fdca1fa7a43ffc3cd6"
+docs_commit: "86289a05c97975fa7c4e189a948fb02aaadc1475"
 search_enabled: true
 ---
 
@@ -555,12 +555,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="inspect-status-and-next-action">
 <h2>Inspect status and next action</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>status
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>--json<span class="w"> </span>capabilities
+documentledger<span class="w"> </span>--json<span class="w"> </span>status
 documentledger<span class="w"> </span>--json<span class="w"> </span>doctor
 documentledger<span class="w"> </span>--json<span class="w"> </span>next-action
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">uninitialized</span></code> means no resolvable canonical project or its required metadata, not simply that a legacy root TOML file is absent. Diagnostics distinguish missing bindings, missing data, invalid configuration, and link/index problems.</p>
+<p>Probe <code class="docutils literal notranslate"><span class="pre">capabilities</span></code> before relying on optional workflow commands. Status distinguishes an <code class="docutils literal notranslate"><span class="pre">uninitialized</span></code> workspace from a ready workspace and includes a recommended next action. Its <code class="docutils literal notranslate"><span class="pre">state</span></code> is <code class="docutils literal notranslate"><span class="pre">bootstrap_required</span></code> when no baseline or links exist, <code class="docutils literal notranslate"><span class="pre">incremental_affected</span></code> when linked sections need updating, <code class="docutils literal notranslate"><span class="pre">mapping_incomplete</span></code> when relevant changed units have no mappings, and <code class="docutils literal notranslate"><span class="pre">incremental_clean</span></code> otherwise. The separate <code class="docutils literal notranslate"><span class="pre">freshness_state</span></code> and <code class="docutils literal notranslate"><span class="pre">mapping_state</span></code> fields describe those dimensions directly. Production changes trigger mapping review by default; test, private, and generated roles are ignored unless <code class="docutils literal notranslate"><span class="pre">mapping_review_roles</span></code> opts them in.</p>
 <!-- docledger-section: scan-source-and-documentation-files -->
 </section>
 <section id="scan">
@@ -591,7 +592,7 @@ documentledger<span class="w"> </span><span class="nb">source</span><span class=
 <span class="w">  </span>--source-unit<span class="w"> </span>py:function:documentledger/commands/root.py::scan<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--coverage<span class="w"> </span>cli-command<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--impact<span class="w"> </span>behavior<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;Documents scan behavior.&quot;</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"Documents scan behavior."</span>
 </pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">link</span> <span class="pre">add</span> <span class="pre">--doc</span> <span class="pre">DOC</span> <span class="pre">--source</span> <span class="pre">SOURCE</span></code> only when a whole-file edge is intentionally broad. Review links with <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">link</span> <span class="pre">list</span></code> and remove them with the matching remove command.</p>
@@ -606,6 +607,17 @@ documentledger<span class="w"> </span>--json<span class="w"> </span>coverage
 </pre></div>
 </div>
 <p>Proposal files are deterministic suggestions. Review them before applying a batch; <code class="docutils literal notranslate"><span class="pre">--check-and-apply</span></code> validates the complete batch before one logical write.</p>
+<!-- docledger-section: review-current-changes -->
+</section>
+<section id="review-current-changes">
+<h2>Review current changes</h2>
+<p>Use the capability-aware review command for the normal incremental path:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>review
+documentledger<span class="w"> </span>review<span class="w"> </span>--doc<span class="w"> </span>docs/usage.md
+documentledger<span class="w"> </span>review<span class="w"> </span>--details
+</pre></div>
+</div>
+<p>Review scans current files and returns a bounded summary of affected sections, relevant unmapped changes, mapping candidates, and the next action. Safe exact mappings may be applied automatically; ambiguous candidates remain review items. Resolve mappings deliberately with <code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">add-section</span></code> or reviewed <code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">import-map</span></code>. Use <code class="docutils literal notranslate"><span class="pre">--details</span></code> when full evidence arrays are needed. The lower-level <code class="docutils literal notranslate"><span class="pre">scan</span></code>, <code class="docutils literal notranslate"><span class="pre">document</span> <span class="pre">affected</span></code>, and <code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">propose</span></code> commands remain available for bootstrap and manual workflows.</p>
 <!-- docledger-section: find-and-update-stale-documentation -->
 </section>
 <section id="build-context-update-and-validate">
@@ -618,16 +630,21 @@ documentledger<span class="w"> </span>document<span class="w"> </span>build-cont
 <p>Edit affected sections, run configured validation commands, and inspect the resulting links and errors. Context is bounded by source lines, section lines, and total bytes and includes a truncation manifest when limits apply.</p>
 <!-- docledger-section: mark-documentation-fresh -->
 </section>
-<section id="mark-fresh">
-<h2>Mark fresh</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>mark-fresh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--doc<span class="w"> </span>docs/usage.md<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--section<span class="w"> </span>usage-scan<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;Updated after scan version VERSION.&quot;</span>
+<section id="finish-freshness">
+<h2>Finish freshness</h2>
+<p>After editing, run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">finish</span></code>. It checks mappings, audits links, runs configured validation commands, and writes section-level freshness dispositions only after every gate passes:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>finish
+documentledger<span class="w"> </span>finish<span class="w"> </span>--reviewed-no-change<span class="w"> </span><span class="s2">"docs/usage.md#usage-scan=The instructions remain accurate."</span>
+documentledger<span class="w"> </span>finish<span class="w"> </span>--generated-verified<span class="w"> </span><span class="s2">"docs/api.md#api-client=Generated reference verified."</span>
 </pre></div>
 </div>
-<p>Mark fresh only after validation. Section-level marking updates the live affected projection without requiring another scan. Unlinked documents are rejected unless <code class="docutils literal notranslate"><span class="pre">--allow-unlinked</span></code> is explicitly appropriate.</p>
-<p><code class="docutils literal notranslate"><span class="pre">--all</span></code> selects all configured documents; <code class="docutils literal notranslate"><span class="pre">--affected</span></code> selects only currently affected documents. For bootstrap, use <code class="docutils literal notranslate"><span class="pre">--all</span> <span class="pre">--allow-unlinked</span></code> only after reviewing coverage and explicitly accepting any remaining unlinked documents.</p>
+<p>Changed sections are recorded as <code class="docutils literal notranslate"><span class="pre">updated</span></code>. An unchanged affected section requires an explicit <code class="docutils literal notranslate"><span class="pre">reviewed-no-change</span></code> reason or <code class="docutils literal notranslate"><span class="pre">generated-verified</span></code> decision. If mapping review, link audit, or configured validation fails, freshness is not written. Review the returned results and finish with <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">status</span></code>.</p>
+<p>For bootstrap and manual workflows, the lower-level freshness command remains available:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>documentledger<span class="w"> </span>document<span class="w"> </span>mark-fresh<span class="w"> </span>--doc<span class="w"> </span>docs/usage.md<span class="w"> </span>--section<span class="w"> </span>usage-scan<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"Updated after scan version VERSION."</span>
+</pre></div>
+</div>
+<p>Section-level <code class="docutils literal notranslate"><span class="pre">mark-fresh</span></code> updates the live affected projection without another scan. <code class="docutils literal notranslate"><span class="pre">--all</span></code> selects all configured documents and <code class="docutils literal notranslate"><span class="pre">--affected</span></code> selects currently affected documents. Use <code class="docutils literal notranslate"><span class="pre">--allow-unlinked</span></code> only when intentionally accepting unlinked documents after reviewing coverage.</p>
 <!-- docledger-section: json-and-human-output -->
 </section>
 <section id="json-human-and-profile-output">
@@ -648,7 +665,7 @@ documentledger<span class="w"> </span>document<span class="w"> </span>build-cont
 </section>
 <section id="validate-ledger-state">
 <h2>Validate ledger state</h2>
-<p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">doctor</span></code>, <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">link</span> <span class="pre">audit</span></code>, and <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">check</span></code> before committing documentation updates.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">finish</span></code> as the normal documentation gate, then inspect <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">doctor</span></code>, <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">status</span></code>, and <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">--json</span> <span class="pre">check</span></code> before committing. <code class="docutils literal notranslate"><span class="pre">finish</span></code> includes the link audit and configured validation when its advertised capability is available.</p>
 <p><code class="docutils literal notranslate"><span class="pre">doctor</span></code> and <code class="docutils literal notranslate"><span class="pre">link</span> <span class="pre">audit</span></code> are read-only. If audit reports a linked missing section, move its links to a current section or remove them with <code class="docutils literal notranslate"><span class="pre">documentledger</span> <span class="pre">link</span> <span class="pre">remove-section</span> <span class="pre">--doc</span> <span class="pre">DOC</span> <span class="pre">--section</span> <span class="pre">SECTION_ID</span> <span class="pre">--source-unit</span> <span class="pre">SOURCE_ID</span></code>; after the final obsolete link is removed, the orphan record is pruned. Unlinked structural churn is repaired by the next <code class="docutils literal notranslate"><span class="pre">scan</span></code>.</p>
 <!-- docledger-section: bootstrapping-a-new-repository -->
 </section>

@@ -5,8 +5,8 @@ permalink: /tools/pyjev/api/results/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -544,7 +544,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h1>Result types</h1>
 <p>.. py:module:: pyjev.results</p>
 <p>Small result wrappers around TypeSafe answer objects.</p>
-<p>.. py:class:: NoulResult(value, model, usage, raw, request_id=None)
+<p>.. py:class:: NoulResult(value, model, usage, raw, request_id=None, provider=None, requested_model=None)
 :module: pyjev.results</p>
 <p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>A Noul probability and response metadata.</p>
@@ -553,7 +553,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return the raw answer with shared response metadata.
 </pre></div>
 </div>
-<p>.. py:class:: ChoiceResult(value, confidence, probabilities, model, usage, raw, request_id=None)
+<p>.. py:method:: NoulResult.to_canonical_dict()
+:module: pyjev.results</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return PyJev-owned result data without the provider's raw response.
+</pre></div>
+</div>
+<p>.. py:class:: ChoiceResult(value, confidence, probabilities, model, usage, raw, request_id=None, provider=None, requested_model=None)
 :module: pyjev.results</p>
 <p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>A selected Choice label, confidence, distribution, and metadata.</p>
@@ -562,7 +567,12 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return the raw answer with shared response metadata.
 </pre></div>
 </div>
-<p>.. py:class:: ScoreResult(value, confidence, probabilities, legend, model, usage, raw, request_id=None)
+<p>.. py:method:: ChoiceResult.to_canonical_dict()
+:module: pyjev.results</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return PyJev-owned result data without the provider's raw response.
+</pre></div>
+</div>
+<p>.. py:class:: ScoreResult(value, confidence, probabilities, legend, model, usage, raw, request_id=None, provider=None, requested_model=None)
 :module: pyjev.results</p>
 <p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>A fractional Score, confidence, distribution, legend, and metadata.</p>
@@ -571,13 +581,47 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return the raw answer with shared response metadata.
 </pre></div>
 </div>
-<p>.. py:class:: BundleResult(answers, model, usage, raw, request_id=None)
+<p>.. py:method:: ScoreResult.to_canonical_dict()
+:module: pyjev.results</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return PyJev-owned result data without the provider's raw response.
+</pre></div>
+</div>
+<p>.. py:class:: BoxCoordinates
+:module: pyjev.results</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">~typing.TypedDict</span></code></p>
+<p>Normalized top, bottom, left, and right image coordinates.</p>
+<p>.. py:class:: BoxResult(value, confidence, model, usage, raw, request_id=None, provider=None, requested_model=None)
+:module: pyjev.results</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A normalized image box, confidence, and response metadata.</p>
+<p>.. py:property:: BoxResult.box
+:module: pyjev.results
+:type: ~pyjev.results.BoxCoordinates</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return the normalized box coordinates.
+</pre></div>
+</div>
+<p>.. py:method:: BoxResult.to_dict()
+:module: pyjev.results</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return the raw answer with shared response metadata.
+</pre></div>
+</div>
+<p>.. py:method:: BoxResult.to_canonical_dict()
+:module: pyjev.results</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return PyJev-owned result data without the provider's raw response.
+</pre></div>
+</div>
+<p>.. py:class:: BundleResult(answers, model, usage, raw, request_id=None, provider=None, requested_model=None)
 :module: pyjev.results</p>
 <p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Uncertainty-preserving results for several typed questions in one request.</p>
 <p>.. py:method:: BundleResult.to_dict()
 :module: pyjev.results</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return a stable JSON-compatible bundle envelope.
+</pre></div>
+</div>
+<p>.. py:method:: BundleResult.to_canonical_dict()
+:module: pyjev.results</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  Return a canonical bundle and recursively canonical primitive results.
 </pre></div>
 </div>
 </section>

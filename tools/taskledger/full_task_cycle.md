@@ -5,8 +5,8 @@ permalink: /tools/taskledger/full_task_cycle/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.7.7"
-docs_commit: "48df72665f5dcf1e9d1d9e190954a6514cdf108c"
+docs_ref: "v0.8.6"
+docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
 search_enabled: true
 ---
 
@@ -551,7 +551,7 @@ strict task-first command grammar:</p>
 <p>The examples assume the task is the active task after creation. If another task
 is active, add <code class="docutils literal notranslate"><span class="pre">--task</span> <span class="pre">parser-fix</span></code> to each task-scoped command.</p>
 <section id="initialize-the-ledger">
-<h2>1. Initialize The Ledger</h2>
+<span id="1-initialize-the-ledger"></span><h2>1. Initialize The Ledger</h2>
 <p>Run this once per workspace:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>init
 taskledger<span class="w"> </span>doctor
@@ -563,10 +563,10 @@ taskledger<span class="w"> </span>info
 indexes are cache data. Use <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">storage</span> <span class="pre">where</span></code> to inspect paths.</p>
 </section>
 <section id="create-and-activate-a-task">
-<h2>2. Create And Activate A Task</h2>
+<span id="2-create-and-activate-a-task"></span><h2>2. Create And Activate A Task</h2>
 <p>Create the task, then make it active:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;Fix parser edge case&quot;</span><span class="w"> </span>--slug<span class="w"> </span>parser-fix<span class="w"> </span>--description<span class="w"> </span><span class="s2">&quot;Repair parser handling for nested expressions.&quot;</span>
-taskledger<span class="w"> </span>task<span class="w"> </span>activate<span class="w"> </span>parser-fix<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Start parser fix&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span><span class="s2">"Fix parser edge case"</span><span class="w"> </span>--slug<span class="w"> </span>parser-fix<span class="w"> </span>--description<span class="w"> </span><span class="s2">"Repair parser handling for nested expressions."</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>activate<span class="w"> </span>parser-fix<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Start parser fix"</span>
 taskledger<span class="w"> </span>task<span class="w"> </span>active
 taskledger<span class="w"> </span>next-action
 </pre></div>
@@ -575,11 +575,11 @@ taskledger<span class="w"> </span>next-action
 selection is explicit so agents can safely switch between tasks.</p>
 <p>Optional setup commands are useful when the task depends on context outside the
 description:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>intro<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;Parser architecture&quot;</span><span class="w"> </span>--text<span class="w"> </span><span class="s2">&quot;The parser is staged into tokenize, parse, and normalize passes.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>intro<span class="w"> </span>create<span class="w"> </span><span class="s2">"Parser architecture"</span><span class="w"> </span>--text<span class="w"> </span><span class="s2">"The parser is staged into tokenize, parse, and normalize passes."</span>
 taskledger<span class="w"> </span>intro<span class="w"> </span>link<span class="w"> </span>intro-0001
-taskledger<span class="w"> </span>file<span class="w"> </span>add<span class="w"> </span>--path<span class="w"> </span>taskledger/parser.py<span class="w"> </span>--kind<span class="w"> </span>code<span class="w"> </span>--label<span class="w"> </span><span class="s2">&quot;Parser implementation&quot;</span>
+taskledger<span class="w"> </span>file<span class="w"> </span>add<span class="w"> </span>--path<span class="w"> </span>taskledger/parser.py<span class="w"> </span>--kind<span class="w"> </span>code<span class="w"> </span>--label<span class="w"> </span><span class="s2">"Parser implementation"</span>
 taskledger<span class="w"> </span>file<span class="w"> </span>add<span class="w"> </span>--path<span class="w"> </span>tests/test_parser.py<span class="w"> </span>--kind<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--required-for-validation
-taskledger<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>--url<span class="w"> </span>https://example.invalid/ticket/123<span class="w"> </span>--label<span class="w"> </span><span class="s2">&quot;Support ticket&quot;</span>
+taskledger<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>--url<span class="w"> </span>https://example.invalid/ticket/123<span class="w"> </span>--label<span class="w"> </span><span class="s2">"Support ticket"</span>
 </pre></div>
 </div>
 <p>Introductions are reusable background notes. File links and external links tell
@@ -587,7 +587,7 @@ future planning, implementation, and validation agents where important context
 lives.</p>
 </section>
 <section id="start-planning">
-<h2>3. Start Planning</h2>
+<span id="3-start-planning"></span><h2>3. Start Planning</h2>
 <p>Start the planning stage and inspect planning context:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>can<span class="w"> </span>plan
 taskledger<span class="w"> </span>plan<span class="w"> </span>start
@@ -598,13 +598,13 @@ taskledger<span class="w"> </span>context<span class="w"> </span>--for<span clas
 current task, linked files, questions, requirements, and prior records.</p>
 </section>
 <section id="ask-and-answer-questions">
-<h2>4. Ask And Answer Questions</h2>
+<span id="4-ask-and-answer-questions"></span><h2>4. Ask And Answer Questions</h2>
 <p>Questions capture missing decisions before approval:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>question<span class="w"> </span>add<span class="w"> </span>--text<span class="w"> </span><span class="s2">&quot;Should the parser reject or normalize unmatched delimiters?&quot;</span><span class="w"> </span>--required-for-plan
-taskledger<span class="w"> </span>question<span class="w"> </span>add<span class="w"> </span>--text<span class="w"> </span><span class="s2">&quot;Which files must validation cover?&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>question<span class="w"> </span>add<span class="w"> </span>--text<span class="w"> </span><span class="s2">"Should the parser reject or normalize unmatched delimiters?"</span><span class="w"> </span>--required-for-plan
+taskledger<span class="w"> </span>question<span class="w"> </span>add<span class="w"> </span>--text<span class="w"> </span><span class="s2">"Which files must validation cover?"</span>
 taskledger<span class="w"> </span>question<span class="w"> </span>open
-taskledger<span class="w"> </span>question<span class="w"> </span>answer-many<span class="w"> </span>--text<span class="w"> </span><span class="s2">&quot;q-0001: Reject unmatched delimiters with a clear parse error.&quot;</span>
-taskledger<span class="w"> </span>question<span class="w"> </span>dismiss<span class="w"> </span>QUESTION_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Validation files are already linked.&quot;</span>
+taskledger<span class="w"> </span>question<span class="w"> </span>answer-many<span class="w"> </span>--text<span class="w"> </span><span class="s2">"q-0001: Reject unmatched delimiters with a clear parse error."</span>
+taskledger<span class="w"> </span>question<span class="w"> </span>dismiss<span class="w"> </span>QUESTION_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Validation files are already linked."</span>
 taskledger<span class="w"> </span>question<span class="w"> </span>status
 taskledger<span class="w"> </span>question<span class="w"> </span>answers<span class="w"> </span>--format<span class="w"> </span>markdown
 </pre></div>
@@ -614,10 +614,10 @@ affect the plan. Use <code class="docutils literal notranslate"><span class="pre
 relevant.</p>
 </section>
 <section id="propose-a-plan">
-<h2>5. Propose A Plan</h2>
+<span id="5-propose-a-plan"></span><h2>5. Propose A Plan</h2>
 <p>Write the plan body in a Markdown file and propose it:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>plan<span class="w"> </span>draft
-taskledger<span class="w"> </span>plan<span class="w"> </span>upsert<span class="w"> </span>--file<span class="w"> </span>./plan.md<span class="w"> </span>--criterion<span class="w"> </span><span class="s2">&quot;Parser rejects unmatched delimiters.&quot;</span><span class="w"> </span>--criterion<span class="w"> </span><span class="s2">&quot;Regression tests cover nested expressions.&quot;</span>
+taskledger<span class="w"> </span>plan<span class="w"> </span>upsert<span class="w"> </span>--file<span class="w"> </span>./plan.md<span class="w"> </span>--criterion<span class="w"> </span><span class="s2">"Parser rejects unmatched delimiters."</span><span class="w"> </span>--criterion<span class="w"> </span><span class="s2">"Regression tests cover nested expressions."</span>
 taskledger<span class="w"> </span>plan<span class="w"> </span>show<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>
 taskledger<span class="w"> </span>plan<span class="w"> </span>diff<span class="w"> </span>--from<span class="w"> </span><span class="m">1</span><span class="w"> </span>--to<span class="w"> </span><span class="m">1</span>
 </pre></div>
@@ -625,7 +625,7 @@ taskledger<span class="w"> </span>plan<span class="w"> </span>diff<span class="w
 <p><code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">upsert</span></code> ends the active planning run and creates a reviewable plan
 version. Acceptance criteria become validation criteria such as <code class="docutils literal notranslate"><span class="pre">ac-0001</span></code>.</p>
 <p>If answers changed after the plan was proposed, regenerate before approval:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>question<span class="w"> </span>answer-many<span class="w"> </span>--text<span class="w"> </span><span class="s2">&quot;q-0001: Reject unmatched delimiters and keep the original token offset.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>question<span class="w"> </span>answer-many<span class="w"> </span>--text<span class="w"> </span><span class="s2">"q-0001: Reject unmatched delimiters and keep the original token offset."</span>
 taskledger<span class="w"> </span>plan<span class="w"> </span>upsert<span class="w"> </span>--from-answers<span class="w"> </span>--file<span class="w"> </span>./plan-v2.md
 taskledger<span class="w"> </span>plan<span class="w"> </span>show<span class="w"> </span>--version<span class="w"> </span><span class="m">2</span>
 </pre></div>
@@ -649,14 +649,14 @@ This affects only child executable lookup, so the portable examples above retain
 their exact argv, direct no-shell execution, and documented child cwd.</p>
 </section>
 <section id="materialize-todos-and-approve">
-<h2>6. Materialize Todos And Approve</h2>
+<span id="6-materialize-todos-and-approve"></span><h2>6. Materialize Todos And Approve</h2>
 <p>Plans can include todos in front matter, or todos can be added manually. Approval
 may also materialize structured plan todos:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>plan<span class="w"> </span>materialize-todos<span class="w"> </span>--version<span class="w"> </span><span class="m">2</span><span class="w"> </span>--dry-run
-taskledger<span class="w"> </span>plan<span class="w"> </span>accept<span class="w"> </span>--version<span class="w"> </span><span class="m">2</span><span class="w"> </span>--note<span class="w"> </span><span class="s2">&quot;Ready to implement.&quot;</span>
+taskledger<span class="w"> </span>plan<span class="w"> </span>accept<span class="w"> </span>--version<span class="w"> </span><span class="m">2</span><span class="w"> </span>--note<span class="w"> </span><span class="s2">"Ready to implement."</span>
 taskledger<span class="w"> </span>todo<span class="w"> </span>list
-taskledger<span class="w"> </span>todo<span class="w"> </span>add<span class="w"> </span>--text<span class="w"> </span><span class="s2">&quot;Add parser regression tests.&quot;</span><span class="w"> </span>--mandatory
-taskledger<span class="w"> </span>todo<span class="w"> </span>add<span class="w"> </span>--text<span class="w"> </span><span class="s2">&quot;Update parser error message docs.&quot;</span><span class="w"> </span>--optional
+taskledger<span class="w"> </span>todo<span class="w"> </span>add<span class="w"> </span>--text<span class="w"> </span><span class="s2">"Add parser regression tests."</span><span class="w"> </span>--mandatory
+taskledger<span class="w"> </span>todo<span class="w"> </span>add<span class="w"> </span>--text<span class="w"> </span><span class="s2">"Update parser error message docs."</span><span class="w"> </span>--optional
 taskledger<span class="w"> </span>todo<span class="w"> </span>status
 </pre></div>
 </div>
@@ -666,15 +666,15 @@ do not block <code class="docutils literal notranslate"><span class="pre">implem
 configured worker steps. This is an advisory overlay, not a new lifecycle stage:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">todos</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">plan-todo-0001</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Add</span><span class="nv"> </span><span class="s">failing</span><span class="nv"> </span><span class="s">regression</span><span class="nv"> </span><span class="s">tests.&quot;</span>
-<span class="w">    </span><span class="nt">worker_step</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;tester&quot;</span>
-<span class="w">    </span><span class="nt">validation_hint</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;pytest</span><span class="nv"> </span><span class="s">tests/test_parser.py</span><span class="nv"> </span><span class="s">-q&quot;</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">"Add</span><span class="nv"> </span><span class="s">failing</span><span class="nv"> </span><span class="s">regression</span><span class="nv"> </span><span class="s">tests."</span>
+<span class="w">    </span><span class="nt">worker_step</span><span class="p">:</span><span class="w"> </span><span class="s">"tester"</span>
+<span class="w">    </span><span class="nt">validation_hint</span><span class="p">:</span><span class="w"> </span><span class="s">"pytest</span><span class="nv"> </span><span class="s">tests/test_parser.py</span><span class="nv"> </span><span class="s">-q"</span>
 </pre></div>
 </div>
 <p>Use the worker overlay explicitly:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>pipeline<span class="w"> </span>next
 taskledger<span class="w"> </span>context<span class="w"> </span>--worker<span class="w"> </span>tester
-taskledger<span class="w"> </span>handoff<span class="w"> </span>create<span class="w"> </span>--worker<span class="w"> </span>tester<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Add failing tests only.&quot;</span>
+taskledger<span class="w"> </span>handoff<span class="w"> </span>create<span class="w"> </span>--worker<span class="w"> </span>tester<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Add failing tests only."</span>
 </pre></div>
 </div>
 <p>All approval escape hatches require <code class="docutils literal notranslate"><span class="pre">--reason</span></code>:</p>
@@ -687,19 +687,19 @@ taskledger<span class="w"> </span>handoff<span class="w"> </span>create<span cla
 <p>Without a reason, the approval command will fail.</p>
 </section>
 <section id="start-implementation">
-<h2>7. Start Implementation</h2>
+<span id="7-start-implementation"></span><h2>7. Start Implementation</h2>
 <p>Begin implementation and keep durable notes as work progresses:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>can<span class="w"> </span>implement
 taskledger<span class="w"> </span>context<span class="w"> </span>--for<span class="w"> </span>implementer<span class="w"> </span>--format<span class="w"> </span>markdown
 taskledger<span class="w"> </span>implement<span class="w"> </span>start
 taskledger<span class="w"> </span>implement<span class="w"> </span>checklist
-taskledger<span class="w"> </span>implement<span class="w"> </span>log<span class="w"> </span>--message<span class="w"> </span><span class="s2">&quot;Started parser fix.&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>log<span class="w"> </span>--message<span class="w"> </span><span class="s2">"Started parser fix."</span>
 taskledger<span class="w"> </span>implement<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--<span class="w"> </span>pytest<span class="w"> </span>tests/test_parser.py<span class="w"> </span>-q
-taskledger<span class="w"> </span>implement<span class="w"> </span>change<span class="w"> </span>--path<span class="w"> </span>taskledger/parser.py<span class="w"> </span>--kind<span class="w"> </span>edit<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Reject unmatched delimiters with source offsets.&quot;</span>
-taskledger<span class="w"> </span>implement<span class="w"> </span>change<span class="w"> </span>--path<span class="w"> </span>tests/test_parser.py<span class="w"> </span>--kind<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Added nested expression and delimiter regression tests.&quot;</span>
-taskledger<span class="w"> </span>implement<span class="w"> </span>deviation<span class="w"> </span>--message<span class="w"> </span><span class="s2">&quot;Kept tokenizer unchanged because parser-level validation is sufficient.&quot;</span>
-taskledger<span class="w"> </span>implement<span class="w"> </span>artifact<span class="w"> </span>--path<span class="w"> </span>.taskledger-artifacts/parser-test-output.txt<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Parser regression test output.&quot;</span>
-taskledger<span class="w"> </span>implement<span class="w"> </span>scan-changes<span class="w"> </span>--from-git<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Implementation diff summary.&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>change<span class="w"> </span>--path<span class="w"> </span>taskledger/parser.py<span class="w"> </span>--kind<span class="w"> </span>edit<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Reject unmatched delimiters with source offsets."</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>change<span class="w"> </span>--path<span class="w"> </span>tests/test_parser.py<span class="w"> </span>--kind<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Added nested expression and delimiter regression tests."</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>deviation<span class="w"> </span>--message<span class="w"> </span><span class="s2">"Kept tokenizer unchanged because parser-level validation is sufficient."</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>artifact<span class="w"> </span>--path<span class="w"> </span>.taskledger-artifacts/parser-test-output.txt<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Parser regression test output."</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>scan-changes<span class="w"> </span>--from-git<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Implementation diff summary."</span>
 taskledger<span class="w"> </span>implement<span class="w"> </span>status
 </pre></div>
 </div>
@@ -722,7 +722,7 @@ taskledger<span class="w"> </span>context<span class="w"> </span>--for<span clas
 </section>
 </section>
 <section id="complete-implementation-todos">
-<h2>8. Complete Implementation Todos</h2>
+<span id="8-complete-implementation-todos"></span><h2>8. Complete Implementation Todos</h2>
 <p>Mark mandatory todos done with evidence:</p>
 <p>Compact same-session loop:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>--json<span class="w"> </span>next-action
@@ -730,7 +730,7 @@ taskledger<span class="w"> </span>--json<span class="w"> </span>todo<span class=
 taskledger<span class="w"> </span>todo<span class="w"> </span>show<span class="w"> </span>todo-0003
 <span class="c1"># implement only that todo</span>
 pytest<span class="w"> </span>tests/test_parser.py<span class="w"> </span>-q
-taskledger<span class="w"> </span>todo<span class="w"> </span><span class="k">done</span><span class="w"> </span>todo-0003<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">&quot;pytest tests/test_parser.py -q&quot;</span>
+taskledger<span class="w"> </span>todo<span class="w"> </span><span class="k">done</span><span class="w"> </span>todo-0003<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"pytest tests/test_parser.py -q"</span>
 taskledger<span class="w"> </span>--json<span class="w"> </span>next-action
 </pre></div>
 </div>
@@ -738,10 +738,10 @@ taskledger<span class="w"> </span>--json<span class="w"> </span>next-action
 <code class="docutils literal notranslate"><span class="pre">validation_hint</span></code> before marking a todo done. Create a handoff or wider
 context only when the task needs a harness or session switch.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>todo<span class="w"> </span>next
-taskledger<span class="w"> </span>todo<span class="w"> </span><span class="k">done</span><span class="w"> </span>TODO_ID<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">&quot;pytest tests/test_parser.py -q&quot;</span><span class="w"> </span>--artifact<span class="w"> </span>.taskledger-artifacts/parser-test-output.txt
-taskledger<span class="w"> </span>todo<span class="w"> </span><span class="k">done</span><span class="w"> </span>TODO_ID<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">&quot;Reviewed parser docs.&quot;</span>
+taskledger<span class="w"> </span>todo<span class="w"> </span><span class="k">done</span><span class="w"> </span>TODO_ID<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"pytest tests/test_parser.py -q"</span><span class="w"> </span>--artifact<span class="w"> </span>.taskledger-artifacts/parser-test-output.txt
+taskledger<span class="w"> </span>todo<span class="w"> </span><span class="k">done</span><span class="w"> </span>TODO_ID<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"Reviewed parser docs."</span>
 taskledger<span class="w"> </span>todo<span class="w"> </span>status
-taskledger<span class="w"> </span>implement<span class="w"> </span>finish<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Implemented parser delimiter rejection and tests.&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>finish<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Implemented parser delimiter rejection and tests."</span>
 </pre></div>
 </div>
 <p>Todo source is inferred from the active lock: todos added during implementation
@@ -751,36 +751,36 @@ and outside an active stage as <code class="docutils literal notranslate"><span 
 are complete.</p>
 </section>
 <section id="validate-the-work">
-<h2>9. Validate The Work</h2>
+<span id="9-validate-the-work"></span><h2>9. Validate The Work</h2>
 <p>Start validation, run checks against each acceptance criterion, and finish the
 validation stage:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>can<span class="w"> </span>validate
 taskledger<span class="w"> </span>context<span class="w"> </span>--for<span class="w"> </span>validator<span class="w"> </span>--format<span class="w"> </span>markdown
 taskledger<span class="w"> </span>validate<span class="w"> </span>start
 taskledger<span class="w"> </span>validate<span class="w"> </span>status
-taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0001<span class="w"> </span>--status<span class="w"> </span>pass<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">&quot;pytest tests/test_parser.py -q&quot;</span>
-taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0002<span class="w"> </span>--status<span class="w"> </span>pass<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">&quot;pytest tests/test_parser.py -q&quot;</span>
+taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0001<span class="w"> </span>--status<span class="w"> </span>pass<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"pytest tests/test_parser.py -q"</span>
+taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0002<span class="w"> </span>--status<span class="w"> </span>pass<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"pytest tests/test_parser.py -q"</span>
 taskledger<span class="w"> </span>validate<span class="w"> </span>show
-taskledger<span class="w"> </span>validate<span class="w"> </span>finish<span class="w"> </span>--result<span class="w"> </span>passed<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Parser fix validated with regression tests.&quot;</span>
+taskledger<span class="w"> </span>validate<span class="w"> </span>finish<span class="w"> </span>--result<span class="w"> </span>passed<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Parser fix validated with regression tests."</span>
 </pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">validate</span> <span class="pre">command</span> <span class="pre">--</span> <span class="pre">...</span></code> to preserve validation command cwd, output, exit status, and transcript evidence. A non-zero command is not automatically a failed acceptance criterion. If the command is a malformed probe or setup failure, correct it and rerun before recording criterion status. Only record <code class="docutils literal notranslate"><span class="pre">fail</span></code> after the target behavior was evaluated and failed.
 When implementation checks have exact tested-state provenance, validation context and status may identify them as reusable. Record that decision explicitly, for example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0001<span class="w"> </span>--status<span class="w"> </span>pass<span class="w"> </span>--from-implementation-check<span class="w"> </span>check-0002<span class="w"> </span>--details<span class="w"> </span><span class="s2">&quot;Reused passing implementation evidence on the exact current snapshot.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0001<span class="w"> </span>--status<span class="w"> </span>pass<span class="w"> </span>--from-implementation-check<span class="w"> </span>check-0002<span class="w"> </span>--details<span class="w"> </span><span class="s2">"Reused passing implementation evidence on the exact current snapshot."</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">validate</span> <span class="pre">command</span></code> always executes its child command normally; it does not silently reuse implementation results.</p>
 <section id="if-validation-finds-a-bug">
 <h3>If validation finds a bug</h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0002<span class="w"> </span>--status<span class="w"> </span>fail<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">&quot;pytest tests/test_parser.py -q&quot;</span>
-taskledger<span class="w"> </span>validate<span class="w"> </span>finish<span class="w"> </span>--result<span class="w"> </span>failed<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;ac-0002 failed.&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>validate<span class="w"> </span>check<span class="w"> </span>--criterion<span class="w"> </span>ac-0002<span class="w"> </span>--status<span class="w"> </span>fail<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"pytest tests/test_parser.py -q"</span>
+taskledger<span class="w"> </span>validate<span class="w"> </span>finish<span class="w"> </span>--result<span class="w"> </span>failed<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"ac-0002 failed."</span>
 taskledger<span class="w"> </span>next-action
 taskledger<span class="w"> </span>context<span class="w"> </span>--for<span class="w"> </span>implementer<span class="w"> </span>--format<span class="w"> </span>markdown
-taskledger<span class="w"> </span>implement<span class="w"> </span>restart<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Fix ac-0002 validation failure.&quot;</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>restart<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Fix ac-0002 validation failure."</span>
 </pre></div>
 </div>
 <p>If a criterion is intentionally not validated, a user can waive it:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>validate<span class="w"> </span>waive<span class="w"> </span>--criterion<span class="w"> </span>ac-0003<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Covered by upstream integration test.&quot;</span><span class="w"> </span>--actor<span class="w"> </span>user
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>validate<span class="w"> </span>waive<span class="w"> </span>--criterion<span class="w"> </span>ac-0003<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Covered by upstream integration test."</span><span class="w"> </span>--actor<span class="w"> </span>user
 </pre></div>
 </div>
 <p>Waivers should be rare and explicit.</p>
@@ -794,13 +794,13 @@ taskledger<span class="w"> </span>context<span class="w"> </span>--for<span clas
 </section>
 </section>
 <section id="close-the-task">
-<h2>10. Close The Task</h2>
+<span id="10-close-the-task"></span><h2>10. Close The Task</h2>
 <p>After validation passes, close the task and inspect final state:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>dossier<span class="w"> </span>--format<span class="w"> </span>markdown
-taskledger<span class="w"> </span>handoff<span class="w"> </span>create<span class="w"> </span>--mode<span class="w"> </span>validation<span class="w"> </span>--summary<span class="w"> </span><span class="s2">&quot;Parser fix is implemented and validated.&quot;</span>
+taskledger<span class="w"> </span>handoff<span class="w"> </span>create<span class="w"> </span>--mode<span class="w"> </span>validation<span class="w"> </span>--summary<span class="w"> </span><span class="s2">"Parser fix is implemented and validated."</span>
 taskledger<span class="w"> </span>handoff<span class="w"> </span>show<span class="w"> </span>HANDOFF_ID<span class="w"> </span>--format<span class="w"> </span>text
-taskledger<span class="w"> </span>task<span class="w"> </span>close<span class="w"> </span>--note<span class="w"> </span><span class="s2">&quot;Fixed parser delimiter handling and validated parser regressions.&quot;</span>
-taskledger<span class="w"> </span>release<span class="w"> </span>tag<span class="w"> </span><span class="m">0</span>.4.2<span class="w"> </span>--at-task<span class="w"> </span>parser-fix<span class="w"> </span>--note<span class="w"> </span><span class="s2">&quot;0.4.2 released.&quot;</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>close<span class="w"> </span>--note<span class="w"> </span><span class="s2">"Fixed parser delimiter handling and validated parser regressions."</span>
+taskledger<span class="w"> </span>release<span class="w"> </span>tag<span class="w"> </span><span class="m">0</span>.4.2<span class="w"> </span>--at-task<span class="w"> </span>parser-fix<span class="w"> </span>--note<span class="w"> </span><span class="s2">"0.4.2 released."</span>
 taskledger<span class="w"> </span>task<span class="w"> </span>show
 taskledger<span class="w"> </span>task<span class="w"> </span>show<span class="w"> </span>parser-fix
 taskledger<span class="w"> </span>info
@@ -815,10 +815,10 @@ a fresh-context summary for future agents or reviewers.</p>
 <h3>Post-completion follow-up deltas</h3>
 <p>When the original task is complete and a later small delta is needed, keep the
 parent task closed and create a new follow-up child task:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>follow-up<span class="w"> </span>parser-fix<span class="w"> </span><span class="s2">&quot;Rename parser error copy&quot;</span><span class="w"> </span>--description<span class="w"> </span><span class="s2">&quot;Small post-completion delta.&quot;</span><span class="w"> </span>--activate
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>follow-up<span class="w"> </span>parser-fix<span class="w"> </span><span class="s2">"Rename parser error copy"</span><span class="w"> </span>--description<span class="w"> </span><span class="s2">"Small post-completion delta."</span><span class="w"> </span>--activate
 taskledger<span class="w"> </span>plan<span class="w"> </span>start
 taskledger<span class="w"> </span>plan<span class="w"> </span>upsert<span class="w"> </span>--file<span class="w"> </span>./plan.md
-taskledger<span class="w"> </span>plan<span class="w"> </span>accept<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span><span class="w"> </span>--note<span class="w"> </span><span class="s2">&quot;Approved tiny follow-up delta.&quot;</span>
+taskledger<span class="w"> </span>plan<span class="w"> </span>accept<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span><span class="w"> </span>--note<span class="w"> </span><span class="s2">"Approved tiny follow-up delta."</span>
 </pre></div>
 </div>
 <p>Use the normal lifecycle on the follow-up task. Do not reopen the completed
@@ -826,16 +826,16 @@ parent task for ordinary deltas.</p>
 </section>
 </section>
 <section id="recovery-and-maintenance-commands">
-<h2>11. Recovery And Maintenance Commands</h2>
+<span id="11-recovery-and-maintenance-commands"></span><h2>11. Recovery And Maintenance Commands</h2>
 <p>These commands are not part of the happy path, but they complete the operational
 cycle:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>lock<span class="w"> </span>show
 taskledger<span class="w"> </span>doctor<span class="w"> </span>locks
-taskledger<span class="w"> </span>repair<span class="w"> </span>lock<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Recover stale planning lock.&quot;</span>
-taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Reacquire implementation lock for existing running run.&quot;</span>
-taskledger<span class="w"> </span>task<span class="w"> </span>uncancel<span class="w"> </span>--task<span class="w"> </span>TASK_REF<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Restore the task to a safe durable stage.&quot;</span>
+taskledger<span class="w"> </span>repair<span class="w"> </span>lock<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Recover stale planning lock."</span>
+taskledger<span class="w"> </span>implement<span class="w"> </span>resume<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Reacquire implementation lock for existing running run."</span>
+taskledger<span class="w"> </span>task<span class="w"> </span>uncancel<span class="w"> </span>--task<span class="w"> </span>TASK_REF<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Restore the task to a safe durable stage."</span>
 taskledger<span class="w"> </span>repair<span class="w"> </span>index
-taskledger<span class="w"> </span>repair<span class="w"> </span>task<span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;Inspect task record after manual edit.&quot;</span>
+taskledger<span class="w"> </span>repair<span class="w"> </span>task<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Inspect task record after manual edit."</span>
 taskledger<span class="w"> </span>--json<span class="w"> </span><span class="nb">export</span>
 taskledger<span class="w"> </span>snapshot<span class="w"> </span>./taskledger-snapshot<span class="w"> </span>--include-bodies<span class="w"> </span>--include-run-artifacts
 </pre></div>

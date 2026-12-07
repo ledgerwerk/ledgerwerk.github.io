@@ -5,8 +5,8 @@ permalink: /tools/pyjev/concepts/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -552,7 +552,7 @@ result wrappers.</p>
 <section id="noul">
 <h2>Noul</h2>
 <p>Noul asks for a yes/no probability. <code class="docutils literal notranslate"><span class="pre">NoulResult.value</span></code> is the probability of true.
-pyjev does not silently convert it to <code class="docutils literal notranslate"><span class="pre">bool</span></code>, and Noul does not use the Choice/Score
+pyjev does not silently convert it to <code class="docutils literal notranslate"><span class="pre">bool</span></code>, and Noul does not use the Choice/Score/Box
 <code class="docutils literal notranslate"><span class="pre">confidence</span></code> field. Choose an application threshold explicitly if your action needs one.</p>
 </section>
 <section id="choice">
@@ -560,7 +560,7 @@ pyjev does not silently convert it to <code class="docutils literal notranslate"
 <p>Choice selects one member of a closed set. <code class="docutils literal notranslate"><span class="pre">ChoiceResult</span></code> contains the selected label,
 confidence, and the full probability distribution. Criteria can be dynamic:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">choices</span> <span class="o">=</span> <span class="n">currently_legal_actions</span><span class="p">()</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="s2">&quot;Which action is best among these?&quot;</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">state</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">choices</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">jev</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="s2">"Which action is best among these?"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="n">state</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">choices</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Runtime choices do not need to be static project configuration.</p>
@@ -570,6 +570,14 @@ confidence, and the full probability distribution. Criteria can be dynamic:</p>
 <p>Score evaluates state against ordered levels. The numeric score is the
 <strong>probability-weighted position over the ordered levels</strong>. <code class="docutils literal notranslate"><span class="pre">ScoreResult</span></code> also includes
 the legend and probability distribution; scores may be fractional.</p>
+</section>
+<section id="box">
+<h2>Box</h2>
+<p>Box localizes one target in an image and returns normalized <code class="docutils literal notranslate"><span class="pre">top</span></code>, <code class="docutils literal notranslate"><span class="pre">bottom</span></code>, <code class="docutils literal notranslate"><span class="pre">left</span></code>, and <code class="docutils literal notranslate"><span class="pre">right</span></code> coordinates with a separate nullable confidence signal. It has no explicit not-found result. When absence matters, use a companion Noul in the same bundle. Box and image input are experimental upstream and require <code class="docutils literal notranslate"><span class="pre">images=True</span></code>; the official SDK owns the image request and transport.</p>
+</section>
+<section id="structured-content">
+<h2>Structured content</h2>
+<p>Structure is orthogonal to primitive type. An object or array can describe a Noul, Choice, Score, or Box instruction or criteria, while the existing primitive result meaning remains unchanged. pyjev preserves that content as structured data rather than converting it to a prompt string. Use structure when named fields or relationships improve clarity; a concise prose question remains appropriate for simple judgments.</p>
 </section>
 <section id="exact-logic-versus-judgment">
 <h2>Exact logic versus judgment</h2>
@@ -584,14 +592,21 @@ production systems: deterministic constraints first, ambiguous judgment second.<
 </section>
 <section id="product-boundary">
 <h2>Product boundary</h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>application / shell / CI
-        pyjev: decisions, confidence-aware output, CLI, credentials, validation
-        typesafe-sdk: models, transport, retries, API errors
-        Jev API
+</section>
+<section id="id1">
+<span id="product-boundary-1"></span><h2>Product boundary</h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>application effects / policy
+        ↑
+pyjev: decision identity, reusable recipes, local interpretation/gates,
+      output/batch conventions, offline validation/compilation
+        ↑
+typesafe-sdk: request/response models, sync/async clients, assets,
+              retries, transport, authentication, API errors
+        ↑
+TypeSafe System One API / Jev
 </pre></div>
 </div>
-<p>pyjev wraps and preserves TypeSafe/Jev semantics; it does not invent probabilities or
-confidence calculations.</p>
+<p>The key design boundary is that pyjev should make judgments easier to declare, inspect, test, and operationalize without becoming another model API or side-effect framework. TypeSafe and Jev provide the model semantics; the official SDK owns request execution and transport. pyjev adds application-level contracts and workflows around those capabilities. If you only need a few inline requests or low-level SDK controls, use the SDK directly. See <a class="reference internal" href="../why-pyjev/"><span class="std std-doc">Why pyjev?</span></a>.</p>
 </section>
 </section>
 </div>

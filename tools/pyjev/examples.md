@@ -5,8 +5,8 @@ permalink: /tools/pyjev/examples/
 nav_tool: pyjev
 docs_project: "pyjev"
 docs_variant: "release"
-docs_ref: "v0.1.3"
-docs_commit: "a8e1bfd11178fd873a959ec38aab7acc994cd1c7"
+docs_ref: "v0.2.1"
+docs_commit: "905ba2cc8f370fc4b917fc258e84d770ce3826b1"
 search_enabled: true
 ---
 
@@ -554,6 +554,25 @@ set, the full distribution, and an application-level confidence policy.</p>
 <p><code class="docutils literal notranslate"><span class="pre">haunted_ci.py</span></code> demonstrates a named Score decision, an ordered rubric, fractional scores,
 a legend, and confidence-aware action.</p>
 </section>
+<section id="support-routing">
+<h2>Support routing</h2>
+<p><code class="docutils literal notranslate"><span class="pre">support_triage.py</span></code> asks six questions in one bundle and then applies confidence gates, routing, refund and reproducibility thresholds, and score weights in ordinary Python. Low-confidence intent or severity leads to human review. The returned route is a proposal; the example does not call a handler. Its sample state contains only a synthetic <code class="docutils literal notranslate"><span class="pre">message</span></code>, but a real message is still sent to the selected provider. Project away unrelated or sensitive state before execution.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>examples/support_triage.py
+python<span class="w"> </span>examples/support_triage.py<span class="w"> </span>--provider<span class="w"> </span>liquid<span class="w"> </span>--model<span class="w"> </span><span class="s2">"</span><span class="nv">$LIQUID_MODEL</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>Provider selection is explicit. Liquid requires an explicit model. Thresholds and weights are example application policy, not correctness guarantees.</p>
+</section>
+<section id="grounded-invoice-extraction">
+<h2>Grounded invoice extraction</h2>
+<p><code class="docutils literal notranslate"><span class="pre">grounded_extraction.py</span></code> uses Python regex matches as the complete invoice candidate set. The decision can select a supplied literal or <code class="docutils literal notranslate"><span class="pre">none</span></code>; it cannot generate an undeclared invoice ID. Deduplication preserves source order, the four-candidate limit fails locally instead of truncating, and integer normalization is deterministic Python. Results below the caller’s confidence threshold remain <code class="docutils literal notranslate"><span class="pre">review</span></code>, and no action is dispatched.</p>
+<p>The default command is an offline preview. <code class="docutils literal notranslate"><span class="pre">--show-candidates</span></code> prints literal values locally. Only <code class="docutils literal notranslate"><span class="pre">--send</span></code> makes a provider request, and that request includes the full document and candidate list. The result summary omits the source document and raw provider payload.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>examples/grounded_extraction.py<span class="w"> </span>--show-candidates
+python<span class="w"> </span>examples/grounded_extraction.py<span class="w"> </span>--send
+</pre></div>
+</div>
+<p>The candidate set is document-specific, so this dynamic recipe is not currently a fixed <code class="docutils literal notranslate"><span class="pre">pyjev</span> <span class="pre">decision</span> <span class="pre">test</span></code> dataset. Its discovery and interpretation are tested with fake evaluators; use <code class="docutils literal notranslate"><span class="pre">decision</span> <span class="pre">test</span></code> for a named decision with a stable contract.</p>
+</section>
 <section id="connect-four">
 <h2>Connect Four</h2>
 <p><code class="docutils literal notranslate"><span class="pre">connect_four.py</span></code> demonstrates deterministic preprocessing, dynamic Choice criteria,
@@ -587,6 +606,20 @@ python<span class="w"> </span>examples/semantic_linter.py<span class="w"> </span
 <h2>Emoji Jev</h2>
 <p><code class="docutils literal notranslate"><span class="pre">emoji_jev.py</span></code> is an interactive named-bundle example. A single request evaluates a 64-way emoji Choice plus tone questions. The terminal displays the selected emoji, top alternatives from the Choice probability distribution, typed side signals, request metadata, token usage, and client-observed round-trip time.</p>
 <p>The top-N display is deterministic Python over Jev’s preserved probability distribution; it is not a second model call.</p>
+</section>
+<section id="structured-decisions">
+<h2>Structured decisions</h2>
+<p><code class="docutils literal notranslate"><span class="pre">structured_decisions.py</span></code> demonstrates Noul, Choice, and Score in one named bundle with structured question, criteria, option, and level content. It is a pure-text example; it requires TypeSafe credentials to execute.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>examples/structured_decisions.py
+</pre></div>
+</div>
+</section>
+<section id="box-localization">
+<h2>Box localization</h2>
+<p><code class="docutils literal notranslate"><span class="pre">image_localization.py</span></code> executes a named Box/Noul bundle with explicit <code class="docutils literal notranslate"><span class="pre">images=True</span></code>. It prints normalized coordinates and can convert them to pixel edges when dimensions are supplied. Box and image inputs are experimental upstream. A companion Noul provides a separate presence judgment; the example defines no universal threshold and writes no crops or files.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>examples/image_localization.py<span class="w"> </span>path/to/photo.jpg
+</pre></div>
+</div>
 </section>
 <section id="image-inspection">
 <h2>Image inspection</h2>
