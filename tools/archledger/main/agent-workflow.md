@@ -6,7 +6,7 @@ nav_tool: archledger-main
 docs_project: "archledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8273773236d316149ef8fe3a87fed711a5832701"
+docs_commit: "ebfeff07e7450bc0b91bae48f2351bb757560181"
 search_enabled: true
 ---
 
@@ -547,7 +547,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h2>Independent preflight</h2>
 <p>Run these commands independently instead of chaining them with <code class="docutils literal notranslate"><span class="pre">&amp;&amp;</span></code>, because <code class="docutils literal notranslate"><span class="pre">check</span></code> may intentionally fail and should not block later diagnostics:</p>
 <ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">paths</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">storage</span> <span class="pre">where</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">status</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">check</span></code></p></li>
 </ol>
@@ -559,13 +559,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="migration-branch">
 <h2>Migration branch</h2>
 <p>If <code class="docutils literal notranslate"><span class="pre">check</span></code> reports legacy IDs or legacy timestamp metadata:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>ids<span class="w"> </span>--to<span class="w"> </span>ledgercore
-archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>metadata<span class="w"> </span>--to<span class="w"> </span>versioned
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>plan<span class="w"> </span>identity-ledgercore
+archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>plan<span class="w"> </span>metadata-versioned
 </pre></div>
 </div>
 <p>Apply the migrations only after the surrounding change is approved:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>ids<span class="w"> </span>--to<span class="w"> </span>ledgercore<span class="w"> </span>--apply
-archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>metadata<span class="w"> </span>--to<span class="w"> </span>versioned<span class="w"> </span>--apply
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>apply<span class="w"> </span>identity-ledgercore<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"approved identity migration"</span>
+archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>apply<span class="w"> </span>metadata-versioned<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"approved metadata migration"</span>
 </pre></div>
 </div>
 <p>Re-run <code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">check</span></code> before content edits.</p>
@@ -575,15 +575,15 @@ archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span cla
 <p>For broad refreshes:</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">source</span> <span class="pre">changed</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">read</span> <span class="pre">--body</span> <span class="pre">--include-drafts</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">record</span> <span class="pre">read</span> <span class="pre">--body</span> <span class="pre">--include-drafts</span></code></p></li>
 </ol>
 <p>Prefer narrower reads when possible:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">context</span> <span class="pre">--changed</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">context</span> <span class="pre">--for-file</span> <span class="pre">PATH</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">trace</span> <span class="pre">RECORD_ID</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">read</span> <span class="pre">--section</span> <span class="pre">SECTION</span> <span class="pre">--body</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">read</span> <span class="pre">--kind</span> <span class="pre">KIND</span> <span class="pre">--body</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">record</span> <span class="pre">read</span> <span class="pre">--section</span> <span class="pre">SECTION</span> <span class="pre">--body</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">record</span> <span class="pre">read</span> <span class="pre">--kind</span> <span class="pre">KIND</span> <span class="pre">--body</span></code></p></li>
 </ul>
 </section>
 <section id="mutation-rules">
@@ -601,7 +601,7 @@ archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span cla
 <section id="record-creation">
 <h2>Record creation</h2>
 <p>IDs use one ledger-wide numeric sequence. Do not predict the next ID. Capture the returned <code class="docutils literal notranslate"><span class="pre">result.id</span></code> from:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>KIND<span class="w"> </span><span class="s2">"Title"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span>create<span class="w"> </span>KIND<span class="w"> </span><span class="s2">"Title"</span>
 </pre></div>
 </div>
 </section>

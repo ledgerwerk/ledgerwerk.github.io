@@ -5,16 +5,16 @@ variant: main
 variant_label: Current main
 variant_kind: git_ref
 source_ref: main
-source_commit: 46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd
+source_commit: 36bf47b0700043b904e6022c709466aa1dd59450
 source_url: https://github.com/ledgerwerk/taskledger/tree/main
 is_default: false
 repo_url: https://github.com/ledgerwerk/taskledger
-release_tag: v0.8.6
-release_url: https://github.com/ledgerwerk/taskledger/releases/tag/v0.8.6
+release_tag: v0.8.7
+release_url: https://github.com/ledgerwerk/taskledger/releases/tag/v0.8.7
 versions:
 - name: release
   label: Latest release
-  ref: v0.8.6
+  ref: v0.8.7
   url: /tools/taskledger/
   current: false
 - name: main

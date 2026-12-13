@@ -5,8 +5,8 @@ permalink: /tools/taskledger/release_checklist/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.8.6"
-docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
+docs_ref: "v0.8.7"
+docs_commit: "669c47d2e66ca78e9f8fe252ba3ca8f5920cbb88"
 search_enabled: true
 ---
 

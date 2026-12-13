@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -542,34 +542,81 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="memory-workflow">
 <h1>Memory workflow</h1>
-<p>Use the record lifecycle as the unit of work:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create multiline content safely.</span>
-memoryledger<span class="w"> </span>memory<span class="w"> </span>create<span class="w"> </span>--kind<span class="w"> </span>procedure<span class="w"> </span>--title<span class="w"> </span><span class="s2">"Run tests"</span><span class="w"> </span>--stdin<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
-<span class="s">Run the focused tests before the full suite.</span>
-<span class="s">EOF</span>
-
-memoryledger<span class="w"> </span>memory<span class="w"> </span>list
-memoryledger<span class="w"> </span>memory<span class="w"> </span>show<span class="w"> </span>memory-0001<span class="w"> </span>--content
-memoryledger<span class="w"> </span>memory<span class="w"> </span>update<span class="w"> </span>memory-0001<span class="w"> </span>--stdin<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Clarified the procedure."</span><span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
-<span class="s">Run focused tests, then run the full suite.</span>
-<span class="s">EOF</span>
-memoryledger<span class="w"> </span>memory<span class="w"> </span>append<span class="w"> </span>memory-0001<span class="w"> </span>--stdin<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Added a note."</span><span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
-<span class="s">Record failures as evidence.</span>
-<span class="s">EOF</span>
-memoryledger<span class="w"> </span>memory<span class="w"> </span>validate<span class="w"> </span>memory-0001
-memoryledger<span class="w"> </span>memory<span class="w"> </span>evidence<span class="w"> </span>add<span class="w"> </span>memory-0001<span class="w"> </span>--kind<span class="w"> </span><span class="nb">command</span><span class="w"> </span>--title<span class="w"> </span><span class="s2">"Test run"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--uri<span class="w"> </span><span class="s2">"command:pytest"</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">"The command verifies the procedure."</span>
-memoryledger<span class="w"> </span>review<span class="w"> </span>accept<span class="w"> </span>memory-0001<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"User approved this procedure."</span>
-memoryledger<span class="w"> </span>preview
-memoryledger<span class="w"> </span>build
-memoryledger<span class="w"> </span><span class="nb">export</span>
+<p>The vNext workflow is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>remember -&gt; verify -&gt; context/recall -&gt; supersede
 </pre></div>
 </div>
-<p>Use <code class="docutils literal notranslate"><span class="pre">review</span> <span class="pre">reject</span></code> or <code class="docutils literal notranslate"><span class="pre">memory</span> <span class="pre">archive</span></code> when appropriate. Use <code class="docutils literal notranslate"><span class="pre">finalize</span></code> when
-the explicit acceptance reason and export policy are already known. Prefer
-single-quoted heredoc bodies for shell examples; <code class="docutils literal notranslate"><span class="pre">--text</span></code> is convenient for
-short text but shell expansion and quoting can alter sensitive or multiline
-content.</p>
+<p>Canonical state is Markdown with YAML front matter under <code class="docutils literal notranslate"><span class="pre">.ledger/memoryledger/data/memories/</span></code>. Read operations are deterministic and do not update access timestamps or other canonical state.</p>
+<section id="capture-a-durable-claim">
+<h2>Capture a durable claim</h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">remember</span></code> for decisions, constraints, lessons, and other non-derivable project knowledge. Provide a concrete scope and provenance. Source-dependent claims should use <code class="docutils literal notranslate"><span class="pre">--path</span> <span class="pre">PATH</span></code> or <code class="docutils literal notranslate"><span class="pre">--symbol</span> <span class="pre">PATH::QUALIFIED_SYMBOL</span></code> so verification can detect missing or changed sources.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>remember<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--type<span class="w"> </span>lesson<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--summary<span class="w"> </span><span class="s2">"Keep recall tied to the current task"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scope<span class="w"> </span>repo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source<span class="w"> </span>agent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--path<span class="w"> </span>memoryledger/retrieve.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admission<span class="w"> </span>not_cheaply_derivable<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admission<span class="w"> </span>future_use<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admission<span class="w"> </span>changes_future_action<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--text<span class="w"> </span><span class="s2">"A durable lesson should change a future action."</span>
+</pre></div>
+</div>
+<p>Agent and external claims need at least three distinct admission criteria plus provenance and start as candidates. Valid criteria are <code class="docutils literal notranslate"><span class="pre">not_cheaply_derivable</span></code>, <code class="docutils literal notranslate"><span class="pre">future_use</span></code>, <code class="docutils literal notranslate"><span class="pre">concrete_scope</span></code>, <code class="docutils literal notranslate"><span class="pre">evidence</span></code>, <code class="docutils literal notranslate"><span class="pre">invalidation_condition</span></code>, and <code class="docutils literal notranslate"><span class="pre">changes_future_action</span></code>. Review a candidate before accepting it. User-sourced decisions require an explicit <code class="docutils literal notranslate"><span class="pre">--reason</span></code>; do not infer user approval.</p>
+</section>
+<section id="verify-and-recall">
+<h2>Verify and recall</h2>
+<p><code class="docutils literal notranslate"><span class="pre">verify</span></code> checks freshness anchors and relation consistency without changing the records. Missing paths or symbols are stale; changed evidence may need review. A nonzero exit can mean findings were reported.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>--json<span class="w"> </span>verify
+memoryledger<span class="w"> </span>--json<span class="w"> </span>recall<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--query<span class="w"> </span><span class="s2">"storage migration"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--path<span class="w"> </span>memoryledger/storage.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-items<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--budget-chars<span class="w"> </span><span class="m">2000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--explain-score
+memoryledger<span class="w"> </span>--json<span class="w"> </span>context<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--task<span class="w"> </span><span class="s2">"Fix a storage migration regression"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--path<span class="w"> </span>memoryledger/storage.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--budget-chars<span class="w"> </span><span class="m">2500</span>
+</pre></div>
+</div>
+<p>Recall ranks active, accepted claims deterministically and supports item and character limits. Context is a view over recall. It separates stale, needs-review, and superseded claims into warnings instead of presenting them as current guidance. Global JSON mode goes before the command.</p>
+</section>
+<section id="supersede">
+<h2>Supersede</h2>
+<p>When an accepted active claim is replaced, preserve its historical content and record an explicit relation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>supersede<span class="w"> </span>memory-0001<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--by<span class="w"> </span>memory-0002<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"The accepted decision replaces the earlier constraint."</span>
+</pre></div>
+</div>
+<p>The replacement must be accepted and active. Superseded records no longer compete as current truth.</p>
+</section>
+<section id="handoff">
+<h2>Handoff</h2>
+<p>Handoffs are short-lived task state stored separately from durable memories. They do not automatically become decisions or lessons.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' | memoryledger handoff create --task "Fix a storage migration regression" --stdin</span>
+<span class="s">## Current state</span>
+
+<span class="s">The failing path is the existing manifest discovery branch.</span>
+
+<span class="s">## Next action</span>
+
+<span class="s">Run the focused migration test and inspect the plan output.</span>
+<span class="s">EOF</span>
+memoryledger<span class="w"> </span>handoff<span class="w"> </span>show
+memoryledger<span class="w"> </span>handoff<span class="w"> </span>close<span class="w"> </span>handoff-0001
+</pre></div>
+</div>
+</section>
+<section id="optional-agents-adapter">
+<h2>Optional AGENTS adapter</h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">agents</span> <span class="pre">adapter</span> <span class="pre">--print</span></code> for a read-only preview or <code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">agents</span> <span class="pre">adapter</span> <span class="pre">--output</span> <span class="pre">AGENTS.md</span></code> to export the minimal pointer to task-scoped recall. The adapter does not publish memory records. It is confined to the workspace and refuses to overwrite a manual file. Never edit generated output directly.</p>
+</section>
+<section id="legacy-compatibility">
+<h2>Legacy compatibility</h2>
+<p>Renderer-era <code class="docutils literal notranslate"><span class="pre">memory</span> <span class="pre">create</span></code>, <code class="docutils literal notranslate"><span class="pre">review</span></code>, <code class="docutils literal notranslate"><span class="pre">preview</span></code>, <code class="docutils literal notranslate"><span class="pre">build</span></code>, <code class="docutils literal notranslate"><span class="pre">export</span></code>, storage migrations, and <code class="docutils literal notranslate"><span class="pre">agents</span> <span class="pre">adopt</span></code> remain supported for existing projects. Treat them as compatibility workflows, not the primary product loop. The legacy renderer also excludes stale and superseded claims from current guidance. See <a class="reference internal" href="../../concepts/product-direction/"><span class="std std-doc">Product direction</span></a> for success measures, deferrals, and archive criteria.</p>
+</section>
 </section>
 </div>
 <script data-sphinxpress-script="search" defer>

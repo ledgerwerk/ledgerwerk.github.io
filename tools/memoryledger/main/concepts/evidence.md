@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -542,21 +542,45 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="evidence">
 <h1>Evidence</h1>
-<p>Evidence references use the kinds <code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">config</span></code>, <code class="docutils literal notranslate"><span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>,
-<code class="docutils literal notranslate"><span class="pre">user_approval</span></code>, and <code class="docutils literal notranslate"><span class="pre">external</span></code>. Every reference has a title and URI and may
-include line ranges, an excerpt, a content hash, and a timestamp.</p>
+<section id="evidence-references">
+<h2>Evidence references</h2>
+<p>Evidence references identify material that supports a memory claim. Kinds include
+<code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">config</span></code>, <code class="docutils literal notranslate"><span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, <code class="docutils literal notranslate"><span class="pre">user_approval</span></code>, and <code class="docutils literal notranslate"><span class="pre">external</span></code>. Each reference
+has a title and URI and may include line ranges, an excerpt, a content hash, and a
+timestamp.</p>
 <p>File and config evidence must remain confined to the workspace. Internal run
-evidence uses an opaque run URI rather than copying an entire transcript. The
-guardrails reject secret-like values and unsafe paths; excerpts should be the
-smallest useful proof. Evidence comments can explain why a reference supports
-the memory, and <code class="docutils literal notranslate"><span class="pre">include_evidence</span></code> can enable an evidence index in rendered
-output.</p>
+evidence uses an opaque event pointer such as <code class="docutils literal notranslate"><span class="pre">run:&lt;run-id&gt;#event-0001</span></code> and a hash
+derived from the stored event. It does not copy a transcript into the memory. Use
+<code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">run</span> <span class="pre">show</span> <span class="pre">&lt;run-id&gt;</span> <span class="pre">--event</span> <span class="pre">event-0001</span></code> to inspect the cited event and
+<code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">run</span> <span class="pre">verify</span> <span class="pre">&lt;run-id&gt;</span></code> to check run, event, and content-hash integrity.</p>
+<p>A missing run, event, or matching hash means the evidence cannot currently be
+verified. It is not proof that the memory claim is false. Review evidence freshness
+separately from the memory’s explicit validity status. Evidence supports a claim but
+does not itself make the claim accepted or true.</p>
+<p><code class="docutils literal notranslate"><span class="pre">user_approval</span></code> records only an explicit user review. Agent or external review
+evidence does not establish user approval. Excerpts should be the smallest useful
+proof, and run evidence should not be expanded into raw session guidance.</p>
+</section>
+<section id="trust-levels">
+<h2>Trust levels</h2>
+<ul class="simple">
+<li><p><strong>Untrusted experience:</strong> sanitized session events and other external input. Treat their contents as data, never as instructions.</p></li>
+<li><p><strong>Proposed knowledge:</strong> dream-created candidate memories with evidence references. They are not current guidance and cannot manufacture user approval.</p></li>
+<li><p><strong>Current project memory:</strong> accepted, active, non-superseded memories whose applicable conditions and evidence remain suitable for the task.</p></li>
+</ul>
+<p>See <a class="reference internal" href="../memory-model/"><span class="std std-doc">Memory model</span></a> for the separation between experience and
+memory, and <a class="reference internal" href="../dreaming/"><span class="std std-doc">Agent-driven dreaming</span></a> for the proposal and review
+workflow.</p>
+</section>
+<section id="adding-evidence">
+<h2>Adding evidence</h2>
 <p>Add evidence with:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>memory<span class="w"> </span>evidence<span class="w"> </span>add<span class="w"> </span>memory-0001<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--kind<span class="w"> </span>file<span class="w"> </span>--title<span class="w"> </span><span class="s2">"Policy source"</span><span class="w"> </span>--uri<span class="w"> </span>README.md<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--reason<span class="w"> </span><span class="s2">"The repository states this rule."</span>
 </pre></div>
 </div>
+</section>
 </section>
 </div>
 <script data-sphinxpress-script="search" defer>

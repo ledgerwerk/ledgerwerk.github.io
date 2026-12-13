@@ -5,7 +5,7 @@ variant: main
 variant_label: Current main
 variant_kind: git_ref
 source_ref: main
-source_commit: 7e016799d257e05a519e2b7f99874428ec175532
+source_commit: dd4498ca66bf21f513913918f44988813a9b68ea
 source_url: https://github.com/ledgerwerk/memoryledger/tree/main
 is_default: false
 repo_url: https://github.com/ledgerwerk/memoryledger
@@ -35,6 +35,9 @@ entries:
 - slug: getting-started/first-project
   title: memoryledger First project
   url: /tools/memoryledger/main/getting-started/first-project/
+- slug: concepts/product-direction
+  title: memoryledger Product direction
+  url: /tools/memoryledger/main/concepts/product-direction/
 - slug: concepts/memory-model
   title: memoryledger Memory model
   url: /tools/memoryledger/main/concepts/memory-model/
@@ -44,6 +47,9 @@ entries:
 - slug: concepts/evidence
   title: memoryledger Evidence
   url: /tools/memoryledger/main/concepts/evidence/
+- slug: concepts/dreaming
+  title: memoryledger Agent-driven dreaming
+  url: /tools/memoryledger/main/concepts/dreaming/
 - slug: concepts/rendering
   title: memoryledger Rendering
   url: /tools/memoryledger/main/concepts/rendering/
@@ -53,6 +59,9 @@ entries:
 - slug: guides/memory-workflow
   title: memoryledger Memory workflow
   url: /tools/memoryledger/main/guides/memory-workflow/
+- slug: guides/agent-memory-loop
+  title: memoryledger Agent memory loop
+  url: /tools/memoryledger/main/guides/agent-memory-loop/
 - slug: guides/agents-md
   title: memoryledger Managing <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>
   url: /tools/memoryledger/main/guides/agents-md/

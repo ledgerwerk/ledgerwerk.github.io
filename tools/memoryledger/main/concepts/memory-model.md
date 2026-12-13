@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -542,9 +542,10 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="memory-model">
 <h1>Memory model</h1>
-<p>A memory has a stable identifier such as <code class="docutils literal notranslate"><span class="pre">memory-0001</span></code>. The identifier is
-allocated from storage metadata, not from timestamps. Supported kinds are
-<code class="docutils literal notranslate"><span class="pre">rule</span></code>, <code class="docutils literal notranslate"><span class="pre">learning</span></code>, <code class="docutils literal notranslate"><span class="pre">episode</span></code>, <code class="docutils literal notranslate"><span class="pre">procedure</span></code>, <code class="docutils literal notranslate"><span class="pre">semantic</span></code>, <code class="docutils literal notranslate"><span class="pre">document</span></code>, and <code class="docutils literal notranslate"><span class="pre">local</span></code>.
+<p>A memory is a curated claim or practice that can guide future work. Each record has a
+stable identifier such as <code class="docutils literal notranslate"><span class="pre">memory-0001</span></code>, allocated from storage metadata rather
+than timestamps. New durable captures use <code class="docutils literal notranslate"><span class="pre">decision</span></code>, <code class="docutils literal notranslate"><span class="pre">constraint</span></code>, and <code class="docutils literal notranslate"><span class="pre">lesson</span></code>;
+existing <code class="docutils literal notranslate"><span class="pre">handoff</span></code> and renderer-era records remain readable for compatibility.
 Scopes are <code class="docutils literal notranslate"><span class="pre">global</span></code>, <code class="docutils literal notranslate"><span class="pre">repo</span></code>, <code class="docutils literal notranslate"><span class="pre">directory</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, <code class="docutils literal notranslate"><span class="pre">workflow</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">local</span></code>. Render targets are <code class="docutils literal notranslate"><span class="pre">root_agents</span></code>, <code class="docutils literal notranslate"><span class="pre">linked_doc</span></code>, <code class="docutils literal notranslate"><span class="pre">nested_agents</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">none</span></code>.</p>
@@ -577,6 +578,19 @@ Always create and review a plan before implementation.
 </pre></div>
 </div>
 <p>The storage serializer remains authoritative for exact field names and defaults.</p>
+<section id="experience-and-memory">
+<h2>Experience and memory</h2>
+<p>Ingest stores sanitized session events as immutable run evidence. Ingestion does not
+create memories. Run events are untrusted experience, kept separate from concise,
+reusable project knowledge. They may support a claim through a run evidence
+reference, but event text is not current guidance.</p>
+<p>A durable memory can carry descriptive <code class="docutils literal notranslate"><span class="pre">applies_when</span></code> and <code class="docutils literal notranslate"><span class="pre">invalidates_when</span></code>
+conditions. Dreaming proposes evidence-backed candidates from selected experience;
+candidates remain outside normal recall and context until reviewed and accepted.
+Only accepted, active, non-superseded memories become current guidance.</p>
+<p>See <a class="reference internal" href="../evidence/"><span class="std std-doc">Evidence</span></a> for run references and <a class="reference internal" href="../dreaming/"><span class="std std-doc">Agent-driven
+dreaming</span></a> for the trust boundary and consolidation workflow.</p>
+</section>
 </section>
 </div>
 <script data-sphinxpress-script="search" defer>

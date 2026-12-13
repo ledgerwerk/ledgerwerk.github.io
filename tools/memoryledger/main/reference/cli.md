@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -551,6 +551,31 @@ html[data-theme="dark"] .sphinxpress-doc {
 </div>
 <section id="agents">
 <h2>Agents</h2>
+<section id="agents-adapter">
+<h3><code class="docutils literal notranslate"><span class="pre">agents</span> <span class="pre">adapter</span></code></h3>
+<p>Print or safely export minimal instructions that point agents to task recall.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">optional</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">agents</span> <span class="pre">adapter</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--output</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">path</span></code>; default <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--print</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; flag</p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>agents<span class="w"> </span>adapter
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
 <section id="agents-adopt">
 <h3><code class="docutils literal notranslate"><span class="pre">agents</span> <span class="pre">adopt</span></code></h3>
 <p>Adopt an existing AGENTS.md into memory records.</p>
@@ -706,6 +731,163 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
 </section>
 </section>
+<section id="experience">
+<h2>Experience</h2>
+<section id="dream-apply">
+<h3><code class="docutils literal notranslate"><span class="pre">dream</span> <span class="pre">apply</span></code></h3>
+<p>Prevalidate and apply dream proposals as candidate memories.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">ledger-write</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">dream</span> <span class="pre">apply</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--file</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">path</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--stdin</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; flag</p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>dream<span class="w"> </span>apply
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="dream-prepare">
+<h3><code class="docutils literal notranslate"><span class="pre">dream</span> <span class="pre">prepare</span></code></h3>
+<p>Prepare a bounded, read-only bundle for agent-driven memory consolidation.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">optional</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">dream</span> <span class="pre">prepare</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--run</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--latest</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">integer</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--task</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default ``</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--path</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--budget-chars</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">integer</span></code>; default <code class="docutils literal notranslate"><span class="pre">30000</span></code></p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>dream<span class="w"> </span>prepare
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="ingest">
+<h3><code class="docutils literal notranslate"><span class="pre">ingest</span></code></h3>
+<p>Ingest a sanitized session as run evidence without creating memories.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">ledger-write</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">ingest</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--file</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">path</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--stdin</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; flag</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--current</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; flag</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--format</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--source</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>ingest
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="run-list">
+<h3><code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">list</span></code></h3>
+<p>List persisted session runs in stable ID order.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">run</span> <span class="pre">list</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p>None.</p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>run<span class="w"> </span>list
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="run-show">
+<h3><code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">show</span></code></h3>
+<p>Show one persisted session run or exact event.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">optional</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">run</span> <span class="pre">show</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">run_id</span></code> — argument; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--event</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>run<span class="w"> </span>show
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="run-verify">
+<h3><code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">verify</span></code></h3>
+<p>Verify persisted run, event, and content hash integrity.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">required</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">run</span> <span class="pre">verify</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">run_id</span></code> — argument; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>run<span class="w"> </span>verify
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+</section>
 <section id="import">
 <h2>Import</h2>
 <section id="import-current-run">
@@ -785,6 +967,113 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="memory">
 <h2>Memory</h2>
+<section id="context">
+<h3><code class="docutils literal notranslate"><span class="pre">context</span></code></h3>
+<p>Build a budgeted Markdown context packet and stale warnings.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">optional</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">context</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--task</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--path</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--symbol</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--command</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--workflow</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--max-items</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">integer</span></code>; default <code class="docutils literal notranslate"><span class="pre">10</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--budget-chars</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">integer</span></code>; default <code class="docutils literal notranslate"><span class="pre">2500</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--explain-score</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; flag</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--include-handoff</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; flag — Include the active task handoff.</p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>context
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="handoff-close">
+<h3><code class="docutils literal notranslate"><span class="pre">handoff</span> <span class="pre">close</span></code></h3>
+<p>Close a handoff while preserving its historical record.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">optional</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">handoff</span> <span class="pre">close</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">handoff_id</span></code> — argument; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>handoff<span class="w"> </span>close
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="handoff-create">
+<h3><code class="docutils literal notranslate"><span class="pre">handoff</span> <span class="pre">create</span></code></h3>
+<p>Create short-lived task state outside durable memory records.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">handoff</span> <span class="pre">create</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--task</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--text</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--file</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">path</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--stdin</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; flag</p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>handoff<span class="w"> </span>create
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="handoff-show">
+<h3><code class="docutils literal notranslate"><span class="pre">handoff</span> <span class="pre">show</span></code></h3>
+<p>Show a handoff without changing canonical state.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">optional</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">handoff</span> <span class="pre">show</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">handoff_id</span></code> — argument; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>handoff<span class="w"> </span>show
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
 <section id="memory-append">
 <h3><code class="docutils literal notranslate"><span class="pre">memory</span> <span class="pre">append</span></code></h3>
 <p>Append text to the body of a memory record.</p>
@@ -830,6 +1119,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">memory_id</span></code> — argument; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--reason</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--reviewer</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
 </ul>
 <p><strong>Example</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>memory<span class="w"> </span>archive
@@ -969,9 +1259,37 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">memory_id</span></code> — argument; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">status</span></code> — argument; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--reason</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--reviewer</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
 </ul>
 <p><strong>Example</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>memory<span class="w"> </span>set-status
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="memory-set-validity">
+<h3><code class="docutils literal notranslate"><span class="pre">memory</span> <span class="pre">set-validity</span></code></h3>
+<p>Change the truth-validity status of one memory.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">stable</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">ledger-write</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">memory-ref</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">memory</span> <span class="pre">set-validity</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">memory_id</span></code> — argument; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--status</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--reason</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--reviewer</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>memory<span class="w"> </span>set-validity
 </pre></div>
 </div>
 <p><strong>Related commands</strong></p>
@@ -1050,6 +1368,123 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 <p><strong>Example</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>memory<span class="w"> </span>validate
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="recall">
+<h3><code class="docutils literal notranslate"><span class="pre">recall</span></code></h3>
+<p>Retrieve relevant active memories with deterministic scoring.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">optional</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">recall</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--query</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default ``</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--path</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--symbol</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--command</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--workflow</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--max-items</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">integer</span></code>; default <code class="docutils literal notranslate"><span class="pre">10</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--budget-chars</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">integer</span></code>; default <code class="docutils literal notranslate"><span class="pre">4000</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--explain-score</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; flag</p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>recall
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="remember">
+<h3><code class="docutils literal notranslate"><span class="pre">remember</span></code></h3>
+<p>Capture a scoped vNext memory with explicit provenance.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">none</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">remember</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--type</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--summary</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--text</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--file</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">path</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--stdin</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; flag</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--scope</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--scope-path</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default ``</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--source</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--evidence-uri</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default ``</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--reason</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default ``</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--path</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--symbol</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--admission</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>remember
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="supersede">
+<h3><code class="docutils literal notranslate"><span class="pre">supersede</span></code></h3>
+<p>Record a replacement relation and supersede the prior active claim.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">workspace-write</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">optional</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">supersede</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">old_id</span></code> — argument; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--by</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--reason</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>supersede
+</pre></div>
+</div>
+<p><strong>Related commands</strong></p>
+<p>See the adjacent command group and the <a class="reference internal" href="../../guides/memory-workflow/"><span class="doc std std-doc">workflow guide</span></a>.</p>
+</section>
+<section id="verify">
+<h3><code class="docutils literal notranslate"><span class="pre">verify</span></code></h3>
+<p>Check memory freshness anchors without modifying canonical state.</p>
+<ul class="simple">
+<li><p><strong>Audience:</strong> <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
+<li><p><strong>Stability:</strong> <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></li>
+<li><p><strong>Effect:</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
+<li><p><strong>Workspace:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>Target:</strong> <code class="docutils literal notranslate"><span class="pre">optional</span></code></p></li>
+<li><p><strong>JSON:</strong> <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><strong>Usage</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">verify</span></code></p>
+<p><strong>Arguments and options</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">memory_id</span></code> — argument; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>verify
 </pre></div>
 </div>
 <p><strong>Related commands</strong></p>
@@ -1488,6 +1923,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">memory_id</span></code> — argument; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--all</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; flag</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--reason</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--reviewer</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
 </ul>
 <p><strong>Example</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>review<span class="w"> </span>accept
@@ -1538,6 +1974,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">memory_id</span></code> — argument; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--all</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; flag</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--reason</span></code> — option; required; type <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--reviewer</span></code> — option; optional; type <code class="docutils literal notranslate"><span class="pre">text</span></code>; default <code class="docutils literal notranslate"><span class="pre">agent</span></code></p></li>
 </ul>
 <p><strong>Example</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>review<span class="w"> </span>reject

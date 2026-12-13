@@ -6,7 +6,7 @@ nav_tool: archledger-main
 docs_project: "archledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8273773236d316149ef8fe3a87fed711a5832701"
+docs_commit: "ebfeff07e7450bc0b91bae48f2351bb757560181"
 search_enabled: true
 ---
 
@@ -549,6 +549,14 @@ archledger<span class="w"> </span>build<span class="w"> </span>--format<span cla
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">[build].default_output_dir</span></code> is relative to the project root. Stable settings are stored in <code class="docutils literal notranslate"><span class="pre">.ledger/archledger/config.toml</span></code>, while profile sections and state are relative to <code class="docutils literal notranslate"><span class="pre">.ledger/archledger/data</span></code>.</p>
+<p>Build samples <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--stat</span></code> after assembly and all requested converter
+output generation. The best-effort summary includes only unstaged changes to
+tracked files beneath the Archledger workspace root. It excludes staged
+changes and untracked files, and reports paths relative to the workspace root.
+The JSON <code class="docutils literal notranslate"><span class="pre">git_diff_stat</span></code> field is always present as a string or <code class="docutils literal notranslate"><span class="pre">null</span></code>; human
+output shows a <code class="docutils literal notranslate"><span class="pre">Git</span> <span class="pre">diff</span> <span class="pre">stat:</span></code> section only for a non-empty summary. Missing
+Git, a non-worktree, Git invocation errors or timeouts, and a workspace with
+no matching changes produce <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p>
 </section>
 <section id="converter-backed-exports">
 <h2>Converter-backed exports</h2>

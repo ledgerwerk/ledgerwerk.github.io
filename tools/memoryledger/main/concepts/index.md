@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -542,13 +542,16 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="concepts">
 <h1>Concepts</h1>
-<p>These pages describe the memory model, review lifecycle, evidence, rendering,
-and Ledgercore-backed storage model.</p>
+<p>The concepts cover product direction, the separation between session experience and
+curated memory, the review lifecycle, evidence trust, agent-driven dreaming, and
+renderer-era compatibility.</p>
 <div class="toctree-wrapper compound">
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="product-direction/">Product direction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="memory-model/">Memory model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="lifecycle/">Lifecycle</a></li>
 <li class="toctree-l1"><a class="reference internal" href="evidence/">Evidence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dreaming/">Agent-driven dreaming</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rendering/">Rendering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="storage-model/">Storage model</a></li>
 </ul>

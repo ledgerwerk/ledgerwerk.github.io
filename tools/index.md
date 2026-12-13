@@ -14,7 +14,7 @@ permalink: /tools/
   </div>
   <div class="hero-panel" aria-label="Toolkit summary">
     <div class="hero-panel-label">The toolkit</div>
-    <div class="hero-stat">9<span>focused tools</span></div>
+    <div class="hero-stat">10<span>focused tools</span></div>
     <p>File-based, reviewable state for each step of the pipeline.</p>
   </div>
 </section>
@@ -41,7 +41,7 @@ permalink: /tools/
       <h3>taskledger</h3>
       <div class="card-links">
         <a href="/tools/taskledger/">Read docs <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/ledgerwerk/taskledger/releases/tag/v0.8.6" rel="external noopener">Latest release: v0.8.6 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ledgerwerk/taskledger/releases/tag/v0.8.7" rel="external noopener">Latest release: v0.8.7 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ledgerwerk/taskledger" rel="external noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -59,7 +59,7 @@ permalink: /tools/
       <h3>ledgercore</h3>
       <div class="card-links">
         <a href="/tools/ledgercore/">Read docs <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/ledgerwerk/ledgercore/releases/tag/v0.6.1" rel="external noopener">Latest release: v0.6.1 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ledgerwerk/ledgercore/releases/tag/v0.6.2" rel="external noopener">Latest release: v0.6.2 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ledgerwerk/ledgercore" rel="external noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -106,6 +106,15 @@ permalink: /tools/
         <a href="/tools/pyjev/">Read docs <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ledgerwerk/pyjev/releases/tag/v0.2.1" rel="external noopener">Latest release: v0.2.1 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ledgerwerk/pyjev" rel="external noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card tool-card">
+      <p class="card-label">Tool</p>
+      <h3>contractledger</h3>
+      <div class="card-links">
+        <a href="/tools/contractledger/">Read docs <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ledgerwerk/contractledger/releases/tag/v0.1.0" rel="external noopener">Latest release: v0.1.0 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ledgerwerk/contractledger" rel="external noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </article>
   </div>

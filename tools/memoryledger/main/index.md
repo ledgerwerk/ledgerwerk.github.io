@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -542,16 +542,19 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="memoryledger">
 <h1>Memoryledger</h1>
-<p>Memoryledger is an auditable long-term project-memory ledger and deterministic
-<code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> renderer. Durable canonical memory lives in Ledgercore-managed
-schema-3 storage; <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> and owned linked documents are derived output.</p>
+<p>MemoryLedger is a repository-local truth-maintenance and task-scoped recall layer.
+Its canonical records preserve non-derivable project rationale, while the
+renderer-centric <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> workflow remains available as legacy compatibility.
+See <a class="reference internal" href="concepts/product-direction/"><span class="std std-doc">Product direction</span></a> for the rationale, roadmap,
+success measures, and archive criteria.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Do not edit generated <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> files or marker-owned linked documents
-directly. Update memory records, review them, build, and export instead.</p>
+<p>The renderer-era export surface remains legacy compatibility. Do not edit
+generated <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> files or marker-owned linked documents directly. Update and
+review records before building or exporting those derived outputs.</p>
 </div>
-<section id="five-command-quick-start">
-<h2>Five-command quick start</h2>
+<section id="legacy-renderer-quick-start">
+<h2>Legacy renderer quick start</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>init
 memoryledger<span class="w"> </span>memory<span class="w"> </span>create<span class="w"> </span>--kind<span class="w"> </span>rule<span class="w"> </span>--title<span class="w"> </span><span class="s2">"Use plans"</span><span class="w"> </span>--stdin<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">Always create and review a plan before implementation.</span>
@@ -582,9 +585,11 @@ reference. The project is active and its compatibility target is Ledgercore
 <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="concepts/">Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="concepts/product-direction/">Product direction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="concepts/memory-model/">Memory model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="concepts/lifecycle/">Lifecycle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="concepts/evidence/">Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/dreaming/">Agent-driven dreaming</a></li>
 <li class="toctree-l2"><a class="reference internal" href="concepts/rendering/">Rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="concepts/storage-model/">Storage model</a></li>
 </ul>
@@ -596,6 +601,7 @@ reference. The project is active and its compatibility target is Ledgercore
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="guides/">Guides</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="guides/memory-workflow/">Memory workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guides/agent-memory-loop/">Agent memory loop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/agents-md/">Managing <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/adopt-existing-agents/">Adopt existing <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/nested-agents/">Nested <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></a></li>

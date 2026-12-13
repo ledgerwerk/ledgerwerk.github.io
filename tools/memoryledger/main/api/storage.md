@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -635,6 +635,33 @@ evidence metadata. It writes only inside resolved workspace data paths.</p>
 </dd>
 </dl>
 <p>.. py:module:: memoryledger.guardrails</p>
+<p>.. py:class:: SanitizedText(text, redactions)</p>
+<dl class="myst field-list">
+<dt class="field-odd">module<span class="colon">:</span></dt>
+<dd class="field-odd"><p>memoryledger.guardrails</p>
+<p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="myst field-list simple">
+<dt class="field-odd">type text<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="myst field-list simple">
+<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">param text<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="myst field-list simple">
+<dt class="field-odd">type redactions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>int``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param redactions<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">memoryledger.storage</span><span class="w"> </span><span class="kn">import</span> <span class="n">Store</span>
 </pre></div>
 </div>

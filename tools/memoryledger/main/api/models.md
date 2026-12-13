@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -546,41 +546,40 @@ html[data-theme="dark"] .sphinxpress-doc {
 The CLI remains more stable than direct model construction. Model operations are
 side-effect free unless a caller passes them to storage or workflow functions.</p>
 <p>.. py:module:: memoryledger.models</p>
-<p>.. py:class:: EvidenceRef(kind, title, uri, excerpt=’’, content_hash=’’, line_start=None, line_end=None, timestamp=’’)</p>
+<p>.. py:class:: RunRecord(id, schema_version, source, source_session_id, imported_at, source_digest, event_count, redaction_count, visibility, started_at=’’, ended_at=’’, git_head=’’, branch=’’, task=’’, adapter=’’)</p>
 <dl class="myst field-list">
 <dt class="field-odd">module<span class="colon">:</span></dt>
 <dd class="field-odd"><p>memoryledger.models</p>
 <p>Bases: :py:class:<code class="docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>A reviewable pointer to source evidence for a memory.</p>
 <dl class="myst field-list simple">
-<dt class="field-odd">type kind<span class="colon">:</span></dt>
+<dt class="field-odd">type id<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
 <dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
 </dd>
 </dl>
 </dd>
-<dt class="field-even">param kind<span class="colon">:</span></dt>
+<dt class="field-even">param id<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="myst field-list simple">
-<dt class="field-odd">type title<span class="colon">:</span></dt>
-<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
+<dt class="field-odd">type schema_version<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>int``</p>
 <dl class="myst field-list simple">
-<dt class="field-odd">param title<span class="colon">:</span></dt>
+<dt class="field-odd">param schema_version<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">type uri<span class="colon">:</span></dt>
+<dt class="field-odd">type source<span class="colon">:</span></dt>
 <dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
 <dl class="myst field-list simple">
-<dt class="field-odd">param uri<span class="colon">:</span></dt>
+<dt class="field-odd">param source<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">type excerpt<span class="colon">:</span></dt>
+<dt class="field-odd">type source_session_id<span class="colon">:</span></dt>
 <dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
 <dl class="myst field-list simple">
-<dt class="field-odd">param excerpt<span class="colon">:</span></dt>
+<dt class="field-odd">param source_session_id<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">type content_hash<span class="colon">:</span></dt>
+<dt class="field-odd">type imported_at<span class="colon">:</span></dt>
 <dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
 <dl class="myst field-list simple">
-<dt class="field-odd">param content_hash<span class="colon">:</span></dt>
+<dt class="field-odd">param imported_at<span class="colon">:</span></dt>
 <dd class="field-odd"><p></p></dd>
 </dl>
 </dd>

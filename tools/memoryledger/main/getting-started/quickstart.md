@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -542,36 +542,71 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="quickstart">
 <h1>Quickstart</h1>
-<p>Memory enters the ledger as a candidate and becomes renderable only after an
-explicit review transition.</p>
+<p>MemoryLedger stores repository-local decisions and lessons that cannot be cheaply reconstructed from source. The vNext workflow is task-scoped recall over human-readable Markdown records.</p>
+<section id="initialize-and-capture">
+<h2>Initialize and capture</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>init
 
-cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' | memoryledger memory create \</span>
-<span class="s">  --kind rule \</span>
-<span class="s">  --title "Use plans" \</span>
-<span class="s">  --scope repo \</span>
-<span class="s">  --stdin</span>
-<span class="s">Always create and review a plan before implementation.</span>
+memoryledger<span class="w"> </span>remember<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--type<span class="w"> </span>lesson<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--summary<span class="w"> </span><span class="s2">"Keep recall tied to the current task"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scope<span class="w"> </span>repo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source<span class="w"> </span>agent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--path<span class="w"> </span>memoryledger/retrieve.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admission<span class="w"> </span>not_cheaply_derivable<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admission<span class="w"> </span>future_use<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admission<span class="w"> </span>changes_future_action<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--text<span class="w"> </span><span class="s2">"A durable lesson should change a future action."</span>
+</pre></div>
+</div>
+<p>Agent and external claims need at least three admission criteria and provenance. They start as candidates. Review and accept a candidate only after checking its evidence and with an authorized reason. A user decision can be accepted at capture only when the user explicitly made or approved it, using <code class="docutils literal notranslate"><span class="pre">--source</span> <span class="pre">user</span> <span class="pre">--reason</span> <span class="pre">&quot;...&quot;</span></code>.</p>
+</section>
+<section id="verify-and-retrieve">
+<h2>Verify and retrieve</h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>--json<span class="w"> </span>verify
+memoryledger<span class="w"> </span>--json<span class="w"> </span>context<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--task<span class="w"> </span><span class="s2">"Fix a retrieval regression"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--path<span class="w"> </span>memoryledger/retrieve.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--budget-chars<span class="w"> </span><span class="m">2500</span>
+memoryledger<span class="w"> </span>--json<span class="w"> </span>recall<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--query<span class="w"> </span><span class="s2">"retrieval regression"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--path<span class="w"> </span>memoryledger/retrieve.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-items<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--budget-chars<span class="w"> </span><span class="m">2000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--explain-score
+</pre></div>
+</div>
+<p>Verification and recall are read-only. <code class="docutils literal notranslate"><span class="pre">verify</span></code> reports stale anchors and relation inconsistencies; a nonzero result can indicate findings. <code class="docutils literal notranslate"><span class="pre">context</span></code> returns bounded current claims and separates stale or superseded claims into warnings. Global JSON mode appears before the command.</p>
+</section>
+<section id="replace-or-hand-off">
+<h2>Replace or hand off</h2>
+<p>After creating and reviewing a replacement, record the relation explicitly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>supersede<span class="w"> </span>memory-0001<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--by<span class="w"> </span>memory-0002<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"The accepted decision replaces the earlier constraint."</span>
+</pre></div>
+</div>
+<p>For short-lived task state, use a handoff. It remains separate from durable memory and is not promoted automatically:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' | memoryledger handoff create --task "Fix retrieval regression" --stdin</span>
+<span class="s">## Next action</span>
+
+<span class="s">Run the focused retrieval test and inspect the ranking explanation.</span>
 <span class="s">EOF</span>
-
-memoryledger<span class="w"> </span>review<span class="w"> </span>accept<span class="w"> </span>memory-0001<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"User approved the project rule."</span>
-
-memoryledger<span class="w"> </span>preview
-memoryledger<span class="w"> </span>build
-memoryledger<span class="w"> </span><span class="nb">export</span>
+memoryledger<span class="w"> </span>handoff<span class="w"> </span>show
+memoryledger<span class="w"> </span>handoff<span class="w"> </span>close<span class="w"> </span>handoff-0001
 </pre></div>
 </div>
-<p>For an agent-oriented batch workflow:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>finalize<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--accept-all<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--reason<span class="w"> </span><span class="s2">"User approved the candidate memories."</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--export
+</section>
+<section id="optional-agent-instructions">
+<h2>Optional agent instructions</h2>
+<p>Preview or safely export the minimal <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> adapter:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>memoryledger<span class="w"> </span>agents<span class="w"> </span>adapter<span class="w"> </span>--print
+memoryledger<span class="w"> </span>agents<span class="w"> </span>adapter<span class="w"> </span>--output<span class="w"> </span>AGENTS.md
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">preview</span></code> renders without materializing artifacts, <code class="docutils literal notranslate"><span class="pre">build</span></code> writes deterministic
-artifacts to the resolved cache mount, <code class="docutils literal notranslate"><span class="pre">export</span></code> writes selected owned targets,
-and <code class="docutils literal notranslate"><span class="pre">finalize</span></code> orchestrates review, build, and optional export.</p>
+<p>The adapter points agents to task-scoped memory. It does not publish memory records and refuses to overwrite a manual target. Never edit generated files directly.</p>
+<p>Renderer-era <code class="docutils literal notranslate"><span class="pre">memory</span> <span class="pre">create</span></code>, <code class="docutils literal notranslate"><span class="pre">review</span></code>, <code class="docutils literal notranslate"><span class="pre">preview</span></code>, <code class="docutils literal notranslate"><span class="pre">build</span></code>, and <code class="docutils literal notranslate"><span class="pre">export</span></code> remain supported for compatibility. See <a class="reference internal" href="../../concepts/product-direction/"><span class="std std-doc">Product direction</span></a> for the roadmap and archive criteria.</p>
+</section>
 </section>
 </div>
 <script data-sphinxpress-script="search" defer>

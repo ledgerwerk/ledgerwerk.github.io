@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
+docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
 search_enabled: true
 ---
 

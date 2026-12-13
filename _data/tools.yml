@@ -16,6 +16,7 @@
   repo_url: https://github.com/ledgerwerk/ledgercore
 - name: memoryledger
   description: Auditable project memory and deterministic AGENTS.md rendering.
+  docs_url: /tools/memoryledger/
   repo_url: https://github.com/ledgerwerk/memoryledger
 - name: documentledger
   description: Documentation freshness tracking linked to the source units it describes.
@@ -39,3 +40,10 @@
   description: Confidence-aware Jev decisions for Python, shell, CI, and automation.
   docs_url: /tools/pyjev/
   repo_url: https://github.com/ledgerwerk/pyjev
+- name: inferlingo
+  description: Explainable policy inference over trusted engineering facts, with proofs and provenance.
+  repo_url: https://github.com/ledgerwerk/inferlingo
+- name: contractledger
+  description: Reviewable Python docstring contracts and repository baseline tracking.
+  docs_url: /tools/contractledger/
+  repo_url: https://github.com/ledgerwerk/contractledger

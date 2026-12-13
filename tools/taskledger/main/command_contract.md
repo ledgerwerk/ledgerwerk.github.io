@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
+docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
 search_enabled: true
 ---
 
@@ -784,33 +784,27 @@ taskledger<span class="w"> </span>release<span class="w"> </span>list
 taskledger<span class="w"> </span>release<span class="w"> </span>show<span class="w"> </span><span class="m">0</span>.4.1
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">release</span> <span class="pre">tag</span></code> writes a durable release record under the current ledger’s
+<p><code class="docutils literal notranslate"><span class="pre">release</span> <span class="pre">tag</span></code> writes a durable release record under the project’s
 <code class="docutils literal notranslate"><span class="pre">releases/</span></code> directory. Release boundaries must point to done tasks.
 Taskledger does not provide changelog entry, changelog context, or
 <a class="reference internal" href="../changelog/"><span class="std std-doc">docs/changelog.md</span></a> build commands; those belong to the separate <code class="docutils literal notranslate"><span class="pre">releaseledger</span></code>
 tool. Load both skills when cross-ledger release notes need task context.</p>
 </section>
-<section id="branch-scoped-ledger-commands">
-<h2>Branch-scoped ledger commands</h2>
-<p>Canonical projects may optionally isolate task history by ledger ref. The
-commands operate across Ledgercore-resolved mounts and update the active ref in
-<code class="docutils literal notranslate"><span class="pre">.ledger/taskledger/config.toml</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>ledger<span class="w"> </span>status
-taskledger<span class="w"> </span>ledger<span class="w"> </span>list
-taskledger<span class="w"> </span>ledger<span class="w"> </span>fork<span class="w"> </span>feature-a
-taskledger<span class="w"> </span>ledger<span class="w"> </span>switch<span class="w"> </span>main
-taskledger<span class="w"> </span>ledger<span class="w"> </span>adopt<span class="w"> </span>--from<span class="w"> </span>feature-a<span class="w"> </span>task-0030
-taskledger<span class="w"> </span>ledger<span class="w"> </span>doctor
+<section id="project-scoped-storage">
+<h2>Project-scoped storage</h2>
+<p>Taskledger maintains one active task namespace per project. Git branches, worktrees,
+and checkout-local paths do not select separate task histories. Existing layout-6
+data must be migrated with <code class="docutils literal notranslate"><span class="pre">ledgermigrate</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ledgermigrate<span class="w"> </span>inspect<span class="w"> </span>--tool<span class="w"> </span>taskledger<span class="w"> </span>--project<span class="w"> </span>.
+ledgermigrate<span class="w"> </span>plan<span class="w"> </span>--tool<span class="w"> </span>taskledger<span class="w"> </span>--project<span class="w"> </span>.<span class="w"> </span>--output<span class="w"> </span>/tmp/taskledger-migration.json
+ledgermigrate<span class="w"> </span>apply<span class="w"> </span>--plan<span class="w"> </span>/tmp/taskledger-migration.json
+taskledger<span class="w"> </span>doctor
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">ledger</span> <span class="pre">fork</span></code> creates a namespace and selects it. <code class="docutils literal notranslate"><span class="pre">ledger</span> <span class="pre">switch</span></code> selects an
-existing namespace. <code class="docutils literal notranslate"><span class="pre">ledger</span> <span class="pre">adopt</span></code> copies a task from another namespace into the
-current ledger and renumbers on collision. These commands are optional and do
-not replace the normal task-first workflow. Legacy root <code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code>
-pointers and <code class="docutils literal notranslate"><span class="pre">.taskledger/</span></code> directories are migration inputs only.</p>
-</section>
-<section id="storage-and-sync-helper-commands">
-<h2>Storage and sync helper commands</h2>
+<p>Taskledger detects layout 6 but does not plan or apply that migration. Source
+namespace references remain migration provenance, not runtime selectors. Taskledger
+migration commands remain available for older unregistered storage roots and explicit
+recovery.</p>
 <p>Taskledger also exposes local storage discovery and sync helpers:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>storage<span class="w"> </span>where
 taskledger<span class="w"> </span>migrate<span class="w"> </span>journal<span class="w"> </span>status<span class="w"> </span>JOURNAL
@@ -835,7 +829,7 @@ taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"
 <p>Rules:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">where</span></code> is read-only and reports the resolved workspace root,
-config path, <code class="docutils literal notranslate"><span class="pre">taskledger_dir</span></code>, project identity, ledger ref, Git detection,
+config path, <code class="docutils literal notranslate"><span class="pre">taskledger_dir</span></code>, project identity, storage layout, Git detection,
 and active lock count.</p></li>
 <li><p>Legacy storage transitions use <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">plan</span></code>, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">apply</span></code>, and <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">recover</span></code>.</p></li>
 <li><p>Migration-journal inspection and recovery use <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">journal</span> <span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">journal</span> <span class="pre">recover</span></code>.</p></li>
@@ -1290,26 +1284,11 @@ taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span cl
 taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main<span class="w"> </span>--action<span class="w"> </span>apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Reviewed task-directory recovery"</span>
 </pre></div>
 </div>
-<p>For validated schema-1 tombstone drift and proof-backed mixed numeric/UUID task
-layouts under layout 6, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">recover</span></code> without <code class="docutils literal notranslate"><span class="pre">--action</span></code> is read-only and prints
-the ledger plan. Unresolved event ownership remains blocked until reviewed with an
-event map. Generate a read-only template, complete the source-generation decisions,
-and use the same map for planning and apply:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main<span class="w"> </span>--write-event-map-template<span class="w"> </span>event-map.yaml
-taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main<span class="w"> </span>--event-map<span class="w"> </span>event-map.yaml<span class="w"> </span>--active-task<span class="w"> </span>clear
-taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main<span class="w"> </span>--event-map<span class="w"> </span>event-map.yaml<span class="w"> </span>--active-task<span class="w"> </span>clear<span class="w"> </span>--action<span class="w"> </span>apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Reviewed mixed-layout recovery"</span>
-</pre></div>
-</div>
-<p>An ambiguous active pointer requires either <code class="docutils literal notranslate"><span class="pre">--active-task</span> <span class="pre">clear</span></code> or
-<code class="docutils literal notranslate"><span class="pre">--active-task-rebind</span> <span class="pre">UUID</span></code>; Taskledger never infers its generation from the display
-ID. Apply recomputes the reviewed plan and creates and verifies a scoped tar backup
-before mutation. Historical event files remain byte-identical; reviewed attribution
-is recorded separately. If sources change after review, the plan is refused and must
-be regenerated. Active mixed-recovery journals expose explicit <code class="docutils literal notranslate"><span class="pre">resume</span></code> and
-<code class="docutils literal notranslate"><span class="pre">rollback</span></code> actions. <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">apply</span></code> does not bypass this reviewed recovery flow.</p>
-<p>After migration to layout 6, verify health with:</p>
+<p>Layout-6 to layout-7 migration, including reviewed attribution, is owned by
+<code class="docutils literal notranslate"><span class="pre">ledgermigrate</span></code>. Taskledger no longer exposes layout-6 plan, apply, or attribution
+commands. Use the handoff commands shown under Project-scoped storage.
+After migration to layout 7, verify health with:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>doctor
-taskledger<span class="w"> </span>ledger<span class="w"> </span>doctor
 </pre></div>
 </div>
 <p>Checkout-scoped indexes under the resolved cache mount are optional derived
@@ -1376,8 +1355,9 @@ from local process checks; inspect handoffs or ask the user before repairing.</p
 <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">storage</span> <span class="pre">path</span> <span class="pre">data|runtime|logs|indexes</span></code> reports named resolved mounts.
 Use <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">validate</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">set</span></code>, and <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">clear-override</span></code> for schema-3
 storage selection. <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">set</span></code> changes topology only; use the explicit
-migration commands for data relocation. Legacy layout conversion remains explicit
-through <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">plan</span></code>, and <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">apply</span></code>.</p>
+migration commands for data relocation. Older unregistered storage-root conversion
+remains explicit through <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">plan</span></code>, and <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">apply</span></code>. Canonical
+layout-6 to layout-7 migration uses ledgermigrate.</p>
 <p>Migration inspection and apply share these options:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>--sibling-ledger-root PATH
 --source-data-root PATH

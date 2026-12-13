@@ -5,8 +5,8 @@ permalink: /tools/taskledger/service_boundary_whitelist/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.8.6"
-docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
+docs_ref: "v0.8.7"
+docs_commit: "669c47d2e66ca78e9f8fe252ba3ca8f5920cbb88"
 search_enabled: true
 ---
 
@@ -572,6 +572,8 @@ it shrinks, and split only when ownership becomes clearer.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_repair.py</span></code> (1336): Repair CLI command family remains cohesive.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/exchange.py</span></code> (1401): Archive validation and import/export are one cohesive boundary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/migrations/layout6_to_layout7.py</span></code> (2352): Reviewed one-way layout transition with collision preflight and
+staged verification.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/allocation_recovery.py</span></code> (1472): Allocation recovery preserves transaction and identity invariants.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/project_inspection.py</span></code> (1346): Project inspection coordinates ordered read-only diagnostics.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/repair.py</span></code> (1394): Repair facade coordinates domain-specific repair flows.</p></li>
@@ -663,7 +665,9 @@ line numbers, so unrelated edits above an approved handler do not create
 policy churn.</p>
 <p>The reviewed resilience sites include storage validation, migration command
 and hook handling, and project-config parsing boundaries listed in the test
-constants.</p>
+constants.
+The layout-6 migration catches source and staged-write failures so it can block
+before publication or roll back staged state.</p>
 <p>Policy intent:</p>
 <ul class="simple">
 <li><p>Allow catch-all handling only in doctor/repair and resilience wrappers.</p></li>

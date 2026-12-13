@@ -5,8 +5,8 @@ permalink: /tools/taskledger/usage/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.8.6"
-docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
+docs_ref: "v0.8.7"
+docs_commit: "669c47d2e66ca78e9f8fe252ba3ca8f5920cbb88"
 search_enabled: true
 ---
 
@@ -601,23 +601,18 @@ registrations and the legacy source remain in place by default. Metadata-only ta
 are backed up and replaced atomically; authoritative split-brain targets are blocked.
 Do not create bindings or copy task directories manually.</p>
 </section>
-<section id="branch-scoped-ledger-work">
-<h2>Branch-scoped ledger work</h2>
-<p>Canonical projects may optionally isolate task history by ledger ref. These
-commands create and select namespaces across Ledgercore-resolved mounts; they
-are not required for the normal task workflow:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature-a
-taskledger<span class="w"> </span>ledger<span class="w"> </span>fork<span class="w"> </span>feature-a
-git<span class="w"> </span>add<span class="w"> </span>.ledger/taskledger/config.toml
+<section id="project-scoped-storage">
+<h2>Project-scoped storage</h2>
+<p>Taskledger stores one active task namespace per project. Git branches, worktrees,
+and checkout-local paths do not select separate task histories. Existing layout-6
+projects must use the reviewed migration flow:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>migrate<span class="w"> </span>plan
+taskledger<span class="w"> </span>migrate<span class="w"> </span>apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID
 </pre></div>
 </div>
-<p>When Git restores the parent branch’s <code class="docutils literal notranslate"><span class="pre">.ledger/taskledger/config.toml</span></code>, commands
-use the parent ledger again. Duplicate logical task IDs across ledgers are
-expected. Use <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">ledger</span> <span class="pre">switch</span> <span class="pre">REF</span></code> to select an existing namespace or
-<code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">ledger</span> <span class="pre">adopt</span> <span class="pre">--from</span> <span class="pre">REF</span> <span class="pre">TASK_REF</span></code> to copy a task into the current
-ledger. Legacy root <code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code> pointers and <code class="docutils literal notranslate"><span class="pre">.taskledger/</span></code> directories are
-migration inputs only.</p>
-<p>Task-first workflow
+<p>Source ledger refs are retained as migration provenance, not runtime selectors.
+Legacy namespace recovery is available only through explicit migration commands.
+Task-first workflow
 ——————-</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span>rewrite-v2<span class="w"> </span>--description<span class="w"> </span><span class="s2">"Migrate to the task-first design."</span>
 taskledger<span class="w"> </span>task<span class="w"> </span>activate<span class="w"> </span>rewrite-v2

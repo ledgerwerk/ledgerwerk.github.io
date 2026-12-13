@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -545,7 +545,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p>Review, template, intake, run-import, and evidence-scan modules implement the
 CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 <p>.. py:module:: memoryledger.review</p>
-<p>.. py:function:: transition(store, memory_id, status, reason)</p>
+<p>.. py:function:: transition(store, memory_id, status, reason, reviewer=’agent’)</p>
 <dl class="myst field-list">
 <dt class="field-odd">module<span class="colon">:</span></dt>
 <dd class="field-odd"><p>memoryledger.review</p>
@@ -575,9 +575,10 @@ CLI workflows. They preserve candidate-by-default intake and review reasons.</p>
 <dl class="myst field-list simple">
 <dt class="field-odd">param reason<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">sphinx_autodoc_typehints_rtype<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="myst field-list simple">
-<dt class="field-odd">sphinx_autodoc_typehints_type<span class="colon">:</span></dt>
+<dt class="field-odd">type reviewer<span class="colon">:</span></dt>
+<dd class="field-odd"><p>:sphinx_autodoc_typehints_type:<code class="docutils literal notranslate"><span class="pre">\:py\:class\:\</span></code>str``</p>
+<dl class="myst field-list simple">
+<dt class="field-odd">param reviewer<span class="colon">:</span></dt>
 <dd class="field-odd"><p></p></dd>
 </dl>
 </dd>

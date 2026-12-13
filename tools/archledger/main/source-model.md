@@ -6,7 +6,7 @@ nav_tool: archledger-main
 docs_project: "archledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8273773236d316149ef8fe3a87fed711a5832701"
+docs_commit: "ebfeff07e7450bc0b91bae48f2351bb757560181"
 search_enabled: true
 ---
 

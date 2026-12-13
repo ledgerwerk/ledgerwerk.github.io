@@ -6,7 +6,7 @@ nav_tool: archledger-main
 docs_project: "archledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8273773236d316149ef8fe3a87fed711a5832701"
+docs_commit: "ebfeff07e7450bc0b91bae48f2351bb757560181"
 search_enabled: true
 ---
 
@@ -988,6 +988,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 :module: archledger.source_tracking</p>
 <p>.. py:function:: resolve_impacts(records: list[~archledger.model.ArchitectureRecord], changes: ~archledger.source_tracking.ChangeSet, *, include_draft: bool, include_superseded: bool) -&gt; ~archledger.source_tracking.ChangeSet
 :module: archledger.source_tracking</p>
+<p>.. py:function:: git_diff_stat(workspace_root: ~pathlib.Path) -&gt; str | None
+:module: archledger.source_tracking</p>
+<p>Return the unstaged Git diff summary for a workspace when available.</p>
 <p>.. py:function:: scan_git_revision(paths: ~archledger.storage.paths.ProjectPaths, config: ~archledger.config.model.ProjectConfig, revision: str, *, reason: str, version: int = 0) -&gt; ~archledger.source_tracking.SourceState
 :module: archledger.source_tracking</p>
 <p>Build a SourceState from a git revision using ls-tree and show.</p>
@@ -1110,6 +1113,75 @@ html[data-theme="dark"] .sphinxpress-doc {
 :module: archledger.storage.project_config
 :type: str</p>
 <p>.. py:method:: DiagramConfig.<strong>init</strong>(enabled: bool, renderer: str, default_type: str, output_dir: str, image_format: str, kroki_url: str) -&gt; None
+:module: archledger.storage.project_config</p>
+<p>.. py:class:: IdConfig(prefix: ‘str’, width: ‘int’, segment_mode: ‘str’, default_segment: ‘str’, segment_map: ‘dict[str, str]’, default_kind: ‘str’, kind_map: ‘dict[str, str]’)
+:module: archledger.storage.project_config
+:canonical: archledger.config.model.IdConfig</p>
+<p>.. py:attribute:: IdConfig.prefix
+:module: archledger.storage.project_config
+:type: str</p>
+<p>.. py:attribute:: IdConfig.width
+:module: archledger.storage.project_config
+:type: int</p>
+<p>.. py:attribute:: IdConfig.segment_mode
+:module: archledger.storage.project_config
+:type: str</p>
+<p>.. py:attribute:: IdConfig.default_segment
+:module: archledger.storage.project_config
+:type: str</p>
+<p>.. py:attribute:: IdConfig.segment_map
+:module: archledger.storage.project_config
+:type: dict[str, str]</p>
+<p>.. py:attribute:: IdConfig.default_kind
+:module: archledger.storage.project_config
+:type: str</p>
+<p>.. py:attribute:: IdConfig.kind_map
+:module: archledger.storage.project_config
+:type: dict[str, str]</p>
+<p>.. py:method:: IdConfig.<strong>init</strong>(prefix: str, width: int, segment_mode: str, default_segment: str, segment_map: dict[str, str], default_kind: str, kind_map: dict[str, str]) -&gt; None
+:module: archledger.storage.project_config</p>
+<p>.. py:class:: LedgerConfig(code: ‘str’, name: ‘str’)
+:module: archledger.storage.project_config
+:canonical: archledger.config.model.LedgerConfig</p>
+<p>.. py:attribute:: LedgerConfig.code
+:module: archledger.storage.project_config
+:type: str</p>
+<p>.. py:attribute:: LedgerConfig.name
+:module: archledger.storage.project_config
+:type: str</p>
+<p>.. py:method:: LedgerConfig.<strong>init</strong>(code: str, name: str) -&gt; None
+:module: archledger.storage.project_config</p>
+<p>.. py:class:: LedgerIdFormat(prefix: ‘str’ = ‘al’, width: ‘int’ = 4, segment_mode: ‘str’ = ‘none’)
+:module: archledger.storage.project_config
+:canonical: archledger.ids.LedgerIdFormat</p>
+<p>.. py:attribute:: LedgerIdFormat.prefix
+:module: archledger.storage.project_config
+:type: str</p>
+<p>.. py:attribute:: LedgerIdFormat.width
+:module: archledger.storage.project_config
+:type: int</p>
+<p>.. py:attribute:: LedgerIdFormat.segment_mode
+:module: archledger.storage.project_config
+:type: str</p>
+<p>.. py:property:: LedgerIdFormat.pattern_text
+:module: archledger.storage.project_config
+:type: str</p>
+<p>.. py:property:: LedgerIdFormat.reference_pattern_text
+:module: archledger.storage.project_config
+:type: str</p>
+<p>.. py:method:: LedgerIdFormat.pattern() -&gt; ~re.Pattern[str]
+:module: archledger.storage.project_config</p>
+<p>.. py:method:: LedgerIdFormat.reference_pattern() -&gt; ~re.Pattern[str]
+:module: archledger.storage.project_config</p>
+<p>.. py:method:: LedgerIdFormat.format(number: int, *, segment: str | None = None) -&gt; str
+:module: archledger.storage.project_config</p>
+<p>.. py:method:: LedgerIdFormat.parse_parts(record_id: str) -&gt; ~archledger.ids.ParsedLedgerId
+:module: archledger.storage.project_config</p>
+<p>.. py:method:: LedgerIdFormat.parse(record_id: str) -&gt; int
+:module: archledger.storage.project_config</p>
+<p>.. py:method:: LedgerIdFormat.is_id(value: object) -&gt; bool
+:module: archledger.storage.project_config</p>
+<p>.. py:method:: LedgerIdFormat.<strong>init</strong>(prefix: str = ‘al’, width: int = 4, segment_mode: str = ‘none’) -&gt; None
 :module: archledger.storage.project_config</p>
 <p>.. py:class:: ProfilesConfig(enabled: tuple[str, …] = (‘arc42’,), default: str = ‘arc42’)
 :module: archledger.storage.project_config
@@ -1340,43 +1412,6 @@ context at runtime. They default to empty strings for backward compat.</p>
 :type: ~archledger.config.model.Arc42ProfileConfig</p>
 <p>.. py:method:: ProjectProfilesConfig.<strong>init</strong>(profiles: ~archledger.config.model.ProfilesConfig = ProfilesConfig(enabled=(‘arc42’,), default=’arc42’), arc42: ~archledger.config.model.Arc42ProfileConfig = Arc42ProfileConfig(kind=’documentation’, template=’arc42’, sections_dir=’profiles/arc42/sections’, build_template=’arc42_document’, include_help=False)) -&gt; None
 :module: archledger.storage.project_config</p>
-<p>.. py:class:: IdConfig(prefix: ‘str’, width: ‘int’, segment_mode: ‘str’, default_segment: ‘str’, segment_map: ‘dict[str, str]’, default_kind: ‘str’, kind_map: ‘dict[str, str]’)
-:module: archledger.storage.project_config
-:canonical: archledger.config.model.IdConfig</p>
-<p>.. py:attribute:: IdConfig.prefix
-:module: archledger.storage.project_config
-:type: str</p>
-<p>.. py:attribute:: IdConfig.width
-:module: archledger.storage.project_config
-:type: int</p>
-<p>.. py:attribute:: IdConfig.segment_mode
-:module: archledger.storage.project_config
-:type: str</p>
-<p>.. py:attribute:: IdConfig.default_segment
-:module: archledger.storage.project_config
-:type: str</p>
-<p>.. py:attribute:: IdConfig.segment_map
-:module: archledger.storage.project_config
-:type: dict[str, str]</p>
-<p>.. py:attribute:: IdConfig.default_kind
-:module: archledger.storage.project_config
-:type: str</p>
-<p>.. py:attribute:: IdConfig.kind_map
-:module: archledger.storage.project_config
-:type: dict[str, str]</p>
-<p>.. py:method:: IdConfig.<strong>init</strong>(prefix: str, width: int, segment_mode: str, default_segment: str, segment_map: dict[str, str], default_kind: str, kind_map: dict[str, str]) -&gt; None
-:module: archledger.storage.project_config</p>
-<p>.. py:class:: LedgerConfig(code: ‘str’, name: ‘str’)
-:module: archledger.storage.project_config
-:canonical: archledger.config.model.LedgerConfig</p>
-<p>.. py:attribute:: LedgerConfig.code
-:module: archledger.storage.project_config
-:type: str</p>
-<p>.. py:attribute:: LedgerConfig.name
-:module: archledger.storage.project_config
-:type: str</p>
-<p>.. py:method:: LedgerConfig.<strong>init</strong>(code: str, name: str) -&gt; None
-:module: archledger.storage.project_config</p>
 <p>.. py:class:: SkillConfig(installed: ‘bool’, path: ‘str’)
 :module: archledger.storage.project_config
 :canonical: archledger.config.model.SkillConfig</p>
@@ -1433,38 +1468,6 @@ context at runtime. They default to empty strings for backward compat.</p>
 :module: archledger.storage.project_config
 :type: str</p>
 <p>.. py:method:: TrackingConfig.<strong>init</strong>(enabled: bool, state_file: str, scanner: str, include: tuple[str, …], exclude: tuple[str, …], max_file_bytes: int, hash_algorithm: str) -&gt; None
-:module: archledger.storage.project_config</p>
-<p>.. py:class:: LedgerIdFormat(prefix: ‘str’ = ‘al’, width: ‘int’ = 4, segment_mode: ‘str’ = ‘none’)
-:module: archledger.storage.project_config
-:canonical: archledger.ids.LedgerIdFormat</p>
-<p>.. py:attribute:: LedgerIdFormat.prefix
-:module: archledger.storage.project_config
-:type: str</p>
-<p>.. py:attribute:: LedgerIdFormat.width
-:module: archledger.storage.project_config
-:type: int</p>
-<p>.. py:attribute:: LedgerIdFormat.segment_mode
-:module: archledger.storage.project_config
-:type: str</p>
-<p>.. py:property:: LedgerIdFormat.pattern_text
-:module: archledger.storage.project_config
-:type: str</p>
-<p>.. py:property:: LedgerIdFormat.reference_pattern_text
-:module: archledger.storage.project_config
-:type: str</p>
-<p>.. py:method:: LedgerIdFormat.pattern() -&gt; ~re.Pattern[str]
-:module: archledger.storage.project_config</p>
-<p>.. py:method:: LedgerIdFormat.reference_pattern() -&gt; ~re.Pattern[str]
-:module: archledger.storage.project_config</p>
-<p>.. py:method:: LedgerIdFormat.format(number: int, *, segment: str | None = None) -&gt; str
-:module: archledger.storage.project_config</p>
-<p>.. py:method:: LedgerIdFormat.parse_parts(record_id: str) -&gt; ~archledger.ids.ParsedLedgerId
-:module: archledger.storage.project_config</p>
-<p>.. py:method:: LedgerIdFormat.parse(record_id: str) -&gt; int
-:module: archledger.storage.project_config</p>
-<p>.. py:method:: LedgerIdFormat.is_id(value: object) -&gt; bool
-:module: archledger.storage.project_config</p>
-<p>.. py:method:: LedgerIdFormat.<strong>init</strong>(prefix: str = ‘al’, width: int = 4, segment_mode: str = ‘none’) -&gt; None
 :module: archledger.storage.project_config</p>
 <p>.. py:function:: build_default_project_config(workspace_root: ~pathlib.Path, *, archledger_dir: str, source_format: str = ‘markdown’, ledger_code: str = ‘al’, id_prefix: str = ‘al’, id_width: int = 4, id_segment_mode: str = ‘none’, id_default_segment: str = ‘content’, id_segment_map: dict[str, str] | None = None, project_name: str | None = None, project_uuid: str | None = None, build_default_format: str | None = None, build_default_output: str | None = None, build_default_output_dir: str | None = None, build_include_draft: bool = False, build_include_superseded: bool = False, build_strict: bool = False, build_keep_intermediate: bool = False, build_converter: str = ‘auto’, build_pdf_engine: str = ‘’, build_reference_docx: str = ‘’, diagram_enabled: bool = False, diagram_renderer: str = ‘pass-through’, diagram_default_type: str = ‘text’, diagram_output_dir: str = ‘diagrams’, diagram_image_format: str = ‘svg’, diagram_kroki_url: str = ‘’, arc42_template_version: str = ‘9.0-EN’, arc42_language: str = ‘en’, arc42_title: str = ‘Architecture Documentation’, arc42_include_help: bool = False, tracking_enabled: bool = True, tracking_scanner: str = ‘auto’, tracking_state_file: str = ‘source-state.json’, tracking_max_file_bytes: int = 1000000, tracking_include: tuple[str, …] | None = None, tracking_exclude: tuple[str, …] | None = None, profile: str = ‘arc42’, extra_profiles: tuple[str, …] = ()) -&gt; ~archledger.config.model.ProjectConfig
 :module: archledger.storage.project_config</p>

@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -548,6 +548,95 @@ html[data-theme="dark"] .sphinxpress-doc {
 The storage serializer writes durable metadata such as <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">kind</span></code>, <code class="docutils literal notranslate"><span class="pre">title</span></code>,
 <code class="docutils literal notranslate"><span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">priority</span></code>, scope, render target, source, version numbers, tags,
 origin, section, and evidence references.</p>
+</section>
+<section id="session-interchange">
+<h2>Session interchange</h2>
+<p><code class="docutils literal notranslate"><span class="pre">memoryledger.session.v1</span></code> is the provider-neutral JSON input accepted by <code class="docutils literal notranslate"><span class="pre">memoryledger</span> <span class="pre">ingest</span></code>. It contains session metadata and visible entries. Ingestion sanitizes text, excludes hidden or reasoning entries, assigns deterministic event IDs, and stores run evidence without creating memories.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memoryledger.session.v1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"session"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fixture-session-01"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fixture-harness"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"started_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-08T11:59:00Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ended_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-08T12:00:00Z"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"entries"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"source-event-01"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user_message"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-08T11:59:30Z"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Use the shared storage resolver."</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="run-manifests-and-event-rows">
+<h2>Run manifests and event rows</h2>
+<p>Runs are stored below the configured data mount at <code class="docutils literal notranslate"><span class="pre">runs/&lt;run-id&gt;/</span></code>. The UUIDv7
+<code class="docutils literal notranslate"><span class="pre">run-id</span></code> names <code class="docutils literal notranslate"><span class="pre">run.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">events.jsonl</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;storage_dir&gt;/runs/&lt;run-id&gt;/run.yaml
+&lt;storage_dir&gt;/runs/&lt;run-id&gt;/events.jsonl
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">run.yaml</span></code> manifest has this shape; values below are fabricated:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;run-id&gt;</span>
+<span class="nt">schema_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixture-harness</span>
+<span class="nt">source_session_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixture-session-01</span>
+<span class="nt">imported_at</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-12-08T12:00:00Z"</span>
+<span class="nt">source_digest</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sha256:&lt;source-hash&gt;</span>
+<span class="nt">event_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">redaction_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="nt">visibility</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">visible</span>
+<span class="nt">started_at</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-12-08T11:59:00Z"</span>
+<span class="nt">ended_at</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-12-08T12:00:00Z"</span>
+<span class="nt">git_head</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<span class="nt">branch</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">memoryledger-session-v1</span>
+</pre></div>
+</div>
+<p>The manifest records the source digest, adapter, visibility, import time, event
+count, redaction count, and optional session and task metadata. Event rows are
+ordered JSON objects with deterministic IDs such as <code class="docutils literal notranslate"><span class="pre">event-0001</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"event-0001"</span><span class="p">,</span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"user_message"</span><span class="p">,</span><span class="nt">"source_event_id"</span><span class="p">:</span><span class="s2">"source-event-01"</span><span class="p">,</span><span class="nt">"timestamp"</span><span class="p">:</span><span class="s2">"2026-12-08T11:59:30Z"</span><span class="p">,</span><span class="nt">"role"</span><span class="p">:</span><span class="s2">"user"</span><span class="p">,</span><span class="nt">"text"</span><span class="p">:</span><span class="s2">"Use the shared storage resolver."</span><span class="p">,</span><span class="nt">"tool"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span><span class="nt">"outcome"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span><span class="nt">"paths"</span><span class="p">:[],</span><span class="nt">"content_hash"</span><span class="p">:</span><span class="s2">"sha256:&lt;event-hash&gt;"</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>The event hash covers the canonical event fields other than <code class="docutils literal notranslate"><span class="pre">content_hash</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">verify</span></code> command checks the manifest, event count and ordering, and each
+stored content hash. It is a read-only integrity check, not a judgment about
+whether a memory claim is true.</p>
+</section>
+<section id="dream-proposal-batches-and-receipts">
+<h2>Dream proposal batches and receipts</h2>
+<p>A dream proposal batch is JSON with <code class="docutils literal notranslate"><span class="pre">schema_version</span></code>, <code class="docutils literal notranslate"><span class="pre">dream_id</span></code>, selected
+<code class="docutils literal notranslate"><span class="pre">run_ids</span></code>, and <code class="docutils literal notranslate"><span class="pre">proposals</span></code>. Each proposal cites one or more stored events using
+<code class="docutils literal notranslate"><span class="pre">&lt;run-id&gt;#&lt;event-id&gt;</span></code>. Apply derives its evidence hashes from storage and
+prevalidates the complete batch before writing candidate memories.</p>
+<p>The idempotent receipt is stored at
+<code class="docutils literal notranslate"><span class="pre">&lt;storage_dir&gt;/dreams/&lt;dream-id&gt;.yaml</span></code>. It records the selected runs, proposal
+count, created memory IDs, ignored proposals, schema versions, and canonical
+proposal hashes:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">schema_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;dream-id&gt;</span>
+<span class="nt">created_at</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-12-08T12:01:00Z"</span>
+<span class="nt">run_ids</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;run-id&gt;</span>
+<span class="nt">proposal_count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">applied</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">proposal-001</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">memory-0021</span>
+<span class="nt">ignored</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+<span class="nt">bundle_schema_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">proposal_schema_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">proposal_hashes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">proposal-001</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sha256:&lt;proposal-hash&gt;</span>
+</pre></div>
+</div>
+<p>Retries with the same proposal content reuse the receipt and candidate IDs.
+Changed content for an existing origin is a conflict, not an update to accepted
+memory.</p>
 </section>
 <section id="storage-metadata-and-bindings">
 <h2>Storage metadata and bindings</h2>

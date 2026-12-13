@@ -6,7 +6,7 @@ nav_tool: archledger-main
 docs_project: "archledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8273773236d316149ef8fe3a87fed711a5832701"
+docs_commit: "ebfeff07e7450bc0b91bae48f2351bb757560181"
 search_enabled: true
 ---
 
@@ -543,7 +543,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="cli-guide">
 <h1>CLI guide</h1>
 <p><code class="docutils literal notranslate"><span class="pre">--json</span></code> is a global option, so place it before the subcommand:
-<code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">read</span> <span class="pre">...</span></code> rather than <code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">read</span> <span class="pre">--json</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">--json</span> <span class="pre">record</span> <span class="pre">read</span> <span class="pre">...</span></code> rather than <code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">record</span> <span class="pre">read</span> <span class="pre">--json</span></code>.</p>
 <section id="ledger-boundary">
 <h2>Ledger boundary</h2>
 <p>Archledger is an isolated architecture ledger. It stores architecture records,
@@ -551,7 +551,7 @@ record links, and source references. It does not import/export behavior specs,
 enforce SDD policy, or coordinate external ledgers.</p>
 <p>Use <code class="docutils literal notranslate"><span class="pre">context</span></code> and <code class="docutils literal notranslate"><span class="pre">trace</span></code> for architecture retrieval, <code class="docutils literal notranslate"><span class="pre">check</span></code> for ledger
 validation, <code class="docutils literal notranslate"><span class="pre">source</span></code> for change tracking, and mutation commands under
-<code class="docutils literal notranslate"><span class="pre">record</span></code>, <code class="docutils literal notranslate"><span class="pre">refs</span></code>, <code class="docutils literal notranslate"><span class="pre">links</span></code>, and <code class="docutils literal notranslate"><span class="pre">ac</span></code>. JSON Schemas are returned with
+<code class="docutils literal notranslate"><span class="pre">record</span></code>, <code class="docutils literal notranslate"><span class="pre">ref</span></code>, <code class="docutils literal notranslate"><span class="pre">link</span></code>, and <code class="docutils literal notranslate"><span class="pre">ac</span></code>. JSON Schemas are returned with
 <code class="docutils literal notranslate"><span class="pre">schema</span> <span class="pre">--format</span> <span class="pre">jsonschema</span> <span class="pre">--target</span> <span class="pre">TARGET</span></code>. <code class="docutils literal notranslate"><span class="pre">install</span></code> creates optional
 integration scaffolds and refuses overwrites unless <code class="docutils literal notranslate"><span class="pre">--force</span></code> is supplied.</p>
 <p>The canonical record and migration syntax is:</p>
@@ -629,7 +629,7 @@ Default: <code class="docutils literal notranslate"><span class="pre">asciidoc</
 Determines file extensions, default build output name, and template
 rendering for all generated section stubs.</p>
 <p><code class="docutils literal notranslate"><span class="pre">--archledger-dir</span> <span class="pre">PATH</span></code>
-Deprecated and rejected. Canonical storage is fixed at <code class="docutils literal notranslate"><span class="pre">.ledger/archledger/data</span></code>; use <code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">migrate</span> <span class="pre">project</span></code> for legacy paths.</p>
+Deprecated and rejected. Canonical storage is fixed at <code class="docutils literal notranslate"><span class="pre">.ledger/archledger/data</span></code>; use <code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">migrate</span> <span class="pre">plan</span> <span class="pre">project-layout</span></code> and <code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">migrate</span> <span class="pre">apply</span> <span class="pre">project-layout</span> <span class="pre">--reason</span> <span class="pre">REASON</span></code> for legacy paths.</p>
 <p><code class="docutils literal notranslate"><span class="pre">--project-name</span> <span class="pre">TEXT</span></code>
 Stable project identity stored in <code class="docutils literal notranslate"><span class="pre">.ledger/ledger.toml</span></code>.
 Defaults to the workspace directory basename (slug-normalized).</p>
@@ -765,16 +765,16 @@ tracking excludes:</p>
 <section id="other-commands">
 <span id="id1"></span><h2>Other commands</h2>
 <p>Inspect the current source state:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>paths
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>storage<span class="w"> </span>where
 archledger<span class="w"> </span>--json<span class="w"> </span>status
 archledger<span class="w"> </span>--json<span class="w"> </span>check
 archledger<span class="w"> </span>--json<span class="w"> </span>doctor
-archledger<span class="w"> </span>--json<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--body<span class="w"> </span>--include-drafts
+archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--body<span class="w"> </span>--include-drafts
 </pre></div>
 </div>
 <p>When <code class="docutils literal notranslate"><span class="pre">check</span></code> reports legacy IDs or legacy timestamp metadata, inspect the migration dry runs first:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>ids<span class="w"> </span>--to<span class="w"> </span>ledgercore
-archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>metadata<span class="w"> </span>--to<span class="w"> </span>versioned
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>plan<span class="w"> </span>identity-ledgercore
+archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>plan<span class="w"> </span>metadata-versioned
 </pre></div>
 </div>
 <p>Track implementation drift:</p>
@@ -784,12 +784,12 @@ archledger<span class="w"> </span>--json<span class="w"> </span><span class="nb"
 </pre></div>
 </div>
 <p>Create records:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>requirement<span class="w"> </span><span class="s2">"Render architecture document"</span><span class="w"> </span>--status<span class="w"> </span>proposed
-archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>adr<span class="w"> </span><span class="s2">"Treat source fragments as canonical"</span><span class="w"> </span>--status<span class="w"> </span>proposed
-archledger<span class="w"> </span>--json<span class="w"> </span>new<span class="w"> </span>diagram<span class="w"> </span><span class="s2">"Runtime login flow"</span><span class="w"> </span>--section<span class="w"> </span>runtime_view<span class="w"> </span>--status<span class="w"> </span>proposed
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span>create<span class="w"> </span>requirement<span class="w"> </span><span class="s2">"Render architecture document"</span><span class="w"> </span>--status<span class="w"> </span>proposed
+archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span>create<span class="w"> </span>adr<span class="w"> </span><span class="s2">"Treat source fragments as canonical"</span><span class="w"> </span>--status<span class="w"> </span>proposed
+archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span>create<span class="w"> </span>diagram<span class="w"> </span><span class="s2">"Runtime login flow"</span><span class="w"> </span>--section<span class="w"> </span>runtime_view<span class="w"> </span>--status<span class="w"> </span>proposed
 </pre></div>
 </div>
-<p>Capture the returned <code class="docutils literal notranslate"><span class="pre">result.id</span></code> from <code class="docutils literal notranslate"><span class="pre">new</span></code>; do not predict record IDs.</p>
+<p>Capture the returned <code class="docutils literal notranslate"><span class="pre">result.id</span></code> from <code class="docutils literal notranslate"><span class="pre">record</span> <span class="pre">create</span></code>; do not predict record IDs.</p>
 <p>Typed metadata mutation:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>record<span class="w"> </span>meta<span class="w"> </span><span class="nb">set</span><span class="w"> </span>runtime-0013<span class="w"> </span>participants<span class="w"> </span>--json-value<span class="w"> </span><span class="s1">'["caller", "service"]'</span>
 archledger<span class="w"> </span>record<span class="w"> </span>meta<span class="w"> </span><span class="nb">set</span><span class="w"> </span>content-0013<span class="w"> </span><span class="nb">source</span><span class="w"> </span>--string-value<span class="w"> </span><span class="s2">"--json envelopes are supported"</span>
@@ -798,7 +798,7 @@ archledger<span class="w"> </span>record<span class="w"> </span>body<span class=
 </pre></div>
 </div>
 <p>Archive and repair:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>archive<span class="w"> </span>content-0022<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"obsolete after content-0041"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>record<span class="w"> </span>archive<span class="w"> </span>content-0022<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"obsolete after content-0041"</span>
 archledger<span class="w"> </span>doctor
 archledger<span class="w"> </span>doctor<span class="w"> </span>--repair
 </pre></div>
@@ -824,11 +824,11 @@ archledger<span class="w"> </span>build<span class="w"> </span>--format<span cla
 <p>See <a class="reference internal" href="../storage/"><span class="std std-doc">Storage and migration</span></a> for derived paths, topology changes,
 strict plans, receipts, and the no-manual-move workflow.</p>
 <p>Inspect legacy layout without writes:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>project
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>plan<span class="w"> </span>project-layout
 </pre></div>
 </div>
 <p>Apply with mandatory backup, staging, verification, and a preserved source:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>migrate<span class="w"> </span>project<span class="w"> </span>--apply
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>archledger<span class="w"> </span>--json<span class="w"> </span>migrate<span class="w"> </span>apply<span class="w"> </span>project-layout<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"approved project-layout migration"</span>
 </pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">--backup-dir</span> <span class="pre">PATH</span></code> to select a backup location or <code class="docutils literal notranslate"><span class="pre">--retire-source</span></code> to timestamp-rename the verified legacy source.</p>

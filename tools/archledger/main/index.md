@@ -6,7 +6,7 @@ nav_tool: archledger-main
 docs_project: "archledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8273773236d316149ef8fe3a87fed711a5832701"
+docs_commit: "ebfeff07e7450bc0b91bae48f2351bb757560181"
 search_enabled: true
 ---
 
@@ -588,7 +588,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="release-process/">Release process</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="release-process/#pre-release-checks">Pre-release checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-process/#end-to-end-release-gate">End-to-end release gate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="release-process/#build-and-metadata-validation">Build and metadata validation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="release-process/#installed-wheel-smoke-test">Installed-wheel smoke test</a></li>
 <li class="toctree-l2"><a class="reference internal" href="release-process/#converter-backed-release-confidence">Converter-backed release confidence</a></li>
@@ -596,6 +596,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="changelog/">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#v0-5-0-unreleased">[v0.5.0] - Unreleased</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-4-0-2026-07-28">[v0.4.0] - 2026-07-28</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-3-2-2026-07-11">[v0.3.2] - 2026-07-11</a></li>
 <li class="toctree-l2"><a class="reference internal" href="changelog/#v0-3-1-2026-06-17">[v0.3.1] - 2026-06-17</a></li>

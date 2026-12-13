@@ -1,0 +1,770 @@
+{
+  "_generated_by": "sphinxpress",
+  "tool": "contractledger-main",
+  "entries": [
+    {
+      "url": "/tools/contractledger/main/agent-workflow/",
+      "title": "contractledger Agent workflow",
+      "snippet": "This page explains the repository agent procedure described by skills/contractledger/SKILL.md. The skill is concise and normative; this page …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Agent workflow",
+          "text": "This page explains the repository agent procedure described by skills/contractledger/SKILL.md. The skill is concise and normative; this page gives the reasons for each step.",
+          "lower": "this page explains the repository agent procedure described by skills/contractledger/skill.md. the skill is concise and normative; this page gives the reasons for each step."
+        },
+        {
+          "anchor": "",
+          "heading": "Before editing",
+          "text": "contractledger baseline diff --json\ncontractledger scan PATH --json\ncontractledger inspect PATH:QUALNAME --json\n\n\n\n\nCheck the approved state and inspect the target declaration before editing. If the baseline is missing or drifted, report it. Do not silently approve a new baseline.",
+          "lower": "contractledger baseline diff --json\ncontractledger scan path --json\ncontractledger inspect path:qualname --json\n\n\n\n\ncheck the approved state and inspect the target declaration before editing. if the baseline is missing or drifted, report it. do not silently approve a new baseline."
+        },
+        {
+          "anchor": "",
+          "heading": "After editing",
+          "text": "contractledger check PATH --json\ncontractledger baseline diff --json\ncontractledger typecheck PATH\n\n\n\n\ncheck validates the target and compares the complete repository baseline, even when PATH is narrow. baseline diff is the explicit approval/drift gate. Run type checking when BasedPyright is installed. Run CrossHair only when the target is trusted and symbolic analysis is appropriate.",
+          "lower": "contractledger check path --json\ncontractledger baseline diff --json\ncontractledger typecheck path\n\n\n\n\ncheck validates the target and compares the complete repository baseline, even when path is narrow. baseline diff is the explicit approval/drift gate. run type checking when basedpyright is installed. run crosshair only when the target is trusted and symbolic analysis is appropriate."
+        },
+        {
+          "anchor": "",
+          "heading": "Intentional contract changes",
+          "text": "A change to an approved precondition, postcondition, invariant, raises declaration, or effect is a separate approval decision from an implementation edit. Review the full resulting contract set and its diff. Only after explicit human approval should the repository baseline be replaced:\n\ncontractledger baseline accept\ncontractledger baseline diff --json\n\n\n\n\nNever accept a baseline automatically merely to make a failing check green.",
+          "lower": "a change to an approved precondition, postcondition, invariant, raises declaration, or effect is a separate approval decision from an implementation edit. review the full resulting contract set and its diff. only after explicit human approval should the repository baseline be replaced:\n\ncontractledger baseline accept\ncontractledger baseline diff --json\n\n\n\n\nnever accept a baseline automatically merely to make a failing check green."
+        },
+        {
+          "anchor": "",
+          "heading": "Machine versus human output",
+          "text": "Agents should consume JSON commands, not parse the terminal dashboard. Use check PATH --json for a blocking verification result and baseline diff --json for repository-wide approval state. status and view are observational surfaces.",
+          "lower": "agents should consume json commands, not parse the terminal dashboard. use check path --json for a blocking verification result and baseline diff --json for repository-wide approval state. status and view are observational surfaces."
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/architecture/",
+      "title": "contractledger Architecture Documentation",
+      "snippet": "Generated from archledger records. Do not edit this generated file directly.\nContractLedger provides a verification and contract-baseline po …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Architecture Documentation",
+          "text": "Generated from archledger records. Do not edit this generated file directly.",
+          "lower": "generated from archledger records. do not edit this generated file directly."
+        },
+        {
+          "anchor": "",
+          "heading": "Introduction and Goals",
+          "text": "ContractLedger provides a verification and contract-baseline policy surface for Python docstring contracts for developers, coding agents and CI. It discovers contracts without importing target modules, validates declarations, and detects changes against a repository-wide snapshot. Manual mode is the default and retains explicit approval; repositories may opt into managed synchronization for generated contract state. Optional tools provide symbolic and type analysis. See README.md.",
+          "lower": "contractledger provides a verification and contract-baseline policy surface for python docstring contracts for developers, coding agents and ci. it discovers contracts without importing target modules, validates declarations, and detects changes against a repository-wide snapshot. manual mode is the default and retains explicit approval; repositories may opt into managed synchronization for generated contract state. optional tools provide symbolic and type analysis. see readme.md."
+        },
+        {
+          "anchor": "",
+          "heading": "Requirements Overview",
+          "text": "Title\n\nPriority\n\nSource\n\nStakeholders\n\nQuality goals\n\n\n\n\n\nDiscover declarations without importing targets\n\nmust\n\nContractLedger source behavior and release-readiness handoff\n\ncontent-0013, content-0014, content-0015\n\nquality-0017, quality-0020\n\n\n\nValidate declaration syntax and configured public contracts\n\nmust\n\nContractLedger source behavior and release-readiness handoff\n\ncontent-0013, content-0016\n\nquality-0017\n\n\n\nProtect repository-wide baseline integrity under explicit policy\n\nmust\n\nContractLedger source behavior and release-readiness handoff\n\ncontent-0013, content-0014, content-0016\n\nquality-0019\n\n\n\nProvide deterministic JSON and exit behavior for automation\n\nmust\n\nContractLedger source behavior and release-readiness handoff\n\ncontent-0014, content-0015\n\nquality-0018\n\n\n\nProvide a huma…",
+          "lower": "title\n\npriority\n\nsource\n\nstakeholders\n\nquality goals\n\n\n\n\n\ndiscover declarations without importing targets\n\nmust\n\ncontractledger source behavior and release-readiness handoff\n\ncontent-0013, content-0014, content-0015\n\nquality-0017, quality-0020\n\n\n\nvalidate declaration syntax and configured public contracts\n\nmust\n\ncontractledger source behavior and release-readiness handoff\n\ncontent-0013, content-0016\n\nquality-0017\n\n\n\nprotect repository-wide baseline integrity under explicit policy\n\nmust\n\ncontractledger source behavior and release-readiness handoff\n\ncontent-0013, content-0014, content-0016\n\nquality-0019\n\n\n\nprovide deterministic json and exit behavior for automation\n\nmust\n\ncontractledger source behavior and release-readiness handoff\n\ncontent-0014, content-0015\n\nquality-0018\n\n\n\nprovide a huma…"
+        },
+        {
+          "anchor": "",
+          "heading": "Quality Goals",
+          "text": "Title\n\nPriority\n\nScenario\n\n\n\n\n\nFail-closed source inspection\n\n1\n\nGiven an outside-root, unreadable, invalid UTF-8, or syntactically invalid target, scan/check returns an error finding and a nonzero status.\n\n\n\nDeterministic machine output\n\n1\n\nRepeated identical JSON commands emit schema_version 1 with sorted keys and the same success or failure exit class.\n\n\n\nExplicit baseline policy semantics\n\n1\n\nAdded, changed, or removed declarations make diff non-clean; acceptance and managed sync refuse to write when source or contract validation fails.\n\n\n\nZero mandatory runtime dependencies\n\n1\n\nThe project declares no mandatory runtime dependencies; CrossHair and BasedPyright are installed only through the verify extra.\n\n\n\nTyped package surface\n\n1\n\nThe built wheel contains contractledger/py.typed and…",
+          "lower": "title\n\npriority\n\nscenario\n\n\n\n\n\nfail-closed source inspection\n\n1\n\ngiven an outside-root, unreadable, invalid utf-8, or syntactically invalid target, scan/check returns an error finding and a nonzero status.\n\n\n\ndeterministic machine output\n\n1\n\nrepeated identical json commands emit schema_version 1 with sorted keys and the same success or failure exit class.\n\n\n\nexplicit baseline policy semantics\n\n1\n\nadded, changed, or removed declarations make diff non-clean; acceptance and managed sync refuse to write when source or contract validation fails.\n\n\n\nzero mandatory runtime dependencies\n\n1\n\nthe project declares no mandatory runtime dependencies; crosshair and basedpyright are installed only through the verify extra.\n\n\n\ntyped package surface\n\n1\n\nthe built wheel contains contractledger/py.typed and…"
+        },
+        {
+          "anchor": "",
+          "heading": "Stakeholders",
+          "text": "Title\n\nContact\n\nExpectations\n\n\n\n\n\nPython developer\n\nContractLedger developer and repository maintainer\n\nDiscover declarations without importing target modules, See actionable validation and baseline drift findings, Review the entire contract set before approval\n\n\n\nCoding agent\n\nAgent harness operating in a source repository\n\nConsume versioned JSON and deterministic exit codes, Inspect target declarations before and after edits, Respect manual approval and use sync only when managed mode is explicitly configured\n\n\n\nCI and release maintainer\n\nRepository CI and release configuration\n\nRun the supported Python matrix and static checks, Gate on contract validation and approved baseline drift, Verify release artifacts and installed version behavior\n\n\n\nContract approver and code reviewer\n\nReposit…",
+          "lower": "title\n\ncontact\n\nexpectations\n\n\n\n\n\npython developer\n\ncontractledger developer and repository maintainer\n\ndiscover declarations without importing target modules, see actionable validation and baseline drift findings, review the entire contract set before approval\n\n\n\ncoding agent\n\nagent harness operating in a source repository\n\nconsume versioned json and deterministic exit codes, inspect target declarations before and after edits, respect manual approval and use sync only when managed mode is explicitly configured\n\n\n\nci and release maintainer\n\nrepository ci and release configuration\n\nrun the supported python matrix and static checks, gate on contract validation and approved baseline drift, verify release artifacts and installed version behavior\n\n\n\ncontract approver and code reviewer\n\nreposit…"
+        },
+        {
+          "anchor": "",
+          "heading": "Architecture Constraints",
+          "text": "The package supports Python 3.10 or newer. Python 3.10 uses the conditional tomli runtime dependency to parse configuration; Python 3.11 and newer use the standard-library tomllib. CrossHair and BasedPyright are optional verification dependencies. Packaging uses setuptools and setuptools-scm. See pyproject.toml.\n\n\nPython support starts at 3.10\n\n\nImpact: Earlier interpreter versions are unsupported and must not be represented as passing CI lanes.\n\n\nNotes: Python 3.10 is the minimum supported runtime. Source configuration, CI, packaging metadata, and syntax tooling must agree with this support boundary.\n\n\n\n\n\nMandatory runtime dependencies remain standard-library only\n\n\nImpact: Adding a mandatory dependency would change installation cost, runtime surface, and the zero-dependency release prom…",
+          "lower": "the package supports python 3.10 or newer. python 3.10 uses the conditional tomli runtime dependency to parse configuration; python 3.11 and newer use the standard-library tomllib. crosshair and basedpyright are optional verification dependencies. packaging uses setuptools and setuptools-scm. see pyproject.toml.\n\n\npython support starts at 3.10\n\n\nimpact: earlier interpreter versions are unsupported and must not be represented as passing ci lanes.\n\n\nnotes: python 3.10 is the minimum supported runtime. source configuration, ci, packaging metadata, and syntax tooling must agree with this support boundary.\n\n\n\n\n\nmandatory runtime dependencies remain standard-library only\n\n\nimpact: adding a mandatory dependency would change installation cost, runtime surface, and the zero-dependency release prom…"
+        },
+        {
+          "anchor": "",
+          "heading": "Context and Scope",
+          "text": "Users invoke the CLI from a repository root. ContractLedger reads Python source and repository configuration, optionally reads or writes a local contract snapshot according to the configured manual or managed baseline policy, and emits human-readable or structured JSON output. It delegates optional checks to external CrossHair and BasedPyright processes. See contractledger/cli.py and contractledger/runners.py.",
+          "lower": "users invoke the cli from a repository root. contractledger reads python source and repository configuration, optionally reads or writes a local contract snapshot according to the configured manual or managed baseline policy, and emits human-readable or structured json output. it delegates optional checks to external crosshair and basedpyright processes. see contractledger/cli.py and contractledger/runners.py."
+        },
+        {
+          "anchor": "",
+          "heading": "Business Context",
+          "text": "User or coding agent invokes the ContractLedger CLI -> ContractLedger CLI\n\n\nUsers and coding agents provide a command, arguments, and optional source path. The CLI returns human-readable output or versioned JSON on standard output and reports a command result through its process exit status.",
+          "lower": "user or coding agent invokes the contractledger cli -> contractledger cli\n\n\nusers and coding agents provide a command, arguments, and optional source path. the cli returns human-readable output or versioned json on standard output and reports a command result through its process exit status."
+        },
+        {
+          "anchor": "",
+          "heading": "Technical Context",
+          "text": "ContractLedger reads local Python source -> Repository Python source\n\n\nThe discovery component reads .py files under the selected repository root, decodes them as UTF-8, parses their ASTs, and returns discovered symbols and findings without importing target modules.\n\n\n\n\n\nContractLedger reads repository configuration -> .ledger/contractledger/config.toml\n\n\nThe CLI loads .ledger/contractledger/config.toml relative to the current working directory and uses validated analysis, contract, and verification settings.\n\n\n\n\n\nContractLedger reads and writes configured baseline state -> .ledger/contractledger/baseline.json\n\n\nThe baseline component reads and validates the stored contract payload, compares it with a complete repository scan, and writes replacement state only through the explicit operati…",
+          "lower": "contractledger reads local python source -> repository python source\n\n\nthe discovery component reads .py files under the selected repository root, decodes them as utf-8, parses their asts, and returns discovered symbols and findings without importing target modules.\n\n\n\n\n\ncontractledger reads repository configuration -> .ledger/contractledger/config.toml\n\n\nthe cli loads .ledger/contractledger/config.toml relative to the current working directory and uses validated analysis, contract, and verification settings.\n\n\n\n\n\ncontractledger reads and writes configured baseline state -> .ledger/contractledger/baseline.json\n\n\nthe baseline component reads and validates the stored contract payload, compares it with a complete repository scan, and writes replacement state only through the explicit operati…"
+        },
+        {
+          "anchor": "",
+          "heading": "Solution Strategy",
+          "text": "Discovery uses Python AST parsing rather than importing inspected modules. Validation checks contract declarations and configured public API requirements. Baseline behavior is selected explicitly by repository configuration: manual mode requires a human-reviewed acceptance, while managed mode provides validated synchronization of the generated repository-wide snapshot. Scan, check, and diff remain read-only in both modes. Symbolic and type analysis remain separate opt-in operations. See README.md.",
+          "lower": "discovery uses python ast parsing rather than importing inspected modules. validation checks contract declarations and configured public api requirements. baseline behavior is selected explicitly by repository configuration: manual mode requires a human-reviewed acceptance, while managed mode provides validated synchronization of the generated repository-wide snapshot. scan, check, and diff remain read-only in both modes. symbolic and type analysis remain separate opt-in operations. see readme.md."
+        },
+        {
+          "anchor": "",
+          "heading": "Use AST discovery instead of importing target modules",
+          "text": "Drivers: quality-0017, quality-0020\nConstraints: constraint-0031, constraint-0033\nRelated ADRs: adr-0059",
+          "lower": "drivers: quality-0017, quality-0020\nconstraints: constraint-0031, constraint-0033\nrelated adrs: adr-0059"
+        },
+        {
+          "anchor": "",
+          "heading": "Strategy",
+          "text": "Read source as UTF-8 and parse it with Python’s AST to discover declaration structure without importing inspected modules.",
+          "lower": "read source as utf-8 and parse it with python’s ast to discover declaration structure without importing inspected modules."
+        },
+        {
+          "anchor": "",
+          "heading": "Trade-offs",
+          "text": "This keeps native discovery predictable and avoids target import side effects, but provides syntactic declaration facts rather than semantic proof.",
+          "lower": "this keeps native discovery predictable and avoids target import side effects, but provides syntactic declaration facts rather than semantic proof."
+        },
+        {
+          "anchor": "",
+          "heading": "Separate declaration validation from execution-based verification",
+          "text": "Drivers: quality-0020, quality-0017\nConstraints: constraint-0031, constraint-0035\nRelated ADRs: adr-0059, adr-0061",
+          "lower": "drivers: quality-0020, quality-0017\nconstraints: constraint-0031, constraint-0035\nrelated adrs: adr-0059, adr-0061"
+        },
+        {
+          "anchor": "",
+          "heading": "Strategy",
+          "text": "Keep AST discovery, declaration validation, and baseline comparison in the native path. Run CrossHair and BasedPyright only through explicit optional commands.",
+          "lower": "keep ast discovery, declaration validation, and baseline comparison in the native path. run crosshair and basedpyright only through explicit optional commands."
+        },
+        {
+          "anchor": "",
+          "heading": "Trade-offs",
+          "text": "The split preserves a small non-executing core but leaves deeper analysis dependent on separate tools and their trust boundaries.",
+          "lower": "the split preserves a small non-executing core but leaves deeper analysis dependent on separate tools and their trust boundaries."
+        },
+        {
+          "anchor": "",
+          "heading": "Use explicit baseline policy with managed synchronization",
+          "text": "Drivers: quality-0019\nConstraints: constraint-0036\nRelated ADRs: adr-0060",
+          "lower": "drivers: quality-0019\nconstraints: constraint-0036\nrelated adrs: adr-0060"
+        },
+        {
+          "anchor": "",
+          "heading": "Strategy",
+          "text": "Make baseline behavior an explicit repository policy. Manual mode remains the default and requires reviewed baseline accept. In opted-in managed mode, baseline sync is the explicit command that validates source and contracts before atomically updating the generated snapshot. Scan, check, and diff never write the baseline.",
+          "lower": "make baseline behavior an explicit repository policy. manual mode remains the default and requires reviewed baseline accept. in opted-in managed mode, baseline sync is the explicit command that validates source and contracts before atomically updating the generated snapshot. scan, check, and diff never write the baseline."
+        },
+        {
+          "anchor": "",
+          "heading": "Trade-offs",
+          "text": "Manual mode retains its human review boundary. Managed mode avoids duplicating approval where another workflow already governs behavior changes, while preserving drift detection and fail-closed validation.",
+          "lower": "manual mode retains its human review boundary. managed mode avoids duplicating approval where another workflow already governs behavior changes, while preserving drift detection and fail-closed validation."
+        },
+        {
+          "anchor": "",
+          "heading": "Compare the repository-wide baseline even for targeted checks",
+          "text": "Drivers: quality-0019, quality-0022\nConstraints: constraint-0032\nRelated ADRs: adr-0060",
+          "lower": "drivers: quality-0019, quality-0022\nconstraints: constraint-0032\nrelated adrs: adr-0060"
+        },
+        {
+          "anchor": "",
+          "heading": "Strategy",
+          "text": "Validate the requested path and compare the baseline against the complete repository contract set, so unrelated drift cannot be masked by a narrow target.",
+          "lower": "validate the requested path and compare the baseline against the complete repository contract set, so unrelated drift cannot be masked by a narrow target."
+        },
+        {
+          "anchor": "",
+          "heading": "Trade-offs",
+          "text": "A targeted check may fail because another file changed an approved contract, which requires repository-level investigation.",
+          "lower": "a targeted check may fail because another file changed an approved contract, which requires repository-level investigation."
+        },
+        {
+          "anchor": "",
+          "heading": "Separate machine JSON from the human dashboard",
+          "text": "Drivers: quality-0018, quality-0022\nConstraints:\nRelated ADRs: adr-0080",
+          "lower": "drivers: quality-0018, quality-0022\nconstraints:\nrelated adrs: adr-0080"
+        },
+        {
+          "anchor": "",
+          "heading": "Strategy",
+          "text": "Emit JSON from structured CLI commands and render a separate terminal dashboard for people.",
+          "lower": "emit json from structured cli commands and render a separate terminal dashboard for people."
+        },
+        {
+          "anchor": "",
+          "heading": "Trade-offs",
+          "text": "The dashboard can evolve as presentation without becoming a machine compatibility surface; agents must use JSON rather than parse terminal formatting.",
+          "lower": "the dashboard can evolve as presentation without becoming a machine compatibility surface; agents must use json rather than parse terminal formatting."
+        },
+        {
+          "anchor": "",
+          "heading": "Keep symbolic and type verification external and optional",
+          "text": "Drivers: quality-0020, quality-0017\nConstraints: constraint-0030, constraint-0035\nRelated ADRs: adr-0061",
+          "lower": "drivers: quality-0020, quality-0017\nconstraints: constraint-0030, constraint-0035\nrelated adrs: adr-0061"
+        },
+        {
+          "anchor": "",
+          "heading": "Strategy",
+          "text": "Declare CrossHair and BasedPyright in an optional verification extra and invoke their executables only when the user explicitly selects the corresponding command.",
+          "lower": "declare crosshair and basedpyright in an optional verification extra and invoke their executables only when the user explicitly selects the corresponding command."
+        },
+        {
+          "anchor": "",
+          "heading": "Trade-offs",
+          "text": "The core keeps zero mandatory runtime dependencies, while deeper checks require optional installation and an appropriate trust decision.",
+          "lower": "the core keeps zero mandatory runtime dependencies, while deeper checks require optional installation and an appropriate trust decision."
+        },
+        {
+          "anchor": "",
+          "heading": "Building Block View",
+          "text": "contractledger/cli.py orchestrates commands and output.\n\n\ncontractledger/contracts.py discovers symbols and parses contracts.\n\n\ncontractledger/checks.py validates discovered declarations.\n\n\ncontractledger/model.py defines shared result models.\n\n\ncontractledger/config.py loads repository configuration.\n\n\ncontractledger/baseline.py stores and compares approved contracts.\n\n\ncontractledger/runners.py invokes optional verification tools.\n\n\ncontractledger/view.py renders the terminal dashboard.",
+          "lower": "contractledger/cli.py orchestrates commands and output.\n\n\ncontractledger/contracts.py discovers symbols and parses contracts.\n\n\ncontractledger/checks.py validates discovered declarations.\n\n\ncontractledger/model.py defines shared result models.\n\n\ncontractledger/config.py loads repository configuration.\n\n\ncontractledger/baseline.py stores and compares approved contracts.\n\n\ncontractledger/runners.py invokes optional verification tools.\n\n\ncontractledger/view.py renders the terminal dashboard."
+        },
+        {
+          "anchor": "",
+          "heading": "Motivation",
+          "text": "Place the ContractLedger application in its actual local operating context: a Python repository selected by the current working directory, with reviewable configuration and baseline files and optional CI or verifier processes.",
+          "lower": "place the contractledger application in its actual local operating context: a python repository selected by the current working directory, with reviewable configuration and baseline files and optional ci or verifier processes."
+        },
+        {
+          "anchor": "",
+          "heading": "Contained building blocks",
+          "text": "ContractLedger command-line application (block-0050).\n\n\nRepository Python source, configuration, and approved baseline under the selected checkout.\n\n\nOptional external verification tools and CI jobs that invoke the public CLI.",
+          "lower": "contractledger command-line application (block-0050).\n\n\nrepository python source, configuration, and approved baseline under the selected checkout.\n\n\noptional external verification tools and ci jobs that invoke the public cli."
+        },
+        {
+          "anchor": "",
+          "heading": "Important interfaces",
+          "text": "The checkout is the source of inspected code and repository settings. Optional tools are selected explicitly and remain outside the mandatory runtime.",
+          "lower": "the checkout is the source of inspected code and repository settings. optional tools are selected explicitly and remain outside the mandatory runtime."
+        },
+        {
+          "anchor": "",
+          "heading": "Motivation",
+          "text": "Keep command dispatch and presentation at the application boundary so native analysis, baseline handling, and optional subprocesses share predictable CLI behavior.",
+          "lower": "keep command dispatch and presentation at the application boundary so native analysis, baseline handling, and optional subprocesses share predictable cli behavior."
+        },
+        {
+          "anchor": "",
+          "heading": "Contained building blocks",
+          "text": "contractledger.cli parses commands, resolves the working-directory project root, and coordinates operations.\n\n\ncontractledger.model carries structured findings and results.\n\n\ncontractledger.view renders the human dashboard separately from JSON.",
+          "lower": "contractledger.cli parses commands, resolves the working-directory project root, and coordinates operations.\n\n\ncontractledger.model carries structured findings and results.\n\n\ncontractledger.view renders the human dashboard separately from json."
+        },
+        {
+          "anchor": "",
+          "heading": "Important interfaces",
+          "text": "Implements the command-line and JSON interface. Machine clients consume structured output and exit status rather than dashboard text.",
+          "lower": "implements the command-line and json interface. machine clients consume structured output and exit status rather than dashboard text."
+        },
+        {
+          "anchor": "",
+          "heading": "Motivation",
+          "text": "Discover declaration structure and validate configured contract syntax without importing inspected modules.",
+          "lower": "discover declaration structure and validate configured contract syntax without importing inspected modules."
+        },
+        {
+          "anchor": "",
+          "heading": "Contained building blocks",
+          "text": "contractledger.contracts reads Python source as UTF-8 and parses its abstract syntax tree to discover declarations.\n\n\ncontractledger.checks validates declarations and configured public-contract requirements.",
+          "lower": "contractledger.contracts reads python source as utf-8 and parses its abstract syntax tree to discover declarations.\n\n\ncontractledger.checks validates declarations and configured public-contract requirements."
+        },
+        {
+          "anchor": "",
+          "heading": "Important interfaces",
+          "text": "Produces structured contract data and findings for the CLI and baseline comparison. Syntax or decoding failures remain visible as findings.",
+          "lower": "produces structured contract data and findings for the cli and baseline comparison. syntax or decoding failures remain visible as findings."
+        },
+        {
+          "anchor": "",
+          "heading": "Motivation",
+          "text": "Keep repository settings and contract snapshot policy explicit, reviewable, and separate from ordinary verification.",
+          "lower": "keep repository settings and contract snapshot policy explicit, reviewable, and separate from ordinary verification."
+        },
+        {
+          "anchor": "",
+          "heading": "Contained building blocks",
+          "text": "contractledger.config loads and validates project configuration, including the manual or managed baseline mode.\n\n\ncontractledger.baseline validates the stored payload, compares repository-wide contracts, and atomically writes state through explicit acceptance in manual mode or validated synchronization in managed mode.",
+          "lower": "contractledger.config loads and validates project configuration, including the manual or managed baseline mode.\n\n\ncontractledger.baseline validates the stored payload, compares repository-wide contracts, and atomically writes state through explicit acceptance in manual mode or validated synchronization in managed mode."
+        },
+        {
+          "anchor": "",
+          "heading": "Important interfaces",
+          "text": "A normal check reports added, changed, or removed contracts without updating the baseline. Manual acceptance remains a separate user action. Managed synchronization is available only when the repository opts in and discovery and contract validation pass.",
+          "lower": "a normal check reports added, changed, or removed contracts without updating the baseline. manual acceptance remains a separate user action. managed synchronization is available only when the repository opts in and discovery and contract validation pass."
+        },
+        {
+          "anchor": "",
+          "heading": "Motivation",
+          "text": "Offer deeper symbolic and type analysis without expanding the native runtime or importing verifier libraries into ContractLedger.",
+          "lower": "offer deeper symbolic and type analysis without expanding the native runtime or importing verifier libraries into contractledger."
+        },
+        {
+          "anchor": "",
+          "heading": "Contained building blocks",
+          "text": "contractledger.runners locates and invokes CrossHair and BasedPyright as external processes only when the corresponding command is selected. Packaging declares them in an optional verification extra.",
+          "lower": "contractledger.runners locates and invokes crosshair and basedpyright as external processes only when the corresponding command is selected. packaging declares them in an optional verification extra."
+        },
+        {
+          "anchor": "",
+          "heading": "Important interfaces",
+          "text": "The runner delegates subprocess output and exit status. Symbolic execution can execute analyzed target code, so the caller must trust the target or provide an appropriate external sandbox.",
+          "lower": "the runner delegates subprocess output and exit status. symbolic execution can execute analyzed target code, so the caller must trust the target or provide an appropriate external sandbox."
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/baselines/",
+      "title": "contractledger Approved baselines",
+      "snippet": "The baseline is ContractLedger’s central approval mechanism. It records the repository-wide set of approved contract declarations. It does n …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Approved baselines",
+          "text": "The baseline is ContractLedger’s central approval mechanism. It records the repository-wide set of approved contract declarations. It does not approve implementation behavior.",
+          "lower": "the baseline is contractledger’s central approval mechanism. it records the repository-wide set of approved contract declarations. it does not approve implementation behavior."
+        },
+        {
+          "anchor": "",
+          "heading": "Lifecycle",
+          "text": "Scan and validate declarations.\n\n\nA human reviews the complete contract set.\n\n\ncontractledger baseline accept records the approved repository-wide payload.\n\n\nSubsequent checks compare the complete repository contract set.\n\n\nAdded, changed, and removed contracts are drift.\n\n\n\nNever accept a baseline automatically merely to make a failing check green.",
+          "lower": "scan and validate declarations.\n\n\na human reviews the complete contract set.\n\n\ncontractledger baseline accept records the approved repository-wide payload.\n\n\nsubsequent checks compare the complete repository contract set.\n\n\nadded, changed, and removed contracts are drift.\n\n\n\nnever accept a baseline automatically merely to make a failing check green."
+        },
+        {
+          "anchor": "",
+          "heading": "Repository scope",
+          "text": "Baseline acceptance and baseline diff always cover the repository. A path-scoped check PATH still compares the full repository baseline. This prevents an unrelated approved contract change from being hidden by checking only a narrow path.",
+          "lower": "baseline acceptance and baseline diff always cover the repository. a path-scoped check path still compares the full repository baseline. this prevents an unrelated approved contract change from being hidden by checking only a narrow path."
+        },
+        {
+          "anchor": "",
+          "heading": "Stored data",
+          "text": "The file .ledger/contractledger/baseline.json has schema version 1. Its high-level shape is:\n\n{\n  \"schema_version\": 1,\n  \"contracts\": {\n    \"path.py:qualname\": {\n      \"fingerprint\": \"<sha256>\",\n      \"contract\": {\n        \"symbol\": \"path.py:qualname\",\n        \"clauses\": [],\n        \"effects\": []\n      }\n    }\n  }\n}\n\n\n\n\nDo not hand-edit this file. ContractLedger checks each fingerprint against its stored contract payload and fails closed on malformed or inconsistent data.",
+          "lower": "the file .ledger/contractledger/baseline.json has schema version 1. its high-level shape is:\n\n{\n  \"schema_version\": 1,\n  \"contracts\": {\n    \"path.py:qualname\": {\n      \"fingerprint\": \"<sha256>\",\n      \"contract\": {\n        \"symbol\": \"path.py:qualname\",\n        \"clauses\": [],\n        \"effects\": []\n      }\n    }\n  }\n}\n\n\n\n\ndo not hand-edit this file. contractledger checks each fingerprint against its stored contract payload and fails closed on malformed or inconsistent data."
+        },
+        {
+          "anchor": "",
+          "heading": "Integrity and trust",
+          "text": "The SHA-256 fingerprint is consistency/integrity metadata, not an authenticity signature. Repository and Git review remain the trust boundary. Someone able to rewrite both the payload and fingerprint can create a self-consistent malicious baseline. The baseline does not attest who approved it.",
+          "lower": "the sha-256 fingerprint is consistency/integrity metadata, not an authenticity signature. repository and git review remain the trust boundary. someone able to rewrite both the payload and fingerprint can create a self-consistent malicious baseline. the baseline does not attest who approved it."
+        },
+        {
+          "anchor": "",
+          "heading": "Atomic replacement",
+          "text": "ContractLedger writes a sibling temporary file, flushes and fsyncs the file, then uses os.replace to replace the baseline. This provides atomic replacement visibility. It is not a guarantee of full crash durability across every filesystem because the parent directory is not fsynced.",
+          "lower": "contractledger writes a sibling temporary file, flushes and fsyncs the file, then uses os.replace to replace the baseline. this provides atomic replacement visibility. it is not a guarantee of full crash durability across every filesystem because the parent directory is not fsynced."
+        },
+        {
+          "anchor": "",
+          "heading": "Declaration boundary",
+          "text": "The fingerprint protects the declaration payload, not implementation semantics. An implementation can change while its declarations remain unchanged and the baseline stays clean. A clean baseline therefore does not prove correctness.",
+          "lower": "the fingerprint protects the declaration payload, not implementation semantics. an implementation can change while its declarations remain unchanged and the baseline stays clean. a clean baseline therefore does not prove correctness."
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/changelog/",
+      "title": "contractledger Changelog",
+      "snippet": "Fixed optional-verifier install hints and rejected non-positive verify timeout overrides\nDocumented the ContractLedger 0.1 alpha with a Mark …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Fixed",
+          "text": "Fixed optional-verifier install hints and rejected non-positive verify timeout overrides",
+          "lower": "fixed optional-verifier install hints and rejected non-positive verify timeout overrides"
+        },
+        {
+          "anchor": "",
+          "heading": "Documentation",
+          "text": "Documented the ContractLedger 0.1 alpha with a Markdown site and generated architecture guide",
+          "lower": "documented the contractledger 0.1 alpha with a markdown site and generated architecture guide"
+        },
+        {
+          "anchor": "",
+          "heading": "Quality",
+          "text": "Improved CI Python lanes for 3.12+ support and gated documentation and release artifact checks",
+          "lower": "improved ci python lanes for 3.12+ support and gated documentation and release artifact checks"
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/cli/",
+      "title": "contractledger CLI reference",
+      "snippet": "Run commands from the project root. Paths resolve from the current working directory, scanned targets must remain inside the project root, a …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "CLI reference",
+          "text": "Run commands from the project root. Paths resolve from the current working directory, scanned targets must remain inside the project root, and source files must be .py files. Unreadable, invalid UTF-8, or syntactically invalid Python source fails closed.\n\n\n\nCommand\n\nPurpose\n\nJSON\n\nExit behavior\n\n\n\n\n\ninit\n\nCreate the default config if missing\n\nNo\n\n0 success, 2 configuration/environment problem\n\n\n\nscan [PATH]\n\nDiscover source contracts\n\n--json\n\n0 clean scan, 1 scan finding\n\n\n\ncheck [PATH]\n\nValidate the target and approved repository baseline\n\n--json\n\n0 success, 1 verification failure\n\n\n\ninspect SYMBOL\n\nInspect one discovered symbol\n\n--json\n\n0 found, 2 unknown symbol or invocation problem\n\n\n\nstatus [PATH]\n\nReport coverage, findings, and baseline state\n\n--json\n\n0/1 based on validation finding…",
+          "lower": "run commands from the project root. paths resolve from the current working directory, scanned targets must remain inside the project root, and source files must be .py files. unreadable, invalid utf-8, or syntactically invalid python source fails closed.\n\n\n\ncommand\n\npurpose\n\njson\n\nexit behavior\n\n\n\n\n\ninit\n\ncreate the default config if missing\n\nno\n\n0 success, 2 configuration/environment problem\n\n\n\nscan [path]\n\ndiscover source contracts\n\n--json\n\n0 clean scan, 1 scan finding\n\n\n\ncheck [path]\n\nvalidate the target and approved repository baseline\n\n--json\n\n0 success, 1 verification failure\n\n\n\ninspect symbol\n\ninspect one discovered symbol\n\n--json\n\n0 found, 2 unknown symbol or invocation problem\n\n\n\nstatus [path]\n\nreport coverage, findings, and baseline state\n\n--json\n\n0/1 based on validation finding…"
+        },
+        {
+          "anchor": "",
+          "heading": "Approval gates and observational commands",
+          "text": "check is a blocking verification command and converts approved baseline drift into errors. baseline diff is the canonical approval/drift gate. status and view show repository drift, but are observational surfaces and are not substitutes for baseline diff.\n\nbaseline accept scans and validates before writing. It refuses to write a baseline when validation errors are present. Baseline acceptance is always repository-wide. A path-scoped check PATH validates that target and also compares the complete repository contract set against the baseline.",
+          "lower": "check is a blocking verification command and converts approved baseline drift into errors. baseline diff is the canonical approval/drift gate. status and view show repository drift, but are observational surfaces and are not substitutes for baseline diff.\n\nbaseline accept scans and validates before writing. it refuses to write a baseline when validation errors are present. baseline acceptance is always repository-wide. a path-scoped check path validates that target and also compares the complete repository contract set against the baseline."
+        },
+        {
+          "anchor": "",
+          "heading": "Paths and failures",
+          "text": "Paths resolve from the current working directory. Targets outside the project root are rejected. A single source target must be a .py file; directory scans discover Python files. Source that cannot be read, decoded as UTF-8, or parsed as Python produces a finding rather than being silently skipped.",
+          "lower": "paths resolve from the current working directory. targets outside the project root are rejected. a single source target must be a .py file; directory scans discover python files. source that cannot be read, decoded as utf-8, or parsed as python produces a finding rather than being silently skipped."
+        },
+        {
+          "anchor": "",
+          "heading": "Dashboard",
+          "text": "contractledger view\ncontractledger view path/to/package\ncontractledger view --width 88\ncontractledger view --no-color\n\n\n\n\nThe renderer clamps the width to 72–120 columns and honors NO_COLOR. It is intended for people, not for machine parsing.",
+          "lower": "contractledger view\ncontractledger view path/to/package\ncontractledger view --width 88\ncontractledger view --no-color\n\n\n\n\nthe renderer clamps the width to 72–120 columns and honors no_color. it is intended for people, not for machine parsing."
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/configuration/",
+      "title": "contractledger Configuration",
+      "snippet": "ContractLedger reads .ledger/contractledger/config.toml relative to the current working directory, which is treated as the project root. con …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Configuration",
+          "text": "ContractLedger reads .ledger/contractledger/config.toml relative to the current working directory, which is treated as the project root. contractledger init creates this default file when it is absent:\n\nschema_version = 1\n\n[analysis]\ninclude = []\nexclude = [\n  \".git\",\n  \".ledger\",\n  \".venv\",\n  \"__pycache__\",\n  \"build\",\n  \"dist\",\n  \"tests\",\n]\n\n[contracts]\nrequire_public = false\n\n[verification]\ncrosshair_timeout = 10",
+          "lower": "contractledger reads .ledger/contractledger/config.toml relative to the current working directory, which is treated as the project root. contractledger init creates this default file when it is absent:\n\nschema_version = 1\n\n[analysis]\ninclude = []\nexclude = [\n  \".git\",\n  \".ledger\",\n  \".venv\",\n  \"__pycache__\",\n  \"build\",\n  \"dist\",\n  \"tests\",\n]\n\n[contracts]\nrequire_public = false\n\n[verification]\ncrosshair_timeout = 10"
+        },
+        {
+          "anchor": "",
+          "heading": "analysis.include",
+          "text": "A list of repository-relative path prefixes. An empty list means no include restriction. Matching is path-prefix matching, not glob matching. A prefix matches the named path and descendants separated by /.",
+          "lower": "a list of repository-relative path prefixes. an empty list means no include restriction. matching is path-prefix matching, not glob matching. a prefix matches the named path and descendants separated by /."
+        },
+        {
+          "anchor": "",
+          "heading": "analysis.exclude",
+          "text": "A list of path component names. A path is excluded if any relative path component equals an item in the list. This is not glob syntax.",
+          "lower": "a list of path component names. a path is excluded if any relative path component equals an item in the list. this is not glob syntax."
+        },
+        {
+          "anchor": "",
+          "heading": "contracts.require_public",
+          "text": "A boolean. When true, each discovered public symbol must contain at least one contract clause or effect declaration. See Contract language for the current public-symbol definition.",
+          "lower": "a boolean. when true, each discovered public symbol must contain at least one contract clause or effect declaration. see contract language for the current public-symbol definition."
+        },
+        {
+          "anchor": "",
+          "heading": "verification.crosshair_timeout",
+          "text": "A positive integer, defaulting to 10 seconds. verify uses this value unless --timeout overrides it.",
+          "lower": "a positive integer, defaulting to 10 seconds. verify uses this value unless --timeout overrides it."
+        },
+        {
+          "anchor": "",
+          "heading": "Errors",
+          "text": "Malformed TOML, an unsupported schema version, wrong section types, wrong field types, and non-positive timeouts are configuration errors. The CLI reports them with exit code 2.",
+          "lower": "malformed toml, an unsupported schema version, wrong section types, wrong field types, and non-positive timeouts are configuration errors. the cli reports them with exit code 2."
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/contracts/",
+      "title": "contractledger Contract language",
+      "snippet": "This page is the v0.1 reference for declarations discovered in Python docstrings. ContractLedger parses Python source with the AST and does …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Contract language",
+          "text": "This page is the v0.1 reference for declarations discovered in Python docstrings. ContractLedger parses Python source with the AST and does not import inspected modules during native discovery or check.",
+          "lower": "this page is the v0.1 reference for declarations discovered in python docstrings. contractledger parses python source with the ast and does not import inspected modules during native discovery or check."
+        },
+        {
+          "anchor": "",
+          "heading": "Function and method clauses",
+          "text": "A function or method docstring can declare:\n\npre: EXPRESSION\npost: EXPRESSION\npost[]: EXPRESSION\npost[name,...]: EXPRESSION\nraises: EXCEPTION_DECLARATION\n\n\n\n\npost[] and post[name,...] follow PEP 316-style clause spellings. ContractLedger records the clause text and syntax-checks non-raises expressions as Python expressions. It does not execute them during discovery or check, nor does it validate exception names in raises:. A raises: clause must contain a non-empty declaration.",
+          "lower": "a function or method docstring can declare:\n\npre: expression\npost: expression\npost[]: expression\npost[name,...]: expression\nraises: exception_declaration\n\n\n\n\npost[] and post[name,...] follow pep 316-style clause spellings. contractledger records the clause text and syntax-checks non-raises expressions as python expressions. it does not execute them during discovery or check, nor does it validate exception names in raises:. a raises: clause must contain a non-empty declaration."
+        },
+        {
+          "anchor": "",
+          "heading": "Class clauses",
+          "text": "Class docstrings may declare invariants:\n\ninv: EXPRESSION\n\n\n\n\nClass discovery retains inv: clauses. Class-level pre: and post: text is not supported as class contract semantics.",
+          "lower": "class docstrings may declare invariants:\n\ninv: expression\n\n\n\n\nclass discovery retains inv: clauses. class-level pre: and post: text is not supported as class contract semantics."
+        },
+        {
+          "anchor": "",
+          "heading": "Effects metadata",
+          "text": "Effects are declared in an Effects: block:\n\nEffects:\n    pure\n\n\n\n\nor:\n\nEffects:\n    filesystem-read\n    filesystem-write\n\n\n\n\nIn v0.1, effect values are arbitrary declaration strings. Duplicate values are deduplicated while preserving their first occurrence. pure cannot be combined with another effect. Effects are not inferred or enforced. They are protected by the approved baseline, whose fingerprint covers the declaration payload, not implementation semantics.",
+          "lower": "effects are declared in an effects: block:\n\neffects:\n    pure\n\n\n\n\nor:\n\neffects:\n    filesystem-read\n    filesystem-write\n\n\n\n\nin v0.1, effect values are arbitrary declaration strings. duplicate values are deduplicated while preserving their first occurrence. pure cannot be combined with another effect. effects are not inferred or enforced. they are protected by the approved baseline, whose fingerprint covers the declaration payload, not implementation semantics."
+        },
+        {
+          "anchor": "",
+          "heading": "Validation and findings",
+          "text": "Non-raises expressions are syntax-checked with Python expression parsing. Empty expressions fail.\n\n\nraises: must be non-empty but is not executed during discovery or check.\n\n\nContracted functions with untyped parameters receive a warning. self and cls are exempt from the missing-annotation warning.\n\n\nContracted functions without a return annotation receive a warning.\n\n\nWhen contracts.require_public = true, each discovered public symbol must contain at least one clause or effect declaration.",
+          "lower": "non-raises expressions are syntax-checked with python expression parsing. empty expressions fail.\n\n\nraises: must be non-empty but is not executed during discovery or check.\n\n\ncontracted functions with untyped parameters receive a warning. self and cls are exempt from the missing-annotation warning.\n\n\ncontracted functions without a return annotation receive a warning.\n\n\nwhen contracts.require_public = true, each discovered public symbol must contain at least one clause or effect declaration."
+        },
+        {
+          "anchor": "",
+          "heading": "Public symbols",
+          "text": "With contracts.require_public = true, public means:\n\n\na top-level class or function whose name does not start with _;\n\n\na method of a public class whose name does not start with _.\n\n\n\nNested functions and classes inside functions are not public API. A nested class directly inside a public class is public when its name and enclosing class names are public. Members under a private class are not public. The check is based on discovered names, not runtime exports or __all__.",
+          "lower": "with contracts.require_public = true, public means:\n\n\na top-level class or function whose name does not start with _;\n\n\na method of a public class whose name does not start with _.\n\n\n\nnested functions and classes inside functions are not public api. a nested class directly inside a public class is public when its name and enclosing class names are public. members under a private class are not public. the check is based on discovered names, not runtime exports or __all__."
+        },
+        {
+          "anchor": "",
+          "heading": "What the baseline means",
+          "text": "A clean baseline means the approved contract declaration has not changed. It does not mean the implementation has not changed and does not establish semantic correctness.\n\n\n\nSee Approved baselines for fingerprint and trust boundaries.",
+          "lower": "a clean baseline means the approved contract declaration has not changed. it does not mean the implementation has not changed and does not establish semantic correctness.\n\n\n\nsee approved baselines for fingerprint and trust boundaries."
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/development/",
+      "title": "contractledger Development",
+      "snippet": "Install development, optional verification, documentation, and release tools from a source checkout:\n\npython -m pip install -e '.[dev,verify …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Development",
+          "text": "Install development, optional verification, documentation, and release tools from a source checkout:\n\npython -m pip install -e '.[dev,verify,docs,release]'",
+          "lower": "install development, optional verification, documentation, and release tools from a source checkout:\n\npython -m pip install -e '.[dev,verify,docs,release]'"
+        },
+        {
+          "anchor": "",
+          "heading": "Checks",
+          "text": "python -m pytest\nruff check .\nbasedpyright contractledger\ncontractledger scan --json\ncontractledger check --json\ncontractledger baseline diff --json\npython -m sphinx -W -b html docs docs/_build/html\npython -m build\ntwine check dist/*\ncontractledger view --no-color\n\n\n\n\nThe packaging smoke test runs only when a wheel already exists in dist/. Build the wheel before running pytest when you want that test to execute rather than skip.\n\nBefore a clean release build, remove stale artifacts:\n\nrm -rf build dist *.egg-info\n\n\n\n\nOn Windows, use the platform equivalent. The release build must be based on the intended Git state so setuptools-scm reports the correct version. A metadata fallback from a source reconstruction is not evidence for the public release version.",
+          "lower": "python -m pytest\nruff check .\nbasedpyright contractledger\ncontractledger scan --json\ncontractledger check --json\ncontractledger baseline diff --json\npython -m sphinx -w -b html docs docs/_build/html\npython -m build\ntwine check dist/*\ncontractledger view --no-color\n\n\n\n\nthe packaging smoke test runs only when a wheel already exists in dist/. build the wheel before running pytest when you want that test to execute rather than skip.\n\nbefore a clean release build, remove stale artifacts:\n\nrm -rf build dist *.egg-info\n\n\n\n\non windows, use the platform equivalent. the release build must be based on the intended git state so setuptools-scm reports the correct version. a metadata fallback from a source reconstruction is not evidence for the public release version."
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/getting-started/",
+      "title": "contractledger Getting started",
+      "snippet": "Install ContractLedger from PyPI. It requires Python 3.10 or newer.\n\npython -m pip install contractledger\n\n\n\n\nRun commands from the reposito …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Getting started",
+          "text": "Install ContractLedger from PyPI. It requires Python 3.10 or newer.\n\npython -m pip install contractledger\n\n\n\n\nRun commands from the repository root. The current working directory is the project root; ContractLedger does not search parent directories for a project. init creates .ledger/contractledger/config.toml if it does not exist.",
+          "lower": "install contractledger from pypi. it requires python 3.10 or newer.\n\npython -m pip install contractledger\n\n\n\n\nrun commands from the repository root. the current working directory is the project root; contractledger does not search parent directories for a project. init creates .ledger/contractledger/config.toml if it does not exist."
+        },
+        {
+          "anchor": "",
+          "heading": "First-use flow",
+          "text": "contractledger init\ncontractledger scan --json\ncontractledger check --json\ncontractledger view\n\n\n\n\nThe initial check can succeed without an approved baseline when source and declarations validate. Review the discovered contracts before accepting the first repository-wide baseline. Acceptance is a human approval action, not an automatic repair:\n\ncontractledger baseline accept\ncontractledger baseline diff --json\n\n\n\n\nAfter a baseline exists, added, changed, or removed contracts are drift and block check. view is for human inspection. Agents and CI should use JSON commands.",
+          "lower": "contractledger init\ncontractledger scan --json\ncontractledger check --json\ncontractledger view\n\n\n\n\nthe initial check can succeed without an approved baseline when source and declarations validate. review the discovered contracts before accepting the first repository-wide baseline. acceptance is a human approval action, not an automatic repair:\n\ncontractledger baseline accept\ncontractledger baseline diff --json\n\n\n\n\nafter a baseline exists, added, changed, or removed contracts are drift and block check. view is for human inspection. agents and ci should use json commands."
+        },
+        {
+          "anchor": "",
+          "heading": "Inspect a contract",
+          "text": "Create a Python module such as example.py:\n\ndef transfer(source: int, destination: int, amount: int) -> tuple[int, int]:\n    \"\"\"Transfer an amount between accounts.\n\n    pre: amount > 0\n    pre: source >= amount\n    post[]: __return__[0] == source - amount\n    post[]: __return__[1] == destination + amount\n    \"\"\"\n    return source - amount, destination + amount\n\n\n\n\nThen inspect the source without importing it:\n\ncontractledger scan example.py --json\ncontractledger inspect example.py:transfer --json\ncontractledger check example.py --json\n\n\n\n\nReview the complete contract set before accepting a baseline. A path-scoped check validates the target but still compares the repository-wide baseline. See Contracts for the supported declarations and Baselines for the approval model.",
+          "lower": "create a python module such as example.py:\n\ndef transfer(source: int, destination: int, amount: int) -> tuple[int, int]:\n    \"\"\"transfer an amount between accounts.\n\n    pre: amount > 0\n    pre: source >= amount\n    post[]: __return__[0] == source - amount\n    post[]: __return__[1] == destination + amount\n    \"\"\"\n    return source - amount, destination + amount\n\n\n\n\nthen inspect the source without importing it:\n\ncontractledger scan example.py --json\ncontractledger inspect example.py:transfer --json\ncontractledger check example.py --json\n\n\n\n\nreview the complete contract set before accepting a baseline. a path-scoped check validates the target but still compares the repository-wide baseline. see contracts for the supported declarations and baselines for the approval model."
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/",
+      "title": "ContractLedger documentation",
+      "snippet": "ContractLedger turns Python docstring contracts into a reviewable, repository-approved contract surface for developers, coding agents, and C …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "ContractLedger documentation",
+          "text": "ContractLedger turns Python docstring contracts into a reviewable, repository-approved contract surface for developers, coding agents, and CI. It discovers declarations from source without importing target modules, validates their syntax, protects an explicitly approved repository-wide baseline, and can delegate deeper analysis to CrossHair and BasedPyright.\n\n\nContractLedger protects declared contracts. It does not prove arbitrary implementation correctness and does not infer or enforce effects.",
+          "lower": "contractledger turns python docstring contracts into a reviewable, repository-approved contract surface for developers, coding agents, and ci. it discovers declarations from source without importing target modules, validates their syntax, protects an explicitly approved repository-wide baseline, and can delegate deeper analysis to crosshair and basedpyright.\n\n\ncontractledger protects declared contracts. it does not prove arbitrary implementation correctness and does not infer or enforce effects."
+        },
+        {
+          "anchor": "",
+          "heading": "60-second path",
+          "text": "python -m pip install contractledger\ncontractledger init\ncontractledger scan --json\ncontractledger check --json\n\n\n\n\nReview declarations before running contractledger baseline accept.",
+          "lower": "python -m pip install contractledger\ncontractledger init\ncontractledger scan --json\ncontractledger check --json\n\n\n\n\nreview declarations before running contractledger baseline accept."
+        },
+        {
+          "anchor": "",
+          "heading": "Start here",
+          "text": "Getting started\n\n\nContract language\n\n\nCLI reference\n\n\nApproved baselines\n\n\nAgent workflow",
+          "lower": "getting started\n\n\ncontract language\n\n\ncli reference\n\n\napproved baselines\n\n\nagent workflow"
+        },
+        {
+          "anchor": "",
+          "heading": "Documentation",
+          "text": "Contents\n\n\nGetting started\nFirst-use flow\n\nInspect a contract\n\n\n\n\nContract language\nFunction and method clauses\n\nClass clauses\n\nEffects metadata\n\nValidation and findings\n\nPublic symbols\n\nWhat the baseline means\n\n\n\n\nConfiguration\nanalysis.include\n\nanalysis.exclude\n\ncontracts.require_public\n\nverification.crosshair_timeout\n\nErrors\n\n\n\n\nCLI reference\nApproval gates and observational commands\n\nPaths and failures\n\nDashboard\n\n\n\n\nApproved baselines\nLifecycle\n\nRepository scope\n\nStored data\n\nIntegrity and trust\n\nAtomic replacement\n\nDeclaration boundary\n\n\n\n\nVerification layers\n1. ContractLedger native checks\n\n2. BasedPyright\n\n3. CrossHair\n\n\n\n\nMachine interface\nExit codes\n\nRepresentative responses\n\nFields to rely on\n\nRecommended agent gates\n\n\n\n\nAgent workflow\nBefore editing\n\nAfter editing\n\nIntentional…",
+          "lower": "contents\n\n\ngetting started\nfirst-use flow\n\ninspect a contract\n\n\n\n\ncontract language\nfunction and method clauses\n\nclass clauses\n\neffects metadata\n\nvalidation and findings\n\npublic symbols\n\nwhat the baseline means\n\n\n\n\nconfiguration\nanalysis.include\n\nanalysis.exclude\n\ncontracts.require_public\n\nverification.crosshair_timeout\n\nerrors\n\n\n\n\ncli reference\napproval gates and observational commands\n\npaths and failures\n\ndashboard\n\n\n\n\napproved baselines\nlifecycle\n\nrepository scope\n\nstored data\n\nintegrity and trust\n\natomic replacement\n\ndeclaration boundary\n\n\n\n\nverification layers\n1. contractledger native checks\n\n2. basedpyright\n\n3. crosshair\n\n\n\n\nmachine interface\nexit codes\n\nrepresentative responses\n\nfields to rely on\n\nrecommended agent gates\n\n\n\n\nagent workflow\nbefore editing\n\nafter editing\n\nintentional…"
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/machine-interface/",
+      "title": "contractledger Machine interface",
+      "snippet": "This page documents ContractLedger’s JSON interface for coding agents and CI. JSON uses schema_version: 1 and is emitted with sorted keys an …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Machine interface",
+          "text": "This page documents ContractLedger’s JSON interface for coding agents and CI. JSON uses schema_version: 1 and is emitted with sorted keys and indentation. The versioned envelope is not a promise of backwards-compatible field stability across every 0.1.x release.",
+          "lower": "this page documents contractledger’s json interface for coding agents and ci. json uses schema_version: 1 and is emitted with sorted keys and indentation. the versioned envelope is not a promise of backwards-compatible field stability across every 0.1.x release."
+        },
+        {
+          "anchor": "",
+          "heading": "Exit codes",
+          "text": "0: success or clean result;\n\n\n1: source, contract, or baseline verification failure;\n\n\n2: invocation, configuration, environment, or optional-tool problem.\n\n\n\nverify and typecheck delegate output and exit status to external tools, except that a missing optional tool returns 2.",
+          "lower": "0: success or clean result;\n\n\n1: source, contract, or baseline verification failure;\n\n\n2: invocation, configuration, environment, or optional-tool problem.\n\n\n\nverify and typecheck delegate output and exit status to external tools, except that a missing optional tool returns 2."
+        },
+        {
+          "anchor": "",
+          "heading": "scan --json",
+          "text": "{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"symbols\": [],\n  \"findings\": [],\n  \"summary\": { \"contracted\": 0, \"symbols\": 0 }\n}",
+          "lower": "{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"symbols\": [],\n  \"findings\": [],\n  \"summary\": { \"contracted\": 0, \"symbols\": 0 }\n}"
+        },
+        {
+          "anchor": "",
+          "heading": "check --json",
+          "text": "{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"findings\": [],\n  \"baseline\": null\n}\n\n\n\n\nbaseline is null when no approved baseline exists. A check can still pass without one if source and declarations validate.",
+          "lower": "{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"findings\": [],\n  \"baseline\": null\n}\n\n\n\n\nbaseline is null when no approved baseline exists. a check can still pass without one if source and declarations validate."
+        },
+        {
+          "anchor": "",
+          "heading": "inspect SYMBOL --json",
+          "text": "A successful response has ok: true and a symbol object containing the discovered declaration, clauses, effects, source location, and annotation data. An unknown symbol has ok: false, a structured finding, and exit code 2.\n\n{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"symbol\": {\n    \"symbol\": \"example.py:transfer\",\n    \"path\": \"example.py\",\n    \"qualname\": \"transfer\",\n    \"kind\": \"function\",\n    \"is_public\": true,\n    \"parameters\": [\"amount\"],\n    \"annotated_parameters\": [\"amount\"],\n    \"return_annotated\": true,\n    \"clauses\": [],\n    \"effects\": [],\n    \"docstring_present\": true,\n    \"source_hash\": \"<sha256>\",\n    \"has_contract\": false,\n    \"lineno\": 1,\n    \"end_lineno\": 2\n  }\n}",
+          "lower": "a successful response has ok: true and a symbol object containing the discovered declaration, clauses, effects, source location, and annotation data. an unknown symbol has ok: false, a structured finding, and exit code 2.\n\n{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"symbol\": {\n    \"symbol\": \"example.py:transfer\",\n    \"path\": \"example.py\",\n    \"qualname\": \"transfer\",\n    \"kind\": \"function\",\n    \"is_public\": true,\n    \"parameters\": [\"amount\"],\n    \"annotated_parameters\": [\"amount\"],\n    \"return_annotated\": true,\n    \"clauses\": [],\n    \"effects\": [],\n    \"docstring_present\": true,\n    \"source_hash\": \"<sha256>\",\n    \"has_contract\": false,\n    \"lineno\": 1,\n    \"end_lineno\": 2\n  }\n}"
+        },
+        {
+          "anchor": "",
+          "heading": "status --json",
+          "text": "{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"target\": \".\",\n  \"symbols\": 0,\n  \"contracted\": 0,\n  \"public_symbols\": 0,\n  \"public_contracted\": 0,\n  \"contract_coverage\": 1.0,\n  \"public_contract_coverage\": 1.0,\n  \"all_symbol_contract_coverage\": 1.0,\n  \"validation_errors\": 0,\n  \"validation_warnings\": 0,\n  \"findings\": [],\n  \"baseline_present\": false,\n  \"baseline_scope\": \"repository\",\n  \"baseline\": null\n}\n\n\n\n\nstatus is observational: it reports drift but does not make drift a blocking baseline-approval result.",
+          "lower": "{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"target\": \".\",\n  \"symbols\": 0,\n  \"contracted\": 0,\n  \"public_symbols\": 0,\n  \"public_contracted\": 0,\n  \"contract_coverage\": 1.0,\n  \"public_contract_coverage\": 1.0,\n  \"all_symbol_contract_coverage\": 1.0,\n  \"validation_errors\": 0,\n  \"validation_warnings\": 0,\n  \"findings\": [],\n  \"baseline_present\": false,\n  \"baseline_scope\": \"repository\",\n  \"baseline\": null\n}\n\n\n\n\nstatus is observational: it reports drift but does not make drift a blocking baseline-approval result."
+        },
+        {
+          "anchor": "",
+          "heading": "baseline diff --json",
+          "text": "{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"clean\": true,\n  \"added\": [],\n  \"changed\": [],\n  \"removed\": []\n}",
+          "lower": "{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"clean\": true,\n  \"added\": [],\n  \"changed\": [],\n  \"removed\": []\n}"
+        },
+        {
+          "anchor": "",
+          "heading": "capabilities --json",
+          "text": "{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"capabilities\": {\n    \"ast_discovery\": true,\n    \"fail_closed_discovery\": true,\n    \"pep316_contracts\": true,\n    \"class_invariants\": true,\n    \"effects_metadata\": true,\n    \"effect_inference\": false,\n    \"baseline_protection\": true,\n    \"baseline_scope\": \"repository\",\n    \"crosshair\": \"external_optional\",\n    \"basedpyright\": \"external_optional\",\n    \"json\": true,\n    \"terminal_dashboard\": true,\n    \"incremental_dependency_graph\": false\n  }\n}",
+          "lower": "{\n  \"schema_version\": 1,\n  \"ok\": true,\n  \"capabilities\": {\n    \"ast_discovery\": true,\n    \"fail_closed_discovery\": true,\n    \"pep316_contracts\": true,\n    \"class_invariants\": true,\n    \"effects_metadata\": true,\n    \"effect_inference\": false,\n    \"baseline_protection\": true,\n    \"baseline_scope\": \"repository\",\n    \"crosshair\": \"external_optional\",\n    \"basedpyright\": \"external_optional\",\n    \"json\": true,\n    \"terminal_dashboard\": true,\n    \"incremental_dependency_graph\": false\n  }\n}"
+        },
+        {
+          "anchor": "",
+          "heading": "Fields to rely on",
+          "text": "Use schema_version to select the interface version, ok for command-level success where present, and command-specific documented fields such as findings, baseline drift lists, and coverage counts. Do not parse view or infer baseline approval from status.ok.",
+          "lower": "use schema_version to select the interface version, ok for command-level success where present, and command-specific documented fields such as findings, baseline drift lists, and coverage counts. do not parse view or infer baseline approval from status.ok."
+        },
+        {
+          "anchor": "",
+          "heading": "Recommended agent gates",
+          "text": "contractledger check PATH --json\ncontractledger baseline diff --json",
+          "lower": "contractledger check path --json\ncontractledger baseline diff --json"
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/release/",
+      "title": "contractledger Release checklist",
+      "snippet": "This is the maintainer checklist for a ContractLedger release. Do not publish until every applicable gate passes. Build the public artifact …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Release checklist",
+          "text": "This is the maintainer checklist for a ContractLedger release. Do not publish until every applicable gate passes. Build the public artifact from the real Git release tag so setuptools-scm produces the intended version.",
+          "lower": "this is the maintainer checklist for a contractledger release. do not publish until every applicable gate passes. build the public artifact from the real git release tag so setuptools-scm produces the intended version."
+        },
+        {
+          "anchor": "",
+          "heading": "Before release",
+          "text": "Start with a clean Git worktree and reviewed release tag/version.\n\n\nConfirm contractledger baseline diff --json is clean and self-checks have no errors or warnings for the configured core.\n\n\nRun ArchLedger strict checks, fail-on-unlinked source tracking, and confirm the generated docs/architecture.md is current.\n\n\nBuild the Markdown docs with Sphinx warnings treated as errors and review CLI command names/options against the parser.\n\n\nReview and strictly check the ReleaseLedger release and generated docs/changelog.md.\n\n\nRun tests, Ruff, strict BasedPyright, package build, and Twine checks.\n\n\nClean stale build artifacts before producing release artifacts.\n\n\nInstall the wheel in an isolated environment, verify all version surfaces, and run the installed CLI smoke project.\n\n\nPublish only afte…",
+          "lower": "start with a clean git worktree and reviewed release tag/version.\n\n\nconfirm contractledger baseline diff --json is clean and self-checks have no errors or warnings for the configured core.\n\n\nrun archledger strict checks, fail-on-unlinked source tracking, and confirm the generated docs/architecture.md is current.\n\n\nbuild the markdown docs with sphinx warnings treated as errors and review cli command names/options against the parser.\n\n\nreview and strictly check the releaseledger release and generated docs/changelog.md.\n\n\nrun tests, ruff, strict basedpyright, package build, and twine checks.\n\n\nclean stale build artifacts before producing release artifacts.\n\n\ninstall the wheel in an isolated environment, verify all version surfaces, and run the installed cli smoke project.\n\n\npublish only afte…"
+        },
+        {
+          "anchor": "",
+          "heading": "ReleaseLedger 0.1.0",
+          "text": "The first release has no previous release tag. Use the installed ReleaseLedger’s first-release/root syntax; do not fabricate a prior version or release date. Prepare release evidence from the real Git checkout and review entries based on inspected behavior, docs/API impact, changed files, and tests. Do not turn commit subjects into release prose.\n\nFor this project, docs/changelog.md is the canonical generated changelog. Review and check the release before building it:\n\nreleaseledger release review 0.1.0 --strict --target-file docs/changelog.md\nreleaseledger release check 0.1.0 --strict --target-file docs/changelog.md\nreleaseledger changelog build 0.1.0 --dry-run --strict --target-file docs/changelog.md\n\n\n\n\nInspect the rendered section before building the accepted changelog. Do not invent…",
+          "lower": "the first release has no previous release tag. use the installed releaseledger’s first-release/root syntax; do not fabricate a prior version or release date. prepare release evidence from the real git checkout and review entries based on inspected behavior, docs/api impact, changed files, and tests. do not turn commit subjects into release prose.\n\nfor this project, docs/changelog.md is the canonical generated changelog. review and check the release before building it:\n\nreleaseledger release review 0.1.0 --strict --target-file docs/changelog.md\nreleaseledger release check 0.1.0 --strict --target-file docs/changelog.md\nreleaseledger changelog build 0.1.0 --dry-run --strict --target-file docs/changelog.md\n\n\n\n\ninspect the rendered section before building the accepted changelog. do not invent…"
+        },
+        {
+          "anchor": "",
+          "heading": "Reproducible release gate",
+          "text": "Run from the real Git repository, not a reconstruction:\n\ngit status --short\ngit diff --check\n\narchledger --json storage where\narchledger --json status\narchledger --json check --strict\narchledger --json source changed --fail-on-unlinked\narchledger build --format markdown\ngit diff --exit-code -- docs/architecture.md\n\ncontractledger scan --json\ncontractledger check --json\ncontractledger baseline diff --json\ncontractledger status --json\ncontractledger view --no-color\n\nruff check .\nbasedpyright contractledger\npython -m pytest\npython -m sphinx -W -b html docs docs/_build/html\n\nreleaseledger release review 0.1.0 --strict --target-file docs/changelog.md\nreleaseledger release check 0.1.0 --strict --target-file docs/changelog.md\n\nrm -rf build dist *.egg-info\npython -m build\ntwine check dist/*\n\n\n\n\nT…",
+          "lower": "run from the real git repository, not a reconstruction:\n\ngit status --short\ngit diff --check\n\narchledger --json storage where\narchledger --json status\narchledger --json check --strict\narchledger --json source changed --fail-on-unlinked\narchledger build --format markdown\ngit diff --exit-code -- docs/architecture.md\n\ncontractledger scan --json\ncontractledger check --json\ncontractledger baseline diff --json\ncontractledger status --json\ncontractledger view --no-color\n\nruff check .\nbasedpyright contractledger\npython -m pytest\npython -m sphinx -w -b html docs docs/_build/html\n\nreleaseledger release review 0.1.0 --strict --target-file docs/changelog.md\nreleaseledger release check 0.1.0 --strict --target-file docs/changelog.md\n\nrm -rf build dist *.egg-info\npython -m build\ntwine check dist/*\n\n\n\n\nt…"
+        },
+        {
+          "anchor": "",
+          "heading": "Artifact verification",
+          "text": "Require exactly one intended 0.1.0 wheel and one source distribution. Install the wheel into a separate virtual environment, outside the source checkout, and check:\n\npython -m pip install --no-deps dist/contractledger-0.1.0-*.whl\npython -c \"import importlib.metadata as m, contractledger; print(m.version('contractledger')); print(contractledger.__version__)\"\ncontractledger --version\ncontractledger capabilities --json\n\n\n\n\nEvery version probe must report 0.1.0. In a temporary directory, create a small contracted module and run init, scan --json, check --json, baseline accept, baseline diff --json, status --json, and view --no-color. Verify that the installed CLI works without importing the source checkout.\n\nUse optional verification tools only when installed. Run CrossHair only on a trusted,…",
+          "lower": "require exactly one intended 0.1.0 wheel and one source distribution. install the wheel into a separate virtual environment, outside the source checkout, and check:\n\npython -m pip install --no-deps dist/contractledger-0.1.0-*.whl\npython -c \"import importlib.metadata as m, contractledger; print(m.version('contractledger')); print(contractledger.__version__)\"\ncontractledger --version\ncontractledger capabilities --json\n\n\n\n\nevery version probe must report 0.1.0. in a temporary directory, create a small contracted module and run init, scan --json, check --json, baseline accept, baseline diff --json, status --json, and view --no-color. verify that the installed cli works without importing the source checkout.\n\nuse optional verification tools only when installed. run crosshair only on a trusted,…"
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/security/",
+      "title": "contractledger Security and trust boundaries",
+      "snippet": "ContractLedger is not a security product. These boundaries matter when choosing what to inspect and what evidence to trust.\nNative discovery …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Security and trust boundaries",
+          "text": "ContractLedger is not a security product. These boundaries matter when choosing what to inspect and what evidence to trust.",
+          "lower": "contractledger is not a security product. these boundaries matter when choosing what to inspect and what evidence to trust."
+        },
+        {
+          "anchor": "",
+          "heading": "Native discovery does not import target code",
+          "text": "Native discovery and check read Python source and parse it with the AST. They do not import inspected modules. They fail closed when source cannot be accessed, decoded, or parsed.",
+          "lower": "native discovery and check read python source and parse it with the ast. they do not import inspected modules. they fail closed when source cannot be accessed, decoded, or parsed."
+        },
+        {
+          "anchor": "",
+          "heading": "CrossHair can execute target behavior",
+          "text": "CrossHair executes and analyzes target Python behavior. Do not run it blindly on untrusted or effectful code. Use only trusted targets or an appropriate external sandbox. A missing counterexample is not proof.",
+          "lower": "crosshair executes and analyzes target python behavior. do not run it blindly on untrusted or effectful code. use only trusted targets or an appropriate external sandbox. a missing counterexample is not proof."
+        },
+        {
+          "anchor": "",
+          "heading": "Baselines are repository state, not signed approval",
+          "text": "The approved baseline is reviewable repository state. Its SHA-256 fingerprints detect inconsistency between a payload and its stored fingerprint, but are not an authenticity signature. A repository reviewer must establish who approved a change.",
+          "lower": "the approved baseline is reviewable repository state. its sha-256 fingerprints detect inconsistency between a payload and its stored fingerprint, but are not an authenticity signature. a repository reviewer must establish who approved a change."
+        },
+        {
+          "anchor": "",
+          "heading": "Effects are not enforcement",
+          "text": "Effect declarations are metadata. They are neither inferred nor enforced and must not be treated as sandboxing or security controls.",
+          "lower": "effect declarations are metadata. they are neither inferred nor enforced and must not be treated as sandboxing or security controls."
+        },
+        {
+          "anchor": "",
+          "heading": "File access",
+          "text": "ContractLedger scans only within the selected repository root and rejects targets resolving outside it. Command paths are rooted at the current working directory; the CLI does not search upward for a project.",
+          "lower": "contractledger scans only within the selected repository root and rejects targets resolving outside it. command paths are rooted at the current working directory; the cli does not search upward for a project."
+        },
+        {
+          "anchor": "",
+          "heading": "Secrets",
+          "text": "Do not put secrets in contract declarations or baseline metadata. The baseline is intended to be committed as repository state.",
+          "lower": "do not put secrets in contract declarations or baseline metadata. the baseline is intended to be committed as repository state."
+        }
+      ]
+    },
+    {
+      "url": "/tools/contractledger/main/verification/",
+      "title": "contractledger Verification layers",
+      "snippet": "ContractLedger separates native declaration checks from optional external analysis.\nNative discovery and check parse source with the AST and …",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Verification layers",
+          "text": "ContractLedger separates native declaration checks from optional external analysis.",
+          "lower": "contractledger separates native declaration checks from optional external analysis."
+        },
+        {
+          "anchor": "",
+          "heading": "1. ContractLedger native checks",
+          "text": "Native discovery and check parse source with the AST and do not import or execute target modules. They cover:\n\n\nAST discovery of functions, classes, methods, and declarations;\n\n\nclause parsing and expression syntax validation;\n\n\nconfigured public-contract coverage;\n\n\napproved repository-wide baseline drift.\n\n\n\nThese checks validate declarations and approval state. They do not prove that the implementation satisfies a contract.",
+          "lower": "native discovery and check parse source with the ast and do not import or execute target modules. they cover:\n\n\nast discovery of functions, classes, methods, and declarations;\n\n\nclause parsing and expression syntax validation;\n\n\nconfigured public-contract coverage;\n\n\napproved repository-wide baseline drift.\n\n\n\nthese checks validate declarations and approval state. they do not prove that the implementation satisfies a contract."
+        },
+        {
+          "anchor": "",
+          "heading": "2. BasedPyright",
+          "text": "Install the optional tools and run the external type checker:\n\npython -m pip install 'contractledger[verify]'\ncontractledger typecheck PATH\n\n\n\n\nBasedPyright runs as an external optional process. ContractLedger delegates its output and exit status; it does not translate them into a native proof result.",
+          "lower": "install the optional tools and run the external type checker:\n\npython -m pip install 'contractledger[verify]'\ncontractledger typecheck path\n\n\n\n\nbasedpyright runs as an external optional process. contractledger delegates its output and exit status; it does not translate them into a native proof result."
+        },
+        {
+          "anchor": "",
+          "heading": "3. CrossHair",
+          "text": "python -m pip install 'contractledger[verify]'\ncontractledger verify PATH\ncontractledger verify PATH --timeout 20\n\n\n\n\nCrossHair executes and analyzes target Python behavior. Run it only on trusted code or inside an appropriate external sandbox. Prefer pure, self-contained targets. A counterexample is actionable evidence; the absence of a counterexample is not proof of correctness.\n\nverify is deliberately separate from baseline acceptance. Symbolic analysis does not approve or update the repository’s contract baseline.",
+          "lower": "python -m pip install 'contractledger[verify]'\ncontractledger verify path\ncontractledger verify path --timeout 20\n\n\n\n\ncrosshair executes and analyzes target python behavior. run it only on trusted code or inside an appropriate external sandbox. prefer pure, self-contained targets. a counterexample is actionable evidence; the absence of a counterexample is not proof of correctness.\n\nverify is deliberately separate from baseline acceptance. symbolic analysis does not approve or update the repository’s contract baseline."
+        }
+      ]
+    }
+  ]
+}

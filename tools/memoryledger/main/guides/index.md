@@ -6,7 +6,7 @@ nav_tool: memoryledger-main
 docs_project: "memoryledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "7e016799d257e05a519e2b7f99874428ec175532"
+docs_commit: "dd4498ca66bf21f513913918f44988813a9b68ea"
 search_enabled: true
 ---
 
@@ -546,6 +546,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="memory-workflow/">Memory workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agent-memory-loop/">Agent memory loop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agents-md/">Managing <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="adopt-existing-agents/">Adopt existing <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="nested-agents/">Nested <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code></a></li>

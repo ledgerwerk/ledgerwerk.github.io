@@ -6,7 +6,7 @@ nav_tool: archledger-main
 docs_project: "archledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8273773236d316149ef8fe3a87fed711a5832701"
+docs_commit: "ebfeff07e7450bc0b91bae48f2351bb757560181"
 search_enabled: true
 ---
 
@@ -591,7 +591,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <p><code class="docutils literal notranslate"><span class="pre">source-state.json</span></code> stores SHA-256 content hashes only for files. It does not
 persist mtimes or file sizes. Directory hashes are derived from file hashes.</p>
 <p>The archive path is fixed at <code class="docutils literal notranslate"><span class="pre">.ledger/archledger/data/archive</span></code> and is used by
-<code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">archive</span></code> and <code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">doctor</span> <span class="pre">--repair</span></code> to preserve
+<code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">record</span> <span class="pre">archive</span></code> and <code class="docutils literal notranslate"><span class="pre">archledger</span> <span class="pre">doctor</span> <span class="pre">--repair</span></code> to preserve
 ledger-number history without renumbering.</p>
 </section>
 <section id="id-segment-modes">

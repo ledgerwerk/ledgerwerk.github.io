@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
+docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
 search_enabled: true
 ---
 
@@ -563,21 +563,26 @@ task capability decisions and Markdown report rendering have dedicated owners.</
 </section>
 <section id="function-line-budget-250-lines">
 <h2>Function line budget (&gt;250 lines)</h2>
-<p>No production functions currently exceed the 250-line budget.</p>
+<p>No production functions currently exceed the 250-line budget when docstrings are excluded.</p>
 </section>
 <section id="module-line-budget-1200-lines">
 <h2>Module line budget (&gt;1200 lines)</h2>
 <p>The limits below ratchet at each module’s current size. Reduce a module’s cap as
 it shrinks, and split only when ownership becomes clearer.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_repair.py</span></code> (1336): Repair CLI command family remains cohesive.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/exchange.py</span></code> (1401): Archive validation and import/export are one cohesive boundary.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/allocation_recovery.py</span></code> (1472): Allocation recovery preserves transaction and identity invariants.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/project_inspection.py</span></code> (1346): Project inspection coordinates ordered read-only diagnostics.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/repair.py</span></code> (1394): Repair facade coordinates domain-specific repair flows.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/mixed_layout_journal.py</span></code> (1710): Coordinates resumable mixed-layout apply, verification, and rollback.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_repair.py</span></code> (1433): Repair CLI command family remains cohesive.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/exchange.py</span></code> (1461): Archive validation and I/O share an ownership boundary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/allocation_recovery.py</span></code> (1496): Allocation recovery preserves transaction and identity invariants.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/project_inspection.py</span></code> (1354): Project inspection coordinates ordered read-only diagnostics.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/repair.py</span></code> (1442): Repair facade coordinates domain-specific flows.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/mixed_layout_journal.py</span></code> (1719): Coordinates resumable mixed-layout apply, verification, and rollback.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/mixed_layout_recovery.py</span></code> (1468): Builds read-only proofs for mixed-layout recovery plans.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_directory_migration.py</span></code> (1220): Migrates UUID bundles with durable journal and recovery semantics.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_directory_migration.py</span></code> (1224): Migrates UUID bundles with durable journal and recovery semantics.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/handoff.py</span></code> (1212): Handoff lifecycle and rendering share one service boundary; contracts document durability guarantees.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/navigation.py</span></code> (1213): Action selection and navigation output stay co-located; contracts document the read-model boundary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/migrations.py</span></code> (1243): Ordered migration operations stay in one owner; contracts document transition and recovery guarantees.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_identity.py</span></code> (1303): Canonical identity and recovery decisions share one storage owner; contracts record stable identity rules.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_repository.py</span></code> (1437): Canonical task-bundle persistence remains in one repository facade; contracts record collection guarantees.</p></li>
 </ul>
 </section>
 <section id="cliservices-import-whitelist">
@@ -663,7 +668,9 @@ line numbers, so unrelated edits above an approved handler do not create
 policy churn.</p>
 <p>The reviewed resilience sites include storage validation, migration command
 and hook handling, and project-config parsing boundaries listed in the test
-constants.</p>
+constants.
+The layout-6 migration catches source and staged-write failures so it can block
+before publication or roll back staged state.</p>
 <p>Policy intent:</p>
 <ul class="simple">
 <li><p>Allow catch-all handling only in doctor/repair and resilience wrappers.</p></li>

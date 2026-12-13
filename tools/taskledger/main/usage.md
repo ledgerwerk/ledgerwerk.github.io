@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
+docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
 search_enabled: true
 ---
 
@@ -549,6 +549,18 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 </pre></div>
 </div>
 </section>
+<section id="contract-verification">
+<h2>Contract verification</h2>
+<p>ContractLedger is a development-only tool. It reads behavioral contracts from Python docstrings; <code class="docutils literal notranslate"><span class="pre">Effects:</span></code> declarations describe behavior and are not inferred or enforced. The Taskledger runtime does not depend on or import ContractLedger.</p>
+<p>The repository config scopes public-contract checks to <code class="docutils literal notranslate"><span class="pre">taskledger/</span></code> and uses managed baseline mode. After an intentional contract change, run the focused tests and:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>contractledger<span class="w"> </span>scan<span class="w"> </span>--json
+contractledger<span class="w"> </span>baseline<span class="w"> </span>sync<span class="w"> </span>--json
+contractledger<span class="w"> </span>check<span class="w"> </span>--json
+contractledger<span class="w"> </span>baseline<span class="w"> </span>diff<span class="w"> </span>--json
+</pre></div>
+</div>
+<p>CI is read-only and runs <code class="docutils literal notranslate"><span class="pre">scan</span></code>, <code class="docutils literal notranslate"><span class="pre">check</span></code>, and <code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">diff</span></code>; it never runs <code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">sync</span></code>. Managed baseline synchronization is covered by the approved Taskledger change and does not authorize an agent to accept a Taskledger plan. Plan approval remains user-only.</p>
+</section>
 <section id="shell-completion">
 <h2>Shell completion</h2>
 <p>After installing <code class="docutils literal notranslate"><span class="pre">taskledger</span></code>, install completion for the current shell:</p>
@@ -601,23 +613,22 @@ registrations and the legacy source remain in place by default. Metadata-only ta
 are backed up and replaced atomically; authoritative split-brain targets are blocked.
 Do not create bindings or copy task directories manually.</p>
 </section>
-<section id="branch-scoped-ledger-work">
-<h2>Branch-scoped ledger work</h2>
-<p>Canonical projects may optionally isolate task history by ledger ref. These
-commands create and select namespaces across Ledgercore-resolved mounts; they
-are not required for the normal task workflow:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature-a
-taskledger<span class="w"> </span>ledger<span class="w"> </span>fork<span class="w"> </span>feature-a
-git<span class="w"> </span>add<span class="w"> </span>.ledger/taskledger/config.toml
+<section id="project-scoped-storage">
+<h2>Project-scoped storage</h2>
+<p>Taskledger stores one active task namespace per project. Git branches, worktrees,
+and checkout-local paths do not select separate task histories. Existing canonical
+layout-6 projects must use <code class="docutils literal notranslate"><span class="pre">ledgermigrate</span></code> for the reviewed layout-6 to layout-7
+transition:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ledgermigrate<span class="w"> </span>inspect<span class="w"> </span>--tool<span class="w"> </span>taskledger<span class="w"> </span>--project<span class="w"> </span>.
+ledgermigrate<span class="w"> </span>plan<span class="w"> </span>--tool<span class="w"> </span>taskledger<span class="w"> </span>--project<span class="w"> </span>.<span class="w"> </span>--output<span class="w"> </span>/tmp/taskledger-migration.json
+ledgermigrate<span class="w"> </span>apply<span class="w"> </span>--plan<span class="w"> </span>/tmp/taskledger-migration.json
+taskledger<span class="w"> </span>doctor
 </pre></div>
 </div>
-<p>When Git restores the parent branch’s <code class="docutils literal notranslate"><span class="pre">.ledger/taskledger/config.toml</span></code>, commands
-use the parent ledger again. Duplicate logical task IDs across ledgers are
-expected. Use <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">ledger</span> <span class="pre">switch</span> <span class="pre">REF</span></code> to select an existing namespace or
-<code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">ledger</span> <span class="pre">adopt</span> <span class="pre">--from</span> <span class="pre">REF</span> <span class="pre">TASK_REF</span></code> to copy a task into the current
-ledger. Legacy root <code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code> pointers and <code class="docutils literal notranslate"><span class="pre">.taskledger/</span></code> directories are
-migration inputs only.</p>
-<p>Task-first workflow
+<p>Taskledger detects layout 6 but does not mutate it. Source ledger refs are retained as
+migration provenance, not runtime selectors. Older unregistered roots continue through
+the Taskledger migration workflow described above.
+Task-first workflow
 ——————-</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span>rewrite-v2<span class="w"> </span>--description<span class="w"> </span><span class="s2">"Migrate to the task-first design."</span>
 taskledger<span class="w"> </span>task<span class="w"> </span>activate<span class="w"> </span>rewrite-v2

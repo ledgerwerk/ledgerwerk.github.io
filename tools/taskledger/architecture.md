@@ -5,8 +5,8 @@ permalink: /tools/taskledger/architecture/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.8.6"
-docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
+docs_ref: "v0.8.7"
+docs_commit: "669c47d2e66ca78e9f8fe252ba3ca8f5920cbb88"
 search_enabled: true
 ---
 
@@ -690,7 +690,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Policy-based gate decisions</strong> — All lifecycle transitions go through functions in <code class="docutils literal notranslate"><span class="pre">taskledger/domain/policies.py</span></code> that return <code class="docutils literal notranslate"><span class="pre">Decision</span></code> objects with <code class="docutils literal notranslate"><span class="pre">allowed</span></code>, <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, and <code class="docutils literal notranslate"><span class="pre">exit_code</span></code>. This keeps gate logic testable and separate from I/O.</p></li>
 <li><p><strong>Atomic file writes</strong> — All writes use <code class="docutils literal notranslate"><span class="pre">atomic_write_text</span></code> (write to temp, fsync, <code class="docutils literal notranslate"><span class="pre">os.replace</span></code>) from <code class="docutils literal notranslate"><span class="pre">ledgercore</span></code>.</p></li>
 <li><p><strong>Editable plan input with preflight</strong> — <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">plan</span> <span class="pre">check</span></code> parses editable plan input through <code class="docutils literal notranslate"><span class="pre">taskledger/services/plan_input.py</span></code>, applies worker-pipeline validation, and returns indexed issues before any plan upsert.</p></li>
-<li><p><strong>Implementation workspace snapshots</strong> — <code class="docutils literal notranslate"><span class="pre">taskledger/services/workspace_snapshot.py</span></code> captures Git and content snapshots when an implementation run starts, and <code class="docutils literal notranslate"><span class="pre">validate</span> <span class="pre">start</span></code> blocks when the workspace diverges. <code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">snapshot</span> <span class="pre">refresh</span> <span class="pre">--reason</span> <span class="pre">...</span></code> records new snapshots with an audit trail.</p></li>
+<li><p><strong>Implementation workspace snapshots</strong> — <code class="docutils literal notranslate"><span class="pre">taskledger/services/workspace_snapshot.py</span></code> captures Git and content snapshots when an implementation run finishes, and <code class="docutils literal notranslate"><span class="pre">validate</span> <span class="pre">start</span></code> blocks when the workspace diverges. <code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">snapshot</span> <span class="pre">refresh</span> <span class="pre">--reason</span> <span class="pre">...</span></code> records new snapshots with an audit trail.</p></li>
 <li><p><strong>Opaque cross-ledger references</strong> — Task refs, plan versions, file links, and external handoff targets are stored as opaque strings. Taskledger does not interpret ledgercore global refs, archledger IDs, or other external system identifiers.</p></li>
 <li><p><strong>Read-model reuse</strong> — <code class="docutils literal notranslate"><span class="pre">view</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">tree</span></code>, and <code class="docutils literal notranslate"><span class="pre">monitor</span></code> consume service-level read models. These presentations are read-only and do not bypass lifecycle services.</p></li>
 </ul>
@@ -883,7 +883,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <ol class="arabic simple">
 <li><p><strong>Task lifecycle</strong> — A task is created in <code class="docutils literal notranslate"><span class="pre">draft</span></code>, moves to <code class="docutils literal notranslate"><span class="pre">planning</span></code> (lock acquired, run started), then <code class="docutils literal notranslate"><span class="pre">plan_review</span></code> after a plan is proposed. The user approves -&gt; <code class="docutils literal notranslate"><span class="pre">approved</span></code>. Implementation starts -&gt; <code class="docutils literal notranslate"><span class="pre">implementing</span></code>, finishes -&gt; <code class="docutils literal notranslate"><span class="pre">implemented</span></code>. Validation starts -&gt; <code class="docutils literal notranslate"><span class="pre">validating</span></code>, passes -&gt; <code class="docutils literal notranslate"><span class="pre">done</span></code>.</p></li>
 <li><p><strong>Plan input flow</strong> — <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">plan</span> <span class="pre">start</span></code> opens planning. <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">guidance</span></code> reports the active project planning profile. <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">template</span></code> writes a fresh plan skeleton; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">check</span> <span class="pre">--file</span> <span class="pre">plan.md</span></code> runs the preflight parser in <code class="docutils literal notranslate"><span class="pre">taskledger/services/plan_input.py</span></code> without mutating state. <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">upsert</span> <span class="pre">--file</span> <span class="pre">plan.md</span></code> (or <code class="docutils literal notranslate"><span class="pre">--from-answers</span></code>) persists the plan; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">lint</span> <span class="pre">--version</span> <span class="pre">N</span></code> surfaces blocking issues; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">review</span> <span class="pre">--version</span> <span class="pre">N</span></code> produces the approval brief; <code class="docutils literal notranslate"><span class="pre">plan</span> <span class="pre">accept</span> <span class="pre">--version</span> <span class="pre">N</span> <span class="pre">--note</span> <span class="pre">...</span></code> records the user-only decision.</p></li>
-<li><p><strong>Implementation workspace snapshot</strong> — <code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">start</span></code> captures a Git and content snapshot in <code class="docutils literal notranslate"><span class="pre">taskledger/services/workspace_snapshot.py</span></code>. <code class="docutils literal notranslate"><span class="pre">validate</span> <span class="pre">start</span></code> blocks when the current workspace diverges from the implementation snapshot. <code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">snapshot</span> <span class="pre">refresh</span> <span class="pre">--reason</span> <span class="pre">...</span></code> records a new snapshot with an audit trail and is the normal recovery path when validation is blocked by snapshot mismatch.</p></li>
+<li><p><strong>Implementation workspace snapshot</strong> — <code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">finish</span></code> captures a Git and content snapshot in <code class="docutils literal notranslate"><span class="pre">taskledger/services/workspace_snapshot.py</span></code>. <code class="docutils literal notranslate"><span class="pre">validate</span> <span class="pre">start</span></code> blocks when the current workspace diverges from the implementation snapshot. <code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">snapshot</span> <span class="pre">refresh</span> <span class="pre">--reason</span> <span class="pre">...</span></code> records a new snapshot with an audit trail and is the normal recovery path when validation is blocked by snapshot mismatch.</p></li>
 <li><p><strong>Lock lifecycle</strong> — Starting a stage (planning, implementation, validation) acquires a lock and creates a run. Locks have lease timers and heartbeats. Stale locks require explicit break flow with audit trail.</p></li>
 <li><p><strong>Handoff flow</strong> — A worker creates a handoff with generated context (task state, plan, todos, questions, lock info). Another worker claims it, optionally transferring the lock. The handoff is closed when the receiving worker completes.</p></li>
 <li><p><strong>Doctor checks</strong> — Inspects lock/run consistency, front matter integrity, index staleness, and storage layout version. Reports diagnostics with severity, code, and repair hints.</p></li>
@@ -938,7 +938,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="doctor-integrity-check">
 <h2>Doctor integrity check</h2>
-<p><strong>Key source</strong>: <code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor.py</span></code> (facade), <code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/project_inspection.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/lock_inspection.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/schema_inspection.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/index_inspection.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/task_checks.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/migration_checks.py</span></code>.</p>
+<p>Doctor checks that each change record references an implementation run belonging to the same task. Missing runs and non-implementation runs are reported with repair hints. A Git-backed change scan is implementation evidence; it does not repair earlier run attribution.</p>
+<p><code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">repair</span> <span class="pre">change-runs</span></code> previews records without implementation provenance and returns a fingerprinted plan ID. Applying the reviewed plan requires <code class="docutils literal notranslate"><span class="pre">--apply</span></code>, <code class="docutils literal notranslate"><span class="pre">--plan-id</span></code>, and <code class="docutils literal notranslate"><span class="pre">--reason</span></code>, plus an idle task with no lock or running run and task event logging enabled. If the plan has drifted, apply is refused. The repair preserves the original record bytes in a <code class="docutils literal notranslate"><span class="pre">repair.change_run_reconciliation</span></code> audit event before removing the change sidecars and their task references and rebuilding indexes. It does not infer a replacement run. Legacy planning command records also have a targeted <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">repair</span> <span class="pre">planning-command-changes</span></code> flow.</p>
+<p><strong>Key source</strong>: <code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/task_checks.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">taskledger/services/task_repair.py</span></code>.</p>
 </section>
 <section id="branch-scoped-ledger-selection-and-fork">
 <h2>Branch-scoped ledger selection and fork</h2>
@@ -955,17 +957,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="implementation-workspace-snapshot-lifecycle">
 <h2>Implementation workspace snapshot lifecycle</h2>
-<p><strong>Trigger</strong>: <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">implement</span> <span class="pre">start</span></code> captures a workspace snapshot; <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">validate</span> <span class="pre">start</span></code> enforces it before validation runs.</p>
-<p><strong>Flow</strong>:</p>
 <ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">start</span></code> -&gt; Acquires implementation lock, creates an implementation run, calls <code class="docutils literal notranslate"><span class="pre">capture_workspace_content_snapshot</span></code> in <code class="docutils literal notranslate"><span class="pre">taskledger/services/workspace_snapshot.py</span></code>, and persists snapshot metadata on the run.</p></li>
-<li><p>Implementation finishes via <code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">finish</span></code>. The snapshot is the source of truth for what was implemented.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">validate</span> <span class="pre">start</span></code> -&gt; Calls <code class="docutils literal notranslate"><span class="pre">compare_implementation_snapshot</span></code>. If the current workspace diverges, validation is blocked with a <code class="docutils literal notranslate"><span class="pre">reason_code</span></code> such as <code class="docutils literal notranslate"><span class="pre">content_snapshot_mismatch</span></code> or <code class="docutils literal notranslate"><span class="pre">legacy_snapshot_mismatch</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">validate</span> <span class="pre">start</span> <span class="pre">--refresh-implementation-snapshot</span> <span class="pre">--reason</span> <span class="pre">&quot;...&quot;</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">refresh_implementation_snapshot</span></code> records a new snapshot, appends an <code class="docutils literal notranslate"><span class="pre">implementation.snapshot.refreshed</span></code> event, and resumes the normal validation flow.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">snapshot</span> <span class="pre">refresh</span> <span class="pre">--reason</span> <span class="pre">&quot;...&quot;</span></code> is the same recovery path when called outside <code class="docutils literal notranslate"><span class="pre">validate</span> <span class="pre">start</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">start</span></code> checks the accepted plan and dependencies, starts the implementation run, and acquires the stage lock. It does not establish the validation baseline.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">finish</span></code> requires the running implementation and completed mandatory todos. It captures the current Git and worktree content, saves the snapshot manifest, and checks that the baseline is stable before marking the run finished and releasing the lock.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">validate</span> <span class="pre">start</span></code> compares the current workspace against the finished implementation baseline. Content drift blocks validation; staging-only changes do not.</p></li>
+<li><p>To accept an intentional baseline change, use <code class="docutils literal notranslate"><span class="pre">implement</span> <span class="pre">snapshot</span> <span class="pre">refresh</span> <span class="pre">--reason</span> <span class="pre">&quot;...&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">validate</span> <span class="pre">start</span> <span class="pre">--refresh-implementation-snapshot</span> <span class="pre">--reason</span> <span class="pre">&quot;...&quot;</span></code>. Refresh records an <code class="docutils literal notranslate"><span class="pre">implementation.snapshot.refreshed</span></code> event.</p></li>
 </ol>
-<p><strong>Result</strong>: Validation only proceeds when the current workspace matches the implementation snapshot; otherwise an explicit refresh with audit trail is required.</p>
-<p><strong>Key source</strong>: <code class="docutils literal notranslate"><span class="pre">taskledger/services/workspace_snapshot.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/services/implementation_flow.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/services/validation_flow.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/cli_implement.py</span></code>.</p>
+<p><strong>Key source</strong>: <code class="docutils literal notranslate"><span class="pre">taskledger/services/implementation_flow.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/services/workspace_snapshot.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">taskledger/services/validation_flow.py</span></code>.</p>
 </section>
 <section id="git-sync-workflow-for-shared-state">
 <h2>Git sync workflow for shared state</h2>
@@ -981,7 +979,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="migration-reindex-and-doctor-interaction">
 <h2>Migration, reindex, and doctor interaction</h2>
-<p><strong>Key source</strong>: <code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_directory_migration.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_identity.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_layout.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_store.py</span></code>, and the <code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor.py</span></code> facade.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">migrate</span> <span class="pre">inspect</span></code> to identify layout changes and blockers before applying a migration. Migration and recovery are explicit operations, not side effects of normal task reads. For interrupted Ledgercore migrations, use the journal status and recovery flow. Without a Ledgercore journal, <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">migrate</span> <span class="pre">recover</span></code> inspects the active ledger for a task-directory recovery plan; apply, resume, and rollback are explicit actions.</p>
+<p>Mixed-layout recovery may need a reviewed event-to-source-generation map and an explicit choice to clear or rebind an ambiguous active-task pointer. These inputs are not inferred from task slugs. Keep recovery separate from reindexing: indexes can be rebuilt from canonical records but cannot resolve ambiguous historical ownership. Run doctor again after recovery to verify the resulting state.</p>
+<p><strong>Key source</strong>: <code class="docutils literal notranslate"><span class="pre">taskledger/cli_migrate.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_directory_migration.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/storage/mixed_layout_recovery.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">taskledger/storage/event_map.py</span></code>.</p>
 </section>
 <section id="worker-pipeline-guided-handoff">
 <h2>Worker pipeline guided handoff</h2>
@@ -1080,7 +1080,8 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="implementation-workspace-snapshot">
 <h2>Implementation workspace snapshot</h2>
-<p>When <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">implement</span> <span class="pre">start</span></code> is called, <code class="docutils literal notranslate"><span class="pre">taskledger/services/workspace_snapshot.py</span></code> captures a Git and content snapshot of the implementation workspace. The content snapshot (<code class="docutils literal notranslate"><span class="pre">worktree-content:v1</span></code>) records per-path status, kind, size, and content hash while excluding the legacy <code class="docutils literal notranslate"><span class="pre">.taskledger/</span></code> root and any Taskledger-managed roots inside the worktree that Ledgercore resolves for <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">runtime</span></code>, <code class="docutils literal notranslate"><span class="pre">logs</span></code>, and <code class="docutils literal notranslate"><span class="pre">indexes</span></code>. The implementation run persists <code class="docutils literal notranslate"><span class="pre">workspace_git_commit</span></code>, <code class="docutils literal notranslate"><span class="pre">workspace_dirty</span></code>, <code class="docutils literal notranslate"><span class="pre">workspace_diff_hash</span></code>, <code class="docutils literal notranslate"><span class="pre">workspace_status_hash</span></code>, <code class="docutils literal notranslate"><span class="pre">workspace_snapshot_at</span></code>, <code class="docutils literal notranslate"><span class="pre">workspace_content_hash</span></code>, <code class="docutils literal notranslate"><span class="pre">workspace_paths_hash</span></code>, <code class="docutils literal notranslate"><span class="pre">workspace_entry_count</span></code>, <code class="docutils literal notranslate"><span class="pre">workspace_snapshot_format</span></code>, and <code class="docutils literal notranslate"><span class="pre">workspace_snapshot_ref</span></code>. <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">validate</span> <span class="pre">start</span></code> calls <code class="docutils literal notranslate"><span class="pre">compare_implementation_snapshot</span></code> and blocks validation when the current workspace diverges. The sanctioned recovery path is <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">implement</span> <span class="pre">snapshot</span> <span class="pre">refresh</span> <span class="pre">--reason</span> <span class="pre">&quot;...&quot;</span></code>, which records a new snapshot, appends an <code class="docutils literal notranslate"><span class="pre">implementation.snapshot.refreshed</span></code> event, and returns a structured payload with <code class="docutils literal notranslate"><span class="pre">old_snapshot</span></code> and <code class="docutils literal notranslate"><span class="pre">new_snapshot</span></code> details.</p>
+<p>The finished implementation run owns the validation baseline. <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">implement</span> <span class="pre">finish</span></code> stores Git and content fingerprints and a reference to the <code class="docutils literal notranslate"><span class="pre">worktree-content:v1</span></code> manifest. The manifest tracks per-path status, kind, size, and content hash. Snapshot capture excludes the legacy <code class="docutils literal notranslate"><span class="pre">.taskledger/</span></code> root and Ledgercore-resolved Taskledger data, runtime, logs, and indexes inside the worktree, so writing ledger state does not invalidate the baseline.</p>
+<p>Implementation command records capture their own workspace fingerprint. That fingerprint is evidence of what the command ran against, not a substitute for the finish baseline. Validation checks the finish baseline before it starts. An explicit snapshot refresh with a reason records old and new snapshot details and appends an audit event.</p>
 </section>
 <section id="durable-code-review-evidence">
 <h2>Durable code-review evidence</h2>
@@ -1100,7 +1101,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ul>
 <section id="markdown-yaml-front-matter-as-canonical-format">
 <span id="markdownyaml-front-matter-as-canonical-format"></span><h2>Markdown/YAML front matter as canonical format</h2>
-<p><strong>Document version:</strong> 12</p>
+<p><strong>Document version:</strong> 13</p>
 </section>
 <section id="context">
 <h2>Context</h2>
@@ -1129,7 +1130,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="sidecar-summary-index-as-derived-rebuildable-cache">
 <h2>Sidecar summary index as derived rebuildable cache</h2>
-<p><strong>Document version:</strong> 12</p>
+<p><strong>Document version:</strong> 13</p>
 </section>
 <section id="id10">
 <span id="context-1"></span><h2>Context</h2>
@@ -1158,7 +1159,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="explicit-lifecycle-gates-with-policy-decisions">
 <h2>Explicit lifecycle gates with policy decisions</h2>
-<p><strong>Document version:</strong> 12</p>
+<p><strong>Document version:</strong> 13</p>
 </section>
 <section id="id14">
 <span id="context-2"></span><h2>Context</h2>
@@ -1186,7 +1187,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="typer-cli-framework">
 <h2>Typer CLI framework</h2>
-<p><strong>Document version:</strong> 12</p>
+<p><strong>Document version:</strong> 13</p>
 </section>
 <section id="id18">
 <span id="context-3"></span><h2>Context</h2>
@@ -1214,7 +1215,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="task-bundle-directory-layout">
 <h2>Task bundle directory layout</h2>
-<p><strong>Document version:</strong> 12</p>
+<p><strong>Document version:</strong> 13</p>
 </section>
 <section id="id22">
 <span id="context-4"></span><h2>Context</h2>
@@ -1246,7 +1247,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="external-skill-packaging">
 <h2>External skill packaging</h2>
-<p><strong>Document version:</strong> 12</p>
+<p><strong>Document version:</strong> 13</p>
 </section>
 <section id="id26">
 <span id="context-5"></span><h2>Context</h2>

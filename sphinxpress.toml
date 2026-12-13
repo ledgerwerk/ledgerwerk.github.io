@@ -56,6 +56,7 @@ packages = [
     "memoryledger",
     "repairledger",
     "wikimason",
+    "contractledger",
     "keyring>=25,<26",
     "typesafe-sdk>=0.7.5,<1",
     "platformdirs",
@@ -76,6 +77,7 @@ project_order = [
     "repairledger",
     "wikimason",
     "pyjev",
+    "contractledger",
 ]
 
 [pdf]
@@ -226,6 +228,22 @@ docs_root = "../pyjev/docs"
 conf_dir = "../pyjev/docs"
 root_doc = "index"
 repo_url = "https://github.com/ledgerwerk/pyjev"
+release_strategy = "git_tag"
+site_variants = [
+    "release",
+    "main",
+]
+
+[projects.version_refs]
+main = "main"
+
+[[projects]]
+name = "contractledger"
+title = "contractledger"
+docs_root = "../contractledger/docs"
+conf_dir = "../contractledger/docs"
+root_doc = "index"
+repo_url = "https://github.com/ledgerwerk/contractledger"
 release_strategy = "git_tag"
 site_variants = [
     "release",

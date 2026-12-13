@@ -6,7 +6,7 @@ nav_tool: archledger-main
 docs_project: "archledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8273773236d316149ef8fe3a87fed711a5832701"
+docs_commit: "ebfeff07e7450bc0b91bae48f2351bb757560181"
 search_enabled: true
 ---
 
@@ -542,21 +542,27 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="release-process">
 <h1>Release process</h1>
-<p>This checklist is for maintainers preparing a beta or public release.</p>
-<section id="pre-release-checks">
-<h2>Pre-release checks</h2>
-<p>Run the standard quality gates from a clean checkout:</p>
+<p>This checklist is for maintainers preparing a beta or public release. Complete the end-to-end gate from a clean checkout after all intended source, documentation, changelog, and generated architecture changes have been committed. Do not tag or publish until every required gate passes.</p>
+<section id="end-to-end-release-gate">
+<h2>End-to-end release gate</h2>
+<p>Install the development and documentation dependencies, then run the full project, architecture, drift, and documentation checks:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,docs]"</span>
 python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
 python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.
+python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>.
 python<span class="w"> </span>-m<span class="w"> </span>mypy<span class="w"> </span>archledger<span class="w"> </span>tests
-python<span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
+archledger<span class="w"> </span>--root<span class="w"> </span>.<span class="w"> </span>--json<span class="w"> </span>check<span class="w"> </span>--strict
+archledger<span class="w"> </span>--root<span class="w"> </span>.<span class="w"> </span>--json<span class="w"> </span><span class="nb">source</span><span class="w"> </span>changed<span class="w"> </span>--fail-on-unlinked
+python<span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> </span>-W<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
+archledger<span class="w"> </span>--root<span class="w"> </span>.<span class="w"> </span>build<span class="w"> </span>--format<span class="w"> </span>markdown
+git<span class="w"> </span>diff<span class="w"> </span>--exit-code<span class="w"> </span>--<span class="w"> </span>ARCHITECTURE.md
 </pre></div>
 </div>
+<p>A successful source-tracking command may report changed files. Review each path and impacted record. A non-empty report is acceptable only when all changes are understood and no required architecture update remains. Do not create a snapshot merely to silence unresolved drift. The architecture build must leave the committed <code class="docutils literal notranslate"><span class="pre">ARCHITECTURE.md</span></code> unchanged.</p>
 </section>
 <section id="build-and-metadata-validation">
 <h2>Build and metadata validation</h2>
-<p>Build the actual distribution artifacts and verify their metadata:</p>
+<p>Build the distribution artifacts and verify their metadata:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>-rf<span class="w"> </span>dist<span class="w"> </span>build<span class="w"> </span>*.egg-info
 python<span class="w"> </span>-m<span class="w"> </span>build
 python<span class="w"> </span>-m<span class="w"> </span>twine<span class="w"> </span>check<span class="w"> </span>dist/*
@@ -565,7 +571,7 @@ python<span class="w"> </span>-m<span class="w"> </span>twine<span class="w"> </
 </section>
 <section id="installed-wheel-smoke-test">
 <h2>Installed-wheel smoke test</h2>
-<p>Always verify the built wheel from outside the source checkout:</p>
+<p>Verify the built wheel outside the source checkout. Installing the wheel should resolve its declared runtime dependencies from the configured package index, as it would for users:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>/tmp/archledger-wheel-test
 /tmp/archledger-wheel-test/bin/python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>dist/*.whl
 /tmp/archledger-wheel-test/bin/python<span class="w"> </span>-I<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
@@ -580,27 +586,29 @@ python<span class="w"> </span>-m<span class="w"> </span>twine<span class="w"> </
 /tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>--version
 /tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>init<span class="w"> </span>--source-format<span class="w"> </span>markdown
 /tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>seed<span class="w"> </span>arc42-minimal
-/tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>new<span class="w"> </span>requirement<span class="w"> </span>--title<span class="w"> </span><span class="s2">"Smoke"</span><span class="w"> </span>--status<span class="w"> </span>accepted
+/tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>record<span class="w"> </span>create<span class="w"> </span>requirement<span class="w"> </span><span class="s2">"Release smoke"</span><span class="w"> </span>--status<span class="w"> </span>accepted
 /tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>build<span class="w"> </span>--format<span class="w"> </span>markdown
-/tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>--json<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--body
+/tmp/archledger-wheel-test/bin/archledger<span class="w"> </span>--json<span class="w"> </span>record<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--body
 </pre></div>
 </div>
 </section>
 <section id="converter-backed-release-confidence">
 <h2>Converter-backed release confidence</h2>
-<p>If the release promises converter-backed exports, run the optional integration coverage in an environment with the tools installed:</p>
+<p>If the release promises converter-backed exports, run the optional integration coverage in an environment with the required tools installed:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span>integration<span class="w"> </span>tests/test_converter_integration.py
 </pre></div>
 </div>
+<p>Do not treat skipped tests or missing converters as passing evidence for a converter-backed release.</p>
 </section>
 <section id="release-decision">
 <h2>Release decision</h2>
 <p>Before tagging or publishing:</p>
 <ol class="arabic simple">
-<li><p>Confirm the changelog is updated (see <a class="reference internal" href="../changelog/"><span class="std std-doc">changelog</span></a>).</p></li>
-<li><p>Confirm CI is green on the supported Python versions.</p></li>
+<li><p>Confirm <code class="docutils literal notranslate"><span class="pre">docs/changelog.md</span></code> contains the approved release entry.</p></li>
+<li><p>Confirm CI is green across the supported Python 3.11 through 3.15 matrix.</p></li>
 <li><p>Confirm the built artifact version matches <code class="docutils literal notranslate"><span class="pre">archledger.__version__</span></code> when installed.</p></li>
 <li><p>Confirm the installed console script works outside the repository checkout.</p></li>
+<li><p>Confirm all required gates above passed and the release has maintainer approval.</p></li>
 </ol>
 </section>
 </section>

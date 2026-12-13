@@ -5,8 +5,8 @@ permalink: /tools/taskledger/
 nav_tool: taskledger
 docs_project: "taskledger"
 docs_variant: "release"
-docs_ref: "v0.8.6"
-docs_commit: "46644e6911f5ac45b24b6ca7b6de8ccdd2da56dd"
+docs_ref: "v0.8.7"
+docs_commit: "669c47d2e66ca78e9f8fe252ba3ca8f5920cbb88"
 search_enabled: true
 ---
 
@@ -553,7 +553,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l2"><a class="reference internal" href="usage/#shell-completion">Shell completion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#initialize-state">Initialize state</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#storage-migration-recovery">Storage migration recovery</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/#branch-scoped-ledger-work">Branch-scoped ledger work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage/#project-scoped-storage">Project-scoped storage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#opaque-links-and-external-artifacts">Opaque links and external artifacts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#planning-guidance-profiles">Planning guidance profiles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#optional-worker-pipelines">Optional worker pipelines</a></li>
@@ -749,8 +749,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#export-task-selection">Export task selection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#positional-resource-refs">Positional Resource Refs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#release-commands">Release commands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="command_contract/#branch-scoped-ledger-commands">Branch-scoped ledger commands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="command_contract/#storage-and-sync-helper-commands">Storage and sync helper commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command_contract/#project-scoped-storage">Project-scoped storage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#config-commands">Config commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#next-action-result-contract"><code class="docutils literal notranslate"><span class="pre">next-action</span></code> result contract</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#run-and-lock-repair">Run and lock repair</a></li>
