@@ -6,7 +6,7 @@ nav_tool: contractledger-main
 docs_project: "contractledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8a2f9eec5fcd5e2b745184b1444cd00ca863312a4e4b0f339574bcc0f0fd6476"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 
@@ -583,7 +583,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <td><p>content-0014, content-0015</p></td>
 <td><p>quality-0018</p></td>
 </tr>
-<tr class="row-even"><td><p>Provide a human dashboard without mandatory runtime dependencies</p></td>
+<tr class="row-even"><td><p>Provide a human dashboard with minimal runtime dependencies</p></td>
 <td><p>should</p></td>
 <td><p>ContractLedger source behavior and release-readiness handoff</p></td>
 <td><p>content-0013, content-0016</p></td>
@@ -620,9 +620,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 <td><p>1</p></td>
 <td><p>Added, changed, or removed declarations make diff non-clean; acceptance and managed sync refuse to write when source or contract validation fails.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Zero mandatory runtime dependencies</p></td>
+<tr class="row-odd"><td><p>Minimal runtime dependency footprint</p></td>
 <td><p>1</p></td>
-<td><p>The project declares no mandatory runtime dependencies; CrossHair and BasedPyright are installed only through the verify extra.</p></td>
+<td><p>Python 3.10 installs conditional tomli support for TOML parsing; Python 3.11 and newer use tomllib. CrossHair and BasedPyright are installed only through the optional verify extra.</p></td>
 </tr>
 <tr class="row-even"><td><p>Typed package surface</p></td>
 <td><p>1</p></td>
@@ -672,13 +672,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><strong>Python support starts at 3.10</strong></p>
 <ul>
 <li><p>Impact: Earlier interpreter versions are unsupported and must not be represented as passing CI lanes.</p></li>
-<li><p>Notes: Python 3.10 is the minimum supported runtime. Source configuration, CI, packaging metadata, and syntax tooling must agree with this support boundary.</p></li>
+<li><p>Notes: Python 3.10 is the minimum supported runtime. It uses the conditional <code class="docutils literal notranslate"><span class="pre">tomli</span></code> dependency because the standard library does not provide <code class="docutils literal notranslate"><span class="pre">tomllib</span></code> until Python 3.11. Source configuration, CI, packaging metadata, and syntax tooling must agree with this support boundary.</p></li>
 </ul>
 </li>
-<li><p><strong>Mandatory runtime dependencies remain standard-library only</strong></p>
+<li><p><strong>Keep runtime dependencies minimal and compatibility-specific</strong></p>
 <ul>
-<li><p>Impact: Adding a mandatory dependency would change installation cost, runtime surface, and the zero-dependency release promise.</p></li>
-<li><p>Notes: The native package must have no mandatory third-party runtime dependencies. Optional verifier and development tools remain separate dependency groups.</p></li>
+<li><p>Impact: Additional runtime dependencies beyond the conditional TOML parser compatibility requirement increase installation and maintenance cost; verifier and development tooling remain optional.</p></li>
+<li><p>Notes: The runtime dependency footprint must remain minimal. Python 3.10 requires the conditional <code class="docutils literal notranslate"><span class="pre">tomli</span></code> compatibility dependency for TOML parsing; Python 3.11 and newer use the standard-library <code class="docutils literal notranslate"><span class="pre">tomllib</span></code>. Optional verifier and development tools remain separate dependency groups.</p></li>
 </ul>
 </li>
 <li><p><strong>Native discovery must not import target modules</strong></p>
@@ -856,18 +856,22 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="id10">
 <span id="trade-offs-5"></span><h2>Trade-offs</h2>
-<p>The core keeps zero mandatory runtime dependencies, while deeper checks require optional installation and an appropriate trust decision.</p>
+<p>The native runtime remains small, with conditional <code class="docutils literal notranslate"><span class="pre">tomli</span></code> support for Python 3.10 and standard-library <code class="docutils literal notranslate"><span class="pre">tomllib</span></code> on later versions. Deeper verification requires optional installation and an appropriate trust decision.</p>
 </section>
 </section>
 <section id="building-block-view">
 <h1>Building Block View</h1>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">contractledger/cli.py</span></code> orchestrates commands and output.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">contractledger/contracts.py</span></code> discovers symbols and parses contracts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger/contracts.py</span></code> discovers declarations and parses clauses.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger/exports.py</span></code> resolves statically declared public exports.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger/signatures.py</span></code> records canonical callable signatures.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger/effects.py</span></code> validates effect metadata and collects conservative purity facts.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">contractledger/checks.py</span></code> validates discovered declarations.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">contractledger/model.py</span></code> defines shared result models.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger/model.py</span></code> defines shared contract and result models.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">contractledger/config.py</span></code> loads repository configuration.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">contractledger/baseline.py</span></code> stores and compares approved contracts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger/scan_cache.py</span></code> maintains disposable per-file scan results.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">contractledger/runners.py</span></code> invokes optional verification tools.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">contractledger/view.py</span></code> renders the terminal dashboard.</p></li>
 </ul>
@@ -895,37 +899,41 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="id11">
 <span id="motivation-1"></span><h2>Motivation</h2>
-<p>Keep command dispatch and presentation at the application boundary so native analysis, baseline handling, and optional subprocesses share predictable CLI behavior.</p>
+<p>Place command dispatch and presentation at the application boundary so native analysis, baseline handling, and optional subprocesses share predictable CLI behavior.</p>
 </section>
 <section id="id12">
 <span id="contained-building-blocks-1"></span><h2>Contained building blocks</h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">contractledger.cli</span></code> parses commands, resolves the working-directory project root, and coordinates operations.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.model</span></code> carries structured findings and results.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.model</span></code> carries structured findings, export identities, signatures, declaration categories, and results.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">contractledger.view</span></code> renders the human dashboard separately from JSON.</p></li>
 </ul>
 </section>
 <section id="id13">
 <span id="important-interfaces-1"></span><h2>Important interfaces</h2>
-<p>Implements the command-line and JSON interface. Machine clients consume structured output and exit status rather than dashboard text.</p>
+<p>The CLI offers aggregate scan summaries, symbol details, public and declaration-focused filters, focused export and signature inspection, and non-executing verifier preflight. Machine clients consume structured output and exit status rather than dashboard text. Pure-only verification is opt-in and selects declarations marked pure; that metadata is not a safety guarantee.</p>
 </section>
 <section id="whitebox-source-discovery-and-declaration-checks">
 <h2>Whitebox Source discovery and declaration checks</h2>
 </section>
 <section id="id14">
 <span id="motivation-2"></span><h2>Motivation</h2>
-<p>Discover declaration structure and validate configured contract syntax without importing inspected modules.</p>
+<p>Discover public contract structure and validate configured declaration syntax without importing inspected modules.</p>
 </section>
 <section id="id15">
 <span id="contained-building-blocks-2"></span><h2>Contained building blocks</h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">contractledger.contracts</span></code> reads Python source as UTF-8 and parses its abstract syntax tree to discover declarations.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.checks</span></code> validates declarations and configured public-contract requirements.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.exports</span></code> resolves static <code class="docutils literal notranslate"><span class="pre">__all__</span></code> declarations and import aliases, including export origin identities and unresolved or cyclic targets.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.signatures</span></code> creates canonical callable signatures from syntax trees.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.effects</span></code> validates effect names and collects conservative purity facts, such as direct self mutation or global writes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.checks</span></code> validates behavior clauses, effects metadata, and configured public-contract requirements.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.scan_cache</span></code> stores disposable checksummed per-file scan results keyed by source and analysis configuration.</p></li>
 </ul>
 </section>
 <section id="id16">
 <span id="important-interfaces-2"></span><h2>Important interfaces</h2>
-<p>Produces structured contract data and findings for the CLI and baseline comparison. Syntax or decoding failures remain visible as findings.</p>
+<p>Produces structured contract data and findings for the CLI and baseline comparison. Behavior clauses, effect declarations, signatures, and public exports remain separate contract properties. Syntax, decoding, export-resolution, and cache-integrity failures remain visible or recover by rescanning as appropriate. Native discovery never imports target modules.</p>
 </section>
 <section id="whitebox-configuration-and-policy-controlled-baseline">
 <h2>Whitebox Configuration and policy-controlled baseline</h2>
@@ -937,13 +945,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="id18">
 <span id="contained-building-blocks-3"></span><h2>Contained building blocks</h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.config</span></code> loads and validates project configuration, including the manual or managed baseline mode.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.baseline</span></code> validates the stored payload, compares repository-wide contracts, and atomically writes state through explicit acceptance in manual mode or validated synchronization in managed mode.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.config</span></code> loads and validates project configuration, including baseline mode, effect vocabulary extensions, cache settings, and signature-protection policy.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contractledger.baseline</span></code> validates the stored payload, compares repository-wide contracts, and atomically writes state through explicit acceptance in manual mode or validated synchronization in managed mode. Schema 2 records export, signature, behavior, and effects drift separately while reading schema-1 baselines.</p></li>
 </ul>
 </section>
 <section id="id19">
 <span id="important-interfaces-3"></span><h2>Important interfaces</h2>
-<p>A normal check reports added, changed, or removed contracts without updating the baseline. Manual acceptance remains a separate user action. Managed synchronization is available only when the repository opts in and discovery and contract validation pass.</p>
+<p>A normal check reports drift without updating the baseline. Implementation-body hashes do not block changes. Manual acceptance remains a separate user action. Managed synchronization is available only when the repository opts in and discovery and contract validation pass.</p>
 </section>
 <section id="whitebox-optional-verification-runners">
 <h2>Whitebox Optional verification runners</h2>
@@ -973,11 +981,11 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="purpose-and-responsibility">
 <h2>Purpose and responsibility</h2>
-<p>ContractLedger is a local Python command-line application for discovering and validating declared contracts in a repository. It reads repository configuration, inspects Python source without importing target modules, compares the full repository contract set with the configured baseline snapshot, and reports human-readable or versioned JSON results. Manual mode is the default and requires explicit acceptance; managed mode is opt-in and provides validated synchronization of generated state. Optional symbolic and type analysis runs through separate external tools.</p>
+<p>ContractLedger is a local Python command-line application for discovering and validating declared contracts in a repository. It reads repository configuration, inspects Python source without importing target modules, resolves public exports, records callable signatures, separates behavior clauses from effects metadata, compares the full repository contract set with the configured baseline, and reports human-readable or versioned JSON results. Manual mode requires explicit acceptance; managed mode is opt-in and provides validated synchronization of generated state. Optional symbolic and type analysis runs through separate external tools.</p>
 </section>
 <section id="boundary">
 <h2>Boundary</h2>
-<p>ContractLedger validates declarations and reports baseline drift. It does not infer effects, prove implementation correctness, or make external verifiers part of its mandatory runtime.</p>
+<p>ContractLedger validates declarations and reports baseline drift. It does not attempt complete effect inference or prove that implementation behavior satisfies declarations. Conservative AST checks may flag directly evidenced contradictions. Effect metadata does not establish safety, and optional external verifiers are not part of the native runtime.</p>
 </section>
 <section id="interfaces">
 <h2>Interfaces</h2>
@@ -1034,7 +1042,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="cross-cutting-concepts">
 <h1>Cross-cutting Concepts</h1>
-<p>Contracts use PEP 316-style preconditions, postconditions, exception declarations and class invariants. Effects are declared metadata, not inferred or enforced behavior. JSON output and exit codes support automation. Source scanning fails closed when targets cannot be inspected or parsed. See <code class="docutils literal notranslate"><span class="pre">README.md</span></code>.</p>
+<p>ContractLedger tracks public exports, canonical callable signatures, behavior clauses, and effects metadata as separate parts of the declared contract surface. Conservative AST checks may report directly evidenced purity contradictions but do not perform complete effect inference or enforce runtime behavior. JSON output and exit codes support automation. Source scanning fails closed when targets cannot be inspected or parsed. See <code class="docutils literal notranslate"><span class="pre">README.md</span></code>.</p>
 <section id="system-context-and-trust-boundaries">
 <h2>System context and trust boundaries</h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Developer / coding agent ----.                    .----&gt; JSON and exit status
@@ -1082,11 +1090,11 @@ ordinary check / baseline diff -X-&gt; writes to the baseline
 </section>
 <section id="principle">
 <h2>Principle</h2>
-<p>ContractLedger distinguishes declaration inspection from evidence about implementation behavior. The native path parses docstring declarations and validates configured contract syntax without importing targets. Baseline comparison reports declaration drift but does not prove that code satisfies a declaration. Manual mode records a human-approved baseline; explicitly managed mode synchronizes a generated snapshot only after validation. Effects remain descriptive metadata. Optional CrossHair and BasedPyright processes provide separate analyses, with symbolic execution retaining a target-code trust boundary.</p>
+<p>ContractLedger distinguishes declaration inspection from evidence about implementation behavior. The native path parses docstring declarations and validates configured syntax without importing targets. It resolves static public exports, records callable signatures, and compares separately represented behavior clauses and effects metadata. Conservative AST checks can flag directly evidenced contradictions, but they do not provide complete effect inference or prove that code satisfies a declaration. Manual mode records a human-approved baseline; explicitly managed mode synchronizes generated state only after validation. Optional CrossHair and BasedPyright processes provide separate analyses, with symbolic execution retaining a target-code trust boundary.</p>
 </section>
 <section id="applies-to">
 <h2>Applies to</h2>
-<p>Source discovery, declaration validation, manual approval and managed baseline synchronization, machine output, and optional external verification.</p>
+<p>Source discovery, public API and signature tracking, declaration validation, manual approval and managed baseline synchronization, machine output, and optional external verification.</p>
 </section>
 </section>
 <section id="architecture-decisions">
@@ -1094,7 +1102,7 @@ ordinary check / baseline diff -X-&gt; writes to the baseline
 <p>The implementation decisions below are recorded as ADRs and linked to the source behaviors and constraints they address. The main choices are non-importing AST discovery, explicit repository-wide baseline approval, and external opt-in symbolic/type verification. These choices do not establish implementation correctness. See the accepted ADR records and <code class="docutils literal notranslate"><span class="pre">README.md</span></code>.</p>
 <section id="use-ast-parsing-without-importing-inspected-modules">
 <h2>Use AST parsing without importing inspected modules</h2>
-<p><strong>Document version:</strong> 10</p>
+<p><strong>Document version:</strong> 11</p>
 </section>
 <section id="context">
 <h2>Context</h2>
@@ -1117,7 +1125,7 @@ ordinary check / baseline diff -X-&gt; writes to the baseline
 </section>
 <section id="preserve-manual-approval-with-opt-in-managed-synchronization">
 <h2>Preserve manual approval with opt-in managed synchronization</h2>
-<p><strong>Document version:</strong> 10</p>
+<p><strong>Document version:</strong> 11</p>
 </section>
 <section id="id23">
 <span id="context-1"></span><h2>Context</h2>
@@ -1141,30 +1149,30 @@ ordinary check / baseline diff -X-&gt; writes to the baseline
 </section>
 <section id="id27">
 <span id="keep-symbolic-and-type-verification-external-and-optional-1"></span><h2>Keep symbolic and type verification external and optional</h2>
-<p><strong>Document version:</strong> 10</p>
+<p><strong>Document version:</strong> 11</p>
 </section>
 <section id="id28">
 <span id="context-2"></span><h2>Context</h2>
-<p>Symbolic execution and strict type checking add useful analysis but require external packages and have execution behavior distinct from native AST discovery. CrossHair can execute analyzed target code.</p>
+<p>Symbolic execution and strict type checking add useful analysis but require external packages and have execution behavior distinct from native AST discovery. CrossHair can execute analyzed target code. Configuration parsing also has a Python-version compatibility boundary: Python 3.10 uses conditional <code class="docutils literal notranslate"><span class="pre">tomli</span></code>, while Python 3.11 and newer use <code class="docutils literal notranslate"><span class="pre">tomllib</span></code>.</p>
 </section>
 <section id="id29">
 <span id="decision-2"></span><h2>Decision</h2>
-<p>Keep CrossHair and BasedPyright in an optional verification extra and invoke them only through explicit commands as external processes. Keep mandatory runtime dependencies empty.</p>
+<p>Keep CrossHair and BasedPyright in an optional verification extra and invoke them only through explicit commands as external processes. Keep the compatibility parser dependency limited to Python versions that lack <code class="docutils literal notranslate"><span class="pre">tomllib</span></code>.</p>
 </section>
 <section id="id30">
 <span id="consequences-2"></span><h2>Consequences</h2>
-<p>The core install stays small and native discovery remains separate from execution. Users must install the chosen verifier and must trust target code or use an appropriate sandbox for symbolic execution.</p>
+<p>The runtime dependency footprint remains small. Users install only the verifier they select and must trust target code or use an appropriate sandbox for symbolic execution.</p>
 </section>
 <section id="id31">
 <span id="alternatives-considered-2"></span><h2>Alternatives considered</h2>
 <ul class="simple">
-<li><p>Make both tools mandatory dependencies: rejected because it expands runtime installation and dependency surface.</p></li>
+<li><p>Make both verifiers mandatory dependencies: rejected because it expands runtime installation and dependency surface.</p></li>
 <li><p>Run verifiers implicitly during scan or check: rejected because execution and trust boundaries must remain explicit.</p></li>
 </ul>
 </section>
 <section id="separate-machine-readable-output-from-the-human-dashboard">
 <h2>Separate machine-readable output from the human dashboard</h2>
-<p><strong>Document version:</strong> 10</p>
+<p><strong>Document version:</strong> 11</p>
 </section>
 <section id="id32">
 <span id="context-3"></span><h2>Context</h2>
@@ -1202,12 +1210,12 @@ ordinary check / baseline diff -X-&gt; writes to the baseline
 <tbody>
 <tr class="row-even"><td><p>Non-importing, fail-closed source inspection</p></td>
 <td><p>safety</p></td>
-<td><p>Native scan/check parses source without importing target modules and reports unreadable, invalid UTF-8, or invalid syntax as nonzero findings.</p></td>
+<td><p>Native scan and check parse source without importing target modules, resolve static public exports, derive canonical signatures, and report unreadable, invalid UTF-8, or invalid syntax as nonzero findings.</p></td>
 <td><p>quality-0062</p></td>
 </tr>
 <tr class="row-odd"><td><p>Explicit repository-wide baseline integrity</p></td>
 <td><p>integrity</p></td>
-<td><p>Ordinary checks report drift without changing baseline bytes; accept is manual-only and sync requires explicit managed mode plus successful validation.</p></td>
+<td><p>Ordinary checks report export, signature, behavior, and effects drift without changing baseline bytes; implementation-body hashes are non-blocking; accept is manual-only and sync requires explicit managed mode plus successful validation.</p></td>
 <td><p>quality-0063</p></td>
 </tr>
 <tr class="row-even"><td><p>Deterministic machine-readable CLI results</p></td>
@@ -1250,7 +1258,7 @@ ordinary check / baseline diff -X-&gt; writes to the baseline
 </section>
 <section id="risks-and-technical-debt">
 <h1>Risks and Technical Debt</h1>
-<p>Contract syntax validation and baseline stability do not establish implementation correctness. Effects are not inferred or enforced. CrossHair executes analyzed code and requires trusted targets or an external sandbox; absence of a counterexample is not proof. See <code class="docutils literal notranslate"><span class="pre">README.md</span></code>.</p>
+<p>Contract syntax validation and baseline stability do not establish implementation correctness. Effects declarations are metadata; conservative AST checks are limited and do not provide complete effect inference or safety guarantees. CrossHair may execute analyzed code and requires trusted targets or an external sandbox; absence of a counterexample is not proof. See <code class="docutils literal notranslate"><span class="pre">README.md</span></code>.</p>
 <section id="risk-overview">
 <h2>Risk Overview</h2>
 <table class="docutils align-default">
@@ -1267,7 +1275,7 @@ ordinary check / baseline diff -X-&gt; writes to the baseline
 <td><p>high</p></td>
 <td><p>medium</p></td>
 <td><p>State the limits of declaration and baseline checks in the README, contracts guide, verification guide, and security guide; keep symbolic verification explicitly separate.</p></td>
-<td><p>ContractLedger validates declarations and compares them with an approved baseline, but neither establishes that implementation behavior satisfies those declarations. Effect metadata remains descriptive, and optional symbolic analysis is not general proof.</p></td>
+<td><p>ContractLedger validates declarations and compares them with an approved baseline, but neither establishes that implementation behavior satisfies those declarations. Effect metadata remains descriptive. Conservative AST checks cover only directly evidenced facts and are not complete effect inference or a safety guarantee. Optional symbolic analysis is also not general proof.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional symbolic verification can execute untrusted target code</p></td>
 <td><p>high</p></td>
@@ -1299,7 +1307,7 @@ ordinary check / baseline diff -X-&gt; writes to the baseline
 <td><p>A documented declaration of preconditions, postconditions, exception conditions, or class invariants that ContractLedger discovers and validates syntactically.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Effect</p></td>
-<td><p>Declared metadata about intended effects. ContractLedger records the declaration but does not infer or enforce runtime effects.</p></td>
+<td><p>Declared metadata about intended effects. ContractLedger validates effect names and may report limited, directly evidenced purity contradictions from the AST. It does not provide complete effect inference or enforce runtime behavior.</p></td>
 </tr>
 <tr class="row-even"><td><p>Approved baseline</p></td>
 <td><p>The repository-wide contract payload explicitly approved for later comparison. A normal check does not update it.</p></td>

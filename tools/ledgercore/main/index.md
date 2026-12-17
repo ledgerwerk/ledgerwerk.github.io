@@ -6,7 +6,7 @@ nav_tool: ledgercore-main
 docs_project: "ledgercore"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "555dfcd190d0865f9634d13dc35ebb0f28d135da"
+docs_commit: "38cd2e11fecbc7a049fbb9bc25b633a8ef4dc2cb"
 search_enabled: true
 ---
 
@@ -552,7 +552,7 @@ numeric IDs, and cross-ledger references.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>ledgercore
 </pre></div>
 </div>
-<p>Requirements: Python 3.10+, PyYAML.</p>
+<p>Requirements: Python 3.11+. Runtime dependencies: PyYAML, platformdirs, tomlkit, and uuid6.</p>
 </section>
 <section id="quick-start">
 <h2>Quick start</h2>
@@ -610,6 +610,7 @@ hands-on introduction.</p>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="release/">Release process</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="release/#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release/#changelog">Changelog</a></li>
 <li class="toctree-l2"><a class="reference internal" href="release/#pre-release-checklist">Pre-release checklist</a></li>
 <li class="toctree-l2"><a class="reference internal" href="release/#building">Building</a></li>
 <li class="toctree-l2"><a class="reference internal" href="release/#validating-the-distribution">Validating the distribution</a></li>
@@ -620,14 +621,16 @@ hands-on introduction.</p>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="changelog/">Changelog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id1">[0.5.1] - 2026-07-27</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id2">[0.5.0] - 2026-07-17</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id4">[0.2.1] - 2026-06-17</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id7">[0.2.0] - 2026-06-13</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id11">[0.1.0] - 2026-06-12</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#unreleased">[0.6.2] - Unreleased</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id16">[0.6.1] - 2026-07-28</a></li>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#id20">[0.6.0] - 2026-07-27</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#unreleased">[Unreleased]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id1">[0.6.3] - Unreleased</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id2">[0.6.2] - 2026-09-16</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id4">[0.6.1] - 2026-07-28</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id8">[0.6.0] - 2026-07-27</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id12">[0.5.1] - 2026-07-27</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id15">[0.5.0] - 2026-07-17</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id18">[0.2.1] - 2026-06-17</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id21">[0.2.0] - 2026-06-13</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id25">[0.1.0] - 2026-06-12</a></li>
 </ul>
 </li>
 </ul>

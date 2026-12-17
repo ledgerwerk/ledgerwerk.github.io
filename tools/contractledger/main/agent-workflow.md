@@ -6,7 +6,7 @@ nav_tool: contractledger-main
 docs_project: "contractledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8a2f9eec5fcd5e2b745184b1444cd00ca863312a4e4b0f339574bcc0f0fd6476"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 
@@ -546,8 +546,9 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="before-editing">
 <h2>Before editing</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>contractledger<span class="w"> </span>baseline<span class="w"> </span>diff<span class="w"> </span>--json
-contractledger<span class="w"> </span>scan<span class="w"> </span>PATH<span class="w"> </span>--json
-contractledger<span class="w"> </span>inspect<span class="w"> </span>PATH:QUALNAME<span class="w"> </span>--json
+contractledger<span class="w"> </span>scan<span class="w"> </span>--summary<span class="w"> </span>--json
+contractledger<span class="w"> </span>scan<span class="w"> </span>PATH<span class="w"> </span>--public<span class="w"> </span>--behavior<span class="w"> </span>--json
+contractledger<span class="w"> </span>inspect<span class="w"> </span>SYMBOL<span class="w"> </span>--signature<span class="w"> </span>--json
 </pre></div>
 </div>
 <p>Check the approved state and inspect the target declaration before editing. If the baseline is missing or drifted, report it. Do not silently approve a new baseline.</p>
@@ -557,9 +558,10 @@ contractledger<span class="w"> </span>inspect<span class="w"> </span>PATH:QUALNA
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>contractledger<span class="w"> </span>check<span class="w"> </span>PATH<span class="w"> </span>--json
 contractledger<span class="w"> </span>baseline<span class="w"> </span>diff<span class="w"> </span>--json
 contractledger<span class="w"> </span>typecheck<span class="w"> </span>PATH
+contractledger<span class="w"> </span>verify<span class="w"> </span>PATH<span class="w"> </span>--plan<span class="w"> </span>--json
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">check</span></code> validates the target and compares the complete repository baseline, even when <code class="docutils literal notranslate"><span class="pre">PATH</span></code> is narrow. <code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">diff</span></code> is the explicit approval/drift gate. Run type checking when BasedPyright is installed. Run CrossHair only when the target is trusted and symbolic analysis is appropriate.</p>
+<p><code class="docutils literal notranslate"><span class="pre">check</span></code> validates the target and compares the complete repository baseline, even when <code class="docutils literal notranslate"><span class="pre">PATH</span></code> is narrow. <code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">diff</span></code> is the explicit approval/drift gate. Run type checking when BasedPyright is installed. The verifier plan is an AST-only preflight and does not invoke CrossHair. Use <code class="docutils literal notranslate"><span class="pre">--pure-only</span></code> to select explicitly pure behavioral declarations; this metadata is not proof of purity or safety. Run CrossHair only when the target is trusted and symbolic analysis is appropriate.</p>
 </section>
 <section id="intentional-contract-changes">
 <h2>Intentional contract changes</h2>

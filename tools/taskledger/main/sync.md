@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
+docs_commit: "22e2fb323f987e92d187812f782f0aca1d23e26b"
 search_enabled: true
 ---
 
@@ -560,7 +560,7 @@ taskledger<span class="w"> </span>storage<span class="w"> </span>where
 taskledger<span class="w"> </span>storage<span class="w"> </span>path<span class="w"> </span>data
 taskledger<span class="w"> </span>storage<span class="w"> </span>path<span class="w"> </span>indexes
 taskledger<span class="w"> </span>storage<span class="w"> </span><span class="nb">set</span><span class="w"> </span>data<span class="w"> </span>user-data<span class="w"> </span>--scope<span class="w"> </span><span class="nb">local</span>
-<span class="c1"># Use `taskledger migrate` for data relocation; `storage set` changes topology only.</span>
+<span class="c1"># Historical data relocation is handled by Ledgermigrate.</span>
 </pre></div>
 </div>
 <p>The project UUID and Ledgercore binding keep shared projects isolated.</p>

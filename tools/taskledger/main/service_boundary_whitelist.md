@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
+docs_commit: "22e2fb323f987e92d187812f782f0aca1d23e26b"
 search_enabled: true
 ---
 
@@ -575,13 +575,8 @@ it shrinks, and split only when ownership becomes clearer.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/allocation_recovery.py</span></code> (1496): Allocation recovery preserves transaction and identity invariants.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/project_inspection.py</span></code> (1354): Project inspection coordinates ordered read-only diagnostics.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/repair.py</span></code> (1442): Repair facade coordinates domain-specific flows.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/mixed_layout_journal.py</span></code> (1719): Coordinates resumable mixed-layout apply, verification, and rollback.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/mixed_layout_recovery.py</span></code> (1468): Builds read-only proofs for mixed-layout recovery plans.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_directory_migration.py</span></code> (1224): Migrates UUID bundles with durable journal and recovery semantics.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/handoff.py</span></code> (1212): Handoff lifecycle and rendering share one service boundary; contracts document durability guarantees.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/services/navigation.py</span></code> (1213): Action selection and navigation output stay co-located; contracts document the read-model boundary.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/migrations.py</span></code> (1243): Ordered migration operations stay in one owner; contracts document transition and recovery guarantees.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_identity.py</span></code> (1303): Canonical identity and recovery decisions share one storage owner; contracts record stable identity rules.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_repository.py</span></code> (1437): Canonical task-bundle persistence remains in one repository facade; contracts record collection guarantees.</p></li>
 </ul>
 </section>
@@ -645,10 +640,6 @@ for compiled LLM-ready Markdown.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_task.py:taskledger.services.change_tracking</span></code> — Task event history reads from the change-tracking service.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_trace.py:taskledger.services.trace</span></code> — Trace CLI delegates to
 the trace service.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_migrate.py:taskledger.services.storage_migration</span></code> — Migration
-CLI delegates to the storage migration service.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_migrate.py:taskledger.services.storage_commands</span></code> — Migration CLI
-uses storage command services for reviewed task-directory recovery.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_runtime.py:taskledger.services.runtime_info</span></code> — Runtime CLI
 delegates provenance collection to the runtime service.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">taskledger/cli_lock.py:taskledger.services.actors</span></code> — Lock commands resolve

@@ -645,3 +645,443 @@ pre {
   display: block;
 }
 
+
+
+#ecosystem {
+  scroll-margin-top: 6rem;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+
+.ecosystem-section,
+.workflow-section,
+.composition-section,
+.grouped-tools,
+.agent-section {
+  margin-top: 3rem;
+}
+
+.ecosystem-hero .hero-lede {
+  max-width: 52ch;
+}
+
+.shared-model-list {
+  display: grid;
+  gap: 0.85rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shared-model-list li {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.shared-model-list span {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.hero-panel .hero-tools-note {
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  padding-top: 0.75rem;
+}
+
+.ecosystem-intro,
+.workflow-intro,
+.agent-intro {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin: 0 0 1.5rem;
+  max-width: 76ch;
+}
+
+.ecosystem-map {
+  background: var(--surface-soft-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.ecosystem-domains {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ecosystem-cluster {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-width: 0;
+  padding: 1.25rem;
+}
+
+.ecosystem-cluster h3 {
+  margin: 0 0 0.4rem;
+}
+
+.ecosystem-cluster > p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.ecosystem-tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.ecosystem-tool-list a {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.9rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  padding: 0.25rem 0.65rem;
+}
+
+.ecosystem-tool-list a:hover {
+  background: var(--accent-soft-2);
+  text-decoration: none;
+}
+
+.ecosystem-foundation {
+  align-items: center;
+  background: var(--accent-soft-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding: 1.15rem 1.25rem;
+}
+
+.ecosystem-foundation-label {
+  color: var(--accent-strong);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.2rem;
+  text-transform: uppercase;
+}
+
+.ecosystem-foundation h3 {
+  margin: 0;
+}
+
+.ecosystem-foundation > p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.ecosystem-connections {
+  margin-top: 1.5rem;
+}
+
+.ecosystem-connections > h3 {
+  margin: 0 0 0.75rem;
+}
+
+.ecosystem-relationship-list {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ecosystem-relationship-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+}
+
+.ecosystem-relationship-route {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.35rem;
+}
+
+.ecosystem-relationship-route > span[aria-hidden="true"] {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.ecosystem-relationship-kind,
+.tool-chip {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.4;
+  padding: 0.12rem 0.45rem;
+}
+
+.ecosystem-relationship-list li > p:last-child {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.ecosystem-note {
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  margin: 1rem 0 0;
+}
+
+.workflow-steps {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+}
+
+.workflow-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.25rem;
+}
+
+.workflow-step-number {
+  align-items: center;
+  background: var(--accent-soft);
+  border-radius: 50%;
+  color: var(--accent-strong);
+  display: inline-flex;
+  font-size: 0.9rem;
+  font-weight: 800;
+  height: 2.4rem;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+  width: 2.4rem;
+}
+
+.workflow-step h3 {
+  margin: 0 0 0.55rem;
+}
+
+.workflow-step > p {
+  color: var(--text-muted);
+  margin: 0 0 0.85rem;
+}
+
+.workflow-step-tools {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.86rem;
+  margin: auto 0 0 !important;
+}
+
+.workflow-step-tools a {
+  font-weight: 650;
+}
+
+.workflow-example {
+  background: var(--surface-soft-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.workflow-example h3 {
+  margin: 0 0 0.55rem;
+}
+
+.workflow-example p {
+  color: var(--text-muted);
+  margin: 0.55rem 0 0;
+}
+
+.composition-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.composition-card h3 {
+  margin: 0;
+}
+
+.tool-group {
+  margin-top: 2rem;
+}
+
+.tool-group-header {
+  margin-bottom: 1rem;
+}
+
+.tool-group-header h3 {
+  font-size: 1.4rem;
+  margin: 0 0 0.35rem;
+}
+
+.tool-group-header p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.tool-group-cards {
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+.tool-group-cards-foundation {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.foundation-tool-card {
+  background: linear-gradient(135deg, var(--surface), var(--accent-soft-2));
+  border-color: var(--border-strong);
+}
+
+.tool-card-heading {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  justify-content: space-between;
+}
+
+.tool-card h4 {
+  color: var(--fg-strong);
+  font-size: 1.15rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tool-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.tool-relationship {
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.84rem !important;
+  margin: 0.25rem 0 0 !important;
+  padding-top: 0.5rem;
+}
+
+.tool-relationship strong {
+  color: var(--text);
+}
+
+.agent-section {
+  background: linear-gradient(135deg, var(--surface), var(--surface-soft));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 2rem;
+}
+
+.agent-heading .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.agent-heading h2 {
+  margin: 0;
+  max-width: 30ch;
+}
+
+.agent-intro {
+  margin-top: 1rem;
+}
+
+.agent-points {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.agent-points li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem;
+}
+
+.agent-points span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.agent-actions {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 880px) {
+  .workflow-steps,
+  .composition-cards,
+  .tool-group-cards,
+  .agent-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .ecosystem-domains,
+  .ecosystem-relationship-list,
+  .workflow-steps,
+  .composition-cards,
+  .tool-group-cards,
+  .agent-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ecosystem-map {
+    padding: 0.75rem;
+  }
+
+  .ecosystem-foundation {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workflow-step {
+    padding: 1rem;
+  }
+
+  .agent-section {
+    padding: 1.25rem;
+  }
+}

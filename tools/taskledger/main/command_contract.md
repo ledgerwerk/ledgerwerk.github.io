@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
+docs_commit: "22e2fb323f987e92d187812f782f0aca1d23e26b"
 search_enabled: true
 ---
 
@@ -801,15 +801,13 @@ ledgermigrate<span class="w"> </span>apply<span class="w"> </span>--plan<span cl
 taskledger<span class="w"> </span>doctor
 </pre></div>
 </div>
-<p>Taskledger detects layout 6 but does not plan or apply that migration. Source
-namespace references remain migration provenance, not runtime selectors. Taskledger
-migration commands remain available for older unregistered storage roots and explicit
-recovery.</p>
+<p>Taskledger detects historical layouts but does not plan or apply them. Source
+namespace references remain migration provenance, not runtime selectors. When
+doctor reports <code class="docutils literal notranslate"><span class="pre">TASKLEDGER_MIGRATION_REQUIRED</span></code>, use the Ledgermigrate handoff
+commands shown above, then rerun <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">doctor</span></code>. Taskledger exposes no
+historical migration or recovery commands.</p>
 <p>Taskledger also exposes local storage discovery and sync helpers:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>storage<span class="w"> </span>where
-taskledger<span class="w"> </span>migrate<span class="w"> </span>journal<span class="w"> </span>status<span class="w"> </span>JOURNAL
-taskledger<span class="w"> </span>migrate<span class="w"> </span>journal<span class="w"> </span>recover<span class="w"> </span>JOURNAL
-taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main
 taskledger<span class="w"> </span>sync<span class="w"> </span>preflight
 taskledger<span class="w"> </span>sync<span class="w"> </span>status
 taskledger<span class="w"> </span>sync<span class="w"> </span>commit<span class="w"> </span>--message<span class="w"> </span><span class="s2">"Sync project-a taskledger state"</span>
@@ -831,8 +829,7 @@ taskledger<span class="w"> </span>sync<span class="w"> </span>git<span class="w"
 <li><p><code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">where</span></code> is read-only and reports the resolved workspace root,
 config path, <code class="docutils literal notranslate"><span class="pre">taskledger_dir</span></code>, project identity, storage layout, Git detection,
 and active lock count.</p></li>
-<li><p>Legacy storage transitions use <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">plan</span></code>, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">apply</span></code>, and <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">recover</span></code>.</p></li>
-<li><p>Migration-journal inspection and recovery use <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">journal</span> <span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">journal</span> <span class="pre">recover</span></code>.</p></li>
+<li><p>Historical storage layouts are detected and handed off to Ledgermigrate.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">preflight</span></code> performs only local checks. It must not perform network
 push/pull operations.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">commit</span></code> operate only on the Git repository that
@@ -1262,7 +1259,7 @@ is cache storage. A local <code class="docutils literal notranslate"><span class
 Commands keep <code class="docutils literal notranslate"><span class="pre">--root</span></code> scoped to the source workspace, not the storage root.</p>
 <p>Taskledger uses:</p>
 <ul class="simple">
-<li><p>storage layout version 6 in the UUID-scoped data root’s <code class="docutils literal notranslate"><span class="pre">storage.yaml</span></code></p></li>
+<li><p>storage layout version 7 in the UUID-scoped data root’s <code class="docutils literal notranslate"><span class="pre">storage.yaml</span></code></p></li>
 <li><p>schema-2 canonical ledger state</p></li>
 <li><p>per-record <code class="docutils literal notranslate"><span class="pre">schema_version</span></code></p></li>
 <li><p>per-record <code class="docutils literal notranslate"><span class="pre">object_type</span></code></p></li>
@@ -1273,24 +1270,14 @@ branch-scoped ledgers under <code class="docutils literal notranslate"><span cla
 <p>Within each ledger, canonical task bundles live at
 <code class="docutils literal notranslate"><span class="pre">tasks/&lt;uuidv7&gt;/task.md</span></code>. UUIDv7 is the stable storage identity and relationship
 key; <code class="docutils literal notranslate"><span class="pre">task-####</span></code> remains the derived user-facing alias and is never a directory
-name. Layout 5 to 6 migration deterministically converts legacy numeric task
-bundles before the first mutation, preserves ordinal gaps and reserved identities,
-and is recoverable. Read-only commands do not migrate.</p>
-<p>Other legacy storage-root or topology migrations remain explicit:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>storage<span class="w"> </span>validate
-taskledger<span class="w"> </span>migrate<span class="w"> </span>plan
-taskledger<span class="w"> </span>migrate<span class="w"> </span>apply
-taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main
-taskledger<span class="w"> </span>migrate<span class="w"> </span>recover<span class="w"> </span>--ledger-ref<span class="w"> </span>main<span class="w"> </span>--action<span class="w"> </span>apply<span class="w"> </span>--plan-id<span class="w"> </span>PLAN_ID<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Reviewed task-directory recovery"</span>
-</pre></div>
-</div>
-<p>Layout-6 to layout-7 migration, including reviewed attribution, is owned by
-<code class="docutils literal notranslate"><span class="pre">ledgermigrate</span></code>. Taskledger no longer exposes layout-6 plan, apply, or attribution
-commands. Use the handoff commands shown under Project-scoped storage.
-After migration to layout 7, verify health with:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>doctor
-</pre></div>
-</div>
+name. Historical layout transitions are owned by Ledgermigrate; Taskledger
+commands do not migrate during reads or writes.</p>
+<p>Historical storage layouts and task-directory transitions are detected, not
+mutated, by Taskledger. When doctor reports
+<code class="docutils literal notranslate"><span class="pre">TASKLEDGER_MIGRATION_REQUIRED</span></code>, use the Ledgermigrate inspect, plan, and apply
+commands shown under Project-scoped storage, then rerun <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">doctor</span></code>.
+Ambiguous historical ownership is reported as a blocker and requires a reviewed,
+source-bound attribution input in Ledgermigrate.</p>
 <p>Checkout-scoped indexes under the resolved cache mount are optional derived
 caches or registries. Read-only commands continue to work from canonical
 Markdown/YAML records and do not initialize a missing cache. Before a canonical
@@ -1349,29 +1336,15 @@ use a handoff or wait for the holder to release. For
 <code class="docutils literal notranslate"><span class="pre">active_unverifiable_remote_or_unknown_process</span></code>, do not infer staleness
 from local process checks; inspect handoffs or ask the user before repairing.</p>
 </section>
-<section id="layout-and-migration-commands">
-<h2>Layout and migration commands</h2>
+<section id="storage-and-historical-migration">
+<h2>Storage and historical migration</h2>
 <p><code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">config</span> <span class="pre">path</span></code> reports the project-located Taskledger configuration.
 <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">storage</span> <span class="pre">path</span> <span class="pre">data|runtime|logs|indexes</span></code> reports named resolved mounts.
-Use <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">validate</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">set</span></code>, and <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">clear-override</span></code> for schema-3
-storage selection. <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">set</span></code> changes topology only; use the explicit
-migration commands for data relocation. Older unregistered storage-root conversion
-remains explicit through <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">plan</span></code>, and <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">apply</span></code>. Canonical
-layout-6 to layout-7 migration uses ledgermigrate.</p>
-<p>Migration inspection and apply share these options:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>--sibling-ledger-root PATH
---source-data-root PATH
---source-checkout-id ID
---project-uuid UUID
-</pre></div>
-</div>
-<p>The canonical project UUID is selected when a legacy Taskledger UUID differs. The
-legacy UUID is retained as source metadata. <code class="docutils literal notranslate"><span class="pre">--source-data-root</span></code> is the recovery
-override for a specific data root. <code class="docutils literal notranslate"><span class="pre">--source-checkout-id</span></code> accepts an identifier,
-not a filesystem path. Backups are automatic. Other ledger registrations are
-preserved, sources are not retired by default, and authoritative split-brain
-targets are refused without mutation. <code class="docutils literal notranslate"><span class="pre">--create-sibling-store</span></code> only initializes
-the sibling root marker; it does not repair target metadata.</p>
+Use <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">validate</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">set</span></code>, and <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">clear-override</span></code> for current
+schema-3 storage configuration. <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">set</span></code> changes topology only. Historical
+format conversion and recovery are owned by Ledgermigrate; Taskledger only
+reports the stable migration-required handoff and does not expose local
+migration commands.</p>
 </section>
 </section>
 </div>

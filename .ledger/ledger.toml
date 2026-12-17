@@ -1,0 +1,18 @@
+schema_version = 3
+
+[project]
+uuid = "ab8b4e42-cf3f-4f1d-a7b6-94d09ea09d75"
+name = "ledgerwerk.github.io"
+
+[ledgers.taskledger.mounts.data]
+storage = "external"
+root = "../ledger"
+
+[ledgers.taskledger.mounts.runtime]
+storage = "user-data"
+
+[ledgers.taskledger.mounts.logs]
+storage = "user-data"
+
+[ledgers.taskledger.mounts.indexes]
+storage = "cache"

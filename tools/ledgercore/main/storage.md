@@ -6,7 +6,7 @@ nav_tool: ledgercore-main
 docs_project: "ledgercore"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "555dfcd190d0865f9634d13dc35ebb0f28d135da"
+docs_commit: "38cd2e11fecbc7a049fbb9bc25b633a8ef4dc2cb"
 search_enabled: true
 ---
 
@@ -769,9 +769,20 @@ activation, rollback, configuration switching, or journal logic.</p>
 </section>
 <section id="compatibility">
 <h2>Compatibility</h2>
-<p>The old <code class="docutils literal notranslate"><span class="pre">ledgercore.layout</span></code> parser and resolver remain available for schema-2
-callers during the 0.5.x compatibility window. They emit <code class="docutils literal notranslate"><span class="pre">DeprecationWarning</span></code>.
-The old <code class="docutils literal notranslate"><span class="pre">workspace</span></code>, <code class="docutils literal notranslate"><span class="pre">repository</span></code>, <code class="docutils literal notranslate"><span class="pre">sibling-ledger</span></code>, provider, namespace, and
+<p>Schema-2 project manifests and legacy <code class="docutils literal notranslate"><span class="pre">ledgercore.layout</span></code> inputs remain
+supported through the 0.6.x release line. The compatibility parser and resolver
+emit <code class="docutils literal notranslate"><span class="pre">DeprecationWarning</span></code>; new configuration should use schema 3.</p>
+<p>Removal of schema-2 manifest/layout compatibility is planned for 0.7.0. Before
+upgrading to 0.7.0, convert schema-2 manifests using the supported migration
+workflow. <code class="docutils literal notranslate"><span class="pre">plan_schema_v2_to_v3</span></code> provides conservative planning for simple
+layouts; schema-2 provider, namespace, custom-path, or scope combinations that
+cannot be mapped safely require an operator decision. Verify the resulting
+schema-3 manifest before upgrading.</p>
+<p>This release boundary applies only to configuration and layout compatibility.
+Readers for schema-1 and schema-2 migration journals remain available after
+0.7.0 for historical inspection and recovery evidence. New migrations continue
+to write schema-3 journals.</p>
+<p>The old <code class="docutils literal notranslate"><span class="pre">workspace</span></code>, <code class="docutils literal notranslate"><span class="pre">repository</span></code>, <code class="docutils literal notranslate"><span class="pre">sibling-ledger</span></code>, provider, namespace, and
 scope vocabulary is compatibility input only and is not part of normal schema-3
 configuration.</p>
 </section>

@@ -5,8 +5,8 @@ permalink: /tools/ledgercore/release/
 nav_tool: ledgercore
 docs_project: "ledgercore"
 docs_variant: "release"
-docs_ref: "v0.6.2"
-docs_commit: "555dfcd190d0865f9634d13dc35ebb0f28d135da"
+docs_ref: "v0.6.3"
+docs_commit: "38cd2e11fecbc7a049fbb9bc25b633a8ef4dc2cb"
 search_enabled: true
 ---
 
@@ -550,16 +550,25 @@ wheel installed in a fresh virtualenv.</p>
 <h2>Prerequisites</h2>
 <p>Install build and validation tools:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,docs,release]"</span>
-<span class="c1"># or, equivalently:</span>
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>build<span class="w"> </span>twine
+<span class="c1"># or, for an existing development and documentation environment:</span>
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[release]"</span>
 </pre></div>
 </div>
+</section>
+<section id="changelog">
+<h2>Changelog</h2>
+<p>Release notes are managed in the project’s Releaseledger store with the separately installed <code class="docutils literal notranslate"><span class="pre">releaseledger</span></code> CLI, not edited directly in the generated Markdown. After updating the appropriate release and entry records, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>releaseledger<span class="w"> </span>changelog<span class="w"> </span>build<span class="w"> </span>--all
+</pre></div>
+</div>
+<p>For a reviewed planned release that should appear under <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">[Unreleased]</span></code>, add <code class="docutils literal notranslate"><span class="pre">--unreleased-version</span> <span class="pre">VERSION</span></code>.</p>
+<p>The command writes to <code class="docutils literal notranslate"><span class="pre">docs/changelog.md</span></code>, as configured in <code class="docutils literal notranslate"><span class="pre">.ledger/releaseledger/config.toml</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">ledgercore</span></code> uses <code class="docutils literal notranslate"><span class="pre">hatch-vcs</span></code> for versioning. Installing or building the
 project generates a gitignored <code class="docutils literal notranslate"><span class="pre">ledgercore/_version.py</span></code> that exposes
 <code class="docutils literal notranslate"><span class="pre">ledgercore.__version__</span></code>; do not commit that file. Direct source-tree imports
-fall back to <code class="docutils literal notranslate"><span class="pre">0.0.0+unknown</span></code> when that generated module is absent, and a
-matching <code class="docutils literal notranslate"><span class="pre">ledgercore/_version.pyi</span></code> ships with the package so strict mypy
-passes in a pristine source tree.</p>
+fall back to <code class="docutils literal notranslate"><span class="pre">0.0.0+unknown</span></code> when the generated module is absent.
+The checked-in <code class="docutils literal notranslate"><span class="pre">ledgercore/_version.pyi</span></code> declares the generated module’s typed API and is included in the wheel.
+Keep it committed. Strict mypy uses it when the generated <code class="docutils literal notranslate"><span class="pre">_version.py</span></code> is absent.</p>
 </section>
 <section id="pre-release-checklist">
 <h2>Pre-release checklist</h2>
@@ -603,11 +612,6 @@ python<span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> <
 <section id="building">
 <h2>Building</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>build
-</pre></div>
-</div>
-<p>Builds from a non-git source archive are supported when the intended version
-is provided explicitly. Use a placeholder for repeatable local runs:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SETUPTOOLS_SCM_PRETEND_VERSION</span><span class="o">=</span>X.Y.Z<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>build
 </pre></div>
 </div>
 <p>Builds from a non-git source archive are supported when the intended version

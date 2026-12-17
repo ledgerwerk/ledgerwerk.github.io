@@ -5,8 +5,8 @@ permalink: /tools/ledgercore/api/
 nav_tool: ledgercore
 docs_project: "ledgercore"
 docs_variant: "release"
-docs_ref: "v0.6.2"
-docs_commit: "555dfcd190d0865f9634d13dc35ebb0f28d135da"
+docs_ref: "v0.6.3"
+docs_commit: "38cd2e11fecbc7a049fbb9bc25b633a8ef4dc2cb"
 search_enabled: true
 ---
 
@@ -742,9 +742,9 @@ This module does not parse TOML or define tool-specific schemas.</p>
 </section>
 <section id="ledgercoreio">
 <span id="ledgercore-uuids"></span><span id="ledgercoreuuids"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.uuids</span></code></h2>
-<p>UUIDv7 generation, validation, and timestamp extraction backed by <code class="docutils literal notranslate"><span class="pre">uuid6</span></code> for
-Python 3.10 through 3.13. Generation is serialized for concurrent callers in one
-process; UUIDv7 values are not globally causal or monotonic across machines.</p>
+<p>UUIDv7 generation, validation, and timestamp extraction are backed by <code class="docutils literal notranslate"><span class="pre">uuid6</span></code>.
+Generation is serialized with a process-local lock for thread safety; values are not
+globally causal or monotonic across machines.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Symbol</p></th>
@@ -976,7 +976,13 @@ responses using the <code class="docutils literal notranslate"><span class="pre"
 </section>
 <section id="ledgercore-layout-compatibility-facade">
 <span id="ledgercorelayout-compatibility-facade"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.layout</span></code> compatibility facade</h2>
-<p><code class="docutils literal notranslate"><span class="pre">parse_ledger_project_manifest</span></code> dispatches schema 2 and schema 3 mappings. The schema-2 layout dataclasses and provider vocabulary remain compatibility inputs and emit deprecation warnings. Schema-3 resolution is side-effect free and returns deterministic config and mount paths.</p>
+<p><code class="docutils literal notranslate"><span class="pre">parse_ledger_project_manifest</span></code> dispatches schema 2 and schema 3 mappings. The
+schema-2 layout dataclasses and provider vocabulary remain compatibility inputs
+and emit deprecation warnings. Schema-2 manifest/layout compatibility is
+retained through 0.6.x and is planned for removal in 0.7.0. This does not affect
+the schema-1/schema-2 migration-journal readers, which remain available for
+historical migration records. Schema-3 resolution is side-effect free and
+returns deterministic config and mount paths.</p>
 </section>
 <section id="ledgercore-path-text">
 <span id="ledgercorepath_text"></span><h2><code class="docutils literal notranslate"><span class="pre">ledgercore.path_text</span></code></h2>

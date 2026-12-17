@@ -4,17 +4,17 @@ nav_key: contractledger
 variant: release
 variant_label: Latest release
 variant_kind: release
-source_ref: v0.1.0
-source_commit: 138ca26903b476935c54bf81db1bc89d3a73fb8a3d0780ffe06471fd5ba49991
-source_url: https://github.com/ledgerwerk/contractledger/releases/tag/v0.1.0
+source_ref: v0.1.1
+source_commit: 8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a
+source_url: https://github.com/ledgerwerk/contractledger/releases/tag/v0.1.1
 is_default: true
 repo_url: https://github.com/ledgerwerk/contractledger
-release_tag: v0.1.0
-release_url: https://github.com/ledgerwerk/contractledger/releases/tag/v0.1.0
+release_tag: v0.1.1
+release_url: https://github.com/ledgerwerk/contractledger/releases/tag/v0.1.1
 versions:
 - name: release
   label: Latest release
-  ref: v0.1.0
+  ref: v0.1.1
   url: /tools/contractledger/
   current: true
 - name: main

@@ -6,7 +6,7 @@ nav_tool: contractledger-main
 docs_project: "contractledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8a2f9eec5fcd5e2b745184b1444cd00ca863312a4e4b0f339574bcc0f0fd6476"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 
@@ -551,7 +551,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pytest
 ruff<span class="w"> </span>check<span class="w"> </span>.
 basedpyright<span class="w"> </span>contractledger
-contractledger<span class="w"> </span>scan<span class="w"> </span>--json
+contractledger<span class="w"> </span>scan<span class="w"> </span>--summary<span class="w"> </span>--json
 contractledger<span class="w"> </span>check<span class="w"> </span>--json
 contractledger<span class="w"> </span>baseline<span class="w"> </span>diff<span class="w"> </span>--json
 python<span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> </span>-W<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html

@@ -5,7 +5,7 @@ variant: main
 variant_label: Current main
 variant_kind: git_ref
 source_ref: main
-source_commit: 36bf47b0700043b904e6022c709466aa1dd59450
+source_commit: 22e2fb323f987e92d187812f782f0aca1d23e26b
 source_url: https://github.com/ledgerwerk/taskledger/tree/main
 is_default: false
 repo_url: https://github.com/ledgerwerk/taskledger

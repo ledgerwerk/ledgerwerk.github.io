@@ -5,8 +5,8 @@ permalink: /tools/contractledger/getting-started/
 nav_tool: contractledger
 docs_project: "contractledger"
 docs_variant: "release"
-docs_ref: "v0.1.0"
-docs_commit: "138ca26903b476935c54bf81db1bc89d3a73fb8a3d0780ffe06471fd5ba49991"
+docs_ref: "v0.1.1"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 
@@ -542,7 +542,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="getting-started">
 <h1>Getting started</h1>
-<p>Install ContractLedger from PyPI. It requires Python 3.12 or newer.</p>
+<p>Install ContractLedger from PyPI. It requires Python 3.10 or newer.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>contractledger
 </pre></div>
 </div>
@@ -550,7 +550,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="first-use-flow">
 <h2>First-use flow</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>contractledger<span class="w"> </span>init
-contractledger<span class="w"> </span>scan<span class="w"> </span>--json
+contractledger<span class="w"> </span>scan<span class="w"> </span>--summary<span class="w"> </span>--json
 contractledger<span class="w"> </span>check<span class="w"> </span>--json
 contractledger<span class="w"> </span>view
 </pre></div>
@@ -565,8 +565,7 @@ contractledger<span class="w"> </span>baseline<span class="w"> </span>diff<span 
 <section id="inspect-a-contract">
 <h2>Inspect a contract</h2>
 <p>Create a Python module such as <code class="docutils literal notranslate"><span class="pre">example.py</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
-<span class="k">def</span><span class="w"> </span><span class="nf">transfer</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">destination</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">transfer</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">destination</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Transfer an amount between accounts.</span>
 
 <span class="sd">    pre: amount &gt; 0</span>
@@ -578,7 +577,7 @@ contractledger<span class="w"> </span>baseline<span class="w"> </span>diff<span 
 </pre></div>
 </div>
 <p>Then inspect the source without importing it:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>contractledger<span class="w"> </span>scan<span class="w"> </span>example.py<span class="w"> </span>--json
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>contractledger<span class="w"> </span>scan<span class="w"> </span>example.py<span class="w"> </span>--summary<span class="w"> </span>--json
 contractledger<span class="w"> </span>inspect<span class="w"> </span>example.py:transfer<span class="w"> </span>--json
 contractledger<span class="w"> </span>check<span class="w"> </span>example.py<span class="w"> </span>--json
 </pre></div>

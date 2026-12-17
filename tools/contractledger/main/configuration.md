@@ -6,7 +6,7 @@ nav_tool: contractledger-main
 docs_project: "contractledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8a2f9eec5fcd5e2b745184b1444cd00ca863312a4e4b0f339574bcc0f0fd6476"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 
@@ -559,6 +559,14 @@ html[data-theme="dark"] .sphinxpress-doc {
 
 <span class="k">[contracts]</span>
 <span class="n">require_public</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="n">public_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"names"</span>
+<span class="n">public_modules</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>
+<span class="n">protect_signatures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+
+<span class="k">[effects]</span>
+<span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"warn"</span>
+<span class="n">vocabulary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"standard"</span>
+<span class="n">allow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>
 
 <span class="k">[verification]</span>
 <span class="n">crosshair_timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
@@ -574,7 +582,27 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="contracts-require-public">
 <span id="contractsrequire_public"></span><h2><code class="docutils literal notranslate"><span class="pre">contracts.require_public</span></code></h2>
-<p>A boolean. When true, each discovered public symbol must contain at least one contract clause or effect declaration. See <a class="reference internal" href="../contracts/#public-symbols"><span class="std std-ref">Contract language</span></a> for the current public-symbol definition.</p>
+<p>A boolean. When true, each public symbol in the configured surface must contain at least one behavior clause or effects declaration. Public symbols use <code class="docutils literal notranslate"><span class="pre">public_mode</span></code>, described below.</p>
+</section>
+<section id="contracts-public-mode">
+<span id="contractspublic_mode"></span><h2><code class="docutils literal notranslate"><span class="pre">contracts.public_mode</span></code></h2>
+<p><code class="docutils literal notranslate"><span class="pre">names</span></code> is the compatibility default and treats non-underscore declarations as public. <code class="docutils literal notranslate"><span class="pre">exports</span></code> uses the resolved export surface of configured modules and makes signature protection default to enabled.</p>
+</section>
+<section id="contracts-public-modules">
+<span id="contractspublic_modules"></span><h2><code class="docutils literal notranslate"><span class="pre">contracts.public_modules</span></code></h2>
+<p>A list of module patterns used only when <code class="docutils literal notranslate"><span class="pre">public_mode</span> <span class="pre">=</span> <span class="pre">&quot;exports&quot;</span></code>. Patterns are matched against repository module names, for example <code class="docutils literal notranslate"><span class="pre">pkg.api</span></code> or <code class="docutils literal notranslate"><span class="pre">pkg.api.*</span></code>. ContractLedger reads static <code class="docutils literal notranslate"><span class="pre">__all__</span></code> and import aliases from AST data without importing modules.</p>
+</section>
+<section id="contracts-protect-signatures">
+<span id="contractsprotect_signatures"></span><h2><code class="docutils literal notranslate"><span class="pre">contracts.protect_signatures</span></code></h2>
+<p>A boolean controlling whether public callable signatures are stored and checked in schema-2 baselines. It defaults to false in names mode and true in exports mode. Schema-1 baselines do not claim signature protection.</p>
+</section>
+<section id="effects">
+<h2><code class="docutils literal notranslate"><span class="pre">[effects]</span></code></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mode</span></code> is <code class="docutils literal notranslate"><span class="pre">warn</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">strict</span></code>. Unknown and noncanonical effect names warn or fail validation accordingly. <code class="docutils literal notranslate"><span class="pre">vocabulary</span></code> currently accepts <code class="docutils literal notranslate"><span class="pre">standard</span></code>; <code class="docutils literal notranslate"><span class="pre">allow</span></code> is a list of project-specific kebab-case additions. This validates declared names, not runtime behavior. Direct AST purity checks are conservative and incomplete.</p>
+</section>
+<section id="disposable-scan-cache">
+<h2>Disposable scan cache</h2>
+<p>AST discovery uses a disposable cache at <code class="docutils literal notranslate"><span class="pre">.ledger/contractledger-cache/scan-cache.json</span></code>. Cache entries are keyed by parser and cache schema versions, relevant configuration, relative source path, and content hash. Configuration changes, modified or deleted files, and corrupted entries invalidate cached data. The cache is ignored by Git and can be deleted at any time.</p>
 </section>
 <section id="verification-crosshair-timeout">
 <span id="verificationcrosshair_timeout"></span><h2><code class="docutils literal notranslate"><span class="pre">verification.crosshair_timeout</span></code></h2>

@@ -6,7 +6,7 @@ nav_tool: contractledger-main
 docs_project: "contractledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8a2f9eec5fcd5e2b745184b1444cd00ca863312a4e4b0f339574bcc0f0fd6476"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 

@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
+docs_commit: "22e2fb323f987e92d187812f782f0aca1d23e26b"
 search_enabled: true
 ---
 
@@ -828,10 +828,6 @@ details in JSON context payloads.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">storage_validate</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">storage_set</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">storage_clear_override</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">storage_migration_inspect</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">storage_migration_apply</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">storage_migration_status</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">storage_migration_recover</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sync_preflight</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sync_status</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sync_commit</span></code></p></li>

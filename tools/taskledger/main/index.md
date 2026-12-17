@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
+docs_commit: "22e2fb323f987e92d187812f782f0aca1d23e26b"
 search_enabled: true
 ---
 
@@ -553,7 +553,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l2"><a class="reference internal" href="usage/#contract-verification">Contract verification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#shell-completion">Shell completion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#initialize-state">Initialize state</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage/#storage-migration-recovery">Storage migration recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage/#historical-storage-handoff">Historical storage handoff</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#project-scoped-storage">Project-scoped storage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#opaque-links-and-external-artifacts">Opaque links and external artifacts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage/#planning-guidance-profiles">Planning guidance profiles</a></li>
@@ -640,7 +640,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l2"><a class="reference internal" href="architecture/#branch-scoped-ledger-selection-and-fork">Branch-scoped ledger selection and fork</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#implementation-workspace-snapshot-lifecycle">Implementation workspace snapshot lifecycle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#git-sync-workflow-for-shared-state">Git sync workflow for shared state</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#migration-reindex-and-doctor-interaction">Migration, reindex, and doctor interaction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#historical-storage-handoff-reindex-and-doctor-interaction">Historical storage handoff, reindex, and doctor interaction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#worker-pipeline-guided-handoff">Worker pipeline guided handoff</a></li>
 </ul>
 </li>
@@ -766,7 +766,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#todo-source-inference">Todo source inference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#storage-compatibility">Storage Compatibility</a></li>
 <li class="toctree-l2"><a class="reference internal" href="command_contract/#lock-recovery-contract">Lock recovery contract</a></li>
-<li class="toctree-l2"><a class="reference internal" href="command_contract/#layout-and-migration-commands">Layout and migration commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command_contract/#storage-and-historical-migration">Storage and historical migration</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="recovery_identity/">UUID identity and allocation recovery</a><ul>
@@ -824,6 +824,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 </li>
 <li class="toctree-l1"><a class="reference internal" href="release_checklist/">Release checklist</a></li>
 <li class="toctree-l1"><a class="reference internal" href="v0.8-compatibility/">v0.8 Compatibility and Removal Matrix</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="v0.8-compatibility/#current-status">Current status</a></li>
 <li class="toctree-l2"><a class="reference internal" href="v0.8-compatibility/#baseline-snapshot">Baseline snapshot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="v0.8-compatibility/#preserve">PRESERVE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="v0.8-compatibility/#break-in-0-8">BREAK IN 0.8</a></li>

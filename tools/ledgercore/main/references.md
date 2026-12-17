@@ -6,7 +6,7 @@ nav_tool: ledgercore-main
 docs_project: "ledgercore"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "555dfcd190d0865f9634d13dc35ebb0f28d135da"
+docs_commit: "38cd2e11fecbc7a049fbb9bc25b633a8ef4dc2cb"
 search_enabled: true
 ---
 

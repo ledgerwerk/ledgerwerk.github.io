@@ -5,8 +5,8 @@ permalink: /tools/contractledger/
 nav_tool: contractledger
 docs_project: "contractledger"
 docs_variant: "release"
-docs_ref: "v0.1.0"
-docs_commit: "138ca26903b476935c54bf81db1bc89d3a73fb8a3d0780ffe06471fd5ba49991"
+docs_ref: "v0.1.1"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 
@@ -544,13 +544,13 @@ html[data-theme="dark"] .sphinxpress-doc {
 <h1>ContractLedger documentation</h1>
 <p>ContractLedger turns Python docstring contracts into a reviewable, repository-approved contract surface for developers, coding agents, and CI. It discovers declarations from source without importing target modules, validates their syntax, protects an explicitly approved repository-wide baseline, and can delegate deeper analysis to CrossHair and BasedPyright.</p>
 <blockquote>
-<div><p>ContractLedger protects declared contracts. It does not prove arbitrary implementation correctness and does not infer or enforce effects.</p>
+<div><p>ContractLedger protects declared contracts. It does not prove arbitrary implementation correctness or infer complete runtime effects.</p>
 </div></blockquote>
 <section id="second-path">
 <span id="60-second-path"></span><h2>60-second path</h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>contractledger
 contractledger<span class="w"> </span>init
-contractledger<span class="w"> </span>scan<span class="w"> </span>--json
+contractledger<span class="w"> </span>scan<span class="w"> </span>--summary<span class="w"> </span>--json
 contractledger<span class="w"> </span>check<span class="w"> </span>--json
 </pre></div>
 </div>
@@ -562,6 +562,7 @@ contractledger<span class="w"> </span>check<span class="w"> </span>--json
 <li><p><a class="reference internal" href="getting-started/"><span class="std std-doc">Getting started</span></a></p></li>
 <li><p><a class="reference internal" href="contracts/"><span class="std std-doc">Contract language</span></a></p></li>
 <li><p><a class="reference internal" href="cli/"><span class="std std-doc">CLI reference</span></a></p></li>
+<li><p><a class="reference internal" href="machine-interface/"><span class="std std-doc">Machine interface</span></a></p></li>
 <li><p><a class="reference internal" href="baselines/"><span class="std std-doc">Approved baselines</span></a></p></li>
 <li><p><a class="reference internal" href="agent-workflow/"><span class="std std-doc">Agent workflow</span></a></p></li>
 </ul>
@@ -582,6 +583,8 @@ contractledger<span class="w"> </span>check<span class="w"> </span>--json
 <li class="toctree-l2"><a class="reference internal" href="contracts/#effects-metadata">Effects metadata</a></li>
 <li class="toctree-l2"><a class="reference internal" href="contracts/#validation-and-findings">Validation and findings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="contracts/#public-symbols">Public symbols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contracts/#static-public-exports">Static public exports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contracts/#callable-signatures">Callable signatures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="contracts/#what-the-baseline-means">What the baseline means</a></li>
 </ul>
 </li>
@@ -589,6 +592,11 @@ contractledger<span class="w"> </span>check<span class="w"> </span>--json
 <li class="toctree-l2"><a class="reference internal" href="configuration/#analysis-include"><code class="docutils literal notranslate"><span class="pre">analysis.include</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration/#analysis-exclude"><code class="docutils literal notranslate"><span class="pre">analysis.exclude</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration/#contracts-require-public"><code class="docutils literal notranslate"><span class="pre">contracts.require_public</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration/#contracts-public-mode"><code class="docutils literal notranslate"><span class="pre">contracts.public_mode</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration/#contracts-public-modules"><code class="docutils literal notranslate"><span class="pre">contracts.public_modules</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration/#contracts-protect-signatures"><code class="docutils literal notranslate"><span class="pre">contracts.protect_signatures</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration/#effects"><code class="docutils literal notranslate"><span class="pre">[effects]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration/#disposable-scan-cache">Disposable scan cache</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration/#verification-crosshair-timeout"><code class="docutils literal notranslate"><span class="pre">verification.crosshair_timeout</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration/#errors">Errors</a></li>
 </ul>
@@ -596,6 +604,9 @@ contractledger<span class="w"> </span>check<span class="w"> </span>--json
 <li class="toctree-l1"><a class="reference internal" href="cli/">CLI reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="cli/#approval-gates-and-observational-commands">Approval gates and observational commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli/#paths-and-failures">Paths and failures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/#scan-summaries-and-filters">Scan summaries and filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/#focused-inspection">Focused inspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/#verifier-preflight-and-pure-only-execution">Verifier preflight and pure-only execution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli/#dashboard">Dashboard</a></li>
 </ul>
 </li>
@@ -603,6 +614,7 @@ contractledger<span class="w"> </span>check<span class="w"> </span>--json
 <li class="toctree-l2"><a class="reference internal" href="baselines/#lifecycle">Lifecycle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="baselines/#repository-scope">Repository scope</a></li>
 <li class="toctree-l2"><a class="reference internal" href="baselines/#stored-data">Stored data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="baselines/#schema-1-compatibility-and-migration">Schema-1 compatibility and migration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="baselines/#integrity-and-trust">Integrity and trust</a></li>
 <li class="toctree-l2"><a class="reference internal" href="baselines/#atomic-replacement">Atomic replacement</a></li>
 <li class="toctree-l2"><a class="reference internal" href="baselines/#declaration-boundary">Declaration boundary</a></li>
@@ -616,7 +628,12 @@ contractledger<span class="w"> </span>check<span class="w"> </span>--json
 </li>
 <li class="toctree-l1"><a class="reference internal" href="machine-interface/">Machine interface</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="machine-interface/#exit-codes">Exit codes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="machine-interface/#representative-responses">Representative responses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-interface/#scan-output">Scan output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-interface/#check-output">Check output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-interface/#focused-inspection">Focused inspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-interface/#status-and-quality-audit">Status and quality audit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-interface/#verification-preflight">Verification preflight</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine-interface/#baselines">Baselines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="machine-interface/#fields-to-rely-on">Fields to rely on</a></li>
 <li class="toctree-l2"><a class="reference internal" href="machine-interface/#recommended-agent-gates">Recommended agent gates</a></li>
 </ul>
@@ -658,7 +675,7 @@ contractledger<span class="w"> </span>check<span class="w"> </span>--json
 <li class="toctree-l2"><a class="reference internal" href="architecture/#separate-declaration-validation-from-execution-based-verification">Separate declaration validation from execution-based verification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#id1">Strategy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#id2">Trade-offs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#require-explicit-approval-before-replacing-the-baseline">Require explicit approval before replacing the baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#use-explicit-baseline-policy-with-managed-synchronization">Use explicit baseline policy with managed synchronization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#id3">Strategy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#id4">Trade-offs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#compare-the-repository-wide-baseline-even-for-targeted-checks">Compare the repository-wide baseline even for targeted checks</a></li>
@@ -685,7 +702,7 @@ contractledger<span class="w"> </span>check<span class="w"> </span>--json
 <li class="toctree-l2"><a class="reference internal" href="architecture/#id14">Motivation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#id15">Contained building blocks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#id16">Important interfaces</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#whitebox-configuration-and-approved-baseline">Whitebox Configuration and approved baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#whitebox-configuration-and-policy-controlled-baseline">Whitebox Configuration and policy-controlled baseline</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#id17">Motivation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#id18">Contained building blocks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#id19">Important interfaces</a></li>
@@ -702,7 +719,7 @@ contractledger<span class="w"> </span>check<span class="w"> </span>--json
 </li>
 <li class="toctree-l1"><a class="reference internal" href="architecture/#runtime-view">Runtime View</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#scan-and-check-repository-contracts">Scan and check repository contracts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#explicitly-accept-the-repository-baseline">Explicitly accept the repository baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#write-repository-baseline-according-to-configured-policy">Write repository baseline according to configured policy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#run-an-explicitly-selected-external-verifier">Run an explicitly selected external verifier</a></li>
 </ul>
 </li>
@@ -727,21 +744,21 @@ contractledger<span class="w"> </span>check<span class="w"> </span>--json
 <li class="toctree-l2"><a class="reference internal" href="architecture/#decision">Decision</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#consequences">Consequences</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#alternatives-considered">Alternatives considered</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id23">Require explicit approval before replacing the baseline</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id24">Context</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id25">Decision</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id26">Consequences</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id27">Alternatives considered</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id28">Keep symbolic and type verification external and optional</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id29">Context</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id30">Decision</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id31">Consequences</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id32">Alternatives considered</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#preserve-manual-approval-with-opt-in-managed-synchronization">Preserve manual approval with opt-in managed synchronization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id23">Context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id24">Decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id25">Consequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id26">Alternatives considered</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id27">Keep symbolic and type verification external and optional</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id28">Context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id29">Decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id30">Consequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id31">Alternatives considered</a></li>
 <li class="toctree-l2"><a class="reference internal" href="architecture/#separate-machine-readable-output-from-the-human-dashboard">Separate machine-readable output from the human dashboard</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id33">Context</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id34">Decision</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id35">Consequences</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture/#id36">Alternatives considered</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id32">Context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id33">Decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id34">Consequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/#id35">Alternatives considered</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="architecture/#quality-requirements">Quality Requirements</a><ul>
@@ -766,7 +783,8 @@ contractledger<span class="w"> </span>check<span class="w"> </span>--json
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="changelog/">Changelog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="changelog/#unreleased">[0.1.0] - Unreleased</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#unreleased">[0.1.1] - Unreleased</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog/#id1">[0.1.0] - 2026-12-12</a></li>
 </ul>
 </li>
 </ul>

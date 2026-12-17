@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
+docs_commit: "22e2fb323f987e92d187812f782f0aca1d23e26b"
 search_enabled: true
 ---
 
@@ -658,7 +658,7 @@ They are advanced, repair/migration, or human-oriented support surfaces.</p>
 <h2>storage and sync subcommands</h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">where</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">validate</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">set</span></code>, <code class="docutils literal notranslate"><span class="pre">storage</span> <span class="pre">clear-override</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">journal</span> <span class="pre">status</span> <span class="pre">JOURNAL</span></code>, <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">journal</span> <span class="pre">recover</span> <span class="pre">JOURNAL</span></code></p></li>
+<li><p>Historical formats use a non-mutating Ledgermigrate handoff from doctor.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">preflight</span></code>, <code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">commit</span> <span class="pre">--message</span> <span class="pre">&quot;...&quot;</span></code></p></li>
 </ul>
 </section>

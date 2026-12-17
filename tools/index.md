@@ -59,7 +59,7 @@ permalink: /tools/
       <h3>ledgercore</h3>
       <div class="card-links">
         <a href="/tools/ledgercore/">Read docs <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/ledgerwerk/ledgercore/releases/tag/v0.6.2" rel="external noopener">Latest release: v0.6.2 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ledgerwerk/ledgercore/releases/tag/v0.6.3" rel="external noopener">Latest release: v0.6.3 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ledgerwerk/ledgercore" rel="external noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -113,7 +113,7 @@ permalink: /tools/
       <h3>contractledger</h3>
       <div class="card-links">
         <a href="/tools/contractledger/">Read docs <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/ledgerwerk/contractledger/releases/tag/v0.1.0" rel="external noopener">Latest release: v0.1.0 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ledgerwerk/contractledger/releases/tag/v0.1.1" rel="external noopener">Latest release: v0.1.1 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ledgerwerk/contractledger" rel="external noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </article>

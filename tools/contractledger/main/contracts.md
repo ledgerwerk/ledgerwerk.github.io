@@ -6,7 +6,7 @@ nav_tool: contractledger-main
 docs_project: "contractledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8a2f9eec5fcd5e2b745184b1444cd00ca863312a4e4b0f339574bcc0f0fd6476"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 
@@ -542,7 +542,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="contract-language">
 <h1>Contract language</h1>
-<p>This page is the v0.1 reference for declarations discovered in Python docstrings. ContractLedger parses Python source with the AST and does not import inspected modules during native discovery or <code class="docutils literal notranslate"><span class="pre">check</span></code>.</p>
+<p>This page describes declarations discovered in Python docstrings. ContractLedger parses Python source with the AST and does not import inspected modules during native discovery, validation, or preflight planning.</p>
 <section id="function-and-method-clauses">
 <h2>Function and method clauses</h2>
 <p>A function or method docstring can declare:</p>
@@ -570,13 +570,9 @@ raises: EXCEPTION_DECLARATION
     pure
 </pre></div>
 </div>
-<p>or:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Effects:
-    filesystem-read
-    filesystem-write
-</pre></div>
-</div>
-<p>In v0.1, effect values are arbitrary declaration strings. Duplicate values are deduplicated while preserving their first occurrence. <code class="docutils literal notranslate"><span class="pre">pure</span></code> cannot be combined with another effect. Effects are not inferred or enforced. They are protected by the approved baseline, whose fingerprint covers the declaration payload, not implementation semantics.</p>
+<p>The standard vocabulary also includes <code class="docutils literal notranslate"><span class="pre">filesystem-read</span></code>, <code class="docutils literal notranslate"><span class="pre">filesystem-write</span></code>, <code class="docutils literal notranslate"><span class="pre">network-read</span></code>, <code class="docutils literal notranslate"><span class="pre">network-write</span></code>, <code class="docutils literal notranslate"><span class="pre">system-time</span></code>, <code class="docutils literal notranslate"><span class="pre">system-random</span></code>, <code class="docutils literal notranslate"><span class="pre">process-io</span></code>, <code class="docutils literal notranslate"><span class="pre">process-identity</span></code>, <code class="docutils literal notranslate"><span class="pre">process-execution</span></code>, <code class="docutils literal notranslate"><span class="pre">process-state</span></code>, <code class="docutils literal notranslate"><span class="pre">process-exit</span></code>, <code class="docutils literal notranslate"><span class="pre">environment-read</span></code>, <code class="docutils literal notranslate"><span class="pre">environment-write</span></code>, <code class="docutils literal notranslate"><span class="pre">python-state</span></code>, <code class="docutils literal notranslate"><span class="pre">console-read</span></code>, <code class="docutils literal notranslate"><span class="pre">console-write</span></code>, <code class="docutils literal notranslate"><span class="pre">callback-execution</span></code>, <code class="docutils literal notranslate"><span class="pre">in-memory-mutation</span></code>, <code class="docutils literal notranslate"><span class="pre">dynamic-import</span></code>, and <code class="docutils literal notranslate"><span class="pre">cache</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">[effects].mode</span></code> selects <code class="docutils literal notranslate"><span class="pre">warn</span></code> (the default) or <code class="docutils literal notranslate"><span class="pre">strict</span></code> handling for unknown and noncanonical names. Projects can add kebab-case names with <code class="docutils literal notranslate"><span class="pre">[effects].allow</span></code>. Aliases such as <code class="docutils literal notranslate"><span class="pre">random</span></code> and <code class="docutils literal notranslate"><span class="pre">process_exec</span></code> are reported as noncanonical and should be replaced by their canonical names. <code class="docutils literal notranslate"><span class="pre">pure</span></code> cannot be combined with another effect.</p>
+<p>Effects remain declaration metadata. ContractLedger does not infer a complete effect set or enforce declared effects. It reports only conservative contradictions supported by direct AST evidence, such as a pure method mutating <code class="docutils literal notranslate"><span class="pre">self</span></code> or a pure function writing a global. Selected known effectful calls produce warnings. These checks are not a sandbox and do not prove purity. Effects are independently represented in the schema-2 baseline.</p>
 </section>
 <section id="validation-and-findings">
 <h2>Validation and findings</h2>
@@ -590,12 +586,20 @@ raises: EXCEPTION_DECLARATION
 </section>
 <section id="public-symbols">
 <h2>Public symbols</h2>
-<p>With <code class="docutils literal notranslate"><span class="pre">contracts.require_public</span> <span class="pre">=</span> <span class="pre">true</span></code>, public means:</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">contracts.public_mode</span> <span class="pre">=</span> <span class="pre">&quot;names&quot;</span></code> (the default), public means:</p>
 <ul class="simple">
 <li><p>a top-level class or function whose name does not start with <code class="docutils literal notranslate"><span class="pre">_</span></code>;</p></li>
 <li><p>a method of a public class whose name does not start with <code class="docutils literal notranslate"><span class="pre">_</span></code>.</p></li>
 </ul>
-<p>Nested functions and classes inside functions are not public API. A nested class directly inside a public class is public when its name and enclosing class names are public. Members under a private class are not public. The check is based on discovered names, not runtime exports or <code class="docutils literal notranslate"><span class="pre">__all__</span></code>.</p>
+<p>Nested functions and classes inside functions are not public API. A nested class directly inside a public class is public when its name and enclosing class names are public. Members under a private class are not public. With <code class="docutils literal notranslate"><span class="pre">contracts.require_public</span> <span class="pre">=</span> <span class="pre">true</span></code>, each discovered public symbol must contain at least one behavior clause or effects declaration.</p>
+</section>
+<section id="static-public-exports">
+<h2>Static public exports</h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">contracts.public_mode</span> <span class="pre">=</span> <span class="pre">&quot;exports&quot;</span></code> and configure one or more <code class="docutils literal notranslate"><span class="pre">contracts.public_modules</span></code> patterns to model the exported API. ContractLedger statically parses literal <code class="docutils literal notranslate"><span class="pre">__all__</span></code> declarations and import aliases, then resolves in-repository re-exports without importing target modules. Cycles, dynamic <code class="docutils literal notranslate"><span class="pre">__all__</span></code>, unresolved imports, and missing configured modules produce findings. Export identities and their resolved definitions are distinct baseline identities. Use <code class="docutils literal notranslate"><span class="pre">scan</span> <span class="pre">--public</span></code> to select this configured public surface.</p>
+</section>
+<section id="callable-signatures">
+<h2>Callable signatures</h2>
+<p>ContractLedger captures canonical AST signatures for functions, methods, and constructors. Signature data includes parameter names and kinds, defaults, annotations, return annotation, and relevant decorators. Formatting changes do not alter the canonical signature. In <code class="docutils literal notranslate"><span class="pre">public_mode</span> <span class="pre">=</span> <span class="pre">&quot;exports&quot;</span></code>, signature protection defaults to enabled. In names mode, opt in with <code class="docutils literal notranslate"><span class="pre">contracts.protect_signatures</span> <span class="pre">=</span> <span class="pre">true</span></code>. Signatures are stored separately from behavior and effects, so body-only changes are not signature drift.</p>
 </section>
 <section id="what-the-baseline-means">
 <h2>What the baseline means</h2>

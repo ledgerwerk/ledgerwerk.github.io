@@ -5,8 +5,8 @@ permalink: /tools/contractledger/verification/
 nav_tool: contractledger
 docs_project: "contractledger"
 docs_variant: "release"
-docs_ref: "v0.1.0"
-docs_commit: "138ca26903b476935c54bf81db1bc89d3a73fb8a3d0780ffe06471fd5ba49991"
+docs_ref: "v0.1.1"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 
@@ -568,10 +568,14 @@ contractledger<span class="w"> </span>typecheck<span class="w"> </span>PATH
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'contractledger[verify]'</span>
 contractledger<span class="w"> </span>verify<span class="w"> </span>PATH
 contractledger<span class="w"> </span>verify<span class="w"> </span>PATH<span class="w"> </span>--timeout<span class="w"> </span><span class="m">20</span>
+contractledger<span class="w"> </span>verify<span class="w"> </span>PATH<span class="w"> </span>--pure-only
+contractledger<span class="w"> </span>verify<span class="w"> </span>PATH<span class="w"> </span>--plan<span class="w"> </span>--json
 </pre></div>
 </div>
-<p>CrossHair executes and analyzes target Python behavior. Run it only on trusted code or inside an appropriate external sandbox. Prefer pure, self-contained targets. A counterexample is actionable evidence; the absence of a counterexample is not proof of correctness.</p>
-<p><code class="docutils literal notranslate"><span class="pre">verify</span></code> is deliberately separate from baseline acceptance. Symbolic analysis does not approve or update the repository’s contract baseline.</p>
+<p>CrossHair executes and analyzes target Python behavior. Run it only on trusted code or inside an appropriate external sandbox. A counterexample is actionable evidence; the absence of a counterexample is not proof of correctness.</p>
+<p><code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">PATH</span> <span class="pre">--plan</span> <span class="pre">--json</span></code> is a non-executing AST preflight. It reports eligible declarations with behavior clauses and exactly <code class="docutils literal notranslate"><span class="pre">Effects:</span> <span class="pre">pure</span></code>, skipped behavioral declarations (non-pure effects or no effects declaration), and clause-less declarations. The preflight does not start CrossHair or execute inspected modules.</p>
+<p><code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">PATH</span> <span class="pre">--pure-only</span></code> sends only the eligible explicitly pure declarations to CrossHair, targeted by source file and line. The metadata is a selection hint, not proof of purity or safety. Effectful and unclassified behavioral declarations are skipped. The default <code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">PATH</span></code> preserves path-wide CrossHair analysis.</p>
+<p>Verification is deliberately separate from baseline acceptance. Symbolic analysis does not approve or update the repository’s contract baseline.</p>
 </section>
 </section>
 </div>

@@ -6,7 +6,7 @@ nav_tool: contractledger-main
 docs_project: "contractledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8a2f9eec5fcd5e2b745184b1444cd00ca863312a4e4b0f339574bcc0f0fd6476"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 
@@ -547,19 +547,19 @@ html[data-theme="dark"] .sphinxpress-doc {
 <thead>
 <tr class="row-odd"><th class="head"><p>Command</p></th>
 <th class="head"><p>Purpose</p></th>
-<th class="head"><p>JSON</p></th>
+<th class="head"><p>Options</p></th>
 <th class="head"><p>Exit behavior</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">init</span></code></p></td>
 <td><p>Create the default config if missing</p></td>
-<td><p>No</p></td>
+<td><p>none</p></td>
 <td><p>0 success, 2 configuration/environment problem</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scan</span> <span class="pre">[PATH]</span></code></p></td>
-<td><p>Discover source contracts</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--json</span></code></p></td>
+<td><p>Discover contracts, optionally filtered</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--json</span></code>, <code class="docutils literal notranslate"><span class="pre">--summary</span></code>, <code class="docutils literal notranslate"><span class="pre">--symbols</span></code>, <code class="docutils literal notranslate"><span class="pre">--public</span></code>, <code class="docutils literal notranslate"><span class="pre">--behavior</span></code>, <code class="docutils literal notranslate"><span class="pre">--effects</span></code></p></td>
 <td><p>0 clean scan, 1 scan finding</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">[PATH]</span></code></p></td>
@@ -568,8 +568,8 @@ html[data-theme="dark"] .sphinxpress-doc {
 <td><p>0 success, 1 verification failure</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inspect</span> <span class="pre">SYMBOL</span></code></p></td>
-<td><p>Inspect one discovered symbol</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--json</span></code></p></td>
+<td><p>Inspect a discovered symbol, export identity, or signature</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--json</span></code>, <code class="docutils literal notranslate"><span class="pre">--exports</span></code> or <code class="docutils literal notranslate"><span class="pre">--signature</span></code></p></td>
 <td><p>0 found, 2 unknown symbol or invocation problem</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">status</span> <span class="pre">[PATH]</span></code></p></td>
@@ -579,37 +579,42 @@ html[data-theme="dark"] .sphinxpress-doc {
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">view</span> <span class="pre">[PATH]</span></code></p></td>
 <td><p>Render the human dashboard</p></td>
-<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--width</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-color</span></code></p></td>
 <td><p>0/1 based on validation findings</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">accept</span></code></p></td>
 <td><p>Replace the approved repository-wide baseline after review</p></td>
-<td><p>No</p></td>
+<td><p>none</p></td>
 <td><p>0 success, 1 validation failure</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">diff</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">sync</span></code></p></td>
+<td><p>Update a managed repository-wide baseline after validation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--json</span></code></p></td>
+<td><p>0 success, 1 validation failure, 2 wrong baseline mode</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">diff</span></code></p></td>
 <td><p>Compare the repository with its approved baseline</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--json</span></code></p></td>
 <td><p>0 clean, 1 drift, 2 missing baseline or invocation problem</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">[PATH]</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">[PATH]</span></code></p></td>
 <td><p>Delegate symbolic analysis to CrossHair</p></td>
-<td><p>External output</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--timeout</span></code>, <code class="docutils literal notranslate"><span class="pre">--pure-only</span></code>, <code class="docutils literal notranslate"><span class="pre">--plan</span> <span class="pre">--json</span></code></p></td>
 <td><p>Delegated tool status, or 2 if unavailable</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">typecheck</span> <span class="pre">[PATH]</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">typecheck</span> <span class="pre">[PATH]</span></code></p></td>
 <td><p>Delegate type checking to BasedPyright</p></td>
-<td><p>External output</p></td>
+<td><p>none</p></td>
 <td><p>Delegated tool status, or 2 if unavailable</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">capabilities</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">capabilities</span></code></p></td>
 <td><p>Report supported feature semantics</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--json</span></code></p></td>
 <td><p>0</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--version</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--version</span></code></p></td>
 <td><p>Print the installed package version</p></td>
-<td><p>No</p></td>
+<td><p>none</p></td>
 <td><p>0</p></td>
 </tr>
 </tbody>
@@ -622,6 +627,24 @@ html[data-theme="dark"] .sphinxpress-doc {
 <section id="paths-and-failures">
 <h2>Paths and failures</h2>
 <p>Paths resolve from the current working directory. Targets outside the project root are rejected. A single source target must be a <code class="docutils literal notranslate"><span class="pre">.py</span></code> file; directory scans discover Python files. Source that cannot be read, decoded as UTF-8, or parsed as Python produces a finding rather than being silently skipped.</p>
+</section>
+<section id="scan-summaries-and-filters">
+<h2>Scan summaries and filters</h2>
+<p><code class="docutils literal notranslate"><span class="pre">scan</span> <span class="pre">--json</span></code> retains the detailed symbol records for compatibility. Add <code class="docutils literal notranslate"><span class="pre">--summary</span></code> to omit the <code class="docutils literal notranslate"><span class="pre">symbols</span></code> and detailed <code class="docutils literal notranslate"><span class="pre">findings</span></code> arrays. The compact response contains aggregate counts and finding counts by code. Add <code class="docutils literal notranslate"><span class="pre">--symbols</span></code> with <code class="docutils literal notranslate"><span class="pre">--summary</span></code> when both counts and detailed records are needed. Filters may be combined and are intersected: <code class="docutils literal notranslate"><span class="pre">--public</span></code>, <code class="docutils literal notranslate"><span class="pre">--behavior</span></code>, and <code class="docutils literal notranslate"><span class="pre">--effects</span></code>. Public selection uses name-based visibility in names mode and resolved exports in exports mode.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>contractledger<span class="w"> </span>scan<span class="w"> </span>--summary<span class="w"> </span>--json
+contractledger<span class="w"> </span>scan<span class="w"> </span>src<span class="w"> </span>--public<span class="w"> </span>--behavior<span class="w"> </span>--json
+contractledger<span class="w"> </span>scan<span class="w"> </span>--summary<span class="w"> </span>--symbols<span class="w"> </span>--json
+</pre></div>
+</div>
+<p>Discovery caches parsed per-file results under <code class="docutils literal notranslate"><span class="pre">.ledger/contractledger-cache/</span></code>. The cache is disposable, ignored by Git, and invalidated by source content, relative path, parser/cache schema, and configuration changes. It may be deleted without affecting contract or baseline state.</p>
+</section>
+<section id="focused-inspection">
+<h2>Focused inspection</h2>
+<p><code class="docutils literal notranslate"><span class="pre">inspect</span> <span class="pre">SYMBOL</span> <span class="pre">--signature</span> <span class="pre">--json</span></code> returns canonical signature data. <code class="docutils literal notranslate"><span class="pre">inspect</span> <span class="pre">SYMBOL</span> <span class="pre">--exports</span> <span class="pre">--json</span></code> returns export identities that resolve to the declaration. An exported identity such as <code class="docutils literal notranslate"><span class="pre">pkg.api:make</span></code> can be used as <code class="docutils literal notranslate"><span class="pre">SYMBOL</span></code> in exports mode. The two focused modes are mutually exclusive. The default inspect response remains the complete symbol record.</p>
+</section>
+<section id="verifier-preflight-and-pure-only-execution">
+<h2>Verifier preflight and pure-only execution</h2>
+<p><code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">PATH</span> <span class="pre">--plan</span> <span class="pre">--json</span></code> performs AST discovery and reports eligible explicitly pure declarations, skipped behavioral declarations, and declarations without behavioral clauses. It does not invoke CrossHair or execute target modules. <code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">PATH</span> <span class="pre">--pure-only</span></code> passes only declarations with behavior clauses and exactly the <code class="docutils literal notranslate"><span class="pre">pure</span></code> effect declaration to CrossHair, using their file and line locations. Declarations with no effect metadata or any non-pure effect are skipped. A <code class="docutils literal notranslate"><span class="pre">pure</span></code> declaration is metadata, not proof that the implementation is safe or pure. The default <code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">PATH</span></code> still delegates the entire target to CrossHair.</p>
 </section>
 <section id="dashboard">
 <h2>Dashboard</h2>

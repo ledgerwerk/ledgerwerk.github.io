@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
+docs_commit: "22e2fb323f987e92d187812f782f0aca1d23e26b"
 search_enabled: true
 ---
 
@@ -597,21 +597,14 @@ writing; use <code class="docutils literal notranslate"><span class="pre">taskle
 configs, legacy shadows, and split-brain histories. Back up and recover those
 histories explicitly—Taskledger does not merge or delete them automatically.</p>
 </section>
-<section id="storage-migration-recovery">
-<h2>Storage migration recovery</h2>
-<p>Legacy Taskledger data is discovered independently from the canonical Ledger manifest.
-The canonical manifest UUID is authoritative when it differs from the legacy Taskledger
-UUID. Inspect and apply with the same destination and source options:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>migrate<span class="w"> </span>plan<span class="w"> </span>--sibling-ledger-root<span class="w"> </span>../ledger
-taskledger<span class="w"> </span>migrate<span class="w"> </span>plan<span class="w"> </span>--sibling-ledger-root<span class="w"> </span>../ledger<span class="w"> </span>--source-data-root<span class="w"> </span>../ledger/taskledger/LEGACY_UUID/data
-taskledger<span class="w"> </span>migrate<span class="w"> </span>apply<span class="w"> </span>--sibling-ledger-root<span class="w"> </span>../ledger
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">--source-data-root</span></code> selects a data root. <code class="docutils literal notranslate"><span class="pre">--source-checkout-id</span></code> selects a checkout
-identifier and is not a filesystem path. Backups are automatic. Existing ledger
-registrations and the legacy source remain in place by default. Metadata-only targets
-are backed up and replaced atomically; authoritative split-brain targets are blocked.
-Do not create bindings or copy task directories manually.</p>
+<section id="historical-storage-handoff">
+<h2>Historical storage handoff</h2>
+<p>Taskledger detects historical storage layouts but does not mutate them. When doctor
+reports <code class="docutils literal notranslate"><span class="pre">TASKLEDGER_MIGRATION_REQUIRED</span></code>, follow its Ledgermigrate inspect, plan,
+and apply commands, then rerun <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">doctor</span></code>. Ambiguous ownership is
+reported as a blocker and requires a reviewed, source-bound attribution input in
+Ledgermigrate. Taskledger exposes no historical migration or recovery commands.
+Do not copy task directories or create storage bindings manually.</p>
 </section>
 <section id="project-scoped-storage">
 <h2>Project-scoped storage</h2>
@@ -625,9 +618,8 @@ ledgermigrate<span class="w"> </span>apply<span class="w"> </span>--plan<span cl
 taskledger<span class="w"> </span>doctor
 </pre></div>
 </div>
-<p>Taskledger detects layout 6 but does not mutate it. Source ledger refs are retained as
-migration provenance, not runtime selectors. Older unregistered roots continue through
-the Taskledger migration workflow described above.
+<p>Historical source layouts are detected but never mutated by Taskledger. Use the
+Ledgermigrate handoff described above for migration and reviewed attribution.
 Task-first workflow
 ——————-</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>taskledger<span class="w"> </span>task<span class="w"> </span>create<span class="w"> </span>rewrite-v2<span class="w"> </span>--description<span class="w"> </span><span class="s2">"Migrate to the task-first design."</span>
@@ -1187,7 +1179,7 @@ taskledger<span class="w"> </span>storage<span class="w"> </span>where
 taskledger<span class="w"> </span>storage<span class="w"> </span>path<span class="w"> </span>data
 taskledger<span class="w"> </span>storage<span class="w"> </span>path<span class="w"> </span>indexes
 taskledger<span class="w"> </span>storage<span class="w"> </span><span class="nb">set</span><span class="w"> </span>data<span class="w"> </span>user-data<span class="w"> </span>--scope<span class="w"> </span><span class="nb">local</span>
-<span class="c1"># Use `taskledger migrate` for data relocation; `storage set` changes topology only.</span>
+<span class="c1"># Historical data relocation is handled by Ledgermigrate.</span>
 </pre></div>
 </div>
 <p>Default data is external at <code class="docutils literal notranslate"><span class="pre">../ledger</span></code>; indexes are checkout-specific cache data.</p>

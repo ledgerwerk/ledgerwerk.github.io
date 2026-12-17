@@ -5,8 +5,8 @@ permalink: /tools/contractledger/machine-interface/
 nav_tool: contractledger
 docs_project: "contractledger"
 docs_variant: "release"
-docs_ref: "v0.1.0"
-docs_commit: "138ca26903b476935c54bf81db1bc89d3a73fb8a3d0780ffe06471fd5ba49991"
+docs_ref: "v0.1.1"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 
@@ -542,7 +542,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="machine-interface">
 <h1>Machine interface</h1>
-<p>This page documents ContractLedger’s JSON interface for coding agents and CI. JSON uses <code class="docutils literal notranslate"><span class="pre">schema_version:</span> <span class="pre">1</span></code> and is emitted with sorted keys and indentation. The versioned envelope is not a promise of backwards-compatible field stability across every 0.1.x release.</p>
+<p>This page documents ContractLedger’s JSON interface for coding agents and CI. Native command envelopes use <code class="docutils literal notranslate"><span class="pre">schema_version:</span> <span class="pre">1</span></code> and are emitted with sorted keys and indentation. The envelope version is distinct from the contract baseline schema. Fields may be added within the envelope version; command-specific output modes are described below.</p>
 <section id="exit-codes">
 <h2>Exit codes</h2>
 <ul class="simple">
@@ -550,131 +550,98 @@ html[data-theme="dark"] .sphinxpress-doc {
 <li><p><code class="docutils literal notranslate"><span class="pre">1</span></code>: source, contract, or baseline verification failure;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">2</span></code>: invocation, configuration, environment, or optional-tool problem.</p></li>
 </ul>
-<p><code class="docutils literal notranslate"><span class="pre">verify</span></code> and <code class="docutils literal notranslate"><span class="pre">typecheck</span></code> delegate output and exit status to external tools, except that a missing optional tool returns 2.</p>
+<p><code class="docutils literal notranslate"><span class="pre">verify</span></code> and <code class="docutils literal notranslate"><span class="pre">typecheck</span></code> normally delegate output and exit status to external tools. <code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">--plan</span> <span class="pre">--json</span></code> is a native preflight response and does not invoke CrossHair.</p>
 </section>
-<section id="representative-responses">
-<h2>Representative responses</h2>
-<section id="scan-json">
-<span id="scan---json"></span><h3><code class="docutils literal notranslate"><span class="pre">scan</span> <span class="pre">--json</span></code></h3>
+<section id="scan-output">
+<h2>Scan output</h2>
+<p><code class="docutils literal notranslate"><span class="pre">scan</span> <span class="pre">--json</span></code> includes detailed symbol records and findings. <code class="docutils literal notranslate"><span class="pre">scan</span> <span class="pre">--summary</span> <span class="pre">--json</span></code> omits those arrays and returns aggregate counts with finding counts by code. <code class="docutils literal notranslate"><span class="pre">--symbols</span></code> can be combined with <code class="docutils literal notranslate"><span class="pre">--summary</span></code> to include detailed records. The <code class="docutils literal notranslate"><span class="pre">--public</span></code>, <code class="docutils literal notranslate"><span class="pre">--behavior</span></code>, and <code class="docutils literal notranslate"><span class="pre">--effects</span></code> filters can be combined and select their intersection.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"finding_counts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"by_code"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">    </span><span class="nt">"errors"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"warnings"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"symbols"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"behavior_contracts"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"contracted"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"declarations"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"effect_declarations"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"exports"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"filters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"behavior"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"effects"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"public"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"finding_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"symbols"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--summary</span></code>, the response also contains <code class="docutils literal notranslate"><span class="pre">symbols</span></code> and <code class="docutils literal notranslate"><span class="pre">findings</span></code>. Each symbol includes declaration, behavior, effects, canonical signature, purity facts, and source-location data where available. In export mode, <code class="docutils literal notranslate"><span class="pre">--public</span></code> selects declarations resolved from the configured public module surface. The per-file AST cache is disposable and does not change JSON semantics.</p>
+</section>
+<section id="check-output">
+<h2>Check output</h2>
+<p>A successful <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--json</span></code> response has <code class="docutils literal notranslate"><span class="pre">ok:</span> <span class="pre">true</span></code>, a <code class="docutils literal notranslate"><span class="pre">findings</span></code> array, and a <code class="docutils literal notranslate"><span class="pre">baseline</span></code> summary or null when no baseline exists. Baseline drift categories include public API additions/removals/retargeting, protected signature changes, behavior changes, and effects changes. <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">PATH</span></code> still compares the complete repository baseline.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"baseline"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"findings"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"contracted"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"symbols"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="check-json">
-<span id="check---json"></span><h3><code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--json</span></code></h3>
+<section id="focused-inspection">
+<h2>Focused inspection</h2>
+<p><code class="docutils literal notranslate"><span class="pre">inspect</span> <span class="pre">SYMBOL</span> <span class="pre">--json</span></code> returns a full symbol record. Use <code class="docutils literal notranslate"><span class="pre">--signature</span></code> for just the symbol identity and canonical signature, or <code class="docutils literal notranslate"><span class="pre">--exports</span></code> for resolved public export identities. These focused flags are mutually exclusive. In export mode, an identity such as <code class="docutils literal notranslate"><span class="pre">pkg.api:make</span></code> can be supplied as <code class="docutils literal notranslate"><span class="pre">SYMBOL</span></code>.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"findings"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"baseline"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">baseline</span></code> is null when no approved baseline exists. A check can still pass without one if source and declarations validate.</p>
-</section>
-<section id="inspect-symbol-json">
-<span id="inspect-symbol---json"></span><h3><code class="docutils literal notranslate"><span class="pre">inspect</span> <span class="pre">SYMBOL</span> <span class="pre">--json</span></code></h3>
-<p>A successful response has <code class="docutils literal notranslate"><span class="pre">ok:</span> <span class="pre">true</span></code> and a <code class="docutils literal notranslate"><span class="pre">symbol</span></code> object containing the discovered declaration, clauses, effects, source location, and annotation data. An unknown symbol has <code class="docutils literal notranslate"><span class="pre">ok:</span> <span class="pre">false</span></code>, a structured finding, and exit code 2.</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"example.py:transfer"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"example.py"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"qualname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"transfer"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"decorators"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
 <span class="w">    </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"function"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"is_public"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"amount"</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"annotated_parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"amount"</span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"return_annotated"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"clauses"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">"effects"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">    </span><span class="nt">"docstring_present"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"source_hash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"has_contract"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"lineno"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"end_lineno"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
-<span class="w">  </span><span class="p">}</span>
+<span class="w">    </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"annotation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Name(id='int', ctx=Load())"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"positional_or_keyword"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"amount"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"return_annotation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Name(id='int', ctx=Load())"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"example.py:transfer"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
+<p>An unknown symbol has <code class="docutils literal notranslate"><span class="pre">ok:</span> <span class="pre">false</span></code>, a structured <code class="docutils literal notranslate"><span class="pre">unknown-symbol</span></code> finding, and exit code 2.</p>
 </section>
-<section id="status-json">
-<span id="status---json"></span><h3><code class="docutils literal notranslate"><span class="pre">status</span> <span class="pre">--json</span></code></h3>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="s2">"."</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"symbols"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"contracted"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"public_symbols"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"public_contracted"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"contract_coverage"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"public_contract_coverage"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"all_symbol_contract_coverage"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"validation_errors"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"validation_warnings"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"findings"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"baseline_present"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"baseline_scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"repository"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"baseline"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">status</span></code> is observational: it reports drift but does not make drift a blocking baseline-approval result.</p>
+<section id="status-and-quality-audit">
+<h2>Status and quality audit</h2>
+<p><code class="docutils literal notranslate"><span class="pre">status</span> <span class="pre">--json</span></code> reports coverage, validation findings, public surface mode, and repository-wide baseline state. It includes a <code class="docutils literal notranslate"><span class="pre">quality_audit</span></code> object with non-blocking counts such as classes without invariants, effects-only declarations, public API functions without behavior, and postconditions without <code class="docutils literal notranslate"><span class="pre">__return__</span></code>. Audit counts do not affect <code class="docutils literal notranslate"><span class="pre">ok</span></code> or the command exit status.</p>
 </section>
-<section id="baseline-diff-json">
-<span id="baseline-diff---json"></span><h3><code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">diff</span> <span class="pre">--json</span></code></h3>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"clean"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"added"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"changed"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">  </span><span class="nt">"removed"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
-<span class="p">}</span>
-</pre></div>
-</div>
+<section id="verification-preflight">
+<h2>Verification preflight</h2>
+<p><code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">PATH</span> <span class="pre">--plan</span> <span class="pre">--json</span></code> reports <code class="docutils literal notranslate"><span class="pre">eligible</span></code>, <code class="docutils literal notranslate"><span class="pre">skipped</span></code>, and <code class="docutils literal notranslate"><span class="pre">clause_less</span></code> records and counts. Eligible symbols have behavior clauses and exactly the declared effect <code class="docutils literal notranslate"><span class="pre">pure</span></code>. Skipped behavior declarations either have non-pure effects or no effects declaration. Clause-less declarations are listed separately. The plan reads source through AST discovery, does not import inspected modules, and does not invoke CrossHair.</p>
+<p><code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">PATH</span> <span class="pre">--pure-only</span></code> sends only eligible declarations to CrossHair using source file and line targets. This is metadata-based selection, not proof of purity or safety. Default <code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">PATH</span></code> remains a path-wide external invocation.</p>
 </section>
-<section id="capabilities-json">
-<span id="capabilities---json"></span><h3><code class="docutils literal notranslate"><span class="pre">capabilities</span> <span class="pre">--json</span></code></h3>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"capabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"ast_discovery"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"fail_closed_discovery"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"pep316_contracts"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"class_invariants"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"effects_metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"effect_inference"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"baseline_protection"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"baseline_scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"repository"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"crosshair"</span><span class="p">:</span><span class="w"> </span><span class="s2">"external_optional"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"basedpyright"</span><span class="p">:</span><span class="w"> </span><span class="s2">"external_optional"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"json"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"terminal_dashboard"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"incremental_dependency_graph"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
+<section id="baselines">
+<h2>Baselines</h2>
+<p>The JSON envelope remains schema 1. The file <code class="docutils literal notranslate"><span class="pre">.ledger/contractledger/baseline.json</span></code> has its own schema version. Schema 2 separates public identity, resolved definition, optional signature, behavior, and effects. Schema-1 baselines remain readable but provide no signature or export-identity guarantee. See <a class="reference internal" href="../baselines/"><span class="std std-doc">Approved baselines</span></a> for migration and trust semantics.</p>
 </section>
 <section id="fields-to-rely-on">
 <h2>Fields to rely on</h2>
-<p>Use <code class="docutils literal notranslate"><span class="pre">schema_version</span></code> to select the interface version, <code class="docutils literal notranslate"><span class="pre">ok</span></code> for command-level success where present, and command-specific documented fields such as <code class="docutils literal notranslate"><span class="pre">findings</span></code>, baseline drift lists, and coverage counts. Do not parse <code class="docutils literal notranslate"><span class="pre">view</span></code> or infer baseline approval from <code class="docutils literal notranslate"><span class="pre">status.ok</span></code>.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">schema_version</span></code> to select the CLI envelope, <code class="docutils literal notranslate"><span class="pre">ok</span></code> for command-level success where present, and documented command-specific fields such as <code class="docutils literal notranslate"><span class="pre">findings</span></code>, baseline drift categories, scan summaries, verifier plan lists, and coverage counts. Do not parse <code class="docutils literal notranslate"><span class="pre">view</span></code> output or infer baseline approval from <code class="docutils literal notranslate"><span class="pre">status.ok</span></code>.</p>
 </section>
 <section id="recommended-agent-gates">
 <h2>Recommended agent gates</h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>contractledger<span class="w"> </span>check<span class="w"> </span>PATH<span class="w"> </span>--json
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>contractledger<span class="w"> </span>status<span class="w"> </span>--json
+contractledger<span class="w"> </span>check<span class="w"> </span>PATH<span class="w"> </span>--json
 contractledger<span class="w"> </span>baseline<span class="w"> </span>diff<span class="w"> </span>--json
+contractledger<span class="w"> </span>scan<span class="w"> </span>--summary<span class="w"> </span>--json
 </pre></div>
 </div>
 </section>

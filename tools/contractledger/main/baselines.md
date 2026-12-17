@@ -6,7 +6,7 @@ nav_tool: contractledger-main
 docs_project: "contractledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "8a2f9eec5fcd5e2b745184b1444cd00ca863312a4e4b0f339574bcc0f0fd6476"
+docs_commit: "8284d379cbc5f2e19d3dffd5e598ffe38d1d9b5e00bada6d1e1c4d7f5941fe7a"
 search_enabled: true
 ---
 
@@ -542,7 +542,7 @@ html[data-theme="dark"] .sphinxpress-doc {
 <div class="sphinxpress-doc">
 <section id="approved-baselines">
 <h1>Approved baselines</h1>
-<p>The baseline is ContractLedger’s central approval mechanism. It records the repository-wide set of approved contract declarations. It does not approve implementation behavior.</p>
+<p>The baseline is ContractLedger’s central approval mechanism. It records the repository-wide public contract surface, including export identities, configured callable signatures, behavior clauses, and effects declarations. It does not approve implementation behavior.</p>
 <section id="lifecycle">
 <h2>Lifecycle</h2>
 <ol class="arabic simple">
@@ -560,23 +560,35 @@ html[data-theme="dark"] .sphinxpress-doc {
 </section>
 <section id="stored-data">
 <h2>Stored data</h2>
-<p>The file <code class="docutils literal notranslate"><span class="pre">.ledger/contractledger/baseline.json</span></code> has schema version 1. Its high-level shape is:</p>
+<p>The file <code class="docutils literal notranslate"><span class="pre">.ledger/contractledger/baseline.json</span></code> uses schema version 2:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"contracts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"path.py:qualname"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"fingerprint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"contract"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"path.py:qualname"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"clauses"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">        </span><span class="nt">"effects"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"names"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"protect_signatures"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"symbols"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"path.py:transfer"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"path.py:transfer"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"signature"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"behavior"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"fingerprint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w"> </span><span class="nt">"expression"</span><span class="p">:</span><span class="w"> </span><span class="s2">"__return__ &gt;= 0"</span><span class="w"> </span><span class="p">}]</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"effects"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"fingerprint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"pure"</span><span class="p">]</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Do not hand-edit this file. ContractLedger checks each fingerprint against its stored contract payload and fails closed on malformed or inconsistent data.</p>
+<p>Each record is keyed by its public identity. In export mode that identity is the exported module/name, while <code class="docutils literal notranslate"><span class="pre">definition</span></code> records the resolved source declaration. Signature protection is optional and separately fingerprinted. Behavior clauses and effects have independent fingerprints. Implementation-body hashes are not blocking baseline contracts.</p>
+<p>Do not hand-edit this file. ContractLedger checks each fingerprint against its stored payload and fails closed on malformed or inconsistent data.</p>
+</section>
+<section id="schema-1-compatibility-and-migration">
+<h2>Schema-1 compatibility and migration</h2>
+<p>Schema-1 baselines remain readable and can still be compared. They contain no signature or export-identity guarantees, so ContractLedger does not silently assign those protections during migration. <code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">diff</span></code> reports the compatibility comparison without rewriting the file.</p>
+<p>To write schema 2, use <code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">accept</span></code> in manual mode only after a human has reviewed and approved the contract surface. In managed mode, <code class="docutils literal notranslate"><span class="pre">baseline</span> <span class="pre">sync</span> <span class="pre">--json</span></code> writes the current schema-2 snapshot after successful validation. Both paths remain repository-wide. Check <code class="docutils literal notranslate"><span class="pre">protect_signatures</span></code> and the selected public mode before treating the new snapshot as an approval.</p>
 </section>
 <section id="integrity-and-trust">
 <h2>Integrity and trust</h2>

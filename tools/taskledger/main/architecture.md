@@ -6,7 +6,7 @@ nav_tool: taskledger-main
 docs_project: "taskledger"
 docs_variant: "main"
 docs_ref: "main"
-docs_commit: "36bf47b0700043b904e6022c709466aa1dd59450"
+docs_commit: "22e2fb323f987e92d187812f782f0aca1d23e26b"
 search_enabled: true
 ---
 
@@ -977,11 +977,18 @@ html[data-theme="dark"] .sphinxpress-doc {
 </ol>
 <p><strong>Result</strong>: Shared task data follows the canonical Ledgercore mount layout. The physical path is resolved by Ledgercore, not by root <code class="docutils literal notranslate"><span class="pre">taskledger.toml</span></code> or a <code class="docutils literal notranslate"><span class="pre">.taskledger/</span></code> directory. Users control Git network operations; Taskledger does not automate push or pull.</p>
 </section>
-<section id="migration-reindex-and-doctor-interaction">
-<h2>Migration, reindex, and doctor interaction</h2>
-<p>Use <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">migrate</span> <span class="pre">inspect</span></code> to identify layout changes and blockers before applying a migration. Migration and recovery are explicit operations, not side effects of normal task reads. For interrupted Ledgercore migrations, use the journal status and recovery flow. Without a Ledgercore journal, <code class="docutils literal notranslate"><span class="pre">taskledger</span> <span class="pre">migrate</span> <span class="pre">recover</span></code> inspects the active ledger for a task-directory recovery plan; apply, resume, and rollback are explicit actions.</p>
-<p>Mixed-layout recovery may need a reviewed event-to-source-generation map and an explicit choice to clear or rebind an ambiguous active-task pointer. These inputs are not inferred from task slugs. Keep recovery separate from reindexing: indexes can be rebuilt from canonical records but cannot resolve ambiguous historical ownership. Run doctor again after recovery to verify the resulting state.</p>
-<p><strong>Key source</strong>: <code class="docutils literal notranslate"><span class="pre">taskledger/cli_migrate.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_directory_migration.py</span></code>, <code class="docutils literal notranslate"><span class="pre">taskledger/storage/mixed_layout_recovery.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">taskledger/storage/event_map.py</span></code>.</p>
+<section id="historical-storage-handoff-reindex-and-doctor-interaction">
+<h2>Historical storage handoff, reindex, and doctor interaction</h2>
+<p>Taskledger detects historical storage layouts and record schemas but does not
+mutate them. Doctor reports <code class="docutils literal notranslate"><span class="pre">TASKLEDGER_MIGRATION_REQUIRED</span></code> with the
+Ledgermigrate inspect, plan, and apply commands. Ambiguous ownership remains a
+blocker until Ledgermigrate receives a reviewed, source-bound attribution.
+Current-format index and storage repairs remain separate from historical
+migration.</p>
+<p><strong>Key source</strong>: <code class="docutils literal notranslate"><span class="pre">taskledger/storage/migration_handoff.py</span></code>, the read-only scanner
+in <code class="docutils literal notranslate"><span class="pre">taskledger/storage/migrations.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">taskledger/services/doctor_checks/schema_inspection.py</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">taskledger/storage/task_layout.py</span></code>.</p>
 </section>
 <section id="worker-pipeline-guided-handoff">
 <h2>Worker pipeline guided handoff</h2>

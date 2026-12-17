@@ -1,0 +1,80 @@
+groups:
+  - id: foundation
+    title: Foundation
+    role_label: Foundation
+    description: Shared project identity, storage, and reference primitives.
+    tools:
+      - ledgercore
+
+  - id: delivery
+    title: Project state and delivery
+    role_label: Workflow
+    description: Durable records for distinct concerns across the software delivery lifecycle.
+    tools:
+      - taskledger
+      - archledger
+      - documentledger
+      - memoryledger
+      - contractledger
+      - repairledger
+      - releaseledger
+
+  - id: companions
+    title: Decisions, requirements, knowledge, and specs
+    role_label: Companion
+    description: Focused companion tools for adjacent engineering concerns.
+    tools:
+      - reqledger
+      - specmason
+      - pyjev
+      - inferlingo
+      - wikimason
+
+relationships:
+  - from: ledgercore
+    to: taskledger
+    kind: foundation
+    label: project identity, storage, and refs
+    confidence: documented
+
+  - from: ledgercore
+    to: archledger
+    kind: foundation
+    label: shared storage topology
+    confidence: documented
+
+  - from: ledgercore
+    to: documentledger
+    kind: foundation
+    label: project authority and mounts
+    confidence: documented
+
+  - from: ledgercore
+    to: memoryledger
+    kind: foundation
+    label: canonical memory storage
+    confidence: documented
+
+  - from: ledgercore
+    to: releaseledger
+    kind: foundation
+    label: storage and reference primitives
+    confidence: documented
+
+  - from: ledgercore
+    to: repairledger
+    kind: foundation
+    label: atomic I/O and refs
+    confidence: documented
+
+  - from: taskledger
+    to: documentledger
+    kind: workflow
+    label: documentation freshness
+    confidence: documented
+
+  - from: taskledger
+    to: releaseledger
+    kind: provenance
+    label: optional explicit task refs
+    confidence: documented
